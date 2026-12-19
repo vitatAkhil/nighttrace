@@ -1,8 +1,10 @@
 /**
  * Reviewer agent: after each round it reviews NightTrace's open PRs on the fork.
  * - closes PRs whose SonarQube gate failed, or that only add comments or change nothing
+ * - closes package updates that need a newer Node than the project supports
  * - asks Tirion (through Omega) to review every other PR in a copy of the whole repository,
- *   and merges it when Tirion answers MERGE (only after the tests and the SonarQube gate passed)
+ *   and merges it when Tirion answers MERGE (only after the tests and the SonarQube gate passed);
+ *   if Tirion stops before it answers, the Reviewer resumes its session (up to 3 times)
  */
 import { tool, CommandSubagentRunner, createShellSubagentProfile, InMemoryTraceSink, LocalSandbox } from "@future-agi/omega-core";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -11,7 +13,7 @@ import { appendLog } from "../log.js";
 import { readState } from "../state.js";
 import { findTirion, findGit, isForkRemote } from "../tools.js";
 import { runCommand } from "../run.js";
-import { runGh, onlyCommentsChanged } from "./jobs.js";
+import { runGh, onlyCommentsChanged, nodeTooNew } from "./jobs.js";
 
 interface OpenPr {
     number: number;
@@ -22,6 +24,12 @@ interface OpenPr {
 
 type Decision = { action: "merge" | "close" | "keep" | "wait"; reason: string };
 
+/** How many times the Reviewer resumes a Tirion session that stopped before it answered. */
+export const MAX_REVIEW_RESUMES = 3;
+
+const GO_ON_PROMPT = "Go on with the review. Use tools if you need to read more code. Then write a TEST: line for each changed test (if any), and end with exactly one line: MERGE: <short reason> or KEEP: <short reason>.";
+const ANSWER_NOW_PROMPT = "Stop reading now and answer with exactly one line: MERGE: <short reason> or KEEP: <short reason>.";
+
 /** Count changed lines (+ and -) in a unified diff, without the file header lines. */
 export function changedLineCount(diff: string): number {
     let n = 0;
@@ -30,6 +38,44 @@ export function changedLineCount(diff: string): number {
         if (line.startsWith("+") || line.startsWith("-")) n++;
     }
     return n;
+}
+
+/** True when Tirion's answer has a line that starts with MERGE or KEEP. */
+export function hasAnswer(finalText: string): boolean {
+    return (finalText ?? "").split("\n").some((l) => l.trim().startsWith("MERGE") || l.trim().startsWith("KEEP"));
+}
+
+/** Packages whose version a change to the top package.json sets, as { name, version }. */
+export function packageChanges(diff: string): { name: string; version: string }[] {
+    const out: { name: string; version: string }[] = [];
+    let inPackageJson = false;
+    for (const line of diff.split("\n")) {
+        if (line.startsWith("+++ ")) {
+            inPackageJson = line === "+++ b/package.json";
+            continue;
+        }
+        if (!inPackageJson || !line.startsWith("+")) continue;
+        const m = /^\+\s*"([^"]+)":\s*"[~^]?(\d[^"]*)"/.exec(line);
+        if (m && m[1] !== "version") out.push({ name: m[1], version: m[2] });
+    }
+    return out;
+}
+
+/** Why a package update in this diff needs a newer Node than the project supports; undefined when it does not, or when npm cannot tell. */
+async function enginesProblem(target: string, diff: string): Promise<string | undefined> {
+    let projectRange: string | undefined;
+    try {
+        projectRange = JSON.parse(readFileSync(`${target}/package.json`, "utf8")).engines?.node;
+    } catch {
+        return undefined;
+    }
+    for (const p of packageChanges(diff)) {
+        const view = await runCommand("npm", ["view", `${p.name}@${p.version}`, "engines.node"], { cwd: target, timeout: 60_000 });
+        if (view.exitCode !== 0) continue;
+        const tooNew = nodeTooNew(projectRange, view.stdout.trim().replace(/^['"]|['"]$/g, ""));
+        if (tooNew) return `${p.name}@${p.version} ${tooNew}`;
+    }
+    return undefined;
 }
 
 /** SUCCESS, FAILURE or PENDING for the SonarCloud check in `gh pr view --json statusCheckRollup` output. */
@@ -70,6 +116,7 @@ export function buildReviewPrompt(title: string, diff: string): string {
         "You are the Reviewer in NightTrace. This folder is a copy of the whole repository with the pull request's code. Read the changed files and the code that uses them. Do not change any file.",
         `A night job opened this pull request: ${title}`,
         "The tests and the SonarQube quality gate passed. Answer MERGE only if the change is safe: it keeps the same behaviour for users (or fixes a real bug), fits how the repository uses this code, and is more than comments. For a package update, check every place the package is used.",
+        "If a test file changes, do this before you answer: for each changed test, find the library code it runs, and write one line: TEST: <test name> | BEFORE: <what the library had to do for the test to pass> | AFTER: <what the library has to do now>. If AFTER asks the library to do less than BEFORE, or less than the test name says, answer KEEP.",
         "Answer with exactly one line: MERGE: <short reason> or KEEP: <short reason>.",
         "",
         "```diff",
@@ -93,34 +140,44 @@ async function askTirion(nightDir: string, target: string, pr: OpenPr, diff: str
     const added = await runCommand(gitPath, ["worktree", "add", "--force", "--detach", tree, "FETCH_HEAD"], { cwd: target, timeout: 120_000 });
     if (added.exitCode !== 0) return { merge: false, reason: "could not make a copy of the repository for the review" };
     try {
-        const profile = createShellSubagentProfile({
-            id: `reviewer-pr-${pr.number}`,
-            name: "Tirion CLI (Reviewer)",
-            command: tirionPath,
-            args: [
-                "--prompt", `@${promptFile}`,
-                "--cd", tree,
-                "--build-provider-profile", process.env.MODEL_PROVIDER ?? "ollama",
-                "--build-base-model", process.env.MODEL_NAME ?? "qwen3-coder:latest",
-                "--format", "result-json",
-                "--result-file", resultFile,
-                "--timeout", "600",
-            ],
-            timeoutMs: 11 * 60 * 1000,
-        });
-        await new CommandSubagentRunner().run({
-            task: `review PR ${pr.number}`,
-            profile,
-            sandbox: new LocalSandbox({ mode: "local", root: tree, inheritEnv: true }),
-            trace: new InMemoryTraceSink(),
-            parent: { agentId: "Reviewer" },
-        });
-        return parseReview(JSON.parse(readFileSync(resultFile, "utf8")).final_text ?? "");
+        const common = [
+            "--cd", tree,
+            "--build-provider-profile", process.env.MODEL_PROVIDER ?? "ollama",
+            "--build-base-model", process.env.MODEL_NAME ?? "qwen3-coder:latest",
+            "--format", "result-json",
+        ];
+        let result = await runReviewTirion(tirionPath, tree, pr.number, 0, ["--prompt", `@${promptFile}`, ...common, "--timeout", "600"], resultFile);
+        for (let i = 1; i <= MAX_REVIEW_RESUMES && !hasAnswer(result.finalText) && result.sessionId; i++) {
+            const next = i === MAX_REVIEW_RESUMES ? ANSWER_NOW_PROMPT : GO_ON_PROMPT;
+            const file = `${reviewDir}/pr-${pr.number}.result.${i}.json`;
+            result = await runReviewTirion(tirionPath, tree, pr.number, i, ["--resume", result.sessionId, "--prompt", next, ...common, "--timeout", "300"], file);
+        }
+        return parseReview(result.finalText);
     } catch {
         return { merge: false, reason: "could not read Tirion's review" };
     } finally {
         await runCommand(gitPath, ["worktree", "remove", "--force", tree], { cwd: target, timeout: 120_000 });
     }
+}
+
+/** Run one Tirion review call through Omega's CommandSubagentRunner and read its answer and session id. */
+async function runReviewTirion(tirionPath: string, tree: string, prNumber: number, round: number, args: string[], resultFile: string): Promise<{ finalText: string; sessionId: string }> {
+    const profile = createShellSubagentProfile({
+        id: `reviewer-pr-${prNumber}-${round}`,
+        name: "Tirion CLI (Reviewer)",
+        command: tirionPath,
+        args: [...args, "--result-file", resultFile],
+        timeoutMs: 11 * 60 * 1000,
+    });
+    await new CommandSubagentRunner().run({
+        task: `review PR ${prNumber}`,
+        profile,
+        sandbox: new LocalSandbox({ mode: "local", root: tree, inheritEnv: true }),
+        trace: new InMemoryTraceSink(),
+        parent: { agentId: "Reviewer" },
+    });
+    const json = JSON.parse(readFileSync(resultFile, "utf8"));
+    return { finalText: json.final_text ?? "", sessionId: json.session_id ?? "" };
 }
 
 /** Write the Reviewer's decision into this night's job record, if the job is from this night. */
@@ -187,6 +244,10 @@ export async function reviewOpenPrs(nightDir: string, target: string): Promise<{
             const view = await runGh(target, ["pr", "view", String(pr.number), "--repo", repo, "--json", "statusCheckRollup"], 60_000);
             const diff = (await runGh(target, ["pr", "diff", String(pr.number), "--repo", repo], 60_000)).stdout;
             let decision = ruleDecision(pr, gateFromRollup(view.stdout), diff);
+            if (!decision) {
+                const tooNew = await enginesProblem(target, diff);
+                if (tooNew) decision = { action: "close", reason: tooNew };
+            }
             if (!decision) {
                 const review = await askTirion(nightDir, target, pr, diff);
                 decision = { action: review.merge ? "merge" : "keep", reason: review.reason };
