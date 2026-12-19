@@ -122,6 +122,54 @@ const TIMEOUT_GIT      = 2 * 60 * 1000;   // 2 minutes
 const TIMEOUT_NPM      = 10 * 60 * 1000;  // 10 minutes
 const TIMEOUT_TIRION   = 30 * 60 * 1000;  // 30 minutes per job total
 
+/** True when the night's last-job time (night.ts puts it in NIGHTTRACE_LAST_JOB_AT) has passed. */
+export function pastLastJob(now: number = Date.now()): boolean {
+    const at = Number(process.env.NIGHTTRACE_LAST_JOB_AT ?? "");
+    return Number.isFinite(at) && at > 0 && now >= at;
+}
+
+/** True when a unified diff changes no code: only comments, blank lines, or nothing at all. */
+export function onlyCommentsChanged(diff: string): boolean {
+    for (const raw of diff.split("\n")) {
+        if (raw.startsWith("+++") || raw.startsWith("---")) continue;
+        if (!raw.startsWith("+") && !raw.startsWith("-")) continue;
+        const line = raw.slice(1).trim();
+        if (line === "" || line.startsWith("//") || line.startsWith("/*") || line.startsWith("*")) continue;
+        return false;
+    }
+    return true;
+}
+
+/** Lowest Node major version that a range like ">= 18" or "20||>=22" allows. */
+export function minNodeMajor(range?: string): number | undefined {
+    if (!range) return undefined;
+    let min: number | undefined;
+    for (const part of range.split("||")) {
+        const m = /\d+/.exec(part);
+        if (!m) continue;
+        const n = Number.parseInt(m[0], 10);
+        if (min === undefined || n < min) min = n;
+    }
+    return min;
+}
+
+/** Why a package cannot be used by the project, or undefined when its Node range fits. */
+export function nodeTooNew(projectRange?: string, packageRange?: string): string | undefined {
+    const project = minNodeMajor(projectRange);
+    const pkg = minNodeMajor(packageRange);
+    if (project === undefined || pkg === undefined || pkg <= project) return undefined;
+    return `needs Node ${pkg}+, but the project supports Node ${project}`;
+}
+
+/** The engines.node range in dir/package.json, if there is one. */
+function readEnginesNode(dir: string): string | undefined {
+    try {
+        return JSON.parse(readFileSync(`${dir}/package.json`, "utf8")).engines?.node;
+    } catch {
+        return undefined;
+    }
+}
+
 /** Get gate wait settings from env. */
 function getGateMaxMs(): number {
     return Number.parseInt(process.env.NIGHTTRACE_GATE_MAX_MS ?? "900000", 10);
@@ -447,6 +495,12 @@ async function stepFix(
                 if (npmResult.exitCode !== 0) {
                     return { ok: false, error: "gave-up: npm install failed", rounds };
                 }
+
+                const tooNew = nodeTooNew(readEnginesNode(target), readEnginesNode(`${target}/node_modules/${pkg}`));
+                if (tooNew) {
+                    await appendLog("Fixer", `${job.id}: ${pkg}@${version} ${tooNew}`);
+                    return { ok: false, error: `gave-up: ${pkg}@${version} ${tooNew}`, rounds };
+                }
             }
         } catch {
             // ignore
@@ -646,6 +700,11 @@ async function stepGuard(
     );
     if (diffResult.exitCode !== 0) {
         return { ok: false, details: `guard: diff failed: ${diffResult.stderr}` };
+    }
+
+    const codeDiff = await runCommand(gitPath, ["diff", "-U0", "master...HEAD"], { cwd: target, timeout: TIMEOUT_GIT });
+    if (codeDiff.exitCode === 0 && onlyCommentsChanged(codeDiff.stdout)) {
+        return { ok: false, details: "only comments or nothing changed, so there is nothing to merge" };
     }
 
     const lines = diffResult.stdout.trim().split("\n").filter(Boolean);
@@ -1145,6 +1204,11 @@ export function createJobsTool(nightDir: string, deps?: { fetch?: typeof fetch }
                     || job.status === "already-fixed") {
                     await appendLog("Jobs", `skip ${jobId} (done: ${job.status})`);
                     continue;
+                }
+
+                if (pastLastJob()) {
+                    await appendLog("Jobs", `last-job time reached; ${jobId} is left for a later night`);
+                    break;
                 }
 
                 const lastStepIdx = JOB_STEPS.indexOf(job.lastStep);

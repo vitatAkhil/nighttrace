@@ -40,6 +40,7 @@ interface ScoutData {
 		file?: string;
 		line?: number;
 		message: string;
+		rule?: string;
 	}>;
 }
 
@@ -400,6 +401,11 @@ export function createLeadTool(nightDir: string) {
 				const id = jobIdForSonarIssue(issue.key);
 				if (finishedIds.has(id)) continue;
 			if (prStates.has(id)) { skippedPr[prStates.get(id) ?? "OPEN"] = (skippedPr[prStates.get(id) ?? "OPEN"] ?? 0) + 1; continue; }
+							if (REVIEW_ONLY_RULES.has(issue.rule ?? "")) {
+						needsPerson.push({ key: issue.key, file: issue.file, message: `${issue.message} (review it in SonarQube)` });
+						continue;
+					}
+
 				if (!isSonarIssueInScope(issue.file)) {
 					needsPerson.push({ key: issue.key, file: issue.file, message: issue.message });
 					continue;
@@ -426,7 +432,7 @@ export function createLeadTool(nightDir: string) {
 
 	// If there were issues outside scope, log and write them to needs-person.json
 			if (needsPerson.length > 0) {
-				await appendLog("Lead", `skipped ${needsPerson.length} SonarQube issue(s) outside lib/ and test/; a person must fix them`);
+				await appendLog("Lead", `skipped ${needsPerson.length} SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)`);
 				writeFileSync(`${nightDir}/needs-person.json`, JSON.stringify(needsPerson, null, 2));
 			}
 
@@ -571,7 +577,11 @@ export function jobIdsWithPr(prListJson: string): Map<string, string> {
 	}
 }
 
-export const MAX_WAITING_PRS = 10;
+/** How many NightTrace PRs may wait at once (NIGHT_MAX_WAITING_PRS, default 20). */
+export const MAX_WAITING_PRS = Number(process.env.NIGHT_MAX_WAITING_PRS) || 20;
+
+/** SonarQube rules that a person must review in SonarQube; a code change cannot fix them. */
+export const REVIEW_ONLY_RULES = new Set(["javascript:S1313", "javascript:S5332"]);
 
 /** How many NightTrace PRs are open and waiting for a person. */
 export function countWaiting(prStates: Map<string, string>): number {
