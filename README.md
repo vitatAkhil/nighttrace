@@ -4,11 +4,12 @@ NightTrace is an automated agent team that performs routine developer tasks over
 
 ## Overview
 
-NightTrace consists of five agents (Scout, Lead, Fixer, Checker, Reporter) that work sequentially to:
+NightTrace consists of six agents (Scout, Lead, Fixer, Checker, Reviewer, Reporter) that work sequentially to:
 - Run tests and identify issues
 - Prioritize and select jobs for the night
 - Implement fixes
 - Verify fixes
+- Review waiting PRs with a copy of the whole repository: merge what is safe after the tests and the SonarQube gate pass, close empty or failed ones, and write the reason on each PR
 - Create reports and pull requests
 
 ## How to Run
@@ -73,3 +74,15 @@ npm run lint
 ```bash
 npm run build
 ```
+
+## Pull-the-plug test
+
+NightTrace saves its place after every step. You can stop it at any moment and start it again.
+
+1. Start a night with a name: `NIGHT_NAME=plugtest npm run night -- --target <path-to-your-fork>`
+2. Wait until `runs/night-shift.log` shows a job at work (a `Fixer:` line).
+3. Pull the plug: press Ctrl+C, close the terminal, or run `pkill -f dist/cli.js`.
+4. Run the same command again, with the same `NIGHT_NAME`.
+5. Read `runs/night-shift.log`. It says `resumed at round N, step <step>` and `<job-id>: resume at <step>`. Scout and Lead do not run again for that round. Finished jobs are skipped (`skip <job-id> (done: ...)`).
+
+The restarted night keeps the stop time and last-job time from the first start, so it still ends on time.

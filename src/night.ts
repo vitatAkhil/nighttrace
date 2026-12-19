@@ -1,7 +1,7 @@
 /**
  * Night workflow — multi-round execution until morning.
  *
- * Rounds: scout → lead → jobs, repeated until no new jobs or last-job time.
+ * Rounds: scout → lead → jobs → review, repeated until no new jobs or last-job time.
  * Between rounds: re-check PR gates, scout for new issues every 30 min.
  *
  * Follows Omega cookbook 39 (crash-safe workflow):
@@ -29,6 +29,7 @@ import { createScoutTool } from "./agents/scout.js";
 import { createLeadTool } from "./agents/lead.js";
 import { createJobsTool } from "./agents/jobs.js";
 import { createReportTool } from "./agents/report.js";
+import { createReviewerTool } from "./agents/reviewer.js";
 import { readState, writeState } from "./state.js";
 import { appendLog, toIsoWithTz } from "./log.js";
 import { resolve, basename } from "node:path";
@@ -180,6 +181,7 @@ function createRoundWorkflow(): any {
 			toolStep("scout", "scout"),
 			toolStep("lead", "lead"),
 			toolStep("jobs", "jobs"),
+				toolStep("review", "review"),
 			outputStep("final", { inputFrom: "nodes.jobs.content" })
 		]
 	}).workflow;
@@ -205,6 +207,7 @@ function createRunner(nightDir: string, runId: string, trace: FileTraceSink) {
 	tools.register(createLeadTool(nightDir));
 	tools.register(createJobsTool(nightDir));
 	tools.register(createReportTool(nightDir));
+	tools.register(createReviewerTool(nightDir));
 
 	const runtime = new OmegaRuntime({
 		tools,
@@ -341,7 +344,7 @@ export async function runNight(nightDir: string, target: string, until?: string)
 	const trace = new FileTraceSink(`${nightDir}/trace.json`);
 	const nightName = basename(nightDir);
 
-	await appendLog("NightTrace", `Night started: ${toIsoWithTz(new Date())} (stop ${until ?? "07:00"})`);
+	await appendLog("NightTrace", `Night started: ${toIsoWithTz(new Date())} (stop ${until ?? process.env.NIGHT_STOP ?? "07:00"})`);
 
 	// ── Check for resume ────────────────────────────────────────────
 	let roundState: RoundState = {
@@ -378,6 +381,7 @@ export async function runNight(nightDir: string, target: string, until?: string)
 	// always read the correct target from state.json instead of falling back.
 	roundState.stopTime = effectiveStop;
 	roundState.lastJobTime = effectiveLastJob;
+	process.env.NIGHTTRACE_LAST_JOB_AT = String(effectiveLastJob);
 	saveRoundState(nightDir, roundState);
 	// Persist target alongside already-saved roundState (preserve existing fields)
 	const currentState = readState(`${nightDir}/state.json`) ?? {};

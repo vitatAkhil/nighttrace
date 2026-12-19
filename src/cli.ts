@@ -5,9 +5,11 @@
  */
 import { findTirion, findGit, findNpm, findGh, isForkRemote } from "./tools.js";
 import { runCommand } from "./run.js";
+import { resolve } from "node:path";
 
 const nightName = process.env.NIGHT_NAME ?? new Date().toISOString().slice(0, 10);
-const runsDir = process.env.NIGHTTRACE_RUNS_DIR ?? "runs";
+// Absolute, because Tirion runs inside the target folder and must still find the prompt and result files.
+const runsDir = resolve(process.env.NIGHTTRACE_RUNS_DIR ?? "runs");
 
 // ─── Parse --until override ─────────────────────────────────────────
 function parseUntil(): string | undefined {
