@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert";
-import { changedLineCount, gateFromRollup, ruleDecision, parseReview, buildReviewPrompt } from "../dist/agents/reviewer.js";
+import { changedLineCount, gateFromRollup, ruleDecision, parseReview, buildReviewPrompt, hasAnswer, packageChanges, MAX_REVIEW_RESUMES } from "../dist/agents/reviewer.js";
 
 const codeDiff = ["--- a/test/a.js", "+++ b/test/a.js", "@@ -1 +1 @@", "-  x = parseInt(s, 10);", "+  x = Number.parseInt(s, 10);"].join("\n");
 
@@ -38,4 +38,35 @@ test("buildReviewPrompt asks for one MERGE or KEEP line", () => {
     const p = buildReviewPrompt("Fix parseInt", codeDiff);
     assert.ok(p.includes("MERGE: <short reason> or KEEP: <short reason>"));
     assert.ok(p.includes("Number.parseInt"));
+});
+
+test("buildReviewPrompt asks for BEFORE and AFTER lines for changed tests", () => {
+    const p = buildReviewPrompt("Fix parseInt", codeDiff);
+    assert.ok(p.includes("BEFORE:"));
+    assert.ok(p.includes("AFTER:"));
+});
+
+test("hasAnswer finds a MERGE or KEEP line", () => {
+    assert.strictEqual(hasAnswer("Let me look at the code first:"), false);
+    assert.strictEqual(hasAnswer("TEST: a | BEFORE: x | AFTER: y\nKEEP: the test is weaker"), true);
+    assert.strictEqual(hasAnswer("  MERGE: same behaviour"), true);
+    assert.strictEqual(MAX_REVIEW_RESUMES, 3);
+});
+
+test("packageChanges reads new versions from the top package.json only", () => {
+    const diff = [
+        "--- a/package.json",
+        "+++ b/package.json",
+        "@@ -1,5 +1,5 @@",
+        '-    "version": "5.1.0",',
+        '+    "version": "5.2.0",',
+        '-    "nyc": "15.1.0",',
+        '+    "nyc": "^18.0.0",',
+        '+    "node": ">= 18"',
+        "--- a/examples/x/package.json",
+        "+++ b/examples/x/package.json",
+        '+    "ejs": "7.0.0"',
+    ].join("\n");
+    assert.deepStrictEqual(packageChanges(diff), [{ name: "nyc", version: "18.0.0" }]);
+    assert.deepStrictEqual(packageChanges(codeDiff), []);
 });

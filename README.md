@@ -9,7 +9,7 @@ NightTrace consists of six agents (Scout, Lead, Fixer, Checker, Reviewer, Report
 - Prioritize and select jobs for the night
 - Implement fixes
 - Verify fixes
-- Review waiting PRs with a copy of the whole repository: merge what is safe after the tests and the SonarQube gate pass, close empty or failed ones, and write the reason on each PR
+- Review waiting PRs with a copy of the whole repository: merge what is safe after the tests and the SonarQube gate pass (for each changed test, Tirion writes what it checked before and after), close empty or failed ones and package updates that need a newer Node, and write the reason on each PR
 - Create reports and pull requests
 
 ## How to Run
