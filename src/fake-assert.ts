@@ -5,13 +5,23 @@
  * without testing anything, so NightTrace must not push it and the Reviewer must not merge it.
  */
 
-/** Assertions that can never fail, such as assert.ok(true), assert.strictEqual(a, a) or expect(true).toBe(true). */
+/** Assertions that can never fail, such as assert.ok(true), assert(1) or expect(true).toBe(true). */
 const ALWAYS_TRUE: RegExp[] = [
 	/\bassert(?:\.ok)?\(\s*(?:true|1|!0|!!1)\s*[,)]/,
-	/\bassert\.(?:equal|strictEqual|deepEqual|deepStrictEqual)\(\s*([^,()]+?)\s*,\s*\1\s*[,)]/,
 	/\bexpect\(\s*(?:true|1)\s*\)\.(?:toBe|toEqual)\(\s*(?:true|1)\s*\)/,
 	/\bexpect\(\s*(?:true|1)\s*\)\.toBeTruthy\(\s*\)/,
 ];
+
+/** An equality assertion and the text between its brackets, such as assert.strictEqual(a, a). */
+const EQUALITY = /\bassert\.(?:equal|strictEqual|deepEqual|deepStrictEqual)\(([^()]*)\)/;
+
+/** True when an equality assertion compares a value with itself, such as assert.strictEqual(a, a). */
+function comparesWithItself(line: string): boolean {
+	const match = EQUALITY.exec(line);
+	if (!match) return false;
+	const [first, second] = match[1].split(",").map((arg) => arg.trim());
+	return first !== "" && first === second;
+}
 
 /** An assertion call on the line. */
 const ASSERTION = /\b(?:assert|expect)\b/;
@@ -35,7 +45,7 @@ function addedLines(diff: string): string[] {
 export function fakeFixReason(diff: string): string | undefined {
 	for (const line of addedLines(diff)) {
 		const shown = line.slice(0, 80);
-		if (ALWAYS_TRUE.some((re) => re.test(line))) {
+		if (ALWAYS_TRUE.some((re) => re.test(line)) || comparesWithItself(line)) {
 			return `it adds an assertion that is always true (${shown}), so it only hides the SonarQube issue`;
 		}
 		if (ASSERTION.test(line) && FOR_SONAR.test(line)) {
