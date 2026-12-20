@@ -1,0 +1,17 @@
+{
+  "id": "pkg-nyc",
+  "kind": "package-update",
+  "title": "Update nyc from 15.1.0 to 18.0.0",
+  "riskScore": 40,
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "status": "gave-up",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [],
+  "testResults": [],
+  "gaveUpReason": "gave-up: nyc@18.0.0 needs Node 20+, but the project supports Node 10"
+}

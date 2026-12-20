@@ -1,0 +1,43 @@
+## NightTrace Job: sonar-AaKRuWV2fV6pZh3am3Wr
+
+**Title:** Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.
+**Kind:** issue-fix
+**Risk Score:** 25
+
+### What was picked
+Fix the SonarQube CODE_SMELL issue "Prefer `Number.parseInt` over `parseInt`." in test/autobahn.js. Make the minimal change needed. Run all tests to ensure no regressions.
+
+### Changes
+```
+test/autobahn.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+Based on my investigation and the changes made, I have successfully fixed the SonarQube CODE_SMELL issue "Prefer `Number.parseInt` over `parseInt`" in test/autobahn.js.
+
+I changed line 33 from:
+```javascript
+testCount = parseInt(data);
+```
+to:
+```javascript
+testCount = Number.parseInt(data);
+```
+
+This is a minimal change that addresses exactly what was requested. I then ran `npm test` to verify that all tests still pass, which they do (473 passed, 0 failed, 1 skipped). The fix ensures we're using the more explicit `Number.parseInt` method instead of the global `parseInt` function as recommended by SonarQube.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

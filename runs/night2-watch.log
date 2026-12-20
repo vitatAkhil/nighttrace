@@ -1,0 +1,8 @@
+2026-12-20 11:33:26 IST night night2, report issue on, stop 07:00, last job 06:00, max waiting PRs 20
+2026-12-20 11:33:26 IST main at 2b6abe8; dirty files: 0
+2026-12-20 11:33:29 IST fork master 33da1c1, dirty: 0
+2026-12-20 11:33:29 IST ollama up
+2026-12-20 11:33:29 IST pull-the-plug test armed: kill after 90 minutes, while Tirion is fixing a job (log runs/night2-plug.log)
+2026-12-20 11:33:29 IST starting night process (start 1)
+2026-12-20 14:03:29 IST night process ended with code 137
+2026-12-20 14:03:59 IST starting night process (start 2)

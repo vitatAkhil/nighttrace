@@ -1,0 +1,30 @@
+## NightTrace Job: sonar-AaKRuWWyfV6pZh3am3Wt
+
+**Title:** Fix SonarQube CODE_SMELL (MAJOR): Use `Math.trunc` instead of `| 0`.
+**Kind:** issue-fix
+**Risk Score:** 35
+
+### What was picked
+Fix the SonarQube CODE_SMELL issue "Use `Math.trunc` instead of `| 0`." in lib/websocket.js. Make the minimal change needed. Run all tests to ensure no regressions.
+
+### Changes
+```
+lib/websocket.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

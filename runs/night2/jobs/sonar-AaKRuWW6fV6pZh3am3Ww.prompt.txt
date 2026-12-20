@@ -1,0 +1,22 @@
+You are a coding assistant helping with a NightTrace job.
+
+Job: sonar-AaKRuWW6fV6pZh3am3Ww
+Title: Fix SonarQube CODE_SMELL (MAJOR): Use `Math.trunc` instead of `| 0`.
+Kind: issue-fix
+
+Working directory: /home/viratakhil/ws
+
+Instructions:
+Fix the SonarQube CODE_SMELL issue "Use `Math.trunc` instead of `| 0`." in lib/receiver.js. Make the minimal change needed. Run all tests to ensure no regressions.
+
+Files to work with:
+- lib/receiver.js
+
+What "done" means:
+SonarQube issue AaKRuWW6fV6pZh3am3Ww is resolved
+
+Rules:
+- Change only what this job needs
+- Run npm test to verify your change
+- Do NOT commit, push, or install packages
+- When finished and tests pass, answer with the words JOB DONE

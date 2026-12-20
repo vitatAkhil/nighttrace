@@ -2929,3 +2929,757 @@
 2026-12-20T07:00:00+05:30, NightTrace, Writing morning report at 2026-12-20T07:00:00+05:30
 2026-12-20T07:00:00+05:30, Reporter, Wrote morning report: 22 jobs, 11 rounds
 2026-12-20T07:00:00+05:30, NightTrace, Night finished: 2026-12-20T07:00:00+05:30 after 11 rounds
+2026-12-20T11:33:30+05:30, NightTrace, Night started: 2026-12-20T11:33:30+05:30 (stop 07:00)
+2026-12-20T11:33:30+05:30, NightTrace, round 1 started
+2026-12-20T11:33:30+05:30, Scout, Running test suite 3 times
+2026-12-20T11:33:32+05:30, Scout, Test run 1/3: passed
+2026-12-20T11:33:33+05:30, Scout, Test run 2/3: passed
+2026-12-20T11:33:35+05:30, Scout, Test run 3/3: passed
+2026-12-20T11:33:35+05:30, Scout, Found 0 flaky test(s)
+2026-12-20T11:33:35+05:30, Scout, Checking for outdated packages
+2026-12-20T11:33:36+05:30, Scout, Found 2 outdated package(s)
+2026-12-20T11:33:36+05:30, Scout, Reading SonarQube issues
+2026-12-20T11:33:36+05:30, Scout, Found 32 open SonarQube issue(s)
+2026-12-20T11:33:36+05:30, Scout, Scout complete: 0 flaky tests, 2 outdated packages, 32 SonarQube issues
+2026-12-20T11:33:36+05:30, Lead, Reading scout findings
+2026-12-20T11:33:37+05:30, Lead, skipped 11 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-20T11:33:37+05:30, Lead, Job pkg-nyc: Update nyc from 15.1.0 to 18.0.0 (risk: 40)
+2026-12-20T11:33:37+05:30, Lead, Job sonar-AaKRuWVdfV6pZh3am3Wp: Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`. (risk: 25)
+2026-12-20T11:33:37+05:30, Lead, Job sonar-AaKRuWV2fV6pZh3am3Wr: Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`. (risk: 25)
+2026-12-20T11:33:37+05:30, Lead, Job sonar-AaKRuWWyfV6pZh3am3Wt: Fix SonarQube CODE_SMELL (MAJOR): Use `Math.trunc` instead of `| 0`. (risk: 35)
+2026-12-20T11:33:37+05:30, Lead, Job sonar-AaKRuWW6fV6pZh3am3Ww: Fix SonarQube CODE_SMELL (MAJOR): Use `Math.trunc` instead of `| 0`. (risk: 35)
+2026-12-20T11:33:37+05:30, Lead, Job sonar-AaKRuWW2fV6pZh3am3Wv: Fix SonarQube CODE_SMELL (MAJOR): Use `Math.trunc` instead of `| 0`. (risk: 35)
+2026-12-20T11:33:37+05:30, Lead, Selected 6 jobs for the night
+2026-12-20T11:33:37+05:30, Jobs, pkg-nyc: step branch
+2026-12-20T11:33:38+05:30, Jobs, pkg-nyc: step fix
+2026-12-20T11:33:38+05:30, Fixer, pkg-nyc: installing nyc@18.0.0
+2026-12-20T11:33:40+05:30, Fixer, pkg-nyc: nyc@18.0.0 needs Node 20+, but the project supports Node 10
+2026-12-20T11:33:40+05:30, Fixer, pkg-nyc: gave up: gave-up: nyc@18.0.0 needs Node 20+, but the project supports Node 10
+2026-12-20T11:33:41+05:30, Jobs, pkg-nyc: put packages back to master's versions
+2026-12-20T11:33:41+05:30, Jobs, sonar-AaKRuWVdfV6pZh3am3Wp: step branch
+2026-12-20T11:33:42+05:30, Jobs, sonar-AaKRuWVdfV6pZh3am3Wp: step fix
+2026-12-20T11:33:42+05:30, Fixer, sonar-AaKRuWVdfV6pZh3am3Wp: round 1
+2026-12-20T11:34:04+05:30, Fixer, sonar-AaKRuWVdfV6pZh3am3Wp: fix completed in round 1
+2026-12-20T11:34:04+05:30, Jobs, sonar-AaKRuWVdfV6pZh3am3Wp: step test
+2026-12-20T11:34:06+05:30, Fixer, sonar-AaKRuWVdfV6pZh3am3Wp: test run 1/3 passed
+2026-12-20T11:34:07+05:30, Fixer, sonar-AaKRuWVdfV6pZh3am3Wp: test run 2/3 passed
+2026-12-20T11:34:09+05:30, Fixer, sonar-AaKRuWVdfV6pZh3am3Wp: test run 3/3 passed
+2026-12-20T11:34:09+05:30, Jobs, sonar-AaKRuWVdfV6pZh3am3Wp: step guard
+2026-12-20T11:34:09+05:30, Jobs, sonar-AaKRuWVdfV6pZh3am3Wp: step push
+2026-12-20T11:34:15+05:30, Checker, sonar-AaKRuWVdfV6pZh3am3Wp: PR #1 created: https://github.com/vitatAkhil/ws/pull/1
+2026-12-20T11:34:15+05:30, Jobs, sonar-AaKRuWVdfV6pZh3am3Wp: step gate
+2026-12-20T11:34:15+05:30, Checker, sonar-AaKRuWVdfV6pZh3am3Wp: waiting for commit edd01da in SonarCloud
+2026-12-20T11:34:45+05:30, Checker, sonar-AaKRuWVdfV6pZh3am3Wp: polling quality gate for PR #1
+2026-12-20T11:34:45+05:30, Checker, sonar-AaKRuWVdfV6pZh3am3Wp: gate status = OK
+2026-12-20T11:34:49+05:30, Jobs, sonar-AaKRuWV2fV6pZh3am3Wr: step branch
+2026-12-20T11:34:49+05:30, Jobs, sonar-AaKRuWV2fV6pZh3am3Wr: step fix
+2026-12-20T11:34:49+05:30, Fixer, sonar-AaKRuWV2fV6pZh3am3Wr: round 1
+2026-12-20T11:35:00+05:30, Fixer, sonar-AaKRuWV2fV6pZh3am3Wr: fix completed in round 1
+2026-12-20T11:35:00+05:30, Jobs, sonar-AaKRuWV2fV6pZh3am3Wr: step test
+2026-12-20T11:35:02+05:30, Fixer, sonar-AaKRuWV2fV6pZh3am3Wr: test run 1/3 passed
+2026-12-20T11:35:04+05:30, Fixer, sonar-AaKRuWV2fV6pZh3am3Wr: test run 2/3 passed
+2026-12-20T11:35:05+05:30, Fixer, sonar-AaKRuWV2fV6pZh3am3Wr: test run 3/3 passed
+2026-12-20T11:35:05+05:30, Jobs, sonar-AaKRuWV2fV6pZh3am3Wr: step guard
+2026-12-20T11:35:05+05:30, Jobs, sonar-AaKRuWV2fV6pZh3am3Wr: step push
+2026-12-20T11:35:11+05:30, Checker, sonar-AaKRuWV2fV6pZh3am3Wr: PR #2 created: https://github.com/vitatAkhil/ws/pull/2
+2026-12-20T11:35:11+05:30, Jobs, sonar-AaKRuWV2fV6pZh3am3Wr: step gate
+2026-12-20T11:35:11+05:30, Checker, sonar-AaKRuWV2fV6pZh3am3Wr: waiting for commit c7d5fc9 in SonarCloud
+2026-12-20T11:35:41+05:30, Checker, sonar-AaKRuWV2fV6pZh3am3Wr: polling quality gate for PR #2
+2026-12-20T11:35:41+05:30, Checker, sonar-AaKRuWV2fV6pZh3am3Wr: gate status = OK
+2026-12-20T11:35:44+05:30, Jobs, sonar-AaKRuWWyfV6pZh3am3Wt: step branch
+2026-12-20T11:35:45+05:30, Jobs, sonar-AaKRuWWyfV6pZh3am3Wt: step fix
+2026-12-20T11:35:45+05:30, Fixer, sonar-AaKRuWWyfV6pZh3am3Wt: round 1
+2026-12-20T11:36:04+05:30, Fixer, sonar-AaKRuWWyfV6pZh3am3Wt: fix completed in round 1
+2026-12-20T11:36:04+05:30, Jobs, sonar-AaKRuWWyfV6pZh3am3Wt: step test
+2026-12-20T11:36:06+05:30, Fixer, sonar-AaKRuWWyfV6pZh3am3Wt: test run 1/3 passed
+2026-12-20T11:36:07+05:30, Fixer, sonar-AaKRuWWyfV6pZh3am3Wt: test run 2/3 passed
+2026-12-20T11:36:09+05:30, Fixer, sonar-AaKRuWWyfV6pZh3am3Wt: test run 3/3 passed
+2026-12-20T11:36:09+05:30, Jobs, sonar-AaKRuWWyfV6pZh3am3Wt: step guard
+2026-12-20T11:36:09+05:30, Jobs, sonar-AaKRuWWyfV6pZh3am3Wt: step push
+2026-12-20T11:36:15+05:30, Checker, sonar-AaKRuWWyfV6pZh3am3Wt: PR #3 created: https://github.com/vitatAkhil/ws/pull/3
+2026-12-20T11:36:15+05:30, Jobs, sonar-AaKRuWWyfV6pZh3am3Wt: step gate
+2026-12-20T11:36:15+05:30, Checker, sonar-AaKRuWWyfV6pZh3am3Wt: waiting for commit c653283 in SonarCloud
+2026-12-20T11:37:16+05:30, Checker, sonar-AaKRuWWyfV6pZh3am3Wt: polling quality gate for PR #3
+2026-12-20T11:37:17+05:30, Checker, sonar-AaKRuWWyfV6pZh3am3Wt: gate status = OK
+2026-12-20T11:37:23+05:30, Checker, sonar-AaKRuWWyfV6pZh3am3Wt: merged!
+2026-12-20T11:37:23+05:30, Jobs, sonar-AaKRuWW6fV6pZh3am3Ww: step branch
+2026-12-20T11:37:24+05:30, Jobs, sonar-AaKRuWW6fV6pZh3am3Ww: step fix
+2026-12-20T11:37:24+05:30, Fixer, sonar-AaKRuWW6fV6pZh3am3Ww: round 1
+2026-12-20T11:37:40+05:30, Fixer, sonar-AaKRuWW6fV6pZh3am3Ww: fix completed in round 1
+2026-12-20T11:37:40+05:30, Jobs, sonar-AaKRuWW6fV6pZh3am3Ww: step test
+2026-12-20T11:37:42+05:30, Fixer, sonar-AaKRuWW6fV6pZh3am3Ww: test run 1/3 passed
+2026-12-20T11:37:43+05:30, Fixer, sonar-AaKRuWW6fV6pZh3am3Ww: test run 2/3 passed
+2026-12-20T11:37:45+05:30, Fixer, sonar-AaKRuWW6fV6pZh3am3Ww: test run 3/3 passed
+2026-12-20T11:37:45+05:30, Jobs, sonar-AaKRuWW6fV6pZh3am3Ww: step guard
+2026-12-20T11:37:45+05:30, Jobs, sonar-AaKRuWW6fV6pZh3am3Ww: step push
+2026-12-20T11:37:50+05:30, Checker, sonar-AaKRuWW6fV6pZh3am3Ww: PR #4 created: https://github.com/vitatAkhil/ws/pull/4
+2026-12-20T11:37:50+05:30, Jobs, sonar-AaKRuWW6fV6pZh3am3Ww: step gate
+2026-12-20T11:37:50+05:30, Checker, sonar-AaKRuWW6fV6pZh3am3Ww: waiting for commit d3d0657 in SonarCloud
+2026-12-20T11:38:21+05:30, Checker, sonar-AaKRuWW6fV6pZh3am3Ww: polling quality gate for PR #4
+2026-12-20T11:38:21+05:30, Checker, sonar-AaKRuWW6fV6pZh3am3Ww: gate status = OK
+2026-12-20T11:38:27+05:30, Checker, sonar-AaKRuWW6fV6pZh3am3Ww: merged!
+2026-12-20T11:38:27+05:30, Jobs, sonar-AaKRuWW2fV6pZh3am3Wv: step branch
+2026-12-20T11:38:28+05:30, Jobs, sonar-AaKRuWW2fV6pZh3am3Wv: step fix
+2026-12-20T11:38:28+05:30, Fixer, sonar-AaKRuWW2fV6pZh3am3Wv: round 1
+2026-12-20T11:39:09+05:30, Fixer, sonar-AaKRuWW2fV6pZh3am3Wv: round 2
+2026-12-20T11:39:20+05:30, Fixer, sonar-AaKRuWW2fV6pZh3am3Wv: fix completed in round 2
+2026-12-20T11:39:20+05:30, Jobs, sonar-AaKRuWW2fV6pZh3am3Wv: step test
+2026-12-20T11:39:22+05:30, Fixer, sonar-AaKRuWW2fV6pZh3am3Wv: test run 1/3 failed
+2026-12-20T11:39:22+05:30, Fixer, sonar-AaKRuWW2fV6pZh3am3Wv: round 1
+2026-12-20T11:41:42+05:30, Fixer, sonar-AaKRuWW2fV6pZh3am3Wv: fix completed in round 1
+2026-12-20T11:41:44+05:30, Fixer, sonar-AaKRuWW2fV6pZh3am3Wv: test run 1/3 failed
+2026-12-20T11:41:44+05:30, Fixer, sonar-AaKRuWW2fV6pZh3am3Wv: gave up: tests fail
+2026-12-20T11:41:44+05:30, Jobs, All jobs processed
+2026-12-20T11:42:06+05:30, Reviewer, PR #2 (nighttrace/sonar-AaKRuWV2fV6pZh3am3Wr): merge - This change improves code quality by following SonarQube's recommendation without altering any behavior.
+2026-12-20T11:47:24+05:30, Reviewer, PR #1 (nighttrace/sonar-AaKRuWVdfV6pZh3am3Wp): merge - This change follows SonarQube recommendations, maintains identical behavior, and only affects test code.
+2026-12-20T11:47:24+05:30, Reviewer, open PRs: 2; merged 2, closed 0, left for a person 0
+2026-12-20T11:47:24+05:30, NightTrace, round 1 done
+2026-12-20T11:47:24+05:30, NightTrace, round 2 started
+2026-12-20T11:47:24+05:30, Scout, Running test suite 3 times
+2026-12-20T11:47:25+05:30, Scout, Test run 1/3: passed
+2026-12-20T11:47:27+05:30, Scout, Test run 2/3: passed
+2026-12-20T11:47:29+05:30, Scout, Test run 3/3: passed
+2026-12-20T11:47:29+05:30, Scout, Found 0 flaky test(s)
+2026-12-20T11:47:29+05:30, Scout, Checking for outdated packages
+2026-12-20T11:47:29+05:30, Scout, Found 2 outdated package(s)
+2026-12-20T11:47:29+05:30, Scout, Reading SonarQube issues
+2026-12-20T11:47:29+05:30, Scout, Found 27 open SonarQube issue(s)
+2026-12-20T11:47:29+05:30, Scout, Scout complete: 0 flaky tests, 2 outdated packages, 27 SonarQube issues
+2026-12-20T11:47:29+05:30, Lead, Reading scout findings
+2026-12-20T11:47:30+05:30, Lead, skipped 11 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-20T11:47:30+05:30, Lead, Job pkg-mocha: Update mocha from 8.4.0 to 12.0.3 (risk: 50)
+2026-12-20T11:47:30+05:30, Lead, Job sonar-AaKRuWVcfV6pZh3am3Wl: Fix SonarQube CODE_SMELL (BLOCKER): Add at least one assertion to this test case. (risk: 50)
+2026-12-20T11:47:30+05:30, Lead, Job sonar-AaKRuWTffV6pZh3am3Wc: Fix SonarQube CODE_SMELL (BLOCKER): Add at least one assertion to this test case. (risk: 50)
+2026-12-20T11:47:30+05:30, Lead, Job sonar-AaKRuWVUfV6pZh3am3We: Fix SonarQube CODE_SMELL (BLOCKER): Add at least one assertion to this test case. (risk: 50)
+2026-12-20T11:47:30+05:30, Lead, Selected 4 jobs for the night
+2026-12-20T11:47:30+05:30, Jobs, skip pkg-nyc (done: gave-up)
+2026-12-20T11:47:30+05:30, Jobs, skip sonar-AaKRuWVdfV6pZh3am3Wp (done: ready-for-review)
+2026-12-20T11:47:30+05:30, Jobs, skip sonar-AaKRuWV2fV6pZh3am3Wr (done: ready-for-review)
+2026-12-20T11:47:30+05:30, Jobs, skip sonar-AaKRuWWyfV6pZh3am3Wt (done: merged)
+2026-12-20T11:47:30+05:30, Jobs, skip sonar-AaKRuWW6fV6pZh3am3Ww (done: merged)
+2026-12-20T11:47:30+05:30, Jobs, skip sonar-AaKRuWW2fV6pZh3am3Wv (done: gave-up)
+2026-12-20T11:47:30+05:30, Jobs, pkg-mocha: step branch
+2026-12-20T11:47:31+05:30, Jobs, pkg-mocha: step fix
+2026-12-20T11:47:31+05:30, Fixer, pkg-mocha: installing mocha@12.0.3
+2026-12-20T11:47:33+05:30, Fixer, pkg-mocha: mocha@12.0.3 needs Node 20+, but the project supports Node 10
+2026-12-20T11:47:33+05:30, Fixer, pkg-mocha: gave up: gave-up: mocha@12.0.3 needs Node 20+, but the project supports Node 10
+2026-12-20T11:47:35+05:30, Jobs, pkg-mocha: put packages back to master's versions
+2026-12-20T11:47:35+05:30, Jobs, sonar-AaKRuWVcfV6pZh3am3Wl: step branch
+2026-12-20T11:47:35+05:30, Jobs, sonar-AaKRuWVcfV6pZh3am3Wl: step fix
+2026-12-20T11:47:35+05:30, Fixer, sonar-AaKRuWVcfV6pZh3am3Wl: round 1
+2026-12-20T11:48:11+05:30, Fixer, sonar-AaKRuWVcfV6pZh3am3Wl: fix completed in round 1
+2026-12-20T11:48:11+05:30, Jobs, sonar-AaKRuWVcfV6pZh3am3Wl: step test
+2026-12-20T11:48:12+05:30, Fixer, sonar-AaKRuWVcfV6pZh3am3Wl: test run 1/3 passed
+2026-12-20T11:48:14+05:30, Fixer, sonar-AaKRuWVcfV6pZh3am3Wl: test run 2/3 passed
+2026-12-20T11:48:16+05:30, Fixer, sonar-AaKRuWVcfV6pZh3am3Wl: test run 3/3 passed
+2026-12-20T11:48:16+05:30, Jobs, sonar-AaKRuWVcfV6pZh3am3Wl: step guard
+2026-12-20T11:48:16+05:30, Jobs, sonar-AaKRuWVcfV6pZh3am3Wl: step push
+2026-12-20T11:48:21+05:30, Checker, sonar-AaKRuWVcfV6pZh3am3Wl: PR #5 created: https://github.com/vitatAkhil/ws/pull/5
+2026-12-20T11:48:21+05:30, Jobs, sonar-AaKRuWVcfV6pZh3am3Wl: step gate
+2026-12-20T11:48:21+05:30, Checker, sonar-AaKRuWVcfV6pZh3am3Wl: waiting for commit 6d12a5a in SonarCloud
+2026-12-20T11:48:52+05:30, Checker, sonar-AaKRuWVcfV6pZh3am3Wl: polling quality gate for PR #5
+2026-12-20T11:48:52+05:30, Checker, sonar-AaKRuWVcfV6pZh3am3Wl: gate status = OK
+2026-12-20T11:48:55+05:30, Jobs, sonar-AaKRuWTffV6pZh3am3Wc: step branch
+2026-12-20T11:48:56+05:30, Jobs, sonar-AaKRuWTffV6pZh3am3Wc: step fix
+2026-12-20T11:48:56+05:30, Fixer, sonar-AaKRuWTffV6pZh3am3Wc: round 1
+2026-12-20T11:49:30+05:30, Fixer, sonar-AaKRuWTffV6pZh3am3Wc: exit code 1 (provider stream failed: XML syntax error on line 70: unexpected EOF; try again), resuming
+2026-12-20T11:49:30+05:30, Fixer, sonar-AaKRuWTffV6pZh3am3Wc: round 2
+2026-12-20T12:18:56+05:30, Fixer, sonar-AaKRuWTffV6pZh3am3Wc: fix completed in round 2
+2026-12-20T12:18:56+05:30, Jobs, sonar-AaKRuWTffV6pZh3am3Wc: step test
+2026-12-20T12:18:58+05:30, Fixer, sonar-AaKRuWTffV6pZh3am3Wc: test run 1/3 passed
+2026-12-20T12:19:00+05:30, Fixer, sonar-AaKRuWTffV6pZh3am3Wc: test run 2/3 passed
+2026-12-20T12:19:01+05:30, Fixer, sonar-AaKRuWTffV6pZh3am3Wc: test run 3/3 passed
+2026-12-20T12:19:01+05:30, Jobs, sonar-AaKRuWTffV6pZh3am3Wc: step guard
+2026-12-20T12:19:02+05:30, Jobs, sonar-AaKRuWTffV6pZh3am3Wc: step push
+2026-12-20T12:19:11+05:30, Checker, sonar-AaKRuWTffV6pZh3am3Wc: PR #6 created: https://github.com/vitatAkhil/ws/pull/6
+2026-12-20T12:19:11+05:30, Jobs, sonar-AaKRuWTffV6pZh3am3Wc: step gate
+2026-12-20T12:19:11+05:30, Checker, sonar-AaKRuWTffV6pZh3am3Wc: waiting for commit 51d7804 in SonarCloud
+2026-12-20T12:20:12+05:30, Checker, sonar-AaKRuWTffV6pZh3am3Wc: polling quality gate for PR #6
+2026-12-20T12:20:12+05:30, Checker, sonar-AaKRuWTffV6pZh3am3Wc: gate status = OK
+2026-12-20T12:20:15+05:30, Jobs, sonar-AaKRuWVUfV6pZh3am3We: step branch
+2026-12-20T12:20:16+05:30, Jobs, sonar-AaKRuWVUfV6pZh3am3We: step fix
+2026-12-20T12:20:16+05:30, Fixer, sonar-AaKRuWVUfV6pZh3am3We: round 1
+2026-12-20T12:21:01+05:30, Fixer, sonar-AaKRuWVUfV6pZh3am3We: fix completed in round 1
+2026-12-20T12:21:01+05:30, Jobs, sonar-AaKRuWVUfV6pZh3am3We: step test
+2026-12-20T12:21:02+05:30, Fixer, sonar-AaKRuWVUfV6pZh3am3We: test run 1/3 passed
+2026-12-20T12:21:04+05:30, Fixer, sonar-AaKRuWVUfV6pZh3am3We: test run 2/3 passed
+2026-12-20T12:21:06+05:30, Fixer, sonar-AaKRuWVUfV6pZh3am3We: test run 3/3 passed
+2026-12-20T12:21:06+05:30, Jobs, sonar-AaKRuWVUfV6pZh3am3We: step guard
+2026-12-20T12:21:06+05:30, Jobs, sonar-AaKRuWVUfV6pZh3am3We: step push
+2026-12-20T12:21:11+05:30, Checker, sonar-AaKRuWVUfV6pZh3am3We: PR #7 created: https://github.com/vitatAkhil/ws/pull/7
+2026-12-20T12:21:11+05:30, Jobs, sonar-AaKRuWVUfV6pZh3am3We: step gate
+2026-12-20T12:21:11+05:30, Checker, sonar-AaKRuWVUfV6pZh3am3We: waiting for commit 249ae15 in SonarCloud
+2026-12-20T12:21:42+05:30, Checker, sonar-AaKRuWVUfV6pZh3am3We: polling quality gate for PR #7
+2026-12-20T12:21:42+05:30, Checker, sonar-AaKRuWVUfV6pZh3am3We: gate status = OK
+2026-12-20T12:21:45+05:30, Jobs, All jobs processed
+2026-12-20T12:31:53+05:30, Reviewer, PR #7 (nighttrace/sonar-AaKRuWVUfV6pZh3am3We): merge - The change adds a simple assertion to satisfy SonarQube, which does not alter functionality. The test suite passes, confirming the change is safe.
+2026-12-20T12:32:26+05:30, Reviewer, PR #6 (nighttrace/sonar-AaKRuWTffV6pZh3am3Wc): merge - This change improves test quality by adding proper assertions to verify error handling behavior without modifying any library functionality.
+2026-12-20T12:32:44+05:30, Reviewer, PR #5 (nighttrace/sonar-AaKRuWVcfV6pZh3am3Wl): keep - The change is safe and improves test quality by adding an assertion that ensures proper behavior without altering any functional code.
+2026-12-20T12:32:44+05:30, Reviewer, open PRs: 3; merged 2, closed 0, left for a person 1
+2026-12-20T12:32:44+05:30, NightTrace, round 2 done
+2026-12-20T12:32:44+05:30, NightTrace, round 3 started
+2026-12-20T12:32:44+05:30, Scout, Running test suite 3 times
+2026-12-20T12:32:46+05:30, Scout, Test run 1/3: passed
+2026-12-20T12:32:47+05:30, Scout, Test run 2/3: passed
+2026-12-20T12:32:49+05:30, Scout, Test run 3/3: passed
+2026-12-20T12:32:49+05:30, Scout, Found 0 flaky test(s)
+2026-12-20T12:32:49+05:30, Scout, Checking for outdated packages
+2026-12-20T12:32:50+05:30, Scout, Found 2 outdated package(s)
+2026-12-20T12:32:50+05:30, Scout, Reading SonarQube issues
+2026-12-20T12:32:50+05:30, Scout, Found 26 open SonarQube issue(s)
+2026-12-20T12:32:50+05:30, Scout, Scout complete: 0 flaky tests, 2 outdated packages, 26 SonarQube issues
+2026-12-20T12:32:50+05:30, Lead, Reading scout findings
+2026-12-20T12:32:50+05:30, Lead, skipped 11 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-20T12:32:50+05:30, Lead, No candidates found
+2026-12-20T12:32:50+05:30, Jobs, skip pkg-nyc (done: gave-up)
+2026-12-20T12:32:50+05:30, Jobs, skip sonar-AaKRuWVdfV6pZh3am3Wp (done: ready-for-review)
+2026-12-20T12:32:50+05:30, Jobs, skip sonar-AaKRuWV2fV6pZh3am3Wr (done: ready-for-review)
+2026-12-20T12:32:50+05:30, Jobs, skip sonar-AaKRuWWyfV6pZh3am3Wt (done: merged)
+2026-12-20T12:32:50+05:30, Jobs, skip sonar-AaKRuWW6fV6pZh3am3Ww (done: merged)
+2026-12-20T12:32:50+05:30, Jobs, skip sonar-AaKRuWW2fV6pZh3am3Wv (done: gave-up)
+2026-12-20T12:32:50+05:30, Jobs, skip pkg-mocha (done: gave-up)
+2026-12-20T12:32:50+05:30, Jobs, skip sonar-AaKRuWVcfV6pZh3am3Wl (done: ready-for-review)
+2026-12-20T12:32:50+05:30, Jobs, skip sonar-AaKRuWTffV6pZh3am3Wc (done: ready-for-review)
+2026-12-20T12:32:50+05:30, Jobs, skip sonar-AaKRuWVUfV6pZh3am3We (done: ready-for-review)
+2026-12-20T12:32:50+05:30, Jobs, All jobs processed
+2026-12-20T12:32:51+05:30, Reviewer, open PRs: 1; merged 0, closed 0, left for a person 0
+2026-12-20T12:32:51+05:30, NightTrace, round 3: no new jobs
+2026-12-20T12:32:51+05:30, NightTrace, Idle period started: 2026-12-20T12:32:51+05:30
+2026-12-20T12:32:51+05:30, NightTrace, round 3: idle re-check at 2026-12-20T12:32:51+05:30
+2026-12-20T12:32:51+05:30, NightTrace, round 3: starting new round due to idle re-check
+2026-12-20T12:32:51+05:30, Scout, Running test suite 3 times
+2026-12-20T12:32:53+05:30, Scout, Test run 1/3: passed
+2026-12-20T12:32:54+05:30, Scout, Test run 2/3: passed
+2026-12-20T12:32:56+05:30, Scout, Test run 3/3: passed
+2026-12-20T12:32:56+05:30, Scout, Found 0 flaky test(s)
+2026-12-20T12:32:56+05:30, Scout, Checking for outdated packages
+2026-12-20T12:32:56+05:30, Scout, Found 2 outdated package(s)
+2026-12-20T12:32:56+05:30, Scout, Reading SonarQube issues
+2026-12-20T12:32:57+05:30, Scout, Found 26 open SonarQube issue(s)
+2026-12-20T12:32:57+05:30, Scout, Scout complete: 0 flaky tests, 2 outdated packages, 26 SonarQube issues
+2026-12-20T12:32:57+05:30, Lead, Reading scout findings
+2026-12-20T12:32:57+05:30, Lead, skipped 11 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-20T12:32:57+05:30, Lead, No candidates found
+2026-12-20T12:32:57+05:30, Jobs, skip pkg-nyc (done: gave-up)
+2026-12-20T12:32:57+05:30, Jobs, skip sonar-AaKRuWVdfV6pZh3am3Wp (done: ready-for-review)
+2026-12-20T12:32:57+05:30, Jobs, skip sonar-AaKRuWV2fV6pZh3am3Wr (done: ready-for-review)
+2026-12-20T12:32:57+05:30, Jobs, skip sonar-AaKRuWWyfV6pZh3am3Wt (done: merged)
+2026-12-20T12:32:57+05:30, Jobs, skip sonar-AaKRuWW6fV6pZh3am3Ww (done: merged)
+2026-12-20T12:32:57+05:30, Jobs, skip sonar-AaKRuWW2fV6pZh3am3Wv (done: gave-up)
+2026-12-20T12:32:57+05:30, Jobs, skip pkg-mocha (done: gave-up)
+2026-12-20T12:32:57+05:30, Jobs, skip sonar-AaKRuWVcfV6pZh3am3Wl (done: ready-for-review)
+2026-12-20T12:32:57+05:30, Jobs, skip sonar-AaKRuWTffV6pZh3am3Wc (done: ready-for-review)
+2026-12-20T12:32:57+05:30, Jobs, skip sonar-AaKRuWVUfV6pZh3am3We (done: ready-for-review)
+2026-12-20T12:32:57+05:30, Jobs, All jobs processed
+2026-12-20T12:32:58+05:30, Reviewer, open PRs: 1; merged 0, closed 0, left for a person 0
+2026-12-20T12:32:58+05:30, NightTrace, round 4: idle re-check found 0 new jobs
+2026-12-20T13:02:58+05:30, NightTrace, round 4: idle re-check at 2026-12-20T13:02:58+05:30
+2026-12-20T13:02:58+05:30, NightTrace, round 4: starting new round due to idle re-check
+2026-12-20T13:02:58+05:30, Scout, Running test suite 3 times
+2026-12-20T13:03:00+05:30, Scout, Test run 1/3: passed
+2026-12-20T13:03:01+05:30, Scout, Test run 2/3: passed
+2026-12-20T13:03:03+05:30, Scout, Test run 3/3: passed
+2026-12-20T13:03:03+05:30, Scout, Found 0 flaky test(s)
+2026-12-20T13:03:03+05:30, Scout, Checking for outdated packages
+2026-12-20T13:03:04+05:30, Scout, Found 2 outdated package(s)
+2026-12-20T13:03:04+05:30, Scout, Reading SonarQube issues
+2026-12-20T13:03:04+05:30, Scout, Found 26 open SonarQube issue(s)
+2026-12-20T13:03:04+05:30, Scout, Scout complete: 0 flaky tests, 2 outdated packages, 26 SonarQube issues
+2026-12-20T13:03:04+05:30, Lead, Reading scout findings
+2026-12-20T13:03:05+05:30, Lead, skipped 11 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-20T13:03:05+05:30, Lead, No candidates found
+2026-12-20T13:03:05+05:30, Jobs, skip pkg-nyc (done: gave-up)
+2026-12-20T13:03:05+05:30, Jobs, skip sonar-AaKRuWVdfV6pZh3am3Wp (done: ready-for-review)
+2026-12-20T13:03:05+05:30, Jobs, skip sonar-AaKRuWV2fV6pZh3am3Wr (done: ready-for-review)
+2026-12-20T13:03:05+05:30, Jobs, skip sonar-AaKRuWWyfV6pZh3am3Wt (done: merged)
+2026-12-20T13:03:05+05:30, Jobs, skip sonar-AaKRuWW6fV6pZh3am3Ww (done: merged)
+2026-12-20T13:03:05+05:30, Jobs, skip sonar-AaKRuWW2fV6pZh3am3Wv (done: gave-up)
+2026-12-20T13:03:05+05:30, Jobs, skip pkg-mocha (done: gave-up)
+2026-12-20T13:03:05+05:30, Jobs, skip sonar-AaKRuWVcfV6pZh3am3Wl (done: ready-for-review)
+2026-12-20T13:03:05+05:30, Jobs, skip sonar-AaKRuWTffV6pZh3am3Wc (done: ready-for-review)
+2026-12-20T13:03:05+05:30, Jobs, skip sonar-AaKRuWVUfV6pZh3am3We (done: ready-for-review)
+2026-12-20T13:03:05+05:30, Jobs, All jobs processed
+2026-12-20T13:03:06+05:30, Reviewer, open PRs: 1; merged 0, closed 0, left for a person 0
+2026-12-20T13:03:06+05:30, NightTrace, round 5: idle re-check found 0 new jobs
+2026-12-20T13:33:06+05:30, NightTrace, round 5: idle re-check at 2026-12-20T13:33:06+05:30
+2026-12-20T13:33:06+05:30, NightTrace, round 5: starting new round due to idle re-check
+2026-12-20T13:33:06+05:30, Scout, Running test suite 3 times
+2026-12-20T13:33:08+05:30, Scout, Test run 1/3: passed
+2026-12-20T13:33:09+05:30, Scout, Test run 2/3: passed
+2026-12-20T13:33:11+05:30, Scout, Test run 3/3: passed
+2026-12-20T13:33:11+05:30, Scout, Found 0 flaky test(s)
+2026-12-20T13:33:11+05:30, Scout, Checking for outdated packages
+2026-12-20T13:33:11+05:30, Scout, Found 2 outdated package(s)
+2026-12-20T13:33:11+05:30, Scout, Reading SonarQube issues
+2026-12-20T13:33:12+05:30, Scout, Found 26 open SonarQube issue(s)
+2026-12-20T13:33:12+05:30, Scout, Scout complete: 0 flaky tests, 2 outdated packages, 26 SonarQube issues
+2026-12-20T13:33:12+05:30, Lead, Reading scout findings
+2026-12-20T13:33:13+05:30, Lead, skipped 11 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-20T13:33:13+05:30, Lead, No candidates found
+2026-12-20T13:33:13+05:30, Jobs, skip pkg-nyc (done: gave-up)
+2026-12-20T13:33:13+05:30, Jobs, skip sonar-AaKRuWVdfV6pZh3am3Wp (done: ready-for-review)
+2026-12-20T13:33:13+05:30, Jobs, skip sonar-AaKRuWV2fV6pZh3am3Wr (done: ready-for-review)
+2026-12-20T13:33:13+05:30, Jobs, skip sonar-AaKRuWWyfV6pZh3am3Wt (done: merged)
+2026-12-20T13:33:13+05:30, Jobs, skip sonar-AaKRuWW6fV6pZh3am3Ww (done: merged)
+2026-12-20T13:33:13+05:30, Jobs, skip sonar-AaKRuWW2fV6pZh3am3Wv (done: gave-up)
+2026-12-20T13:33:13+05:30, Jobs, skip pkg-mocha (done: gave-up)
+2026-12-20T13:33:13+05:30, Jobs, skip sonar-AaKRuWVcfV6pZh3am3Wl (done: ready-for-review)
+2026-12-20T13:33:13+05:30, Jobs, skip sonar-AaKRuWTffV6pZh3am3Wc (done: ready-for-review)
+2026-12-20T13:33:13+05:30, Jobs, skip sonar-AaKRuWVUfV6pZh3am3We (done: ready-for-review)
+2026-12-20T13:33:13+05:30, Jobs, All jobs processed
+2026-12-20T13:33:13+05:30, Reviewer, open PRs: 1; merged 0, closed 0, left for a person 0
+2026-12-20T13:33:13+05:30, NightTrace, round 6: idle re-check found 0 new jobs
+2026-12-20T14:03:13+05:30, NightTrace, round 6: idle re-check at 2026-12-20T14:03:13+05:30
+2026-12-20T14:03:13+05:30, NightTrace, round 6: starting new round due to idle re-check
+2026-12-20T14:03:13+05:30, Scout, Running test suite 3 times
+2026-12-20T14:03:15+05:30, Scout, Test run 1/3: passed
+2026-12-20T14:03:17+05:30, Scout, Test run 2/3: passed
+2026-12-20T14:03:19+05:30, Scout, Test run 3/3: passed
+2026-12-20T14:03:19+05:30, Scout, Found 0 flaky test(s)
+2026-12-20T14:03:19+05:30, Scout, Checking for outdated packages
+2026-12-20T14:03:19+05:30, Scout, Found 2 outdated package(s)
+2026-12-20T14:03:19+05:30, Scout, Reading SonarQube issues
+2026-12-20T14:03:20+05:30, Scout, Found 26 open SonarQube issue(s)
+2026-12-20T14:03:20+05:30, Scout, Scout complete: 0 flaky tests, 2 outdated packages, 26 SonarQube issues
+2026-12-20T14:03:20+05:30, Lead, Reading scout findings
+2026-12-20T14:03:20+05:30, Lead, skipped 11 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-20T14:03:20+05:30, Lead, No candidates found
+2026-12-20T14:03:20+05:30, Jobs, skip pkg-nyc (done: gave-up)
+2026-12-20T14:03:20+05:30, Jobs, skip sonar-AaKRuWVdfV6pZh3am3Wp (done: ready-for-review)
+2026-12-20T14:03:20+05:30, Jobs, skip sonar-AaKRuWV2fV6pZh3am3Wr (done: ready-for-review)
+2026-12-20T14:03:20+05:30, Jobs, skip sonar-AaKRuWWyfV6pZh3am3Wt (done: merged)
+2026-12-20T14:03:20+05:30, Jobs, skip sonar-AaKRuWW6fV6pZh3am3Ww (done: merged)
+2026-12-20T14:03:20+05:30, Jobs, skip sonar-AaKRuWW2fV6pZh3am3Wv (done: gave-up)
+2026-12-20T14:03:20+05:30, Jobs, skip pkg-mocha (done: gave-up)
+2026-12-20T14:03:20+05:30, Jobs, skip sonar-AaKRuWVcfV6pZh3am3Wl (done: ready-for-review)
+2026-12-20T14:03:20+05:30, Jobs, skip sonar-AaKRuWTffV6pZh3am3Wc (done: ready-for-review)
+2026-12-20T14:03:20+05:30, Jobs, skip sonar-AaKRuWVUfV6pZh3am3We (done: ready-for-review)
+2026-12-20T14:03:20+05:30, Jobs, All jobs processed
+2026-12-20T14:03:21+05:30, Reviewer, open PRs: 1; merged 0, closed 0, left for a person 0
+2026-12-20T14:03:21+05:30, NightTrace, round 7: idle re-check found 0 new jobs
+2026-12-20T14:04:01+05:30, NightTrace, Night started: 2026-12-20T14:04:01+05:30 (stop 07:00)
+2026-12-20T14:04:01+05:30, NightTrace, round 1 started
+2026-12-20T14:04:01+05:30, Scout, Running test suite 3 times
+2026-12-20T14:04:02+05:30, Scout, Test run 1/3: passed
+2026-12-20T14:04:04+05:30, Scout, Test run 2/3: passed
+2026-12-20T14:04:06+05:30, Scout, Test run 3/3: passed
+2026-12-20T14:04:06+05:30, Scout, Found 0 flaky test(s)
+2026-12-20T14:04:06+05:30, Scout, Checking for outdated packages
+2026-12-20T14:04:07+05:30, Scout, Found 2 outdated package(s)
+2026-12-20T14:04:07+05:30, Scout, Reading SonarQube issues
+2026-12-20T14:04:07+05:30, Scout, Found 26 open SonarQube issue(s)
+2026-12-20T14:04:07+05:30, Scout, Scout complete: 0 flaky tests, 2 outdated packages, 26 SonarQube issues
+2026-12-20T14:04:07+05:30, Lead, Reading scout findings
+2026-12-20T14:04:08+05:30, Lead, skipped 11 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-20T14:04:08+05:30, Lead, No candidates found
+2026-12-20T14:04:08+05:30, Jobs, skip pkg-nyc (done: gave-up)
+2026-12-20T14:04:08+05:30, Jobs, skip sonar-AaKRuWVdfV6pZh3am3Wp (done: ready-for-review)
+2026-12-20T14:04:08+05:30, Jobs, skip sonar-AaKRuWV2fV6pZh3am3Wr (done: ready-for-review)
+2026-12-20T14:04:08+05:30, Jobs, skip sonar-AaKRuWWyfV6pZh3am3Wt (done: merged)
+2026-12-20T14:04:08+05:30, Jobs, skip sonar-AaKRuWW6fV6pZh3am3Ww (done: merged)
+2026-12-20T14:04:08+05:30, Jobs, skip sonar-AaKRuWW2fV6pZh3am3Wv (done: gave-up)
+2026-12-20T14:04:08+05:30, Jobs, skip pkg-mocha (done: gave-up)
+2026-12-20T14:04:08+05:30, Jobs, skip sonar-AaKRuWVcfV6pZh3am3Wl (done: ready-for-review)
+2026-12-20T14:04:08+05:30, Jobs, skip sonar-AaKRuWTffV6pZh3am3Wc (done: ready-for-review)
+2026-12-20T14:04:08+05:30, Jobs, skip sonar-AaKRuWVUfV6pZh3am3We (done: ready-for-review)
+2026-12-20T14:04:08+05:30, Jobs, All jobs processed
+2026-12-20T14:04:08+05:30, Reviewer, open PRs: 1; merged 0, closed 0, left for a person 0
+2026-12-20T14:04:08+05:30, NightTrace, round 1: no new jobs
+2026-12-20T14:04:08+05:30, NightTrace, Idle period started: 2026-12-20T14:04:08+05:30
+2026-12-20T14:04:08+05:30, NightTrace, round 1: idle re-check at 2026-12-20T14:04:08+05:30
+2026-12-20T14:04:08+05:30, NightTrace, round 1: starting new round due to idle re-check
+2026-12-20T14:04:08+05:30, Scout, Running test suite 3 times
+2026-12-20T14:04:10+05:30, Scout, Test run 1/3: passed
+2026-12-20T14:04:12+05:30, Scout, Test run 2/3: passed
+2026-12-20T14:04:13+05:30, Scout, Test run 3/3: passed
+2026-12-20T14:04:13+05:30, Scout, Found 0 flaky test(s)
+2026-12-20T14:04:13+05:30, Scout, Checking for outdated packages
+2026-12-20T14:04:14+05:30, Scout, Found 2 outdated package(s)
+2026-12-20T14:04:14+05:30, Scout, Reading SonarQube issues
+2026-12-20T14:04:14+05:30, Scout, Found 26 open SonarQube issue(s)
+2026-12-20T14:04:14+05:30, Scout, Scout complete: 0 flaky tests, 2 outdated packages, 26 SonarQube issues
+2026-12-20T14:04:14+05:30, Lead, Reading scout findings
+2026-12-20T14:04:15+05:30, Lead, skipped 11 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-20T14:04:15+05:30, Lead, No candidates found
+2026-12-20T14:04:15+05:30, Jobs, skip pkg-nyc (done: gave-up)
+2026-12-20T14:04:15+05:30, Jobs, skip sonar-AaKRuWVdfV6pZh3am3Wp (done: ready-for-review)
+2026-12-20T14:04:15+05:30, Jobs, skip sonar-AaKRuWV2fV6pZh3am3Wr (done: ready-for-review)
+2026-12-20T14:04:15+05:30, Jobs, skip sonar-AaKRuWWyfV6pZh3am3Wt (done: merged)
+2026-12-20T14:04:15+05:30, Jobs, skip sonar-AaKRuWW6fV6pZh3am3Ww (done: merged)
+2026-12-20T14:04:15+05:30, Jobs, skip sonar-AaKRuWW2fV6pZh3am3Wv (done: gave-up)
+2026-12-20T14:04:15+05:30, Jobs, skip pkg-mocha (done: gave-up)
+2026-12-20T14:04:15+05:30, Jobs, skip sonar-AaKRuWVcfV6pZh3am3Wl (done: ready-for-review)
+2026-12-20T14:04:15+05:30, Jobs, skip sonar-AaKRuWTffV6pZh3am3Wc (done: ready-for-review)
+2026-12-20T14:04:15+05:30, Jobs, skip sonar-AaKRuWVUfV6pZh3am3We (done: ready-for-review)
+2026-12-20T14:04:15+05:30, Jobs, All jobs processed
+2026-12-20T14:04:15+05:30, Reviewer, open PRs: 1; merged 0, closed 0, left for a person 0
+2026-12-20T14:04:15+05:30, NightTrace, round 2: idle re-check found 0 new jobs
+2026-12-20T14:34:15+05:30, NightTrace, round 2: idle re-check at 2026-12-20T14:34:15+05:30
+2026-12-20T14:34:15+05:30, NightTrace, round 2: starting new round due to idle re-check
+2026-12-20T14:34:15+05:30, Scout, Running test suite 3 times
+2026-12-20T14:34:17+05:30, Scout, Test run 1/3: passed
+2026-12-20T14:34:19+05:30, Scout, Test run 2/3: passed
+2026-12-20T14:34:20+05:30, Scout, Test run 3/3: passed
+2026-12-20T14:34:20+05:30, Scout, Found 0 flaky test(s)
+2026-12-20T14:34:20+05:30, Scout, Checking for outdated packages
+2026-12-20T14:34:21+05:30, Scout, Found 2 outdated package(s)
+2026-12-20T14:34:21+05:30, Scout, Reading SonarQube issues
+2026-12-20T14:34:21+05:30, Scout, Found 26 open SonarQube issue(s)
+2026-12-20T14:34:21+05:30, Scout, Scout complete: 0 flaky tests, 2 outdated packages, 26 SonarQube issues
+2026-12-20T14:34:21+05:30, Lead, Reading scout findings
+2026-12-20T14:34:22+05:30, Lead, skipped 11 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-20T14:34:22+05:30, Lead, No candidates found
+2026-12-20T14:34:22+05:30, Jobs, skip pkg-nyc (done: gave-up)
+2026-12-20T14:34:22+05:30, Jobs, skip sonar-AaKRuWVdfV6pZh3am3Wp (done: ready-for-review)
+2026-12-20T14:34:22+05:30, Jobs, skip sonar-AaKRuWV2fV6pZh3am3Wr (done: ready-for-review)
+2026-12-20T14:34:22+05:30, Jobs, skip sonar-AaKRuWWyfV6pZh3am3Wt (done: merged)
+2026-12-20T14:34:22+05:30, Jobs, skip sonar-AaKRuWW6fV6pZh3am3Ww (done: merged)
+2026-12-20T14:34:22+05:30, Jobs, skip sonar-AaKRuWW2fV6pZh3am3Wv (done: gave-up)
+2026-12-20T14:34:22+05:30, Jobs, skip pkg-mocha (done: gave-up)
+2026-12-20T14:34:22+05:30, Jobs, skip sonar-AaKRuWVcfV6pZh3am3Wl (done: ready-for-review)
+2026-12-20T14:34:22+05:30, Jobs, skip sonar-AaKRuWTffV6pZh3am3Wc (done: ready-for-review)
+2026-12-20T14:34:22+05:30, Jobs, skip sonar-AaKRuWVUfV6pZh3am3We (done: ready-for-review)
+2026-12-20T14:34:22+05:30, Jobs, All jobs processed
+2026-12-20T14:34:23+05:30, Reviewer, open PRs: 1; merged 0, closed 0, left for a person 0
+2026-12-20T14:34:23+05:30, NightTrace, round 3: idle re-check found 0 new jobs
+2026-12-20T15:04:23+05:30, NightTrace, round 3: idle re-check at 2026-12-20T15:04:23+05:30
+2026-12-20T15:04:23+05:30, NightTrace, round 3: starting new round due to idle re-check
+2026-12-20T15:04:23+05:30, Scout, Running test suite 3 times
+2026-12-20T15:04:25+05:30, Scout, Test run 1/3: passed
+2026-12-20T15:04:27+05:30, Scout, Test run 2/3: passed
+2026-12-20T15:04:28+05:30, Scout, Test run 3/3: passed
+2026-12-20T15:04:28+05:30, Scout, Found 0 flaky test(s)
+2026-12-20T15:04:28+05:30, Scout, Checking for outdated packages
+2026-12-20T15:04:29+05:30, Scout, Found 2 outdated package(s)
+2026-12-20T15:04:29+05:30, Scout, Reading SonarQube issues
+2026-12-20T15:04:29+05:30, Scout, Found 26 open SonarQube issue(s)
+2026-12-20T15:04:29+05:30, Scout, Scout complete: 0 flaky tests, 2 outdated packages, 26 SonarQube issues
+2026-12-20T15:04:29+05:30, Lead, Reading scout findings
+2026-12-20T15:04:30+05:30, Lead, skipped 11 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-20T15:04:30+05:30, Lead, No candidates found
+2026-12-20T15:04:30+05:30, Jobs, skip pkg-nyc (done: gave-up)
+2026-12-20T15:04:30+05:30, Jobs, skip sonar-AaKRuWVdfV6pZh3am3Wp (done: ready-for-review)
+2026-12-20T15:04:30+05:30, Jobs, skip sonar-AaKRuWV2fV6pZh3am3Wr (done: ready-for-review)
+2026-12-20T15:04:30+05:30, Jobs, skip sonar-AaKRuWWyfV6pZh3am3Wt (done: merged)
+2026-12-20T15:04:30+05:30, Jobs, skip sonar-AaKRuWW6fV6pZh3am3Ww (done: merged)
+2026-12-20T15:04:30+05:30, Jobs, skip sonar-AaKRuWW2fV6pZh3am3Wv (done: gave-up)
+2026-12-20T15:04:30+05:30, Jobs, skip pkg-mocha (done: gave-up)
+2026-12-20T15:04:30+05:30, Jobs, skip sonar-AaKRuWVcfV6pZh3am3Wl (done: ready-for-review)
+2026-12-20T15:04:30+05:30, Jobs, skip sonar-AaKRuWTffV6pZh3am3Wc (done: ready-for-review)
+2026-12-20T15:04:30+05:30, Jobs, skip sonar-AaKRuWVUfV6pZh3am3We (done: ready-for-review)
+2026-12-20T15:04:30+05:30, Jobs, All jobs processed
+2026-12-20T15:04:31+05:30, Reviewer, open PRs: 1; merged 0, closed 0, left for a person 0
+2026-12-20T15:04:31+05:30, NightTrace, round 4: idle re-check found 0 new jobs
+2026-12-20T15:34:31+05:30, NightTrace, round 4: idle re-check at 2026-12-20T15:34:31+05:30
+2026-12-20T15:34:31+05:30, NightTrace, round 4: starting new round due to idle re-check
+2026-12-20T15:34:31+05:30, Scout, Running test suite 3 times
+2026-12-20T15:34:33+05:30, Scout, Test run 1/3: passed
+2026-12-20T15:34:34+05:30, Scout, Test run 2/3: passed
+2026-12-20T15:34:36+05:30, Scout, Test run 3/3: passed
+2026-12-20T15:34:36+05:30, Scout, Found 0 flaky test(s)
+2026-12-20T15:34:36+05:30, Scout, Checking for outdated packages
+2026-12-20T15:34:36+05:30, Scout, Found 2 outdated package(s)
+2026-12-20T15:34:36+05:30, Scout, Reading SonarQube issues
+2026-12-20T15:34:37+05:30, Scout, Found 26 open SonarQube issue(s)
+2026-12-20T15:34:37+05:30, Scout, Scout complete: 0 flaky tests, 2 outdated packages, 26 SonarQube issues
+2026-12-20T15:34:37+05:30, Lead, Reading scout findings
+2026-12-20T15:34:37+05:30, Lead, skipped 11 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-20T15:34:37+05:30, Lead, No candidates found
+2026-12-20T15:34:37+05:30, Jobs, skip pkg-nyc (done: gave-up)
+2026-12-20T15:34:37+05:30, Jobs, skip sonar-AaKRuWVdfV6pZh3am3Wp (done: ready-for-review)
+2026-12-20T15:34:37+05:30, Jobs, skip sonar-AaKRuWV2fV6pZh3am3Wr (done: ready-for-review)
+2026-12-20T15:34:37+05:30, Jobs, skip sonar-AaKRuWWyfV6pZh3am3Wt (done: merged)
+2026-12-20T15:34:37+05:30, Jobs, skip sonar-AaKRuWW6fV6pZh3am3Ww (done: merged)
+2026-12-20T15:34:37+05:30, Jobs, skip sonar-AaKRuWW2fV6pZh3am3Wv (done: gave-up)
+2026-12-20T15:34:37+05:30, Jobs, skip pkg-mocha (done: gave-up)
+2026-12-20T15:34:37+05:30, Jobs, skip sonar-AaKRuWVcfV6pZh3am3Wl (done: ready-for-review)
+2026-12-20T15:34:37+05:30, Jobs, skip sonar-AaKRuWTffV6pZh3am3Wc (done: ready-for-review)
+2026-12-20T15:34:37+05:30, Jobs, skip sonar-AaKRuWVUfV6pZh3am3We (done: ready-for-review)
+2026-12-20T15:34:37+05:30, Jobs, All jobs processed
+2026-12-20T15:34:38+05:30, Reviewer, open PRs: 1; merged 0, closed 0, left for a person 0
+2026-12-20T15:34:38+05:30, NightTrace, round 5: idle re-check found 0 new jobs
+2026-12-20T16:04:38+05:30, NightTrace, round 5: idle re-check at 2026-12-20T16:04:38+05:30
+2026-12-20T16:04:38+05:30, NightTrace, round 5: starting new round due to idle re-check
+2026-12-20T16:04:38+05:30, Scout, Running test suite 3 times
+2026-12-20T16:04:40+05:30, Scout, Test run 1/3: passed
+2026-12-20T16:04:42+05:30, Scout, Test run 2/3: passed
+2026-12-20T16:04:43+05:30, Scout, Test run 3/3: passed
+2026-12-20T16:04:43+05:30, Scout, Found 0 flaky test(s)
+2026-12-20T16:04:43+05:30, Scout, Checking for outdated packages
+2026-12-20T16:04:44+05:30, Scout, Found 2 outdated package(s)
+2026-12-20T16:04:44+05:30, Scout, Reading SonarQube issues
+2026-12-20T16:04:44+05:30, Scout, Found 26 open SonarQube issue(s)
+2026-12-20T16:04:44+05:30, Scout, Scout complete: 0 flaky tests, 2 outdated packages, 26 SonarQube issues
+2026-12-20T16:04:44+05:30, Lead, Reading scout findings
+2026-12-20T16:04:45+05:30, Lead, skipped 11 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-20T16:04:45+05:30, Lead, No candidates found
+2026-12-20T16:04:45+05:30, Jobs, skip pkg-nyc (done: gave-up)
+2026-12-20T16:04:45+05:30, Jobs, skip sonar-AaKRuWVdfV6pZh3am3Wp (done: ready-for-review)
+2026-12-20T16:04:45+05:30, Jobs, skip sonar-AaKRuWV2fV6pZh3am3Wr (done: ready-for-review)
+2026-12-20T16:04:45+05:30, Jobs, skip sonar-AaKRuWWyfV6pZh3am3Wt (done: merged)
+2026-12-20T16:04:45+05:30, Jobs, skip sonar-AaKRuWW6fV6pZh3am3Ww (done: merged)
+2026-12-20T16:04:45+05:30, Jobs, skip sonar-AaKRuWW2fV6pZh3am3Wv (done: gave-up)
+2026-12-20T16:04:45+05:30, Jobs, skip pkg-mocha (done: gave-up)
+2026-12-20T16:04:45+05:30, Jobs, skip sonar-AaKRuWVcfV6pZh3am3Wl (done: ready-for-review)
+2026-12-20T16:04:45+05:30, Jobs, skip sonar-AaKRuWTffV6pZh3am3Wc (done: ready-for-review)
+2026-12-20T16:04:45+05:30, Jobs, skip sonar-AaKRuWVUfV6pZh3am3We (done: ready-for-review)
+2026-12-20T16:04:45+05:30, Jobs, All jobs processed
+2026-12-20T16:04:46+05:30, Reviewer, open PRs: 1; merged 0, closed 0, left for a person 0
+2026-12-20T16:04:46+05:30, NightTrace, round 6: idle re-check found 0 new jobs
+2026-12-20T16:34:46+05:30, NightTrace, round 6: idle re-check at 2026-12-20T16:34:46+05:30
+2026-12-20T16:34:46+05:30, NightTrace, round 6: starting new round due to idle re-check
+2026-12-20T16:34:46+05:30, Scout, Running test suite 3 times
+2026-12-20T16:34:48+05:30, Scout, Test run 1/3: passed
+2026-12-20T16:34:49+05:30, Scout, Test run 2/3: passed
+2026-12-20T16:34:51+05:30, Scout, Test run 3/3: passed
+2026-12-20T16:34:51+05:30, Scout, Found 0 flaky test(s)
+2026-12-20T16:34:51+05:30, Scout, Checking for outdated packages
+2026-12-20T16:34:52+05:30, Scout, Found 2 outdated package(s)
+2026-12-20T16:34:52+05:30, Scout, Reading SonarQube issues
+2026-12-20T16:34:52+05:30, Scout, Found 26 open SonarQube issue(s)
+2026-12-20T16:34:52+05:30, Scout, Scout complete: 0 flaky tests, 2 outdated packages, 26 SonarQube issues
+2026-12-20T16:34:52+05:30, Lead, Reading scout findings
+2026-12-20T16:34:53+05:30, Lead, skipped 11 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-20T16:34:53+05:30, Lead, No candidates found
+2026-12-20T16:34:53+05:30, Jobs, skip pkg-nyc (done: gave-up)
+2026-12-20T16:34:53+05:30, Jobs, skip sonar-AaKRuWVdfV6pZh3am3Wp (done: ready-for-review)
+2026-12-20T16:34:53+05:30, Jobs, skip sonar-AaKRuWV2fV6pZh3am3Wr (done: ready-for-review)
+2026-12-20T16:34:53+05:30, Jobs, skip sonar-AaKRuWWyfV6pZh3am3Wt (done: merged)
+2026-12-20T16:34:53+05:30, Jobs, skip sonar-AaKRuWW6fV6pZh3am3Ww (done: merged)
+2026-12-20T16:34:53+05:30, Jobs, skip sonar-AaKRuWW2fV6pZh3am3Wv (done: gave-up)
+2026-12-20T16:34:53+05:30, Jobs, skip pkg-mocha (done: gave-up)
+2026-12-20T16:34:53+05:30, Jobs, skip sonar-AaKRuWVcfV6pZh3am3Wl (done: ready-for-review)
+2026-12-20T16:34:53+05:30, Jobs, skip sonar-AaKRuWTffV6pZh3am3Wc (done: ready-for-review)
+2026-12-20T16:34:53+05:30, Jobs, skip sonar-AaKRuWVUfV6pZh3am3We (done: ready-for-review)
+2026-12-20T16:34:53+05:30, Jobs, All jobs processed
+2026-12-20T16:34:54+05:30, Reviewer, open PRs: 1; merged 0, closed 0, left for a person 0
+2026-12-20T16:34:54+05:30, NightTrace, round 7: idle re-check found 0 new jobs
+2026-12-20T17:04:54+05:30, NightTrace, round 7: idle re-check at 2026-12-20T17:04:54+05:30
+2026-12-20T17:04:54+05:30, NightTrace, round 7: starting new round due to idle re-check
+2026-12-20T17:04:54+05:30, Scout, Running test suite 3 times
+2026-12-20T17:04:55+05:30, Scout, Test run 1/3: passed
+2026-12-20T17:04:57+05:30, Scout, Test run 2/3: passed
+2026-12-20T17:04:59+05:30, Scout, Test run 3/3: passed
+2026-12-20T17:04:59+05:30, Scout, Found 0 flaky test(s)
+2026-12-20T17:04:59+05:30, Scout, Checking for outdated packages
+2026-12-20T17:04:59+05:30, Scout, Found 2 outdated package(s)
+2026-12-20T17:04:59+05:30, Scout, Reading SonarQube issues
+2026-12-20T17:05:00+05:30, Scout, Found 26 open SonarQube issue(s)
+2026-12-20T17:05:00+05:30, Scout, Scout complete: 0 flaky tests, 2 outdated packages, 26 SonarQube issues
+2026-12-20T17:05:00+05:30, Lead, Reading scout findings
+2026-12-20T17:05:01+05:30, Lead, skipped 11 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-20T17:05:01+05:30, Lead, No candidates found
+2026-12-20T17:05:01+05:30, Jobs, skip pkg-nyc (done: gave-up)
+2026-12-20T17:05:01+05:30, Jobs, skip sonar-AaKRuWVdfV6pZh3am3Wp (done: ready-for-review)
+2026-12-20T17:05:01+05:30, Jobs, skip sonar-AaKRuWV2fV6pZh3am3Wr (done: ready-for-review)
+2026-12-20T17:05:01+05:30, Jobs, skip sonar-AaKRuWWyfV6pZh3am3Wt (done: merged)
+2026-12-20T17:05:01+05:30, Jobs, skip sonar-AaKRuWW6fV6pZh3am3Ww (done: merged)
+2026-12-20T17:05:01+05:30, Jobs, skip sonar-AaKRuWW2fV6pZh3am3Wv (done: gave-up)
+2026-12-20T17:05:01+05:30, Jobs, skip pkg-mocha (done: gave-up)
+2026-12-20T17:05:01+05:30, Jobs, skip sonar-AaKRuWVcfV6pZh3am3Wl (done: ready-for-review)
+2026-12-20T17:05:01+05:30, Jobs, skip sonar-AaKRuWTffV6pZh3am3Wc (done: ready-for-review)
+2026-12-20T17:05:01+05:30, Jobs, skip sonar-AaKRuWVUfV6pZh3am3We (done: ready-for-review)
+2026-12-20T17:05:01+05:30, Jobs, All jobs processed
+2026-12-20T17:05:01+05:30, Reviewer, open PRs: 1; merged 0, closed 0, left for a person 0
+2026-12-20T17:05:01+05:30, NightTrace, round 8: idle re-check found 0 new jobs
+2026-12-20T17:35:01+05:30, NightTrace, round 8: idle re-check at 2026-12-20T17:35:01+05:30
+2026-12-20T17:35:01+05:30, NightTrace, round 8: starting new round due to idle re-check
+2026-12-20T17:35:01+05:30, Scout, Running test suite 3 times
+2026-12-20T17:35:03+05:30, Scout, Test run 1/3: passed
+2026-12-20T17:35:05+05:30, Scout, Test run 2/3: passed
+2026-12-20T17:35:06+05:30, Scout, Test run 3/3: passed
+2026-12-20T17:35:06+05:30, Scout, Found 0 flaky test(s)
+2026-12-20T17:35:06+05:30, Scout, Checking for outdated packages
+2026-12-20T17:35:07+05:30, Scout, Found 2 outdated package(s)
+2026-12-20T17:35:07+05:30, Scout, Reading SonarQube issues
+2026-12-20T17:35:07+05:30, Scout, Found 26 open SonarQube issue(s)
+2026-12-20T17:35:07+05:30, Scout, Scout complete: 0 flaky tests, 2 outdated packages, 26 SonarQube issues
+2026-12-20T17:35:07+05:30, Lead, Reading scout findings
+2026-12-20T17:35:08+05:30, Lead, skipped 11 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-20T17:35:08+05:30, Lead, No candidates found
+2026-12-20T17:35:08+05:30, Jobs, skip pkg-nyc (done: gave-up)
+2026-12-20T17:35:08+05:30, Jobs, skip sonar-AaKRuWVdfV6pZh3am3Wp (done: ready-for-review)
+2026-12-20T17:35:08+05:30, Jobs, skip sonar-AaKRuWV2fV6pZh3am3Wr (done: ready-for-review)
+2026-12-20T17:35:08+05:30, Jobs, skip sonar-AaKRuWWyfV6pZh3am3Wt (done: merged)
+2026-12-20T17:35:08+05:30, Jobs, skip sonar-AaKRuWW6fV6pZh3am3Ww (done: merged)
+2026-12-20T17:35:08+05:30, Jobs, skip sonar-AaKRuWW2fV6pZh3am3Wv (done: gave-up)
+2026-12-20T17:35:08+05:30, Jobs, skip pkg-mocha (done: gave-up)
+2026-12-20T17:35:08+05:30, Jobs, skip sonar-AaKRuWVcfV6pZh3am3Wl (done: ready-for-review)
+2026-12-20T17:35:08+05:30, Jobs, skip sonar-AaKRuWTffV6pZh3am3Wc (done: ready-for-review)
+2026-12-20T17:35:08+05:30, Jobs, skip sonar-AaKRuWVUfV6pZh3am3We (done: ready-for-review)
+2026-12-20T17:35:08+05:30, Jobs, All jobs processed
+2026-12-20T17:35:08+05:30, Reviewer, open PRs: 1; merged 0, closed 0, left for a person 0
+2026-12-20T17:35:08+05:30, NightTrace, round 9: idle re-check found 0 new jobs
+2026-12-20T18:05:09+05:30, NightTrace, round 9: idle re-check at 2026-12-20T18:05:09+05:30
+2026-12-20T18:05:09+05:30, NightTrace, round 9: starting new round due to idle re-check
+2026-12-20T18:05:09+05:30, Scout, Running test suite 3 times
+2026-12-20T18:05:10+05:30, Scout, Test run 1/3: passed
+2026-12-20T18:05:12+05:30, Scout, Test run 2/3: passed
+2026-12-20T18:05:14+05:30, Scout, Test run 3/3: passed
+2026-12-20T18:05:14+05:30, Scout, Found 0 flaky test(s)
+2026-12-20T18:05:14+05:30, Scout, Checking for outdated packages
+2026-12-20T18:05:14+05:30, Scout, Found 2 outdated package(s)
+2026-12-20T18:05:14+05:30, Scout, Reading SonarQube issues
+2026-12-20T18:05:15+05:30, Scout, Found 26 open SonarQube issue(s)
+2026-12-20T18:05:15+05:30, Scout, Scout complete: 0 flaky tests, 2 outdated packages, 26 SonarQube issues
+2026-12-20T18:05:15+05:30, Lead, Reading scout findings
+2026-12-20T18:05:16+05:30, Lead, skipped 11 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-20T18:05:16+05:30, Lead, No candidates found
+2026-12-20T18:05:16+05:30, Jobs, skip pkg-nyc (done: gave-up)
+2026-12-20T18:05:16+05:30, Jobs, skip sonar-AaKRuWVdfV6pZh3am3Wp (done: ready-for-review)
+2026-12-20T18:05:16+05:30, Jobs, skip sonar-AaKRuWV2fV6pZh3am3Wr (done: ready-for-review)
+2026-12-20T18:05:16+05:30, Jobs, skip sonar-AaKRuWWyfV6pZh3am3Wt (done: merged)
+2026-12-20T18:05:16+05:30, Jobs, skip sonar-AaKRuWW6fV6pZh3am3Ww (done: merged)
+2026-12-20T18:05:16+05:30, Jobs, skip sonar-AaKRuWW2fV6pZh3am3Wv (done: gave-up)
+2026-12-20T18:05:16+05:30, Jobs, skip pkg-mocha (done: gave-up)
+2026-12-20T18:05:16+05:30, Jobs, skip sonar-AaKRuWVcfV6pZh3am3Wl (done: ready-for-review)
+2026-12-20T18:05:16+05:30, Jobs, skip sonar-AaKRuWTffV6pZh3am3Wc (done: ready-for-review)
+2026-12-20T18:05:16+05:30, Jobs, skip sonar-AaKRuWVUfV6pZh3am3We (done: ready-for-review)
+2026-12-20T18:05:16+05:30, Jobs, All jobs processed
+2026-12-20T18:05:17+05:30, Reviewer, open PRs: 1; merged 0, closed 0, left for a person 0
+2026-12-20T18:05:17+05:30, NightTrace, round 10: idle re-check found 0 new jobs
+2026-12-20T18:35:17+05:30, NightTrace, round 10: idle re-check at 2026-12-20T18:35:17+05:30
+2026-12-20T18:35:17+05:30, NightTrace, round 10: starting new round due to idle re-check
+2026-12-20T18:35:17+05:30, Scout, Running test suite 3 times
+2026-12-20T18:35:19+05:30, Scout, Test run 1/3: passed
+2026-12-20T18:35:20+05:30, Scout, Test run 2/3: passed
+2026-12-20T18:35:22+05:30, Scout, Test run 3/3: passed
+2026-12-20T18:35:22+05:30, Scout, Found 0 flaky test(s)
+2026-12-20T18:35:22+05:30, Scout, Checking for outdated packages
+2026-12-20T18:35:23+05:30, Scout, Found 2 outdated package(s)
+2026-12-20T18:35:23+05:30, Scout, Reading SonarQube issues
+2026-12-20T18:35:23+05:30, Scout, Found 26 open SonarQube issue(s)
+2026-12-20T18:35:23+05:30, Scout, Scout complete: 0 flaky tests, 2 outdated packages, 26 SonarQube issues
+2026-12-20T18:35:23+05:30, Lead, Reading scout findings
+2026-12-20T18:35:24+05:30, Lead, skipped 11 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-20T18:35:24+05:30, Lead, No candidates found
+2026-12-20T18:35:24+05:30, Jobs, skip pkg-nyc (done: gave-up)
+2026-12-20T18:35:24+05:30, Jobs, skip sonar-AaKRuWVdfV6pZh3am3Wp (done: ready-for-review)
+2026-12-20T18:35:24+05:30, Jobs, skip sonar-AaKRuWV2fV6pZh3am3Wr (done: ready-for-review)
+2026-12-20T18:35:24+05:30, Jobs, skip sonar-AaKRuWWyfV6pZh3am3Wt (done: merged)
+2026-12-20T18:35:24+05:30, Jobs, skip sonar-AaKRuWW6fV6pZh3am3Ww (done: merged)
+2026-12-20T18:35:24+05:30, Jobs, skip sonar-AaKRuWW2fV6pZh3am3Wv (done: gave-up)
+2026-12-20T18:35:24+05:30, Jobs, skip pkg-mocha (done: gave-up)
+2026-12-20T18:35:24+05:30, Jobs, skip sonar-AaKRuWVcfV6pZh3am3Wl (done: ready-for-review)
+2026-12-20T18:35:24+05:30, Jobs, skip sonar-AaKRuWTffV6pZh3am3Wc (done: ready-for-review)
+2026-12-20T18:35:24+05:30, Jobs, skip sonar-AaKRuWVUfV6pZh3am3We (done: ready-for-review)
+2026-12-20T18:35:24+05:30, Jobs, All jobs processed
+2026-12-20T18:35:24+05:30, Reviewer, open PRs: 1; merged 0, closed 0, left for a person 0
+2026-12-20T18:35:24+05:30, NightTrace, round 11: idle re-check found 0 new jobs
+2026-12-20T19:05:24+05:30, NightTrace, round 11: idle re-check at 2026-12-20T19:05:24+05:30
+2026-12-20T19:05:24+05:30, NightTrace, round 11: starting new round due to idle re-check
+2026-12-20T19:05:24+05:30, Scout, Running test suite 3 times
+2026-12-20T19:05:26+05:30, Scout, Test run 1/3: passed
+2026-12-20T19:05:28+05:30, Scout, Test run 2/3: passed
+2026-12-20T19:05:30+05:30, Scout, Test run 3/3: passed
+2026-12-20T19:05:30+05:30, Scout, Found 0 flaky test(s)
+2026-12-20T19:05:30+05:30, Scout, Checking for outdated packages
+2026-12-20T19:05:31+05:30, Scout, Found 2 outdated package(s)
+2026-12-20T19:05:31+05:30, Scout, Reading SonarQube issues
+2026-12-20T19:05:31+05:30, Scout, Found 26 open SonarQube issue(s)
+2026-12-20T19:05:31+05:30, Scout, Scout complete: 0 flaky tests, 2 outdated packages, 26 SonarQube issues
+2026-12-20T19:05:31+05:30, Lead, Reading scout findings
+2026-12-20T19:05:32+05:30, Lead, skipped 11 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-20T19:05:32+05:30, Lead, No candidates found
+2026-12-20T19:05:32+05:30, Jobs, skip pkg-nyc (done: gave-up)
+2026-12-20T19:05:32+05:30, Jobs, skip sonar-AaKRuWVdfV6pZh3am3Wp (done: ready-for-review)
+2026-12-20T19:05:32+05:30, Jobs, skip sonar-AaKRuWV2fV6pZh3am3Wr (done: ready-for-review)
+2026-12-20T19:05:32+05:30, Jobs, skip sonar-AaKRuWWyfV6pZh3am3Wt (done: merged)
+2026-12-20T19:05:32+05:30, Jobs, skip sonar-AaKRuWW6fV6pZh3am3Ww (done: merged)
+2026-12-20T19:05:32+05:30, Jobs, skip sonar-AaKRuWW2fV6pZh3am3Wv (done: gave-up)
+2026-12-20T19:05:32+05:30, Jobs, skip pkg-mocha (done: gave-up)
+2026-12-20T19:05:32+05:30, Jobs, skip sonar-AaKRuWVcfV6pZh3am3Wl (done: ready-for-review)
+2026-12-20T19:05:32+05:30, Jobs, skip sonar-AaKRuWTffV6pZh3am3Wc (done: ready-for-review)
+2026-12-20T19:05:32+05:30, Jobs, skip sonar-AaKRuWVUfV6pZh3am3We (done: ready-for-review)
+2026-12-20T19:05:32+05:30, Jobs, All jobs processed
+2026-12-20T19:05:32+05:30, Reviewer, open PRs: 1; merged 0, closed 0, left for a person 0
+2026-12-20T19:05:32+05:30, NightTrace, round 12: idle re-check found 0 new jobs
+2026-12-20T19:35:32+05:30, NightTrace, round 12: idle re-check at 2026-12-20T19:35:32+05:30
+2026-12-20T19:35:32+05:30, NightTrace, round 12: starting new round due to idle re-check
+2026-12-20T19:35:32+05:30, Scout, Running test suite 3 times
+2026-12-20T19:35:34+05:30, Scout, Test run 1/3: passed
+2026-12-20T19:35:36+05:30, Scout, Test run 2/3: passed
+2026-12-20T19:35:37+05:30, Scout, Test run 3/3: passed
+2026-12-20T19:35:37+05:30, Scout, Found 0 flaky test(s)
+2026-12-20T19:35:37+05:30, Scout, Checking for outdated packages
+2026-12-20T19:35:38+05:30, Scout, Found 2 outdated package(s)
+2026-12-20T19:35:38+05:30, Scout, Reading SonarQube issues
+2026-12-20T19:35:38+05:30, Scout, Found 26 open SonarQube issue(s)
+2026-12-20T19:35:38+05:30, Scout, Scout complete: 0 flaky tests, 2 outdated packages, 26 SonarQube issues
+2026-12-20T19:35:38+05:30, Lead, Reading scout findings
+2026-12-20T19:35:39+05:30, Lead, skipped 11 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-20T19:35:39+05:30, Lead, No candidates found
+2026-12-20T19:35:39+05:30, Jobs, skip pkg-nyc (done: gave-up)
+2026-12-20T19:35:39+05:30, Jobs, skip sonar-AaKRuWVdfV6pZh3am3Wp (done: ready-for-review)
+2026-12-20T19:35:39+05:30, Jobs, skip sonar-AaKRuWV2fV6pZh3am3Wr (done: ready-for-review)
+2026-12-20T19:35:39+05:30, Jobs, skip sonar-AaKRuWWyfV6pZh3am3Wt (done: merged)
+2026-12-20T19:35:39+05:30, Jobs, skip sonar-AaKRuWW6fV6pZh3am3Ww (done: merged)
+2026-12-20T19:35:39+05:30, Jobs, skip sonar-AaKRuWW2fV6pZh3am3Wv (done: gave-up)
+2026-12-20T19:35:39+05:30, Jobs, skip pkg-mocha (done: gave-up)
+2026-12-20T19:35:39+05:30, Jobs, skip sonar-AaKRuWVcfV6pZh3am3Wl (done: ready-for-review)
+2026-12-20T19:35:39+05:30, Jobs, skip sonar-AaKRuWTffV6pZh3am3Wc (done: ready-for-review)
+2026-12-20T19:35:39+05:30, Jobs, skip sonar-AaKRuWVUfV6pZh3am3We (done: ready-for-review)
+2026-12-20T19:35:39+05:30, Jobs, All jobs processed
+2026-12-20T19:35:40+05:30, Reviewer, open PRs: 1; merged 0, closed 0, left for a person 0
+2026-12-20T19:35:40+05:30, NightTrace, round 13: idle re-check found 0 new jobs
+2026-12-20T20:05:43+05:30, NightTrace, Night started: 2026-12-20T20:05:43+05:30 (stop +3m)
+2026-12-20T20:05:43+05:30, NightTrace, round 1 started
+2026-12-20T20:05:43+05:30, Scout, Running test suite 3 times
+2026-12-20T20:05:45+05:30, Scout, Test run 1/3: passed
+2026-12-20T20:05:47+05:30, Scout, Test run 2/3: passed
+2026-12-20T20:05:48+05:30, Scout, Test run 3/3: passed
+2026-12-20T20:05:48+05:30, Scout, Found 0 flaky test(s)
+2026-12-20T20:05:48+05:30, Scout, Checking for outdated packages
+2026-12-20T20:05:49+05:30, Scout, Found 2 outdated package(s)
+2026-12-20T20:05:49+05:30, Scout, Reading SonarQube issues
+2026-12-20T20:05:49+05:30, Scout, Found 26 open SonarQube issue(s)
+2026-12-20T20:05:49+05:30, Scout, Scout complete: 0 flaky tests, 2 outdated packages, 26 SonarQube issues
+2026-12-20T20:05:49+05:30, Lead, Reading scout findings
+2026-12-20T20:05:50+05:30, Lead, skipped 11 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-20T20:05:50+05:30, Lead, No candidates found
+2026-12-20T20:05:50+05:30, Jobs, skip pkg-nyc (done: gave-up)
+2026-12-20T20:05:50+05:30, Jobs, skip sonar-AaKRuWVdfV6pZh3am3Wp (done: ready-for-review)
+2026-12-20T20:05:50+05:30, Jobs, skip sonar-AaKRuWV2fV6pZh3am3Wr (done: ready-for-review)
+2026-12-20T20:05:50+05:30, Jobs, skip sonar-AaKRuWWyfV6pZh3am3Wt (done: merged)
+2026-12-20T20:05:50+05:30, Jobs, skip sonar-AaKRuWW6fV6pZh3am3Ww (done: merged)
+2026-12-20T20:05:50+05:30, Jobs, skip sonar-AaKRuWW2fV6pZh3am3Wv (done: gave-up)
+2026-12-20T20:05:50+05:30, Jobs, skip pkg-mocha (done: gave-up)
+2026-12-20T20:05:50+05:30, Jobs, skip sonar-AaKRuWVcfV6pZh3am3Wl (done: ready-for-review)
+2026-12-20T20:05:50+05:30, Jobs, skip sonar-AaKRuWTffV6pZh3am3Wc (done: ready-for-review)
+2026-12-20T20:05:50+05:30, Jobs, skip sonar-AaKRuWVUfV6pZh3am3We (done: ready-for-review)
+2026-12-20T20:05:50+05:30, Jobs, All jobs processed
+2026-12-20T20:05:51+05:30, Reviewer, open PRs: 1; merged 0, closed 0, left for a person 0
+2026-12-20T20:05:51+05:30, NightTrace, round 1: no new jobs
+2026-12-20T20:05:51+05:30, NightTrace, Idle period started: 2026-12-20T20:05:51+05:30
+2026-12-20T20:05:51+05:30, NightTrace, round 1: idle re-check at 2026-12-20T20:05:51+05:30
+2026-12-20T20:05:51+05:30, NightTrace, round 1: starting new round due to idle re-check
+2026-12-20T20:05:51+05:30, Scout, Running test suite 3 times
+2026-12-20T20:05:53+05:30, Scout, Test run 1/3: passed
+2026-12-20T20:05:54+05:30, Scout, Test run 2/3: passed
+2026-12-20T20:05:56+05:30, Scout, Test run 3/3: passed
+2026-12-20T20:05:56+05:30, Scout, Found 0 flaky test(s)
+2026-12-20T20:05:56+05:30, Scout, Checking for outdated packages
+2026-12-20T20:05:56+05:30, Scout, Found 2 outdated package(s)
+2026-12-20T20:05:56+05:30, Scout, Reading SonarQube issues
+2026-12-20T20:05:57+05:30, Scout, Found 26 open SonarQube issue(s)
+2026-12-20T20:05:57+05:30, Scout, Scout complete: 0 flaky tests, 2 outdated packages, 26 SonarQube issues
+2026-12-20T20:05:57+05:30, Lead, Reading scout findings
+2026-12-20T20:05:57+05:30, Lead, skipped 11 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-20T20:05:57+05:30, Lead, No candidates found
+2026-12-20T20:05:57+05:30, Jobs, skip pkg-nyc (done: gave-up)
+2026-12-20T20:05:57+05:30, Jobs, skip sonar-AaKRuWVdfV6pZh3am3Wp (done: ready-for-review)
+2026-12-20T20:05:57+05:30, Jobs, skip sonar-AaKRuWV2fV6pZh3am3Wr (done: ready-for-review)
+2026-12-20T20:05:57+05:30, Jobs, skip sonar-AaKRuWWyfV6pZh3am3Wt (done: merged)
+2026-12-20T20:05:57+05:30, Jobs, skip sonar-AaKRuWW6fV6pZh3am3Ww (done: merged)
+2026-12-20T20:05:57+05:30, Jobs, skip sonar-AaKRuWW2fV6pZh3am3Wv (done: gave-up)
+2026-12-20T20:05:57+05:30, Jobs, skip pkg-mocha (done: gave-up)
+2026-12-20T20:05:57+05:30, Jobs, skip sonar-AaKRuWVcfV6pZh3am3Wl (done: ready-for-review)
+2026-12-20T20:05:57+05:30, Jobs, skip sonar-AaKRuWTffV6pZh3am3Wc (done: ready-for-review)
+2026-12-20T20:05:57+05:30, Jobs, skip sonar-AaKRuWVUfV6pZh3am3We (done: ready-for-review)
+2026-12-20T20:05:57+05:30, Jobs, All jobs processed
+2026-12-20T20:05:58+05:30, Reviewer, open PRs: 1; merged 0, closed 0, left for a person 0
+2026-12-20T20:05:58+05:30, NightTrace, round 2: idle re-check found 0 new jobs
+2026-12-20T20:08:43+05:30, NightTrace, Writing morning report at 2026-12-20T20:08:43+05:30
+2026-12-20T20:08:43+05:30, Reporter, Wrote morning report: 10 jobs, 1 rounds
+2026-12-20T20:08:45+05:30, Reporter, Opened the morning report as an issue: https://github.com/vitatAkhil/ws/issues/8
+2026-12-20T20:08:45+05:30, NightTrace, Night finished: 2026-12-20T20:08:45+05:30 after 1 rounds
