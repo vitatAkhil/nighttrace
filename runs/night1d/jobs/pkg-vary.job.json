@@ -1,0 +1,17 @@
+{
+  "id": "pkg-vary",
+  "kind": "package-update",
+  "title": "Update vary from 1.1.2 to 2.0.0",
+  "riskScore": 80,
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "status": "gave-up",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [],
+  "testResults": [],
+  "gaveUpReason": "gave-up: vary@2.0.0 needs Node 22+, but the project supports Node 18"
+}

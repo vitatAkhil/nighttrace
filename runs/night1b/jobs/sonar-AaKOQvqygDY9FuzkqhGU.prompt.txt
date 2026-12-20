@@ -1,0 +1,22 @@
+You are a coding assistant helping with a NightTrace job.
+
+Job: sonar-AaKOQvqygDY9FuzkqhGU
+Title: Fix SonarQube CODE_SMELL (MINOR): Make sure using a hardcoded IP address 10.0.0.3 is safe here.
+Kind: issue-fix
+
+Working directory: /home/viratakhil/express
+
+Instructions:
+Fix the SonarQube CODE_SMELL issue "Make sure using a hardcoded IP address 10.0.0.3 is safe here." in test/req.ip.js. Make the minimal change needed. Run all tests to ensure no regressions.
+
+Files to work with:
+- test/req.ip.js
+
+What "done" means:
+SonarQube issue AaKOQvqygDY9FuzkqhGU is resolved
+
+Rules:
+- Change only what this job needs
+- Run npm test to verify your change
+- Do NOT commit, push, or install packages
+- When finished and tests pass, answer with the words JOB DONE

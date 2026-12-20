@@ -1,0 +1,16 @@
+{
+  "id": "sonar-AaKOQvtYgDY9FuzkqhG3",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.isNaN` over `isNaN`.",
+  "files": [
+    "test/app.param.js"
+  ],
+  "done": "SonarQube issue AaKOQvtYgDY9FuzkqhG3 is resolved",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "instructions": "Fix the SonarQube CODE_SMELL issue \"Prefer `Number.isNaN` over `isNaN`.\" in test/app.param.js. Make the minimal change needed. Run all tests to ensure no regressions.",
+  "riskScore": 25,
+  "reason": "SonarQube issue AaKOQvtYgDY9FuzkqhG3"
+}

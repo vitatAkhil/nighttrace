@@ -1,0 +1,36 @@
+{
+  "id": "sonar-AaKOQvsZgDY9FuzkqhGm",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube BUG (MAJOR): Either remove this useless object instantiation of \"View\" or use it.",
+  "riskScore": 40,
+  "files": [
+    "test/view.js"
+  ],
+  "status": "already-fixed",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "exitCode": 0
+    },
+    {
+      "round": 2,
+      "exitCode": 1,
+      "sessionId": "sess_69063b5fc0c61256"
+    },
+    {
+      "round": 3,
+      "exitCode": 0,
+      "sessionId": "sess_69063b5fc0c61256"
+    },
+    {
+      "round": 4,
+      "exitCode": 0,
+      "sessionId": "sess_69063b5fc0c61256"
+    }
+  ],
+  "testResults": [],
+  "gaveUpReason": "Tirion made no change"
+}

@@ -1,0 +1,22 @@
+You are a coding assistant helping with a NightTrace job.
+
+Job: sonar-AaKOQvsZgDY9FuzkqhGm
+Title: Fix SonarQube BUG (MAJOR): Either remove this useless object instantiation of "View" or use it.
+Kind: issue-fix
+
+Working directory: /home/viratakhil/express
+
+Instructions:
+Fix the SonarQube BUG issue "Either remove this useless object instantiation of "View" or use it." in test/view.js. Make the minimal change needed. Run all tests to ensure no regressions.
+
+Files to work with:
+- test/view.js
+
+What "done" means:
+SonarQube issue AaKOQvsZgDY9FuzkqhGm is resolved
+
+Rules:
+- Change only what this job needs
+- Run npm test to verify your change
+- Do NOT commit, push, or install packages
+- When finished and tests pass, answer with the words JOB DONE

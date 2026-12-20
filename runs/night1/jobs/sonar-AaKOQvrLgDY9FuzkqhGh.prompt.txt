@@ -1,0 +1,22 @@
+You are a coding assistant helping with a NightTrace job.
+
+Job: sonar-AaKOQvrLgDY9FuzkqhGh
+Title: Fix SonarQube VULNERABILITY (MINOR): Using http protocol is insecure. Use https instead.
+Kind: issue-fix
+
+Working directory: /home/viratakhil/express
+
+Instructions:
+Fix the SonarQube VULNERABILITY issue "Using http protocol is insecure. Use https instead." in test/res.redirect.js. Make the minimal change needed. Run all tests to ensure no regressions.
+
+Files to work with:
+- test/res.redirect.js
+
+What "done" means:
+SonarQube issue AaKOQvrLgDY9FuzkqhGh is resolved
+
+Rules:
+- Change only what this job needs
+- Run npm test to verify your change
+- Do NOT commit, push, or install packages
+- When finished and tests pass, answer with the words JOB DONE

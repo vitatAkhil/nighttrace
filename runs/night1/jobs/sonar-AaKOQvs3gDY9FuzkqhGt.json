@@ -1,0 +1,16 @@
+{
+  "id": "sonar-AaKOQvs3gDY9FuzkqhGt",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube BUG (CRITICAL): Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+  "files": [
+    "test/app.router.js"
+  ],
+  "done": "SonarQube issue AaKOQvs3gDY9FuzkqhGt is resolved",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "instructions": "Fix the SonarQube BUG issue \"Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.\" in test/app.router.js. Make the minimal change needed. Run all tests to ensure no regressions.",
+  "riskScore": 50,
+  "reason": "SonarQube issue AaKOQvs3gDY9FuzkqhGt"
+}

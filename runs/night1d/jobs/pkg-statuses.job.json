@@ -1,0 +1,17 @@
+{
+  "id": "pkg-statuses",
+  "kind": "package-update",
+  "title": "Update statuses from 2.0.2 to 3.0.0",
+  "riskScore": 80,
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "status": "gave-up",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [],
+  "testResults": [],
+  "gaveUpReason": "gave-up: statuses@3.0.0 needs Node 22+, but the project supports Node 18"
+}

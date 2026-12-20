@@ -1,0 +1,22 @@
+You are a coding assistant helping with a NightTrace job.
+
+Job: sonar-AaKOQvs3gDY9FuzkqhGr
+Title: Fix SonarQube BUG (CRITICAL): Provide a compare function that depends on "String.localeCompare", to reliably sort elements alphabetically.
+Kind: issue-fix
+
+Working directory: /home/viratakhil/express
+
+Instructions:
+Fix the SonarQube BUG issue "Provide a compare function that depends on "String.localeCompare", to reliably sort elements alphabetically." in test/app.router.js. Make the minimal change needed. Run all tests to ensure no regressions.
+
+Files to work with:
+- test/app.router.js
+
+What "done" means:
+SonarQube issue AaKOQvs3gDY9FuzkqhGr is resolved
+
+Rules:
+- Change only what this job needs
+- Run npm test to verify your change
+- Do NOT commit, push, or install packages
+- When finished and tests pass, answer with the words JOB DONE

@@ -1,0 +1,59 @@
+{
+  "id": "sonar-AaKOQvs3gDY9FuzkqhGp",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube BUG (CRITICAL): Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+  "riskScore": 50,
+  "files": [
+    "test/app.router.js"
+  ],
+  "status": "gave-up",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "exitCode": 1
+    },
+    {
+      "round": 2,
+      "exitCode": 1
+    },
+    {
+      "round": 3,
+      "exitCode": 1
+    },
+    {
+      "round": 4,
+      "exitCode": 1
+    }
+  ],
+  "testResults": [],
+  "omegaResults": [
+    {
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 254,
+      "summary": "{\"schema_version\":1,\"outcome\":{\"status\":\"failed\"},\"exit_code\":1,\"exit_classification\":\"failure\",\"tools\":{\"calls\":0,\"successes\":0,\"errors\":0,\"denials\":0},\"permissions\":{\"mode\":\"allow-and-record\",\"auto_"
+    },
+    {
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 227,
+      "summary": "{\"schema_version\":1,\"outcome\":{\"status\":\"failed\"},\"exit_code\":1,\"exit_classification\":\"failure\",\"tools\":{\"calls\":0,\"successes\":0,\"errors\":0,\"denials\":0},\"permissions\":{\"mode\":\"allow-and-record\",\"auto_"
+    },
+    {
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 230,
+      "summary": "{\"schema_version\":1,\"outcome\":{\"status\":\"failed\"},\"exit_code\":1,\"exit_classification\":\"failure\",\"tools\":{\"calls\":0,\"successes\":0,\"errors\":0,\"denials\":0},\"permissions\":{\"mode\":\"allow-and-record\",\"auto_"
+    },
+    {
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 243,
+      "summary": "{\"schema_version\":1,\"outcome\":{\"status\":\"failed\"},\"exit_code\":1,\"exit_classification\":\"failure\",\"tools\":{\"calls\":0,\"successes\":0,\"errors\":0,\"denials\":0},\"permissions\":{\"mode\":\"allow-and-record\",\"auto_"
+    }
+  ],
+  "gaveUpReason": "max rounds reached"
+}

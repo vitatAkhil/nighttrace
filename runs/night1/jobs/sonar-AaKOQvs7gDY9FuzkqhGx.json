@@ -1,0 +1,16 @@
+{
+  "id": "sonar-AaKOQvs7gDY9FuzkqhGx",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.",
+  "files": [
+    "test/res.status.js"
+  ],
+  "done": "SonarQube issue AaKOQvs7gDY9FuzkqhGx is resolved",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "instructions": "Fix the SonarQube CODE_SMELL issue \"Prefer `Number.NaN` over `NaN`.\" in test/res.status.js. Make the minimal change needed. Run all tests to ensure no regressions.",
+  "riskScore": 25,
+  "reason": "SonarQube issue AaKOQvs7gDY9FuzkqhGx"
+}

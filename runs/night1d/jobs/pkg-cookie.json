@@ -1,0 +1,19 @@
+{
+  "id": "pkg-cookie",
+  "kind": "package-update",
+  "title": "Update cookie from 0.7.2 to 2.0.2",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "cookie is updated to 2.0.2 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "cookie",
+  "version": "2.0.2",
+  "instructions": "NightTrace has already installed cookie@2.0.2. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 80,
+  "reason": "outdated package cookie"
+}

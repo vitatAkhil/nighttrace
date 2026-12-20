@@ -1,0 +1,30 @@
+You are the Reviewer in NightTrace. This folder is a copy of the whole repository with the pull request's code. Read the changed files and the code that uses them. Do not change any file.
+A night job opened this pull request: nighttrace(sonar-AaKOQvs3gDY9FuzkqhGu): Fix SonarQube CODE_SMELL (MAJOR): Expected the Promise rejection reason to be an Error.
+The tests and the SonarQube quality gate passed. Answer MERGE only if the change is safe: it keeps the same behaviour for users (or fixes a real bug), fits how the repository uses this code, and is more than comments. For a package update, check every place the package is used.
+Answer with exactly one line: MERGE: <short reason> or KEEP: <short reason>.
+
+```diff
+diff --git a/test/app.router.js b/test/app.router.js
+index f9c4a28b75e..9c3be57ccdc 100644
+--- a/test/app.router.js
++++ b/test/app.router.js
+@@ -987,7 +987,7 @@ describe('app.router', function () {
+       var router = new express.Router()
+ 
+       router.use(function createError(req, res, next) {
+-        return Promise.reject()
++        return Promise.reject(new Error('Rejected promise'))
+       })
+ 
+       router.use(function sawError(err, req, res, next) {
+@@ -1050,7 +1050,7 @@ describe('app.router', function () {
+         var router = new express.Router()
+ 
+         router.use(function createError(req, res, next) {
+-          return Promise.reject()
++          return Promise.reject(new Error('Rejected promise'))
+         })
+ 
+         router.use(function handleError(err, req, res, next) {
+
+```

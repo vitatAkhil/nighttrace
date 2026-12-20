@@ -1,0 +1,17 @@
+{
+  "id": "pkg-type-is",
+  "kind": "package-update",
+  "title": "Update type-is from 2.1.0 to 3.0.0",
+  "riskScore": 80,
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "status": "gave-up",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [],
+  "testResults": [],
+  "gaveUpReason": "gave-up: type-is@3.0.0 needs Node 22+, but the project supports Node 18"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "sonar-AaKOQvs3gDY9FuzkqhGt",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube BUG (CRITICAL): Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+  "riskScore": 50,
+  "files": [
+    "test/app.router.js"
+  ],
+  "status": "ready-for-review",
+  "steps": [
+    "branch",
+    "fix",
+    "test",
+    "guard",
+    "push",
+    "gate"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "exitCode": 0
+    }
+  ],
+  "testResults": [
+    {
+      "run": 1,
+      "passed": true,
+      "output": "rs/1\n      ✔ should delete user 1\n    DELETE /users/9\n      ✔ should fail\n    GET /users/1..3.json\n      ✔ should respond with users 2 and 3 as json\n\n  route-map\n    GET /users\n      ✔ should respond with users\n    DELETE /users\n      ✔ should delete users\n    GET /users/:id\n      ✔ should get a user\n    GET /users/:id/pets\n      ✔ should get a users pets\n    GET /users/:id/pets/:pid\n      ✔ should get a users pet\n\n  route-separation\n    GET /\n      ✔ should respond with index\n    GET /users\n      ✔ should list users\n    GET /user/:id\n      ✔ should get a user\n      ✔ should 404 on missing user\n    GET /user/:id/view\n      ✔ should get a user\n      ✔ should 404 on missing user\n    GET /user/:id/edit\n      ✔ should get a user to edit\n    PUT /user/:id/edit\n      ✔ should edit a user\n    POST /user/:id/edit?_method=PUT\n      ✔ should edit a user\n    GET /posts\n      ✔ should get a list of posts\n\n  vhost\n    example.com\n      GET /\n        ✔ should say hello\n      GET /foo\n        ✔ should say foo\n    foo.example.com\n      GET /\n        ✔ should redirect to /foo\n    bar.example.com\n      GET /\n        ✔ should redirect to /bar\n\n  web-service\n    GET /api/users\n      without an api key\n        ✔ should respond with 400 bad request\n      with an invalid api key\n        ✔ should respond with 401 unauthorized\n      with a valid api key\n        ✔ should respond users json\n    GET /api/repos\n      without an api key\n        ✔ should respond with 400 bad request\n      with an invalid api key\n        ✔ should respond with 401 unauthorized\n      with a valid api key\n        ✔ should respond repos json\n    GET /api/user/:name/repos\n      without an api key\n        ✔ should respond with 400 bad request\n      with an invalid api key\n        ✔ should respond with 401 unauthorized\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (1s)\n\n\n"
+    },
+    {
+      "run": 2,
+      "passed": true,
+      "output": "rs/1\n      ✔ should delete user 1\n    DELETE /users/9\n      ✔ should fail\n    GET /users/1..3.json\n      ✔ should respond with users 2 and 3 as json\n\n  route-map\n    GET /users\n      ✔ should respond with users\n    DELETE /users\n      ✔ should delete users\n    GET /users/:id\n      ✔ should get a user\n    GET /users/:id/pets\n      ✔ should get a users pets\n    GET /users/:id/pets/:pid\n      ✔ should get a users pet\n\n  route-separation\n    GET /\n      ✔ should respond with index\n    GET /users\n      ✔ should list users\n    GET /user/:id\n      ✔ should get a user\n      ✔ should 404 on missing user\n    GET /user/:id/view\n      ✔ should get a user\n      ✔ should 404 on missing user\n    GET /user/:id/edit\n      ✔ should get a user to edit\n    PUT /user/:id/edit\n      ✔ should edit a user\n    POST /user/:id/edit?_method=PUT\n      ✔ should edit a user\n    GET /posts\n      ✔ should get a list of posts\n\n  vhost\n    example.com\n      GET /\n        ✔ should say hello\n      GET /foo\n        ✔ should say foo\n    foo.example.com\n      GET /\n        ✔ should redirect to /foo\n    bar.example.com\n      GET /\n        ✔ should redirect to /bar\n\n  web-service\n    GET /api/users\n      without an api key\n        ✔ should respond with 400 bad request\n      with an invalid api key\n        ✔ should respond with 401 unauthorized\n      with a valid api key\n        ✔ should respond users json\n    GET /api/repos\n      without an api key\n        ✔ should respond with 400 bad request\n      with an invalid api key\n        ✔ should respond with 401 unauthorized\n      with a valid api key\n        ✔ should respond repos json\n    GET /api/user/:name/repos\n      without an api key\n        ✔ should respond with 400 bad request\n      with an invalid api key\n        ✔ should respond with 401 unauthorized\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (1s)\n\n\n"
+    },
+    {
+      "run": 3,
+      "passed": true,
+      "output": "rs/1\n      ✔ should delete user 1\n    DELETE /users/9\n      ✔ should fail\n    GET /users/1..3.json\n      ✔ should respond with users 2 and 3 as json\n\n  route-map\n    GET /users\n      ✔ should respond with users\n    DELETE /users\n      ✔ should delete users\n    GET /users/:id\n      ✔ should get a user\n    GET /users/:id/pets\n      ✔ should get a users pets\n    GET /users/:id/pets/:pid\n      ✔ should get a users pet\n\n  route-separation\n    GET /\n      ✔ should respond with index\n    GET /users\n      ✔ should list users\n    GET /user/:id\n      ✔ should get a user\n      ✔ should 404 on missing user\n    GET /user/:id/view\n      ✔ should get a user\n      ✔ should 404 on missing user\n    GET /user/:id/edit\n      ✔ should get a user to edit\n    PUT /user/:id/edit\n      ✔ should edit a user\n    POST /user/:id/edit?_method=PUT\n      ✔ should edit a user\n    GET /posts\n      ✔ should get a list of posts\n\n  vhost\n    example.com\n      GET /\n        ✔ should say hello\n      GET /foo\n        ✔ should say foo\n    foo.example.com\n      GET /\n        ✔ should redirect to /foo\n    bar.example.com\n      GET /\n        ✔ should redirect to /bar\n\n  web-service\n    GET /api/users\n      without an api key\n        ✔ should respond with 400 bad request\n      with an invalid api key\n        ✔ should respond with 401 unauthorized\n      with a valid api key\n        ✔ should respond users json\n    GET /api/repos\n      without an api key\n        ✔ should respond with 400 bad request\n      with an invalid api key\n        ✔ should respond with 401 unauthorized\n      with a valid api key\n        ✔ should respond repos json\n    GET /api/user/:name/repos\n      without an api key\n        ✔ should respond with 400 bad request\n      with an invalid api key\n        ✔ should respond with 401 unauthorized\n      with a valid api key\n        ✔ should respond user repos json\n        ✔ should 404 with unknown user\n    when requesting an invalid route\n      ✔ should respond with 404 json\n\n\n  1290 passing (1s)\n\n\n"
+    }
+  ],
+  "commitHash": "54990f51a28f8630716a085e3506368e788a426e",
+  "guardDetails": "all checks passed",
+  "prNumber": 22,
+  "prUrl": "https://github.com/vitatAkhil/express/pull/22",
+  "holdReason": "the fix also changes tests"
+}
