@@ -14,6 +14,7 @@ import { runCommand } from "../run.js";
 import { findTirion, findGit, findNpm, findGh, isForkRemote } from "../tools.js";
 import { fakeFixReason } from "../fake-assert.js";
 import { mergeArgs } from "../exact-sha.js";
+import { autoMergeMode } from "../auto-merge.js";
 
 /**
  * Count how many of the given job IDs have a status that is empty, "queued" or "in-progress".
@@ -225,9 +226,9 @@ function getRetryWaitMs(): number {
     return Number.parseInt(process.env.NIGHTTRACE_RETRY_WAIT_MS ?? "60000", 10);
 }
 
-/** Get the auto merge policy from env (default "low-risk"). */
+/** The auto-merge policy: "low-risk" only with AUTO_MERGE=low-risk, otherwise "off" (the default). */
 function getAutoMerge(): string {
-    return process.env.AUTO_MERGE ?? "low-risk";
+    return autoMergeMode();
 }
 
 /** Get the SonarQube project key. */
