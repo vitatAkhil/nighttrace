@@ -9,6 +9,7 @@ import { writeFile } from "node:fs/promises";
 import { appendLog } from "../log.js";
 import { safetyLines, postMorningIssue } from "../morning.js";
 import { readStarts, startLines } from "../starts.js";
+import { deliverBrief } from "../deliver.js";
 
 /** Escape &, <, >, " before any Markdown conversion. */
 function escapeHtml(s: string): string {
@@ -523,7 +524,12 @@ export function createReportTool(nightDir: string) {
 			// Open the report as a GitHub issue on the fork (only with NIGHT_REPORT_ISSUE=on)
 			const issue = await postMorningIssue(nightDir, md);
 
-			return { status: "ok", jobs: jobs.length, rounds: roundsCompleted, issueUrl: issue.url ?? null };
+			// Write the Morning Brief card and send it to Slack, Discord and email (only with NIGHT_DELIVER=on)
+			const logLines = readLog(nightDir);
+			const reviewerMerged = [...reviewerDecisions(logLines).entries()].filter(([, d]) => d.action === "merge").map(([pr]) => pr);
+			const delivered = await deliverBrief(nightDir, logLines, reviewerMerged, issue.url);
+
+			return { status: "ok", jobs: jobs.length, rounds: roundsCompleted, issueUrl: issue.url ?? null, delivered: delivered.map((x) => `${x.channel}: ${x.sent ? "sent" : x.reason}`) };
 		}
 	});
 }
