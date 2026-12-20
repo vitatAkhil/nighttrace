@@ -8,6 +8,7 @@ import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { appendLog } from "../log.js";
 import { safetyLines, postMorningIssue } from "../morning.js";
+import { readStarts, startLines } from "../starts.js";
 
 /** Escape &, <, >, " before any Markdown conversion. */
 function escapeHtml(s: string): string {
@@ -281,6 +282,10 @@ function buildMarkdown(
 	lines.push(``);
 	lines.push(`While you slept: ${mergedCount(jobs, reviewer)} merged, ${waiting.length} wait for you, ${gaveUp.length} gave up`);
 	lines.push(`Hours worked: ${hoursWorked}`);
+	const starts = readStarts(nightDir);
+	if (starts.length > 1) {
+		lines.push(`Starts: ${starts.length} (the night process stopped and started again ${starts.length - 1} time(s) and went on from its saved state)`);
+	}
 	lines.push(``);
 
 	// Waits for you
@@ -389,6 +394,14 @@ function buildMarkdown(
 		lines.push(`## Left for a later night`);
 		lines.push(``);
 		lines.push(`${left.waiting} PRs already wait for a person, so ${left.leftForLater} more job(s) that would also wait were not started. Review the waiting PRs and the next night picks these up.`);
+		lines.push(``);
+	}
+
+	// Starts of the night process, with their times
+	if (starts.length > 0) {
+		lines.push(`## Starts`);
+		lines.push(``);
+		lines.push(...startLines(starts));
 		lines.push(``);
 	}
 

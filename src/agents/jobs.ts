@@ -13,6 +13,7 @@ import { readState, writeState } from "../state.js";
 import { runCommand } from "../run.js";
 import { findTirion, findGit, findNpm, findGh, isForkRemote } from "../tools.js";
 import { fakeFixReason } from "../fake-assert.js";
+import { mergeArgs } from "../exact-sha.js";
 
 /**
  * Count how many of the given job IDs have a status that is empty, "queued" or "in-progress".
@@ -1135,15 +1136,14 @@ async function stepGate(
         return { ok: true, status: "ready-for-review" };
     }
 
-    // low-risk mode with risk <= 40: merge
+    // low-risk mode with risk <= 40: merge only the commit that SonarCloud analysed (the branch head we pushed)
     await runGh(target, ["pr", "ready", String(job.prNumber), "--repo", targetRepo], TIMEOUT_GIT);
-    const mergeResult = await runGh(
-        target, ["pr", "merge", "--squash", "--delete-branch", "--repo", targetRepo, String(job.prNumber)], TIMEOUT_GIT
-    );
+    const headSha = gitPath ? (await runCommand(gitPath, ["rev-parse", "HEAD"], { cwd: target, timeout: TIMEOUT_GIT })).stdout.trim() : "";
+    const mergeResult = await runGh(target, mergeArgs(job.prNumber, targetRepo, headSha), TIMEOUT_GIT);
     if (mergeResult.code !== 0) {
         return { ok: false, error: `merge failed: ${mergeResult.stderr}`, status: "ready-for-review" };
     }
-    await appendLog("Checker", `${job.id}: merged!`);
+    await appendLog("Checker", `${job.id}: merged! (commit ${headSha.slice(0, 7)})`);
     return { ok: true, status: "merged" };
 }
 

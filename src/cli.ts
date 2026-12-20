@@ -6,6 +6,7 @@
 import { findTirion, findGit, findNpm, findGh, isForkRemote } from "./tools.js";
 import { runCommand } from "./run.js";
 import { resolve } from "node:path";
+import { takeLock, releaseLock } from "./lock.js";
 
 const nightName = process.env.NIGHT_NAME ?? new Date().toISOString().slice(0, 10);
 // Absolute, because Tirion runs inside the target folder and must still find the prompt and result files.
@@ -95,6 +96,15 @@ async function preflight(target: string): Promise<void> {
 
 // ─── Main ────────────────────────────────────────────────────────────
 async function main(): Promise<void> {
+  // One night at a time: stop at once when another night process holds the lock.
+  const lockPath = `${runsDir}/night.lock`;
+  const busy = takeLock(lockPath);
+  if (busy) {
+    console.error(`NightTrace did not start: ${busy}. Only one night runs at a time.`);
+    process.exit(2);
+  }
+  process.on("exit", () => releaseLock(lockPath));
+
   // Skip preflight if requested (tests, etc.)
   if (process.env.NIGHTTRACE_SKIP_PREFLIGHT) {
     await runNight();

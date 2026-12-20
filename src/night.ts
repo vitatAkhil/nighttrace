@@ -32,6 +32,8 @@ import { createReportTool } from "./agents/report.js";
 import { createReviewerTool } from "./agents/reviewer.js";
 import { readState, writeState } from "./state.js";
 import { appendLog, toIsoWithTz } from "./log.js";
+import { recordStart, hoursSinceFirstStart } from "./starts.js";
+import { shaMismatch, sonarAnalysedSha, mergeArgs } from "./exact-sha.js";
 import { resolve, basename } from "node:path";
 
 // ─── Time helpers ────────────────────────────────────────────────────
@@ -303,9 +305,18 @@ async function reCheckGates(nightDir: string, round: number, fetchFn?: typeof fe
 				await rc(gh, ["pr", "ready", String(job.prNumber), "--repo", targetRepo], { timeout: 30_000 });
 
 				if (autoMerge !== "off" && riskScore <= 40) {
-					await rc(gh, ["pr", "merge", "--squash", "--delete-branch", "--repo", targetRepo, String(job.prNumber)], { timeout: 30_000 });
-					job.status = "merged";
-					await appendLog("NightTrace", `round ${round}: merged ${job.id} (re-check)`);
+					// Merge only the PR's latest commit, and only when SonarCloud analysed that commit.
+					const view = await rc(gh, ["pr", "view", String(job.prNumber), "--repo", targetRepo, "--json", "headRefOid", "-q", ".headRefOid"], { timeout: 30_000 });
+					const headSha = view.stdout.trim();
+					const mismatch = shaMismatch(headSha, await sonarAnalysedSha(sonarProjectKey, job.prNumber, fetchFn));
+					const merged = mismatch ? undefined : await rc(gh, mergeArgs(job.prNumber, targetRepo, headSha), { timeout: 30_000 });
+					if (merged?.exitCode === 0) {
+						job.status = "merged";
+						await appendLog("NightTrace", `round ${round}: merged ${job.id} (re-check, commit ${headSha.slice(0, 7)})`);
+					} else {
+						job.status = "ready-for-review";
+						await appendLog("NightTrace", `round ${round}: ${job.id} ready for review (re-check: ${mismatch ?? "the merge did not go through"})`);
+					}
 				} else {
 					job.status = "ready-for-review";
 					await appendLog("NightTrace", `round ${round}: ${job.id} ready for review (re-check)`);
@@ -345,6 +356,10 @@ export async function runNight(nightDir: string, target: string, until?: string)
 	const nightName = basename(nightDir);
 
 	await appendLog("NightTrace", `Night started: ${toIsoWithTz(new Date())} (stop ${until ?? process.env.NIGHT_STOP ?? "07:00"})`);
+	const starts = recordStart(nightDir, { at: toIsoWithTz(nightStart), ms: nightStart.getTime(), pid: process.pid });
+	if (starts.length > 1) {
+		await appendLog("NightTrace", `start ${starts.length} of this night; the first start was ${starts[0].at}`);
+	}
 
 	// ── Check for resume ────────────────────────────────────────────
 	let roundState: RoundState = {
@@ -372,6 +387,17 @@ export async function runNight(nightDir: string, target: string, until?: string)
 		}
 		roundState.resumeCount++;
 		saveRoundState(nightDir, roundState);
+	} else {
+		// A start after a finished checkpoint (the process stopped while it waited between rounds):
+		// keep the rounds and the job lists of the earlier starts of this night.
+		const earlier = loadRoundState(nightDir);
+		if (earlier) {
+			roundState.round = earlier.round;
+			roundState.roundsCompleted = earlier.roundsCompleted;
+			roundState.doneJobIds = earlier.doneJobIds ?? [];
+			roundState.gaveUpIds = earlier.gaveUpIds ?? [];
+			roundState.waitingIds = earlier.waitingIds ?? [];
+		}
 	}
 
 	// Use restored times on resume, freshly computed times on new runs
@@ -387,7 +413,7 @@ export async function runNight(nightDir: string, target: string, until?: string)
 	const currentState = readState(`${nightDir}/state.json`) ?? {};
 	writeState(`${nightDir}/state.json`, { ...currentState, target: resolvedTarget });
 
-	const startTime = Date.now();
+	// Hours worked are counted from the first start of the night (starts.json), not from this start.
 
 	// ── Run rounds ──────────────────────────────────────────────────
 	while (nowInTz() < effectiveLastJob) {
@@ -522,7 +548,7 @@ target: resolvedTarget,
 			doneJobIds: roundState.doneJobIds,
 			gaveUpIds: roundState.gaveUpIds,
 			waitingIds: roundState.waitingIds,
-			hoursWorked: ((Date.now() - startTime) / 3600000).toFixed(1)
+			hoursWorked: hoursSinceFirstStart(starts, Date.now())
 		}
 	});
 
