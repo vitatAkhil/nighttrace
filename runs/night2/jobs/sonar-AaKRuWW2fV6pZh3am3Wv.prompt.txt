@@ -1,0 +1,32 @@
+Tests failed. Last output:
+)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+      at Readable.push (node:internal/streams/readable:392:5)
+      at Zlib.processCallback (node:zlib:537:32)
+
+
+
+------------------------|---------|----------|---------|---------|-------------------
+File                    | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+------------------------|---------|----------|---------|---------|-------------------
+All files               |   99.29 |    98.84 |    98.4 |   99.42 |                   
+ ws                     |     100 |      100 |     100 |     100 |                   
+  index.js              |     100 |      100 |     100 |     100 |                   
+ ws/lib                 |   99.28 |    98.84 |    98.4 |   99.41 |                   
+  buffer-util.js        |   87.87 |    81.48 |      75 |   89.09 | 162-169           
+  constants.js          |     100 |       50 |     100 |     100 | 6                 
+  event-target.js       |     100 |      100 |     100 |     100 |                   
+  extension.js          |     100 |      100 |     100 |     100 |                   
+  limiter.js            |     100 |      100 |     100 |     100 |                   
+  permessage-deflate.js |   98.34 |    97.01 |     100 |   98.33 | 410-411,417       
+  receiver.js           |     100 |    99.45 |     100 |     100 | 643               
+  sender.js             |     100 |      100 |     100 |     100 |                   
+  stream.js             |     100 |      100 |     100 |     100 |                   
+  subprotocol.js        |     100 |      100 |     100 |     100 |                   
+  validation.js         |     100 |       98 |     100 |     100 | 121               
+  websocket-server.js   |   99.44 |      100 |   94.73 |   99.41 | 509               
+  websocket.js          |    99.8 |    99.38 |     100 |     100 | 954,1501          
+------------------------|---------|----------|---------|---------|-------------------
+
+
+Fix the issue and run npm test. When it passes, answer JOB DONE.

@@ -1,0 +1,15 @@
+2026-12-20T06:03:29+00:00 pull-the-plug test: waiting 90 minutes
+2026-12-20T08:33:29+00:00 night process 4007888, process group 4007888. Running now:
+4007888 4007888 node --env-file-if-exists=.env dist/cli.js --target /home/viratakhil/ws
+2026-12-20T08:33:29+00:00 last lines of the night log before the kill:
+2026-12-20T14:03:20+05:30, Jobs, All jobs processed
+2026-12-20T14:03:21+05:30, Reviewer, open PRs: 1; merged 0, closed 0, left for a person 0
+2026-12-20T14:03:21+05:30, NightTrace, round 7: idle re-check found 0 new jobs
+2026-12-20T08:33:29+00:00 PLUG PULLED: sent SIGKILL to process group 4007888
+2026-12-20T08:34:14+00:00 the night started again as process 4041676
+2026-12-20T08:35:14+00:00 night log after the restart:
+2026-12-20T14:04:15+05:30, Jobs, skip sonar-AaKRuWTffV6pZh3am3Wc (done: ready-for-review)
+2026-12-20T14:04:15+05:30, Jobs, skip sonar-AaKRuWVUfV6pZh3am3We (done: ready-for-review)
+2026-12-20T14:04:15+05:30, Jobs, All jobs processed
+2026-12-20T14:04:15+05:30, Reviewer, open PRs: 1; merged 0, closed 0, left for a person 0
+2026-12-20T14:04:15+05:30, NightTrace, round 2: idle re-check found 0 new jobs

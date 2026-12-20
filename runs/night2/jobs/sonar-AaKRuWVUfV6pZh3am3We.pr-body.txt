@@ -1,0 +1,30 @@
+## NightTrace Job: sonar-AaKRuWVUfV6pZh3am3We
+
+**Title:** Fix SonarQube CODE_SMELL (BLOCKER): Add at least one assertion to this test case.
+**Kind:** issue-fix
+**Risk Score:** 50
+
+### What was picked
+Fix the SonarQube CODE_SMELL issue "Add at least one assertion to this test case." in test/websocket.test.js. Make the minimal change needed. Run all tests to ensure no regressions.
+
+### Changes
+```
+test/websocket.test.js | 1 +
+ 1 file changed, 1 insertion(+)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

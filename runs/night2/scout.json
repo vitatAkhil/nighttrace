@@ -1,0 +1,254 @@
+{
+  "flakyTests": [],
+  "outdatedPackages": [
+    {
+      "name": "mocha",
+      "current": "8.4.0",
+      "wanted": "8.4.0",
+      "latest": "12.0.3",
+      "location": "/home/viratakhil/ws/node_modules/mocha",
+      "risk": "medium"
+    },
+    {
+      "name": "nyc",
+      "current": "15.1.0",
+      "wanted": "15.1.0",
+      "latest": "18.0.0",
+      "location": "/home/viratakhil/ws/node_modules/nyc",
+      "risk": "medium"
+    }
+  ],
+  "sonarQubeIssues": [
+    {
+      "key": "AaKRuWXZfV6pZh3am3W7",
+      "type": "VULNERABILITY",
+      "severity": "MAJOR",
+      "message": "Dependency versions are not predictable if the lock file (package-lock.json, npm-shrinkwrap.json, bun.lock, bun.lockb, pnpm-lock.yaml or yarn.lock) is missing.",
+      "file": "package.json",
+      "rule": "text:S8564"
+    },
+    {
+      "key": "AaKRuWXTfV6pZh3am3W0",
+      "type": "VULNERABILITY",
+      "severity": "MAJOR",
+      "message": "Dependency versions are not predictable if the lock file (package-lock.json, npm-shrinkwrap.json, bun.lock, bun.lockb, pnpm-lock.yaml or yarn.lock) is missing.",
+      "file": "examples/express-session-parse/package.json",
+      "rule": "text:S8564"
+    },
+    {
+      "key": "AaKRuWW2fV6pZh3am3Wv",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Use `Math.trunc` instead of `| 0`.",
+      "file": "lib/permessage-deflate.js",
+      "rule": "javascript:S7767",
+      "line": 58
+    },
+    {
+      "key": "AaKRuWXXfV6pZh3am3W5",
+      "type": "VULNERABILITY",
+      "severity": "MAJOR",
+      "message": "Use full commit SHA hash for this dependency.",
+      "file": ".github/workflows/ci.yml",
+      "rule": "githubactions:S7637",
+      "line": 80
+    },
+    {
+      "key": "AaKRuWXXfV6pZh3am3W6",
+      "type": "VULNERABILITY",
+      "severity": "MAJOR",
+      "message": "Use full commit SHA hash for this dependency.",
+      "file": ".github/workflows/ci.yml",
+      "rule": "githubactions:S7637",
+      "line": 91
+    },
+    {
+      "key": "AaKRuWV0fV6pZh3am3Wq",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using ws protocol is insecure. Use wss instead.",
+      "file": "test/websocket.integration.js",
+      "rule": "javascript:S5332",
+      "line": 9
+    },
+    {
+      "key": "AaKRuWVcfV6pZh3am3Wl",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/websocket-server.test.js",
+      "rule": "javascript:S2699",
+      "line": 342
+    },
+    {
+      "key": "AaKRuWVcfV6pZh3am3Wn",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/websocket-server.test.js",
+      "rule": "javascript:S2699",
+      "line": 431
+    },
+    {
+      "key": "AaKRuWXXfV6pZh3am3W3",
+      "type": "VULNERABILITY",
+      "severity": "MAJOR",
+      "message": "Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation.",
+      "file": ".github/workflows/ci.yml",
+      "rule": "githubactions:S6505",
+      "line": 68
+    },
+    {
+      "key": "AaKRuWXXfV6pZh3am3W4",
+      "type": "VULNERABILITY",
+      "severity": "MAJOR",
+      "message": "Using dependencies without locking resolved versions is security-sensitive.",
+      "file": ".github/workflows/ci.yml",
+      "rule": "githubactions:S8543",
+      "line": 68
+    },
+    {
+      "key": "AaKRuWTffV6pZh3am3Wc",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/create-websocket-stream.test.js",
+      "rule": "javascript:S2699",
+      "line": 400
+    },
+    {
+      "key": "AaKRuWTffV6pZh3am3Wd",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/create-websocket-stream.test.js",
+      "rule": "javascript:S2699",
+      "line": 554
+    },
+    {
+      "key": "AaKRuWXRfV6pZh3am3Wz",
+      "type": "VULNERABILITY",
+      "severity": "MAJOR",
+      "message": "Dependency versions are not predictable if the lock file (package-lock.json, npm-shrinkwrap.json, bun.lock, bun.lockb, pnpm-lock.yaml or yarn.lock) is missing.",
+      "file": "examples/server-stats/package.json",
+      "rule": "text:S8564"
+    },
+    {
+      "key": "AaKRuWWpfV6pZh3am3Ws",
+      "type": "VULNERABILITY",
+      "severity": "CRITICAL",
+      "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+      "file": "lib/websocket-server.js",
+      "rule": "javascript:S4790",
+      "line": 403
+    },
+    {
+      "key": "AaKRuWWyfV6pZh3am3Wu",
+      "type": "VULNERABILITY",
+      "severity": "CRITICAL",
+      "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+      "file": "lib/websocket.js",
+      "rule": "javascript:S4790",
+      "line": 1020
+    },
+    {
+      "key": "AaKRuWVcfV6pZh3am3Wi",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/websocket-server.test.js",
+      "rule": "javascript:S2699",
+      "line": 218
+    },
+    {
+      "key": "AaKRuWVcfV6pZh3am3Wj",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/websocket-server.test.js",
+      "rule": "javascript:S2699",
+      "line": 228
+    },
+    {
+      "key": "AaKRuWVcfV6pZh3am3Wk",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/websocket-server.test.js",
+      "rule": "javascript:S2699",
+      "line": 246
+    },
+    {
+      "key": "AaKRuWVcfV6pZh3am3Wm",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/websocket-server.test.js",
+      "rule": "javascript:S2699",
+      "line": 375
+    },
+    {
+      "key": "AaKRuWVcfV6pZh3am3Wo",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/websocket-server.test.js",
+      "rule": "javascript:S2699",
+      "line": 1226
+    },
+    {
+      "key": "AaKRuWVUfV6pZh3am3We",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/websocket.test.js",
+      "rule": "javascript:S2699",
+      "line": 991
+    },
+    {
+      "key": "AaKRuWVUfV6pZh3am3Wf",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/websocket.test.js",
+      "rule": "javascript:S2699",
+      "line": 1003
+    },
+    {
+      "key": "AaKRuWVUfV6pZh3am3Wg",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/websocket.test.js",
+      "rule": "javascript:S2699",
+      "line": 4305
+    },
+    {
+      "key": "AaKRuWVUfV6pZh3am3Wh",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/websocket.test.js",
+      "rule": "javascript:S2699",
+      "line": 4357
+    },
+    {
+      "key": "AaKRuWXVfV6pZh3am3W1",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Use `Math.trunc` instead of `~~`.",
+      "file": "bench/speed.js",
+      "rule": "javascript:S7767",
+      "line": 66
+    },
+    {
+      "key": "AaKRuWXVfV6pZh3am3W2",
+      "type": "VULNERABILITY",
+      "severity": "MAJOR",
+      "message": "Make sure that using this pseudorandom number generator is safe here.",
+      "file": "bench/speed.js",
+      "rule": "javascript:S2245",
+      "line": 66
+    }
+  ]
+}

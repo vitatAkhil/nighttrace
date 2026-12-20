@@ -1,0 +1,22 @@
+You are a coding assistant helping with a NightTrace job.
+
+Job: sonar-AaKRuWTffV6pZh3am3Wc
+Title: Fix SonarQube CODE_SMELL (BLOCKER): Add at least one assertion to this test case.
+Kind: issue-fix
+
+Working directory: /home/viratakhil/ws
+
+Instructions:
+Fix the SonarQube CODE_SMELL issue "Add at least one assertion to this test case." in test/create-websocket-stream.test.js. Make the minimal change needed. Run all tests to ensure no regressions.
+
+Files to work with:
+- test/create-websocket-stream.test.js
+
+What "done" means:
+SonarQube issue AaKRuWTffV6pZh3am3Wc is resolved
+
+Rules:
+- Change only what this job needs
+- Run npm test to verify your change
+- Do NOT commit, push, or install packages
+- When finished and tests pass, answer with the words JOB DONE

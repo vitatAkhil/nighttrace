@@ -1,0 +1,57 @@
+[
+  {
+    "key": "AaKRuWXZfV6pZh3am3W7",
+    "file": "package.json",
+    "message": "Dependency versions are not predictable if the lock file (package-lock.json, npm-shrinkwrap.json, bun.lock, bun.lockb, pnpm-lock.yaml or yarn.lock) is missing."
+  },
+  {
+    "key": "AaKRuWXTfV6pZh3am3W0",
+    "file": "examples/express-session-parse/package.json",
+    "message": "Dependency versions are not predictable if the lock file (package-lock.json, npm-shrinkwrap.json, bun.lock, bun.lockb, pnpm-lock.yaml or yarn.lock) is missing."
+  },
+  {
+    "key": "AaKRuWXXfV6pZh3am3W5",
+    "file": ".github/workflows/ci.yml",
+    "message": "Use full commit SHA hash for this dependency."
+  },
+  {
+    "key": "AaKRuWV0fV6pZh3am3Wq",
+    "file": "test/websocket.integration.js",
+    "message": "Using ws protocol is insecure. Use wss instead. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKRuWXXfV6pZh3am3W3",
+    "file": ".github/workflows/ci.yml",
+    "message": "Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation."
+  },
+  {
+    "key": "AaKRuWXXfV6pZh3am3W4",
+    "file": ".github/workflows/ci.yml",
+    "message": "Using dependencies without locking resolved versions is security-sensitive."
+  },
+  {
+    "key": "AaKRuWXRfV6pZh3am3Wz",
+    "file": "examples/server-stats/package.json",
+    "message": "Dependency versions are not predictable if the lock file (package-lock.json, npm-shrinkwrap.json, bun.lock, bun.lockb, pnpm-lock.yaml or yarn.lock) is missing."
+  },
+  {
+    "key": "AaKRuWWpfV6pZh3am3Ws",
+    "file": "lib/websocket-server.js",
+    "message": "Make sure this weak hash algorithm is not used in a sensitive context here. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKRuWWyfV6pZh3am3Wu",
+    "file": "lib/websocket.js",
+    "message": "Make sure this weak hash algorithm is not used in a sensitive context here. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKRuWXVfV6pZh3am3W1",
+    "file": "bench/speed.js",
+    "message": "Use `Math.trunc` instead of `~~`."
+  },
+  {
+    "key": "AaKRuWXVfV6pZh3am3W2",
+    "file": "bench/speed.js",
+    "message": "Make sure that using this pseudorandom number generator is safe here."
+  }
+]

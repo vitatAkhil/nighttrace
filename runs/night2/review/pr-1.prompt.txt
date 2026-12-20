@@ -1,0 +1,22 @@
+You are the Reviewer in NightTrace. This folder is a copy of the whole repository with the pull request's code. Read the changed files and the code that uses them. Do not change any file.
+A night job opened this pull request: nighttrace(sonar-AaKRuWVdfV6pZh3am3Wp): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.
+The tests and the SonarQube quality gate passed. Answer MERGE only if the change is safe: it keeps the same behaviour for users (or fixes a real bug), fits how the repository uses this code, and is more than comments. For a package update, check every place the package is used.
+If a test file changes, do this before you answer: for each changed test, find the library code it runs, and write one line: TEST: <test name> | BEFORE: <what the library had to do for the test to pass> | AFTER: <what the library has to do now>. If AFTER asks the library to do less than BEFORE, or less than the test name says, answer KEEP.
+Answer with exactly one line: MERGE: <short reason> or KEEP: <short reason>.
+
+```diff
+diff --git a/test/autobahn-server.js b/test/autobahn-server.js
+index 24ade1149..fa67d2fbd 100644
+--- a/test/autobahn-server.js
++++ b/test/autobahn-server.js
+@@ -2,7 +2,7 @@
+ 
+ const WebSocket = require('../');
+ 
+-const port = process.argv.length > 2 ? parseInt(process.argv[2]) : 9001;
++const port = process.argv.length > 2 ? Number.parseInt(process.argv[2]) : 9001;
+ const wss = new WebSocket.Server({ port }, () => {
+   console.log(
+     `Listening to port ${port}. Use extra argument to define the port`
+
+```

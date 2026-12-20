@@ -1,0 +1,52 @@
+{
+  "id": "sonar-AaKRuWTffV6pZh3am3Wc",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube CODE_SMELL (BLOCKER): Add at least one assertion to this test case.",
+  "riskScore": 50,
+  "files": [
+    "test/create-websocket-stream.test.js"
+  ],
+  "status": "merged",
+  "steps": [
+    "branch",
+    "fix",
+    "test",
+    "guard",
+    "push",
+    "gate"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "exitCode": 1
+    },
+    {
+      "round": 2,
+      "exitCode": 143,
+      "sessionId": "sess_da8764000b95e03f"
+    }
+  ],
+  "testResults": [
+    {
+      "run": 1,
+      "passed": true,
+      "output": "sumes the socket when an error occurs\n      ✓ resumes the socket when the close frame is received\n      ✓ does not retain the read buffer via the close reason\n\n\n  473 passing (1s)\n  1 pending\n\n------------------------|---------|----------|---------|---------|-------------------\nFile                    | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s \n------------------------|---------|----------|---------|---------|-------------------\nAll files               |    99.4 |       99 |    98.4 |   99.53 |                   \n ws                     |     100 |      100 |     100 |     100 |                   \n  index.js              |     100 |      100 |     100 |     100 |                   \n ws/lib                 |   99.39 |       99 |    98.4 |   99.53 |                   \n  buffer-util.js        |   87.87 |    81.48 |      75 |   89.09 | 162-169           \n  constants.js          |     100 |       50 |     100 |     100 | 6                 \n  event-target.js       |     100 |      100 |     100 |     100 |                   \n  extension.js          |     100 |      100 |     100 |     100 |                   \n  limiter.js            |     100 |      100 |     100 |     100 |                   \n  permessage-deflate.js |     100 |     98.5 |     100 |     100 | 67,101            \n  receiver.js           |     100 |      100 |     100 |     100 |                   \n  sender.js             |     100 |      100 |     100 |     100 |                   \n  stream.js             |   98.48 |    97.05 |     100 |   98.27 | 39                \n  subprotocol.js        |     100 |      100 |     100 |     100 |                   \n  validation.js         |     100 |       98 |     100 |     100 | 121               \n  websocket-server.js   |   99.44 |      100 |   94.73 |   99.41 | 509               \n  websocket.js          |    99.8 |    99.38 |     100 |     100 | 954,1501          \n------------------------|---------|----------|---------|---------|-------------------\n\n"
+    },
+    {
+      "run": 2,
+      "passed": true,
+      "output": "sumes the socket when an error occurs\n      ✓ resumes the socket when the close frame is received\n      ✓ does not retain the read buffer via the close reason\n\n\n  473 passing (1s)\n  1 pending\n\n------------------------|---------|----------|---------|---------|-------------------\nFile                    | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s \n------------------------|---------|----------|---------|---------|-------------------\nAll files               |    99.4 |       99 |    98.4 |   99.53 |                   \n ws                     |     100 |      100 |     100 |     100 |                   \n  index.js              |     100 |      100 |     100 |     100 |                   \n ws/lib                 |   99.39 |       99 |    98.4 |   99.53 |                   \n  buffer-util.js        |   87.87 |    81.48 |      75 |   89.09 | 162-169           \n  constants.js          |     100 |       50 |     100 |     100 | 6                 \n  event-target.js       |     100 |      100 |     100 |     100 |                   \n  extension.js          |     100 |      100 |     100 |     100 |                   \n  limiter.js            |     100 |      100 |     100 |     100 |                   \n  permessage-deflate.js |     100 |     98.5 |     100 |     100 | 67,101            \n  receiver.js           |     100 |      100 |     100 |     100 |                   \n  sender.js             |     100 |      100 |     100 |     100 |                   \n  stream.js             |   98.48 |    97.05 |     100 |   98.27 | 39                \n  subprotocol.js        |     100 |      100 |     100 |     100 |                   \n  validation.js         |     100 |       98 |     100 |     100 | 121               \n  websocket-server.js   |   99.44 |      100 |   94.73 |   99.41 | 509               \n  websocket.js          |    99.8 |    99.38 |     100 |     100 | 954,1501          \n------------------------|---------|----------|---------|---------|-------------------\n\n"
+    },
+    {
+      "run": 3,
+      "passed": true,
+      "output": "sumes the socket when an error occurs\n      ✓ resumes the socket when the close frame is received\n      ✓ does not retain the read buffer via the close reason\n\n\n  473 passing (1s)\n  1 pending\n\n------------------------|---------|----------|---------|---------|-------------------\nFile                    | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s \n------------------------|---------|----------|---------|---------|-------------------\nAll files               |    99.4 |       99 |    98.4 |   99.53 |                   \n ws                     |     100 |      100 |     100 |     100 |                   \n  index.js              |     100 |      100 |     100 |     100 |                   \n ws/lib                 |   99.39 |       99 |    98.4 |   99.53 |                   \n  buffer-util.js        |   87.87 |    81.48 |      75 |   89.09 | 162-169           \n  constants.js          |     100 |       50 |     100 |     100 | 6                 \n  event-target.js       |     100 |      100 |     100 |     100 |                   \n  extension.js          |     100 |      100 |     100 |     100 |                   \n  limiter.js            |     100 |      100 |     100 |     100 |                   \n  permessage-deflate.js |     100 |     98.5 |     100 |     100 | 67,101            \n  receiver.js           |     100 |      100 |     100 |     100 |                   \n  sender.js             |     100 |      100 |     100 |     100 |                   \n  stream.js             |   98.48 |    97.05 |     100 |   98.27 | 39                \n  subprotocol.js        |     100 |      100 |     100 |     100 |                   \n  validation.js         |     100 |       98 |     100 |     100 | 121               \n  websocket-server.js   |   99.44 |      100 |   94.73 |   99.41 | 509               \n  websocket.js          |    99.8 |    99.38 |     100 |     100 | 954,1501          \n------------------------|---------|----------|---------|---------|-------------------\n\n"
+    }
+  ],
+  "commitHash": "51d7804509e46cf8ddbfa50337b2a865e1f54ea2",
+  "guardDetails": "all checks passed",
+  "prNumber": 6,
+  "prUrl": "https://github.com/vitatAkhil/ws/pull/6",
+  "holdReason": "the fix also changes tests",
+  "reviewNote": "This change improves test quality by adding proper assertions to verify error handling behavior without modifying any library functionality."
+}

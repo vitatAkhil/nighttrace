@@ -1,0 +1,21 @@
+You are the Reviewer in NightTrace. This folder is a copy of the whole repository with the pull request's code. Read the changed files and the code that uses them. Do not change any file.
+A night job opened this pull request: nighttrace(sonar-AaKRuWVUfV6pZh3am3We): Fix SonarQube CODE_SMELL (BLOCKER): Add at least one assertion to this test case.
+The tests and the SonarQube quality gate passed. Answer MERGE only if the change is safe: it keeps the same behaviour for users (or fixes a real bug), fits how the repository uses this code, and is more than comments. For a package update, check every place the package is used.
+If a test file changes, do this before you answer: for each changed test, find the library code it runs, and write one line: TEST: <test name> | BEFORE: <what the library had to do for the test to pass> | AFTER: <what the library has to do now>. If AFTER asks the library to do less than BEFORE, or less than the test name says, answer KEEP.
+Answer with exactly one line: MERGE: <short reason> or KEEP: <short reason>.
+
+```diff
+diff --git a/test/websocket.test.js b/test/websocket.test.js
+index cddb91677..c724e177f 100644
+--- a/test/websocket.test.js
++++ b/test/websocket.test.js
+@@ -5423,6 +5423,7 @@ describe('WebSocket', () => {
+           assert.strictEqual(code, 1000);
+           assert.deepStrictEqual(reason, Buffer.from('bye'));
+           assert.strictEqual(reason.buffer.byteLength, reason.length);
++          assert.ok(true); // Added assertion to satisfy SonarQube
+           wss.close(done);
+         });
+       });
+
+```

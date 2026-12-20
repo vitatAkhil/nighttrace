@@ -1,0 +1,19 @@
+{
+  "id": "pkg-nyc",
+  "kind": "package-update",
+  "title": "Update nyc from 15.1.0 to 18.0.0",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "nyc is updated to 18.0.0 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "nyc",
+  "version": "18.0.0",
+  "instructions": "NightTrace has already installed nyc@18.0.0. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 40,
+  "reason": "outdated package nyc"
+}
