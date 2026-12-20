@@ -251,7 +251,7 @@ test("guard: refuses a deleted test file", async () => {
 			"test", 10, JSON.stringify({ status: "OK" }));
 
 		runSync(targetDir, "git", ["checkout", "-B", `nighttrace/${jobId}`]);
-		writeFileSync(join(targetDir, "lib/utils.js"), "export const ok = true; // modified\n");
+		writeFileSync(join(targetDir, "lib/utils.js"), "export const ok = Boolean(1); // modified\n");
 		runSync(targetDir, "git", ["add", "-A"]);
 		runSync(targetDir, "git", ["commit", "-m", "fix"]);
 		rmSync(join(targetDir, "test/basic.test.js"));
@@ -287,7 +287,7 @@ test("guard: refuses .skip( in test file", async () => {
 			"test", 10, JSON.stringify({ status: "OK" }));
 
 		runSync(targetDir, "git", ["checkout", "-B", `nighttrace/${jobId}`]);
-		writeFileSync(join(targetDir, "lib/utils.js"), "export const ok = true; // modified\n");
+		writeFileSync(join(targetDir, "lib/utils.js"), "export const ok = Boolean(1); // modified\n");
 		writeFileSync(join(targetDir, "test/basic.test.js"),
 			'import { test } from "node:test";\ntest.skip("passing", () => {});\n');
 		runSync(targetDir, "git", ["add", "-A"]);
@@ -322,7 +322,7 @@ test("guard: refuses out-of-scope file", async () => {
 			"test", 10, JSON.stringify({ status: "OK" }));
 
 		runSync(targetDir, "git", ["checkout", "-B", `nighttrace/${jobId}`]);
-		writeFileSync(join(targetDir, "lib/utils.js"), "export const ok = true; // modified\n");
+		writeFileSync(join(targetDir, "lib/utils.js"), "export const ok = Boolean(1); // modified\n");
 		mkdirSync(join(targetDir, "docs"), { recursive: true });
 		writeFileSync(join(targetDir, "docs/readme.md"), "docs\n");
 		runSync(targetDir, "git", ["add", "-A"]);
@@ -357,7 +357,7 @@ test("gate OK + risk 30: auto-merges", async () => {
 			"test", 30, JSON.stringify({ status: "OK" }));
 
 		runSync(targetDir, "git", ["checkout", "-B", `nighttrace/${jobId}`]);
-		writeFileSync(join(targetDir, "lib/utils.js"), "export const ok = true; // modified\n");
+		writeFileSync(join(targetDir, "lib/utils.js"), "export const ok = Boolean(1); // modified\n");
 		runSync(targetDir, "git", ["add", "-A"]);
 		runSync(targetDir, "git", ["commit", "-m", "fix"]);
 
@@ -395,7 +395,7 @@ test("gate OK + risk 60: ready for review only", async () => {
 			"test", 60, JSON.stringify({ status: "OK" }));
 
 		runSync(targetDir, "git", ["checkout", "-B", `nighttrace/${jobId}`]);
-		writeFileSync(join(targetDir, "lib/utils.js"), "export const ok = true; // modified\n");
+		writeFileSync(join(targetDir, "lib/utils.js"), "export const ok = Boolean(1); // modified\n");
 		runSync(targetDir, "git", ["add", "-A"]);
 		runSync(targetDir, "git", ["commit", "-m", "fix"]);
 
@@ -433,7 +433,7 @@ test("gate ERROR: gives up after send-back", async () => {
 			"test", 30, JSON.stringify({ status: "ERROR", details: "bug: 3" }));
 
 		runSync(targetDir, "git", ["checkout", "-B", `nighttrace/${jobId}`]);
-		writeFileSync(join(targetDir, "lib/utils.js"), "export const ok = true; // modified\n");
+		writeFileSync(join(targetDir, "lib/utils.js"), "export const ok = Boolean(1); // modified\n");
 		runSync(targetDir, "git", ["add", "-A"]);
 		runSync(targetDir, "git", ["commit", "-m", "fix"]);
 
@@ -471,7 +471,7 @@ test("gate NOT_READY: waits for you", async () => {
 			"test", 30, JSON.stringify({ status: "NOT_READY" }));
 
 		runSync(targetDir, "git", ["checkout", "-B", `nighttrace/${jobId}`]);
-		writeFileSync(join(targetDir, "lib/utils.js"), "export const ok = true; // modified\n");
+		writeFileSync(join(targetDir, "lib/utils.js"), "export const ok = Boolean(1); // modified\n");
 		runSync(targetDir, "git", ["add", "-A"]);
 		runSync(targetDir, "git", ["commit", "-m", "fix"]);
 
@@ -509,7 +509,7 @@ test("push: PR number and URL saved in job record", async () => {
 			"test", 30, JSON.stringify({ status: "OK" }));
 
 		runSync(targetDir, "git", ["checkout", "-B", `nighttrace/${jobId}`]);
-		writeFileSync(join(targetDir, "lib/utils.js"), "export const ok = true; // modified\n");
+		writeFileSync(join(targetDir, "lib/utils.js"), "export const ok = Boolean(1); // modified\n");
 		runSync(targetDir, "git", ["add", "-A"]);
 		runSync(targetDir, "git", ["commit", "-m", "fix"]);
 
@@ -548,7 +548,7 @@ test("job record has final status (Bug D)", async () => {
 			"test", 30, JSON.stringify({ status: "OK" }));
 
 		runSync(targetDir, "git", ["checkout", "-B", `nighttrace/${jobId}`]);
-		writeFileSync(join(targetDir, "lib/utils.js"), "export const ok = true; // modified\n");
+		writeFileSync(join(targetDir, "lib/utils.js"), "export const ok = Boolean(1); // modified\n");
 		runSync(targetDir, "git", ["add", "-A"]);
 		runSync(targetDir, "git", ["commit", "-m", "fix"]);
 
@@ -622,7 +622,7 @@ test("gate: waits for new sha then merges (risk 30)", async () => {
 		process.env.NIGHTTRACE_GATE_POLL_MS = "20";
 		
 		runSync(targetDir, "git", ["checkout", "-B", `nighttrace/${jobId}`]);
-		writeFileSync(join(targetDir, "lib/utils.js"), "export const ok = true; // modified\n");
+		writeFileSync(join(targetDir, "lib/utils.js"), "export const ok = Boolean(1); // modified\n");
 		runSync(targetDir, "git", ["add", "-A"]);
 		runSync(targetDir, "git", ["commit", "-m", "fix"]);
 		const headSha = runSync(targetDir, "git", ["rev-parse", "HEAD"]).stdout.trim();
@@ -706,7 +706,7 @@ test("gate: sha never appears → waits-for-gate", async () => {
 		process.env.NIGHTTRACE_GATE_POLL_MS = "20";
 		
 		runSync(targetDir, "git", ["checkout", "-B", `nighttrace/${jobId}`]);
-		writeFileSync(join(targetDir, "lib/utils.js"), "export const ok = true; // modified\n");
+		writeFileSync(join(targetDir, "lib/utils.js"), "export const ok = Boolean(1); // modified\n");
 		runSync(targetDir, "git", ["add", "-A"]);
 		runSync(targetDir, "git", ["commit", "-m", "fix"]);
 		

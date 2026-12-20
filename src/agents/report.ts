@@ -174,6 +174,49 @@ function readResumeCount(nightDir: string): number {
 	}
 }
 
+/** The Reviewer's last decision on a PR. */
+export interface ReviewerDecision {
+	action: string;
+	reason: string;
+}
+
+/** The Reviewer's last decision on each PR this night, read from the night log lines after the last "Night started". */
+export function reviewerDecisions(logLines: string[]): Map<number, ReviewerDecision> {
+	let start = 0;
+	logLines.forEach((line, i) => {
+		if (line.includes("Night started")) start = i;
+	});
+	const marker = ", Reviewer, PR #";
+	const decisions = new Map<number, ReviewerDecision>();
+	for (const line of logLines.slice(start)) {
+		const at = line.indexOf(marker);
+		if (at === -1) continue;
+		const rest = line.slice(at + marker.length);
+		const prNumber = Number.parseInt(rest, 10);
+		const colon = rest.indexOf("): ");
+		if (Number.isNaN(prNumber) || colon === -1) continue;
+		const after = rest.slice(colon + 3);
+		const dash = after.indexOf(" - ");
+		if (dash === -1) continue;
+		decisions.set(prNumber, { action: after.slice(0, dash), reason: after.slice(dash + 3) });
+	}
+	return decisions;
+}
+
+/** How many PRs were merged this night: the merged jobs, plus the Reviewer's merges of other PRs (also from earlier nights). */
+function mergedCount(jobs: JobRecord[], decisions: Map<number, ReviewerDecision>): number {
+	const merged = jobs.filter((j) => j.status === "merged");
+	const jobPrs = new Set(merged.map((j) => j.prNumber));
+	let count = merged.length;
+	for (const [prNumber, d] of decisions) {
+		if (d.action === "merge" && !jobPrs.has(prNumber)) count++;
+	}
+	return count;
+}
+
+/** Words for the Reviewer's actions in the report. */
+const REVIEWER_WORDS: Record<string, string> = { merge: "merged", close: "closed", keep: "left for you", wait: "still waits for the SonarQube gate" };
+
 /** Build the Markdown morning report. */
 function buildMarkdown(
 	nightDir: string,
@@ -187,6 +230,7 @@ function buildMarkdown(
 	const sonarIssuesStart = getSonarIssueCount(scoutData);
 
 	// Classify jobs
+	const reviewer = reviewerDecisions(logLines);
 	const merged = jobs.filter((j) => j.status === "merged");
 	const waiting = jobs.filter((j) => j.status === "ready-for-review" || j.status === "waits-for-gate");
 	const gaveUp = jobs.filter((j) => j.status === "gave-up");
@@ -234,7 +278,7 @@ function buildMarkdown(
 	// Header
 	lines.push(`# Morning Report`);
 	lines.push(``);
-	lines.push(`While you slept: ${merged.length} merged, ${waiting.length} wait for you, ${gaveUp.length} gave up`);
+	lines.push(`While you slept: ${mergedCount(jobs, reviewer)} merged, ${waiting.length} wait for you, ${gaveUp.length} gave up`);
 	lines.push(`Hours worked: ${hoursWorked}`);
 	lines.push(``);
 
@@ -261,6 +305,16 @@ function buildMarkdown(
 				? `${testResults.filter(t => t.passed).length}/${testResults.length} passed`
 				: "not run";
 			lines.push(`- [PR #${j.prNumber}](${link}): ${j.title ?? j.id} — tests: ${testSummary}, gate: ${j.gateResult ?? "ok"}`);
+		}
+		lines.push(``);
+	}
+
+	// Reviewer: its last decision on each PR this night (also PRs from earlier nights)
+	if (reviewer.size > 0) {
+		lines.push(`## Reviewer`);
+		lines.push(``);
+		for (const [prNumber, d] of [...reviewer].sort((a, b) => a[0] - b[0])) {
+			lines.push(`- [PR #${prNumber}](https://github.com/${targetRepo}/pull/${prNumber}): ${REVIEWER_WORDS[d.action] ?? d.action} — ${d.reason}`);
 		}
 		lines.push(``);
 	}
@@ -310,8 +364,14 @@ function buildMarkdown(
 		const needsPersonData = JSON.parse(readFileSync(needsPersonPath, "utf8"));
 		lines.push(`## Needs a person`);
 		lines.push(``);
+		// The same issue in many places of one file is one line
+		const places = new Map<string, number>();
 		for (const issue of needsPersonData) {
-			lines.push(`- ${issue.file ?? "(no file)"}: ${issue.message}`);
+			const line = `${issue.file ?? "(no file)"}: ${issue.message}`;
+			places.set(line, (places.get(line) ?? 0) + 1);
+		}
+		for (const [line, count] of places) {
+			lines.push(count > 1 ? `- ${line} (${count} places)` : `- ${line}`);
 		}
 		lines.push(``);
 		lines.push(`NightTrace only changes lib/ and test/, so it skips these.`);
@@ -368,7 +428,7 @@ function buildHtml(
 	const md = buildMarkdown(nightDir, jobs, roundsCompleted, hoursWorked, modelName);
 
 	// Simple HTML wrapper
-	const merged = jobs.filter((j) => j.status === "merged").length;
+	const merged = mergedCount(jobs, reviewerDecisions(readLog(nightDir)));
 	const waiting = jobs.filter((j) => j.status === "ready-for-review" || j.status === "waits-for-gate").length;
 	const gaveUp = jobs.filter((j) => j.status === "gave-up").length;
 

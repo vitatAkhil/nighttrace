@@ -128,16 +128,55 @@ export function pastLastJob(now: number = Date.now()): boolean {
     return Number.isFinite(at) && at > 0 && now >= at;
 }
 
-/** True when a unified diff changes no code: only comments, blank lines, or nothing at all. */
-export function onlyCommentsChanged(diff: string): boolean {
-    for (const raw of diff.split("\n")) {
-        if (raw.startsWith("+++") || raw.startsWith("---")) continue;
-        if (!raw.startsWith("+") && !raw.startsWith("-")) continue;
-        const line = raw.slice(1).trim();
-        if (line === "" || line.startsWith("//") || line.startsWith("/*") || line.startsWith("*")) continue;
-        return false;
+/** A line of code without a // comment at its end (a // inside quotes stays). */
+export function stripLineComment(line: string): string {
+    let quote = "";
+    let i = 0;
+    while (i < line.length) {
+        const c = line[i];
+        if (quote) {
+            if (c === "\\") {
+                i++;
+            } else if (c === quote) {
+                quote = "";
+            }
+        } else if (c === "'" || c === '"' || c === "`") {
+            quote = c;
+        } else if (c === "/" && line[i + 1] === "/") {
+            return line.slice(0, i).trimEnd();
+        }
+        i++;
     }
-    return true;
+    return line.trimEnd();
+}
+
+/** True when two lists hold the same lines in the same order. */
+function sameLines(a: string[], b: string[]): boolean {
+    return a.length === b.length && a.every((line, i) => line === b[i]);
+}
+
+/**
+ * True when a unified diff changes no code: only comments, blank lines, or nothing at all.
+ * In each block of changed lines, the removed and the added lines are compared without their
+ * // comments at the end, so adding a comment to the end of a code line is not a code change.
+ */
+export function onlyCommentsChanged(diff: string): boolean {
+    let removed: string[] = [];
+    let added: string[] = [];
+    for (const raw of diff.split("\n")) {
+        const changed = (raw.startsWith("+") || raw.startsWith("-")) && !raw.startsWith("+++") && !raw.startsWith("---");
+        if (!changed) {
+            if (!sameLines(removed, added)) return false;
+            removed = [];
+            added = [];
+            continue;
+        }
+        const line = stripLineComment(raw.slice(1).trim());
+        if (line === "" || line.startsWith("/*") || line.startsWith("*")) continue;
+        if (raw.startsWith("+")) added.push(line);
+        else removed.push(line);
+    }
+    return sameLines(removed, added);
 }
 
 /** Lowest Node major version that a range like ">= 18" or "20||>=22" allows. */
