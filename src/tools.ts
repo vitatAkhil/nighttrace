@@ -54,7 +54,7 @@ export function findGh(): string | undefined {
 }
 
 /** Check whether a remote URL points to a fork (vitatAkhil/*). */
-export const ALLOWED_FORKS = ["vitatAkhil/node-schedule", "vitatAkhil/express", "vitatAkhil/ws"];
+export const ALLOWED_FORKS = ["vitatAkhil/node-schedule", "vitatAkhil/express", "vitatAkhil/ws", "vitatAkhil/winston"];
 
 export function isForkRemote(url: string): boolean {
   for (const fork of ALLOWED_FORKS) {
