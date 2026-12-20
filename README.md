@@ -86,3 +86,5 @@ NightTrace saves its place after every step. You can stop it at any moment and s
 5. Read `runs/night-shift.log`. It says `resumed at round N, step <step>` and `<job-id>: resume at <step>`. Scout and Lead do not run again for that round. Finished jobs are skipped (`skip <job-id> (done: ...)`).
 
 The restarted night keeps the stop time and last-job time from the first start, so it still ends on time.
+
+You can also let `scripts/pull-the-plug.sh` pull the plug during a real night. Start it next to the night, for example `bash scripts/pull-the-plug.sh 90 runs/<night>-plug.log &`. After 90 minutes it waits until Tirion is fixing a job, then kills the night's whole process group with SIGKILL, like a power cut. A watchdog loop that starts the night again brings it back. The log file shows what was running, the kill, and the night log after the restart.
