@@ -1,5 +1,7 @@
 # NightTrace Plan
 
+> **Historical plan (17 Dec 2026).** This is the first plan, written before the first night. It describes five agents and the node-schedule target. NightTrace changed after every night: the [README](README.md) describes how it works now (six agents, including the Reviewer).
+
 ## Overview
 NightTrace is an automated agent team that performs routine developer tasks overnight on a target repository. The crew consists of five agents (Scout, Lead, Fixer, Checker, Reporter) that work sequentially and save progress to disk after each step.
 

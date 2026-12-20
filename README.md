@@ -80,7 +80,7 @@ A night only merges a pull request when all of these pass:
 3. **The guard and the Reviewer refuse cheating fixes:** deleted test files, fewer test cases, changes that only add comments, assertions that are always true (such as `assert.ok(true)`), package "updates" that move to a lower version, and packages that need a newer Node than the project supports. The guard runs before the push.
 4. **Tests pass 3 times in a row.**
 5. **The SonarQube gate passes on the pull request's latest commit**, and only that commit is merged.
-6. **Low risk only.** A fix with a risk score over 40 waits for a person (`AUTO_MERGE=off` turns merging off).
+6. **Merging is opt-in, and low risk only.** NightTrace merges only with `AUTO_MERGE=low-risk`; without it, the Checker and the Reviewer leave every pull request for a person. Even then, a fix with a risk score over 40 waits for a person. Our nights use `low-risk`.
 7. **The Reviewer agrees** after it reads the whole repository.
 8. **One night at a time.** A lock file holds the running night's process id ([`src/lock.ts`](src/lock.ts)).
 
@@ -110,6 +110,8 @@ sequenceDiagram
     Night->>Disk: read checkpoint, state and job cards
     Night->>Night: resume at the saved step, skip finished jobs
 ```
+
+A night always goes on from its last finished step. If the kill hits Tirion in the middle of a fix, the fix step runs again on the same branch with a new Tirion session, because a session id is saved only when a Tirion run ends. The branch and the pull request are reused, so a job never gets a second branch or pull request, and the tests, the guard and the gate still run after the fix.
 
 **Night 2, 20 Dec** ([`runs/night2-plug.log`](runs/night2-plug.log), [`runs/night2-watch.log`](runs/night2-watch.log)):
 
@@ -143,7 +145,7 @@ You need Linux or WSL2 (we used Ubuntu on WSL2), Node.js 22.18 or newer, git, th
    ```bash
    git clone https://github.com/vitatAkhil/nighttrace && cd nighttrace
    npm install && npm run build
-   cp .env.example .env   # set TARGET_REPO and SONAR_PROJECT_KEY
+   cp .env.example .env   # set TARGET_REPO, SONAR_PROJECT_KEY, and AUTO_MERGE=low-risk to let it merge
    ```
 5. Run a night: `NIGHT_NAME=night1 bash scripts/run-night.sh <path to your fork>`. It runs until 07:00 and at least 6 h 10 min, restarts the night if it stops (at most 6 starts), and logs every start to `runs/<night>-watch.log`.
 6. In the morning, read `runs/<night>/morning-report.md`, or the issue on your fork.
@@ -156,7 +158,7 @@ You need Linux or WSL2 (we used Ubuntu on WSL2), Node.js 22.18 or newer, git, th
 | `MODEL_NAME` | | The Ollama model Tirion uses. Our nights used `qwen3-coder:latest` |
 | `NIGHT_STOP` | `07:00` | Stop time in `NIGHT_TZ` (default `Asia/Kolkata`) |
 | `NIGHT_LAST_JOB` | one hour before the stop | No new jobs after this time |
-| `AUTO_MERGE` | `low-risk` | `off` never merges |
+| `AUTO_MERGE` | `off` | `low-risk` lets the Checker and the Reviewer merge low-risk fixes. Our nights use `low-risk` |
 | `NIGHT_MAX_WAITING_PRS` | `20` | Stop opening pull requests when this many wait for a person |
 | `NIGHT_REPORT_ISSUE` | off | `on` opens the morning report as an issue on the fork |
 | `PLUG_TEST_MINUTES` | | With `scripts/run-night.sh`: run the pull-the-plug test after this many minutes |
@@ -179,6 +181,7 @@ Tirion fixed NightTrace before night 2 ([PR #15](https://github.com/vitatAkhil/n
 - Mature projects have few issues that a bot should fix. Most open issues in them need a person: `http` URLs in tests, hard-coded IP addresses, or assertions that SonarQube cannot see (131 of winston's 140 issues). NightTrace lists them instead of faking fixes, so a night often runs out of safe work in one or two hours and then re-checks every 30 minutes.
 - NightTrace works on JavaScript and TypeScript repositories with `npm test`, and only changes `lib/` and `test/`.
 - Night 2's pull-the-plug kill hit a waiting night, not a fix in progress. Night 3 tests the harder case.
+- After a kill in the middle of a fix, the fix starts again with a new Tirion session; the killed session is not continued.
 
 ## Project structure
 

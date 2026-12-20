@@ -34,6 +34,7 @@ import { readState, writeState } from "./state.js";
 import { appendLog, toIsoWithTz } from "./log.js";
 import { recordStart, hoursSinceFirstStart } from "./starts.js";
 import { shaMismatch, sonarAnalysedSha, mergeArgs } from "./exact-sha.js";
+import { autoMergeMode } from "./auto-merge.js";
 import { resolve, basename } from "node:path";
 
 // ─── Time helpers ────────────────────────────────────────────────────
@@ -250,21 +251,6 @@ function loadRoundState(nightDir: string): RoundState | undefined {
 	return readState<{ roundState: RoundState }>(`${nightDir}/state.json`)?.roundState;
 }
 
-// ─── Load job states from nightDir/jobs/ ─────────────────────────────
-
-function loadJobStates(nightDir: string): Map<string, { status: string; riskScore?: number; prNumber?: number }> {
-	const jobsDir = `${nightDir}/jobs`;
-	const result = new Map();
-	try {
-		for (const entry of readFileSync(jobsDir, { encoding: "utf8" }).split("\n")) {
-			// skip — we use fs.readdir instead
-		}
-	} catch {
-		// jobs dir may not exist yet
-	}
-	return result;
-}
-
 // ─── Re-check gates for waiting PRs ──────────────────────────────────
 
 async function reCheckGates(nightDir: string, round: number, fetchFn?: typeof fetch): Promise<void> {
@@ -294,7 +280,7 @@ async function reCheckGates(nightDir: string, round: number, fetchFn?: typeof fe
 		if (result.status === "OK") {
 			// Gate passed — mark ready or merge
 			const targetRepo = process.env.TARGET_REPO ?? "vitatAkhil/node-schedule";
-			const autoMerge = process.env.AUTO_MERGE ?? "low-risk";
+			const autoMerge = autoMergeMode();
 			const riskScore = job.riskScore ?? 50;
 
 			const { runCommand: rc } = await import("./run.js");

@@ -23,6 +23,8 @@ import {
 import { join, dirname } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
+// These tests check the merge path, so they turn auto-merge on (the default is off).
+process.env.AUTO_MERGE = "low-risk";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
