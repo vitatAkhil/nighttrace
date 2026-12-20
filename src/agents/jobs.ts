@@ -1109,7 +1109,7 @@ async function stepGate(
 
     if (gateResult.status === "NOT_READY") {
         if (gateResult.notFound) {
-            const reason = `SonarQube never analysed PR #${job.prNumber}: check that the SonarQube Cloud GitHub app can see vitatAkhil/node-schedule`;
+            const reason = `SonarQube never analysed PR #${job.prNumber}: check that the SonarQube Cloud GitHub app can see ${process.env.TARGET_REPO ?? "the fork"}`;
             await appendLog("Checker", `${job.id}: ${reason}`);
             return { ok: false, error: reason, status: "waits-for-gate" };
         }
