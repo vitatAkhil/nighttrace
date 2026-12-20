@@ -593,7 +593,7 @@ export function jobIdsWithPr(prListJson: string): Map<string, string> {
 export const MAX_WAITING_PRS = Number(process.env.NIGHT_MAX_WAITING_PRS) || 20;
 
 /** SonarQube rules that a person must review in SonarQube; a code change cannot fix them. */
-export const REVIEW_ONLY_RULES = new Set(["javascript:S1313", "javascript:S5332"]);
+export const REVIEW_ONLY_RULES = new Set(["javascript:S1313", "javascript:S5332", "javascript:S4790"]);
 
 /** How many NightTrace PRs are open and waiting for a person. */
 export function countWaiting(prStates: Map<string, string>): number {

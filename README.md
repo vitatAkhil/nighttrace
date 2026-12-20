@@ -86,3 +86,20 @@ NightTrace saves its place after every step. You can stop it at any moment and s
 5. Read `runs/night-shift.log`. It says `resumed at round N, step <step>` and `<job-id>: resume at <step>`. Scout and Lead do not run again for that round. Finished jobs are skipped (`skip <job-id> (done: ...)`).
 
 The restarted night keeps the stop time and last-job time from the first start, so it still ends on time.
+
+You can also let `scripts/pull-the-plug.sh` pull the plug during a real night. Start it next to the night, for example `bash scripts/pull-the-plug.sh 90 runs/<night>-plug.log &`. After 90 minutes it waits until Tirion is fixing a job, then kills the night's whole process group with SIGKILL, like a power cut. A watchdog loop that starts the night again brings it back. The log file shows what was running, the kill, and the night log after the restart.
+
+## Morning report as a GitHub issue
+
+With `NIGHT_REPORT_ISSUE=on`, the Reporter also opens the morning report as an issue on the target fork, so you can read it in the GitHub app. It only posts to a fork in `ALLOWED_FORKS`, never to the upstream repository, and only once per night: a restarted night does not open a second issue. The issue link is saved in `runs/<night>/morning-issue.json` and written to the night log.
+
+## What night 1 taught us
+
+Night 1 ran on our Express fork for 6.2 hours, and the Reviewer merged 13 PRs. In the morning we checked every one of them. Among the mistakes:
+
+- [PR #23](https://github.com/vitatAkhil/express/pull/23) moved the `accepts` package down from 2.0.0 to 1.3.9, because npm's `latest` tag pointed to the older version.
+- [PR #13](https://github.com/vitatAkhil/express/pull/13) only added a comment, so the SonarQube issue stayed open.
+- Three PRs fixed the same rule in the same file.
+- The morning report said 5 merged, not 13, because it missed the Reviewer's merges.
+
+Tirion fixed NightTrace before night 2 ([PR #15](https://github.com/vitatAkhil/nighttrace/pull/15)). The Lead skips package "updates" that are really downgrades and makes one job per rule per file. The Reviewer closes comment-only changes and downgrades. The report counts every merge. Each morning report now has a "Safety checks" section that shows what these checks stopped that night.
