@@ -381,8 +381,11 @@ export function createLeadTool(nightDir: string) {
 			}
 
 			// Package updates
+			const { compareVersions } = await import("../version.js");
 			for (const pkg of scoutData.outdatedPackages ?? []) {
 				const id = jobIdForPackage(pkg.name);
+				// npm's "latest" tag can point to an older line (accepts: latest 1.3.9, next 2.0.0); that is not an update
+				if (pkg.current && compareVersions(pkg.latest, pkg.current) <= 0) continue;
 				if (finishedIds.has(id)) continue;
 			if (prStates.has(id)) { skippedPr[prStates.get(id) ?? "OPEN"] = (skippedPr[prStates.get(id) ?? "OPEN"] ?? 0) + 1; continue; }
 			if (capped) { leftForLater++; continue; }
@@ -397,10 +400,19 @@ export function createLeadTool(nightDir: string) {
 
 			// SonarQube issues
 			const needsPerson: { key: string; file?: string; message: string }[] = [];
+			// One job per rule per file: the fixer fixes every place of the rule in the file, so a second job would open a copy of the same PR
+			const ruleInFile = (issue: { key: string; rule?: string; file?: string }) => `${issue.rule ?? issue.key}|${issue.file ?? ""}`;
+			const takenRuleInFile = new Set<string>();
+			for (const issue of scoutData.sonarQubeIssues ?? []) {
+				const id = jobIdForSonarIssue(issue.key);
+				if (finishedIds.has(id) || prStates.get(id) === "OPEN") takenRuleInFile.add(ruleInFile(issue));
+			}
 			for (const issue of scoutData.sonarQubeIssues ?? []) {
 				const id = jobIdForSonarIssue(issue.key);
 				if (finishedIds.has(id)) continue;
 			if (prStates.has(id)) { skippedPr[prStates.get(id) ?? "OPEN"] = (skippedPr[prStates.get(id) ?? "OPEN"] ?? 0) + 1; continue; }
+				if (takenRuleInFile.has(ruleInFile(issue))) continue;
+				takenRuleInFile.add(ruleInFile(issue));
 							if (REVIEW_ONLY_RULES.has(issue.rule ?? "")) {
 						needsPerson.push({ key: issue.key, file: issue.file, message: `${issue.message} (review it in SonarQube)` });
 						continue;

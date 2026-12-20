@@ -1,7 +1,8 @@
 /**
  * Reviewer agent: after each round it reviews NightTrace's open PRs on the fork.
  * - closes PRs whose SonarQube gate failed, or that only add comments or change nothing
- * - closes package updates that need a newer Node than the project supports
+ * - closes package updates that move a package to a lower version, or that need a newer Node than the project supports
+ *   (these checks do not wait for the SonarQube gate)
  * - asks Tirion (through Omega) to review every other PR in a copy of the whole repository,
  *   and merges it when Tirion answers MERGE (only after the tests and the SonarQube gate passed);
  *   if Tirion stops before it answers, the Reviewer resumes its session (up to 3 times)
@@ -14,6 +15,7 @@ import { readState } from "../state.js";
 import { findTirion, findGit, isForkRemote } from "../tools.js";
 import { runCommand } from "../run.js";
 import { runGh, onlyCommentsChanged, nodeTooNew } from "./jobs.js";
+import { compareVersions } from "../version.js";
 
 interface OpenPr {
     number: number;
@@ -45,8 +47,11 @@ export function hasAnswer(finalText: string): boolean {
     return (finalText ?? "").split("\n").some((l) => l.trim().startsWith("MERGE") || l.trim().startsWith("KEEP"));
 }
 
-/** Packages whose version a change to the top package.json sets, as { name, version }. */
-export function packageChanges(diff: string): { name: string; version: string }[] {
+/** A "name": "version" line of package.json, after its + or - sign. */
+const VERSION_LINE = /^\s*"([^"]+)":\s*"[~^]?(\d[^"]*)"/;
+
+/** Packages on the added (+) or removed (-) lines of a change to the top package.json, as { name, version }. */
+function packageLines(diff: string, sign: "+" | "-"): { name: string; version: string }[] {
     const out: { name: string; version: string }[] = [];
     let inPackageJson = false;
     for (const line of diff.split("\n")) {
@@ -54,11 +59,27 @@ export function packageChanges(diff: string): { name: string; version: string }[
             inPackageJson = line === "+++ b/package.json";
             continue;
         }
-        if (!inPackageJson || !line.startsWith("+")) continue;
-        const m = /^\+\s*"([^"]+)":\s*"[~^]?(\d[^"]*)"/.exec(line);
+        if (line.startsWith("--- ")) continue;
+        if (!inPackageJson || !line.startsWith(sign)) continue;
+        const m = VERSION_LINE.exec(line.slice(1));
         if (m && m[1] !== "version") out.push({ name: m[1], version: m[2] });
     }
     return out;
+}
+
+/** Packages whose version a change to the top package.json sets, as { name, version }. */
+export function packageChanges(diff: string): { name: string; version: string }[] {
+    return packageLines(diff, "+");
+}
+
+/** Why a change to the top package.json moves a package to a lower version; undefined when it does not. */
+export function packageDowngrade(diff: string): string | undefined {
+    const before = new Map(packageLines(diff, "-").map((p) => [p.name, p.version]));
+    for (const p of packageChanges(diff)) {
+        const old = before.get(p.name);
+        if (old && compareVersions(p.version, old) < 0) return `it moves ${p.name} down from ${old} to ${p.version}`;
+    }
+    return undefined;
 }
 
 /** Why a package update in this diff needs a newer Node than the project supports; undefined when it does not, or when npm cannot tell. */
@@ -95,8 +116,10 @@ export function gateFromRollup(json: string): "SUCCESS" | "FAILURE" | "PENDING" 
 /** Decide by fixed rules first. Returns undefined when Tirion should review the change with the whole repository. */
 export function ruleDecision(pr: { headRefName: string }, gate: string, diff: string): Decision | undefined {
     if (gate === "FAILURE") return { action: "close", reason: "the SonarQube quality gate failed" };
-    if (gate !== "SUCCESS") return { action: "wait", reason: "the SonarQube quality gate has not passed yet" };
     if (onlyCommentsChanged(diff)) return { action: "close", reason: "the change only adds comments or changes nothing, so it does not fix the issue" };
+    const downgrade = packageDowngrade(diff);
+    if (downgrade) return { action: "close", reason: downgrade };
+    if (gate !== "SUCCESS") return { action: "wait", reason: "the SonarQube quality gate has not passed yet" };
     return undefined;
 }
 
@@ -107,7 +130,7 @@ export function parseReview(finalText: string): { merge: boolean; reason: string
     const merge = line.startsWith("MERGE");
     const word = merge ? "MERGE" : "KEEP";
     const reason = line.slice(word.length).replace(/^[:\s]+/, "").trim();
-    return { merge, reason: reason || "no clear answer from Tirion" };
+    return { merge, reason: reason || (merge ? "Tirion answered MERGE without a reason" : "no clear answer from Tirion") };
 }
 
 /** The review prompt for Tirion. */
@@ -244,7 +267,7 @@ export async function reviewOpenPrs(nightDir: string, target: string): Promise<{
             const view = await runGh(target, ["pr", "view", String(pr.number), "--repo", repo, "--json", "statusCheckRollup"], 60_000);
             const diff = (await runGh(target, ["pr", "diff", String(pr.number), "--repo", repo], 60_000)).stdout;
             let decision = ruleDecision(pr, gateFromRollup(view.stdout), diff);
-            if (!decision) {
+            if (!decision || decision.action === "wait") {
                 const tooNew = await enginesProblem(target, diff);
                 if (tooNew) decision = { action: "close", reason: tooNew };
             }
