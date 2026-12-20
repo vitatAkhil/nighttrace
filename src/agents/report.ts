@@ -7,6 +7,7 @@ import { tool } from "@future-agi/omega-core";
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { appendLog } from "../log.js";
+import { safetyLines, postMorningIssue } from "../morning.js";
 
 /** Escape &, <, >, " before any Markdown conversion. */
 function escapeHtml(s: string): string {
@@ -319,6 +320,9 @@ function buildMarkdown(
 		lines.push(``);
 	}
 
+	// Safety checks: the bad PRs the Reviewer stopped
+	lines.push(...safetyLines(reviewer));
+
 	// No change made
 	if (alreadyFixed.length > 0) {
 		lines.push(`## No change made`);
@@ -503,7 +507,10 @@ export function createReportTool(nightDir: string) {
 
 			await appendLog("Reporter", `Wrote morning report: ${jobs.length} jobs, ${roundsCompleted} rounds`);
 
-			return { status: "ok", jobs: jobs.length, rounds: roundsCompleted };
+			// Open the report as a GitHub issue on the fork (only with NIGHT_REPORT_ISSUE=on)
+			const issue = await postMorningIssue(nightDir, md);
+
+			return { status: "ok", jobs: jobs.length, rounds: roundsCompleted, issueUrl: issue.url ?? null };
 		}
 	});
 }
