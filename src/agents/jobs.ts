@@ -12,6 +12,7 @@ import { appendLog } from "../log.js";
 import { readState, writeState } from "../state.js";
 import { runCommand } from "../run.js";
 import { findTirion, findGit, findNpm, findGh, isForkRemote } from "../tools.js";
+import { fakeFixReason } from "../fake-assert.js";
 
 /**
  * Count how many of the given job IDs have a status that is empty, "queued" or "in-progress".
@@ -745,6 +746,9 @@ async function stepGuard(
     if (codeDiff.exitCode === 0 && onlyCommentsChanged(codeDiff.stdout)) {
         return { ok: false, details: "only comments or nothing changed, so there is nothing to merge" };
     }
+    const fake = codeDiff.exitCode === 0 ? fakeFixReason(codeDiff.stdout) : undefined;
+    if (fake) return { ok: false, details: fake };
+
 
     const lines = diffResult.stdout.trim().split("\n").filter(Boolean);
     interface DiffEntry { status: string; path: string }

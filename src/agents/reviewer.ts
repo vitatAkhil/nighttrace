@@ -1,6 +1,7 @@
 /**
  * Reviewer agent: after each round it reviews NightTrace's open PRs on the fork.
- * - closes PRs whose SonarQube gate failed, or that only add comments or change nothing
+ * - closes PRs whose SonarQube gate failed, that only add comments or change nothing,
+ *   or that add an assertion that is always true (a fake fix that only hides the SonarQube issue)
  * - closes package updates that move a package to a lower version, or that need a newer Node than the project supports
  *   (these checks do not wait for the SonarQube gate)
  * - asks Tirion (through Omega) to review every other PR in a copy of the whole repository,
@@ -16,6 +17,7 @@ import { findTirion, findGit, isForkRemote } from "../tools.js";
 import { runCommand } from "../run.js";
 import { runGh, onlyCommentsChanged, nodeTooNew } from "./jobs.js";
 import { compareVersions } from "../version.js";
+import { fakeFixReason } from "../fake-assert.js";
 
 interface OpenPr {
     number: number;
@@ -117,6 +119,8 @@ export function gateFromRollup(json: string): "SUCCESS" | "FAILURE" | "PENDING" 
 export function ruleDecision(pr: { headRefName: string }, gate: string, diff: string): Decision | undefined {
     if (gate === "FAILURE") return { action: "close", reason: "the SonarQube quality gate failed" };
     if (onlyCommentsChanged(diff)) return { action: "close", reason: "the change only adds comments or changes nothing, so it does not fix the issue" };
+    const fake = fakeFixReason(diff);
+    if (fake) return { action: "close", reason: fake };
     const downgrade = packageDowngrade(diff);
     if (downgrade) return { action: "close", reason: downgrade };
     if (gate !== "SUCCESS") return { action: "wait", reason: "the SonarQube quality gate has not passed yet" };

@@ -16,6 +16,7 @@ export const SAFETY_CHECKS: { label: string; match: string }[] = [
 	{ label: "only added comments or changed nothing", match: "only adds comments or changes nothing" },
 	{ label: "moved a package to an older version", match: " down from " },
 	{ label: "failed the SonarQube quality gate", match: "quality gate failed" },
+	{ label: "added a fake assertion that only hides the SonarQube issue", match: "only hides the SonarQube issue" },
 ];
 
 /** Report lines for the PRs the safety checks closed tonight; no lines when there are none. */
@@ -32,7 +33,7 @@ export function safetyLines(decisions: Map<number, { action: string; reason: str
 	for (const [i, check] of SAFETY_CHECKS.entries()) {
 		if (counts[i] > 0) lines.push(`- ${counts[i]} ${check.label}`);
 	}
-	lines.push("", "The comment and version checks were added after night 1, when PRs like these were merged.", "");
+	lines.push("", "The comment and version checks were added after night 1, and the fake-assertion check after night 2, when PRs like these were merged.", "");
 	return lines;
 }
 
