@@ -1,0 +1,31 @@
+You are the Reviewer in NightTrace. This folder is a copy of the whole repository with the pull request's code. Read the changed files and the code that uses them. Do not change any file.
+A night job opened this pull request: nighttrace(sonar-AaKOQvtYgDY9FuzkqhG2): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.isNaN` over `isNaN`.
+The tests and the SonarQube quality gate passed. Answer MERGE only if the change is safe: it keeps the same behaviour for users (or fixes a real bug), fits how the repository uses this code, and is more than comments. For a package update, check every place the package is used.
+If a test file changes, do this before you answer: for each changed test, find the library code it runs, and write one line: TEST: <test name> | BEFORE: <what the library had to do for the test to pass> | AFTER: <what the library has to do now>. If AFTER asks the library to do less than BEFORE, or less than the test name says, answer KEEP.
+Answer with exactly one line: MERGE: <short reason> or KEEP: <short reason>.
+
+```diff
+diff --git a/test/app.param.js b/test/app.param.js
+index 5c9a5630870..a641bb7c18f 100644
+--- a/test/app.param.js
++++ b/test/app.param.js
+@@ -10,7 +10,7 @@ describe('app', function(){
+ 
+       app.param(['id', 'uid'], function(req, res, next, id){
+         id = Number(id);
+-        if (isNaN(id)) return next('route');
++        if (Number.isNaN(id)) return next('route');
+         req.params.id = id;
+         next();
+       });
+@@ -42,7 +42,7 @@ describe('app', function(){
+ 
+       app.param('id', function(req, res, next, id){
+         id = Number(id);
+-        if (isNaN(id)) return next('route');
++        if (Number.isNaN(id)) return next('route');
+         req.params.id = id;
+         next();
+       });
+
+```

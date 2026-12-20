@@ -1,0 +1,59 @@
+{
+  "id": "sonar-AaKOQvtbgDY9FuzkqhHF",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube VULNERABILITY (MINOR): Using http protocol is insecure. Use https instead.",
+  "riskScore": 45,
+  "files": [
+    "test/res.location.js"
+  ],
+  "status": "gave-up",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "exitCode": 1
+    },
+    {
+      "round": 2,
+      "exitCode": 1
+    },
+    {
+      "round": 3,
+      "exitCode": 1
+    },
+    {
+      "round": 4,
+      "exitCode": 1
+    }
+  ],
+  "testResults": [],
+  "omegaResults": [
+    {
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 303,
+      "summary": "{\"schema_version\":1,\"outcome\":{\"status\":\"failed\"},\"exit_code\":1,\"exit_classification\":\"failure\",\"tools\":{\"calls\":0,\"successes\":0,\"errors\":0,\"denials\":0},\"permissions\":{\"mode\":\"allow-and-record\",\"auto_"
+    },
+    {
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 352,
+      "summary": "{\"schema_version\":1,\"outcome\":{\"status\":\"failed\"},\"exit_code\":1,\"exit_classification\":\"failure\",\"tools\":{\"calls\":0,\"successes\":0,\"errors\":0,\"denials\":0},\"permissions\":{\"mode\":\"allow-and-record\",\"auto_"
+    },
+    {
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 360,
+      "summary": "{\"schema_version\":1,\"outcome\":{\"status\":\"failed\"},\"exit_code\":1,\"exit_classification\":\"failure\",\"tools\":{\"calls\":0,\"successes\":0,\"errors\":0,\"denials\":0},\"permissions\":{\"mode\":\"allow-and-record\",\"auto_"
+    },
+    {
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 315,
+      "summary": "{\"schema_version\":1,\"outcome\":{\"status\":\"failed\"},\"exit_code\":1,\"exit_classification\":\"failure\",\"tools\":{\"calls\":0,\"successes\":0,\"errors\":0,\"denials\":0},\"permissions\":{\"mode\":\"allow-and-record\",\"auto_"
+    }
+  ],
+  "gaveUpReason": "max rounds reached"
+}

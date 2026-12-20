@@ -1,0 +1,16 @@
+{
+  "id": "sonar-AaKOQvqxgDY9FuzkqhGR",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube CODE_SMELL (MAJOR): Expected the Promise rejection reason to be an Error.",
+  "files": [
+    "test/app.route.js"
+  ],
+  "done": "SonarQube issue AaKOQvqxgDY9FuzkqhGR is resolved",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "instructions": "Fix the SonarQube CODE_SMELL issue \"Expected the Promise rejection reason to be an Error.\" in test/app.route.js. Make the minimal change needed. Run all tests to ensure no regressions.",
+  "riskScore": 35,
+  "reason": "SonarQube issue AaKOQvqxgDY9FuzkqhGR"
+}

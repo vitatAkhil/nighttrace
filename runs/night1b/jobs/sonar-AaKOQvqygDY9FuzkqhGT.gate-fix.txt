@@ -1,0 +1,5 @@
+Fix the following SonarQube issues:
+
+- Make sure using a hardcoded IP address 192.168.1.100 is safe here. (javascript:S1313)
+
+When finished and npm test passes, answer JOB DONE.

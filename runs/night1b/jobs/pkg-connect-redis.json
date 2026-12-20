@@ -1,0 +1,19 @@
+{
+  "id": "pkg-connect-redis",
+  "kind": "package-update",
+  "title": "Update connect-redis from 8.1.0 to 11.0.0",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "connect-redis is updated to 11.0.0 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "connect-redis",
+  "version": "11.0.0",
+  "instructions": "NightTrace has already installed connect-redis@11.0.0. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 50,
+  "reason": "outdated package connect-redis"
+}

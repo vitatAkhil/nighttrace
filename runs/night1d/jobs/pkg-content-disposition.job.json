@@ -1,0 +1,17 @@
+{
+  "id": "pkg-content-disposition",
+  "kind": "package-update",
+  "title": "Update content-disposition from 2.0.1 to 3.1.0",
+  "riskScore": 80,
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "status": "gave-up",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [],
+  "testResults": [],
+  "gaveUpReason": "gave-up: content-disposition@3.1.0 needs Node 22+, but the project supports Node 18"
+}

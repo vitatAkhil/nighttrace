@@ -1,0 +1,816 @@
+{
+  "flakyTests": [],
+  "outdatedPackages": [
+    {
+      "name": "accepts",
+      "current": "2.0.0",
+      "wanted": "2.0.0",
+      "latest": "1.3.9",
+      "location": "/home/viratakhil/express/node_modules/accepts",
+      "risk": "high"
+    },
+    {
+      "name": "connect-redis",
+      "current": "8.1.0",
+      "wanted": "8.1.0",
+      "latest": "11.0.0",
+      "location": "/home/viratakhil/express/node_modules/connect-redis",
+      "risk": "medium"
+    },
+    {
+      "name": "content-disposition",
+      "current": "2.0.1",
+      "wanted": "2.0.1",
+      "latest": "3.1.0",
+      "location": "/home/viratakhil/express/node_modules/content-disposition",
+      "risk": "high"
+    },
+    {
+      "name": "content-type",
+      "current": "2.1.0",
+      "wanted": "2.1.0",
+      "latest": "3.1.1",
+      "location": "/home/viratakhil/express/node_modules/content-type",
+      "risk": "high"
+    },
+    {
+      "name": "cookie",
+      "current": "0.7.2",
+      "wanted": "0.7.2",
+      "latest": "2.0.2",
+      "location": "/home/viratakhil/express/node_modules/cookie",
+      "risk": "high"
+    },
+    {
+      "name": "ejs",
+      "current": "3.1.10",
+      "wanted": "3.1.10",
+      "latest": "7.0.2",
+      "location": "/home/viratakhil/express/node_modules/ejs",
+      "risk": "medium"
+    },
+    {
+      "name": "encodeurl",
+      "current": "2.0.3",
+      "wanted": "2.0.3",
+      "latest": "3.0.1",
+      "location": "/home/viratakhil/express/node_modules/encodeurl",
+      "risk": "high"
+    },
+    {
+      "name": "eslint",
+      "current": "8.47.0",
+      "wanted": "8.47.0",
+      "latest": "10.17.0",
+      "location": "/home/viratakhil/express/node_modules/eslint",
+      "risk": "medium"
+    },
+    {
+      "name": "etag",
+      "current": "1.8.1",
+      "wanted": "1.8.1",
+      "latest": "2.0.0",
+      "location": "/home/viratakhil/express/node_modules/etag",
+      "risk": "high"
+    },
+    {
+      "name": "fresh",
+      "current": "2.0.0",
+      "wanted": "2.0.0",
+      "latest": "3.0.0",
+      "location": "/home/viratakhil/express/node_modules/fresh",
+      "risk": "high"
+    },
+    {
+      "name": "marked",
+      "current": "15.0.12",
+      "wanted": "15.0.12",
+      "latest": "18.4.2",
+      "location": "/home/viratakhil/express/node_modules/marked",
+      "risk": "medium"
+    },
+    {
+      "name": "mocha",
+      "current": "11.8.0",
+      "wanted": "11.8.0",
+      "latest": "12.0.3",
+      "location": "/home/viratakhil/express/node_modules/mocha",
+      "risk": "medium"
+    },
+    {
+      "name": "nyc",
+      "current": "17.1.0",
+      "wanted": "17.1.0",
+      "latest": "18.0.0",
+      "location": "/home/viratakhil/express/node_modules/nyc",
+      "risk": "medium"
+    },
+    {
+      "name": "range-parser",
+      "current": "1.3.0",
+      "wanted": "1.3.0",
+      "latest": "2.0.0",
+      "location": "/home/viratakhil/express/node_modules/range-parser",
+      "risk": "high"
+    },
+    {
+      "name": "statuses",
+      "current": "2.0.2",
+      "wanted": "2.0.2",
+      "latest": "3.0.0",
+      "location": "/home/viratakhil/express/node_modules/statuses",
+      "risk": "high"
+    },
+    {
+      "name": "supertest",
+      "current": "6.3.4",
+      "wanted": "6.3.4",
+      "latest": "7.3.2",
+      "location": "/home/viratakhil/express/node_modules/supertest",
+      "risk": "medium"
+    },
+    {
+      "name": "type-is",
+      "current": "2.1.0",
+      "wanted": "2.1.0",
+      "latest": "3.0.0",
+      "location": "/home/viratakhil/express/node_modules/type-is",
+      "risk": "high"
+    },
+    {
+      "name": "vary",
+      "current": "1.1.2",
+      "wanted": "1.1.2",
+      "latest": "2.0.0",
+      "location": "/home/viratakhil/express/node_modules/vary",
+      "risk": "high"
+    }
+  ],
+  "sonarQubeIssues": [
+    {
+      "key": "AaKOQvyHgDY9FuzkqhHa",
+      "type": "VULNERABILITY",
+      "severity": "MAJOR",
+      "message": "Dependency versions are not predictable if the lock file (package-lock.json, npm-shrinkwrap.json, bun.lock, bun.lockb, pnpm-lock.yaml or yarn.lock) is missing.",
+      "file": "package.json",
+      "rule": "text:S8564"
+    },
+    {
+      "key": "AaKOQvsZgDY9FuzkqhGm",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Either remove this useless object instantiation of \"View\" or use it.",
+      "file": "test/view.js",
+      "rule": "javascript:S1848",
+      "line": 9
+    },
+    {
+      "key": "AaKOQvyFgDY9FuzkqhHZ",
+      "type": "VULNERABILITY",
+      "severity": "MAJOR",
+      "message": "Using dependencies without locking resolved versions is security-sensitive.",
+      "file": ".github/workflows/npm-publish.yml",
+      "rule": "githubactions:S8543",
+      "line": 35
+    },
+    {
+      "key": "AaKOQvvtgDY9FuzkqhHL",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "file": "examples/search/index.js",
+      "rule": "javascript:S9383",
+      "line": 77
+    },
+    {
+      "key": "AaKOQvw6gDY9FuzkqhHV",
+      "type": "VULNERABILITY",
+      "severity": "MAJOR",
+      "message": "Using dependencies without locking resolved versions is security-sensitive.",
+      "file": ".github/workflows/ci.yml",
+      "rule": "githubactions:S8543",
+      "line": 39
+    },
+    {
+      "key": "AaKOQvxSgDY9FuzkqhHX",
+      "type": "VULNERABILITY",
+      "severity": "MAJOR",
+      "message": "Replace \"read-all\" with specific permissions (e.g., \"contents: read\").",
+      "file": ".github/workflows/scorecard.yml",
+      "rule": "githubactions:S8234",
+      "line": 18
+    },
+    {
+      "key": "AaKOQvufgDY9FuzkqhHH",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.parseFloat` over `parseFloat`.",
+      "file": "lib/utils.js",
+      "rule": "javascript:S7773",
+      "line": 111
+    },
+    {
+      "key": "AaKOQvs7gDY9FuzkqhGx",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.NaN` over `NaN`.",
+      "file": "test/res.status.js",
+      "rule": "javascript:S7773",
+      "line": 196
+    },
+    {
+      "key": "AaKOQvw6gDY9FuzkqhHW",
+      "type": "VULNERABILITY",
+      "severity": "MAJOR",
+      "message": "Using dependencies without locking resolved versions is security-sensitive.",
+      "file": ".github/workflows/ci.yml",
+      "rule": "githubactions:S8543",
+      "line": 71
+    },
+    {
+      "key": "AaKOQvxpgDY9FuzkqhHY",
+      "type": "VULNERABILITY",
+      "severity": "MAJOR",
+      "message": "Using dependencies without locking resolved versions is security-sensitive.",
+      "file": ".github/workflows/legacy.yml",
+      "rule": "githubactions:S8543",
+      "line": 55
+    },
+    {
+      "key": "AaKOQvtbgDY9FuzkqhG_",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "test/res.location.js",
+      "rule": "javascript:S5332",
+      "line": 198
+    },
+    {
+      "key": "AaKOQvtbgDY9FuzkqhHA",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "test/res.location.js",
+      "rule": "javascript:S5332",
+      "line": 199
+    },
+    {
+      "key": "AaKOQvtbgDY9FuzkqhHB",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "test/res.location.js",
+      "rule": "javascript:S5332",
+      "line": 209
+    },
+    {
+      "key": "AaKOQvtbgDY9FuzkqhHC",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "test/res.location.js",
+      "rule": "javascript:S5332",
+      "line": 210
+    },
+    {
+      "key": "AaKOQvtbgDY9FuzkqhHD",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "test/res.location.js",
+      "rule": "javascript:S5332",
+      "line": 253
+    },
+    {
+      "key": "AaKOQvtbgDY9FuzkqhHE",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "test/res.location.js",
+      "rule": "javascript:S5332",
+      "line": 254
+    },
+    {
+      "key": "AaKOQvtbgDY9FuzkqhHF",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "test/res.location.js",
+      "rule": "javascript:S5332",
+      "line": 275
+    },
+    {
+      "key": "AaKOQvtbgDY9FuzkqhHG",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "test/res.location.js",
+      "rule": "javascript:S5332",
+      "line": 276
+    },
+    {
+      "key": "AaKOQvtbgDY9FuzkqhG9",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "test/res.location.js",
+      "rule": "javascript:S5332",
+      "line": 115
+    },
+    {
+      "key": "AaKOQvtbgDY9FuzkqhG-",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "test/res.location.js",
+      "rule": "javascript:S5332",
+      "line": 120
+    },
+    {
+      "key": "AaKOQvtbgDY9FuzkqhG5",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "test/res.location.js",
+      "rule": "javascript:S5332",
+      "line": 14
+    },
+    {
+      "key": "AaKOQvtbgDY9FuzkqhG6",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "test/res.location.js",
+      "rule": "javascript:S5332",
+      "line": 19
+    },
+    {
+      "key": "AaKOQvtTgDY9FuzkqhGz",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.NaN` over `NaN`.",
+      "file": "test/res.cookie.js",
+      "rule": "javascript:S7773",
+      "line": 74
+    },
+    {
+      "key": "AaKOQvqygDY9FuzkqhGT",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Make sure using a hardcoded IP address 10.0.0.4 is safe here.",
+      "file": "test/req.ip.js",
+      "rule": "javascript:S1313",
+      "line": 51
+    },
+    {
+      "key": "AaKOQvqygDY9FuzkqhGU",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Make sure using a hardcoded IP address 10.0.0.3 is safe here.",
+      "file": "test/req.ip.js",
+      "rule": "javascript:S1313",
+      "line": 52
+    },
+    {
+      "key": "AaKOQvqxgDY9FuzkqhGR",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Expected the Promise rejection reason to be an Error.",
+      "file": "test/app.route.js",
+      "rule": "javascript:S6671",
+      "line": 93
+    },
+    {
+      "key": "AaKOQvqxgDY9FuzkqhGS",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Expected the Promise rejection reason to be an Error.",
+      "file": "test/app.route.js",
+      "rule": "javascript:S6671",
+      "line": 160
+    },
+    {
+      "key": "AaKOQvs3gDY9FuzkqhGu",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Expected the Promise rejection reason to be an Error.",
+      "file": "test/app.router.js",
+      "rule": "javascript:S6671",
+      "line": 990
+    },
+    {
+      "key": "AaKOQvs3gDY9FuzkqhGv",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Expected the Promise rejection reason to be an Error.",
+      "file": "test/app.router.js",
+      "rule": "javascript:S6671",
+      "line": 1053
+    },
+    {
+      "key": "AaKOQvvTgDY9FuzkqhHK",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Missing generic font family",
+      "file": "examples/search/public/index.html",
+      "rule": "css:S4649",
+      "line": 9
+    },
+    {
+      "key": "AaKOQvvTgDY9FuzkqhHJ",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Add an \"id\" attribute to this input field and associate it with a label.",
+      "file": "examples/search/public/index.html",
+      "rule": "Web:InputWithoutLabelCheck",
+      "line": 17
+    },
+    {
+      "key": "AaKOQvwlgDY9FuzkqhHP",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "examples/markdown/index.js",
+      "rule": "javascript:S8786",
+      "line": 20
+    },
+    {
+      "key": "AaKOQvtbgDY9FuzkqhG8",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "test/res.location.js",
+      "rule": "javascript:S5332",
+      "line": 32
+    },
+    {
+      "key": "AaKOQvrLgDY9FuzkqhGZ",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "test/res.redirect.js",
+      "rule": "javascript:S5332",
+      "line": 59
+    },
+    {
+      "key": "AaKOQvrLgDY9FuzkqhGb",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "test/res.redirect.js",
+      "rule": "javascript:S5332",
+      "line": 75
+    },
+    {
+      "key": "AaKOQvrLgDY9FuzkqhGd",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "test/res.redirect.js",
+      "rule": "javascript:S5332",
+      "line": 93
+    },
+    {
+      "key": "AaKOQvrLgDY9FuzkqhGh",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "test/res.redirect.js",
+      "rule": "javascript:S5332",
+      "line": 159
+    },
+    {
+      "key": "AaKOQvs3gDY9FuzkqhGt",
+      "type": "BUG",
+      "severity": "CRITICAL",
+      "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+      "file": "test/app.router.js",
+      "rule": "javascript:S2871",
+      "line": 412
+    },
+    {
+      "key": "AaKOQvs3gDY9FuzkqhGr",
+      "type": "BUG",
+      "severity": "CRITICAL",
+      "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+      "file": "test/app.router.js",
+      "rule": "javascript:S2871",
+      "line": 372
+    },
+    {
+      "key": "AaKOQvrLgDY9FuzkqhGe",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "test/res.redirect.js",
+      "rule": "javascript:S5332",
+      "line": 135
+    },
+    {
+      "key": "AaKOQvrLgDY9FuzkqhGf",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "test/res.redirect.js",
+      "rule": "javascript:S5332",
+      "line": 142
+    },
+    {
+      "key": "AaKOQvrLgDY9FuzkqhGi",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "test/res.redirect.js",
+      "rule": "javascript:S5332",
+      "line": 183
+    },
+    {
+      "key": "AaKOQvrLgDY9FuzkqhGj",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "test/res.redirect.js",
+      "rule": "javascript:S5332",
+      "line": 190
+    },
+    {
+      "key": "AaKOQvqygDY9FuzkqhGV",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Make sure using a hardcoded IP address ::ffff:127.0.0.1 is safe here.",
+      "file": "test/req.ip.js",
+      "rule": "javascript:S1313",
+      "line": 111
+    },
+    {
+      "key": "AaKOQvtagDY9FuzkqhG4",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Make sure using a hardcoded IP address 10.0.0.1 is safe here.",
+      "file": "test/req.hostname.js",
+      "rule": "javascript:S1313",
+      "line": 93
+    },
+    {
+      "key": "AaKOQvwigDY9FuzkqhHO",
+      "type": "VULNERABILITY",
+      "severity": "BLOCKER",
+      "message": "Revoke and change this password, as it is compromised.",
+      "file": "examples/session/index.js",
+      "rule": "javascript:S6437",
+      "line": 16
+    },
+    {
+      "key": "AaKOQvwhgDY9FuzkqhHN",
+      "type": "VULNERABILITY",
+      "severity": "BLOCKER",
+      "message": "Revoke and change this password, as it is compromised.",
+      "file": "examples/session/redis.js",
+      "rule": "javascript:S6437",
+      "line": 20
+    },
+    {
+      "key": "AaKOQvs3gDY9FuzkqhGn",
+      "type": "BUG",
+      "severity": "CRITICAL",
+      "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+      "file": "test/app.router.js",
+      "rule": "javascript:S2871",
+      "line": 308
+    },
+    {
+      "key": "AaKOQvs3gDY9FuzkqhGo",
+      "type": "BUG",
+      "severity": "CRITICAL",
+      "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+      "file": "test/app.router.js",
+      "rule": "javascript:S2871",
+      "line": 324
+    },
+    {
+      "key": "AaKOQvs3gDY9FuzkqhGp",
+      "type": "BUG",
+      "severity": "CRITICAL",
+      "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+      "file": "test/app.router.js",
+      "rule": "javascript:S2871",
+      "line": 340
+    },
+    {
+      "key": "AaKOQvs3gDY9FuzkqhGq",
+      "type": "BUG",
+      "severity": "CRITICAL",
+      "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+      "file": "test/app.router.js",
+      "rule": "javascript:S2871",
+      "line": 356
+    },
+    {
+      "key": "AaKOQvs3gDY9FuzkqhGs",
+      "type": "BUG",
+      "severity": "CRITICAL",
+      "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+      "file": "test/app.router.js",
+      "rule": "javascript:S2871",
+      "line": 388
+    },
+    {
+      "key": "AaKOQvwmgDY9FuzkqhHS",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.parseInt` over `parseInt`.",
+      "file": "examples/resource/index.js",
+      "rule": "javascript:S7773",
+      "line": 23
+    },
+    {
+      "key": "AaKOQvrLgDY9FuzkqhGX",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "test/res.redirect.js",
+      "rule": "javascript:S5332",
+      "line": 18
+    },
+    {
+      "key": "AaKOQvrLgDY9FuzkqhGl",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "test/res.redirect.js",
+      "rule": "javascript:S5332",
+      "line": 207
+    },
+    {
+      "key": "AaKOQvw4gDY9FuzkqhHT",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.parseInt` over `parseInt`.",
+      "file": "examples/params/index.js",
+      "rule": "javascript:S7773",
+      "line": 24
+    },
+    {
+      "key": "AaKOQvw4gDY9FuzkqhHU",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "examples/params/index.js",
+      "rule": "javascript:S7773",
+      "line": 25
+    },
+    {
+      "key": "AaKOQvtSgDY9FuzkqhGy",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.parseInt` over `parseInt`.",
+      "file": "test/Router.js",
+      "rule": "javascript:S7773",
+      "line": 613
+    },
+    {
+      "key": "AaKOQvpcgDY9FuzkqhGQ",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Make sure using a hardcoded IP address 10.0.0.1 is safe here.",
+      "file": "test/req.host.js",
+      "rule": "javascript:S1313",
+      "line": 93
+    },
+    {
+      "key": "AaKOQvs5gDY9FuzkqhGw",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Make sure using a hardcoded IP address 10.0.0.1 is safe here.",
+      "file": "test/req.protocol.js",
+      "rule": "javascript:S1313",
+      "line": 54
+    },
+    {
+      "key": "AaKOQvwmgDY9FuzkqhHQ",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.parseInt` over `parseInt`.",
+      "file": "examples/resource/index.js",
+      "rule": "javascript:S7773",
+      "line": 16
+    },
+    {
+      "key": "AaKOQvwmgDY9FuzkqhHR",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.parseInt` over `parseInt`.",
+      "file": "examples/resource/index.js",
+      "rule": "javascript:S7773",
+      "line": 17
+    },
+    {
+      "key": "AaKOQvwGgDY9FuzkqhHM",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "examples/view-constructor/index.js",
+      "rule": "javascript:S8786",
+      "line": 17
+    },
+    {
+      "key": "AaKOQvtbgDY9FuzkqhG7",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "test/res.location.js",
+      "rule": "javascript:S5332",
+      "line": 27
+    },
+    {
+      "key": "AaKOQvtWgDY9FuzkqhG1",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "test/req.get.js",
+      "rule": "javascript:S5332",
+      "line": 33
+    },
+    {
+      "key": "AaKOQvrLgDY9FuzkqhGk",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "test/res.redirect.js",
+      "rule": "javascript:S5332",
+      "line": 200
+    },
+    {
+      "key": "AaKOQvtYgDY9FuzkqhG2",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "test/app.param.js",
+      "rule": "javascript:S7773",
+      "line": 13
+    },
+    {
+      "key": "AaKOQvtYgDY9FuzkqhG3",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "test/app.param.js",
+      "rule": "javascript:S7773",
+      "line": 45
+    },
+    {
+      "key": "AaKOQvtWgDY9FuzkqhG0",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "test/req.get.js",
+      "rule": "javascript:S5332",
+      "line": 32
+    },
+    {
+      "key": "AaKOQvrLgDY9FuzkqhGc",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "test/res.redirect.js",
+      "rule": "javascript:S5332",
+      "line": 86
+    },
+    {
+      "key": "AaKOQvrLgDY9FuzkqhGg",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "test/res.redirect.js",
+      "rule": "javascript:S5332",
+      "line": 152
+    },
+    {
+      "key": "AaKOQvrLgDY9FuzkqhGY",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "test/res.redirect.js",
+      "rule": "javascript:S5332",
+      "line": 54
+    },
+    {
+      "key": "AaKOQvrLgDY9FuzkqhGa",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "test/res.redirect.js",
+      "rule": "javascript:S5332",
+      "line": 69
+    },
+    {
+      "key": "AaKOQvrLgDY9FuzkqhGW",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "test/res.redirect.js",
+      "rule": "javascript:S5332",
+      "line": 13
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "pkg-mocha",
+  "kind": "package-update",
+  "title": "Update mocha from 11.8.0 to 12.0.3",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "mocha is updated to 12.0.3 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "mocha",
+  "version": "12.0.3",
+  "instructions": "NightTrace has already installed mocha@12.0.3. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 50,
+  "reason": "outdated package mocha"
+}

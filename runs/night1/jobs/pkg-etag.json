@@ -1,0 +1,19 @@
+{
+  "id": "pkg-etag",
+  "kind": "package-update",
+  "title": "Update etag from 1.8.1 to 2.0.0",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "etag is updated to 2.0.0 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "etag",
+  "version": "2.0.0",
+  "instructions": "NightTrace has already installed etag@2.0.0. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 80,
+  "reason": "outdated package etag"
+}

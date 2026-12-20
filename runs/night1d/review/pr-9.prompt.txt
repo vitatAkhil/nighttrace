@@ -1,0 +1,22 @@
+You are the Reviewer in NightTrace. This folder is a copy of the whole repository with the pull request's code. Read the changed files and the code that uses them. Do not change any file.
+A night job opened this pull request: nighttrace(pkg-ejs): Update ejs from 3.1.10 to 7.0.2
+The tests and the SonarQube quality gate passed. Answer MERGE only if the change is safe: it keeps the same behaviour for users (or fixes a real bug), fits how the repository uses this code, and is more than comments. For a package update, check every place the package is used.
+If a test file changes, do this before you answer: for each changed test, find the library code it runs, and write one line: TEST: <test name> | BEFORE: <what the library had to do for the test to pass> | AFTER: <what the library has to do now>. If AFTER asks the library to do less than BEFORE, or less than the test name says, answer KEEP.
+Answer with exactly one line: MERGE: <short reason> or KEEP: <short reason>.
+
+```diff
+diff --git a/package.json b/package.json
+index 6d807e40f0c..6b17855988a 100644
+--- a/package.json
++++ b/package.json
+@@ -66,7 +66,7 @@
+     "connect-redis": "^8.0.1",
+     "cookie-parser": "1.4.7",
+     "cookie-session": "2.1.1",
+-    "ejs": "^3.1.10",
++    "ejs": "^7.0.2",
+     "eslint": "8.47.0",
+     "express-session": "^1.18.1",
+     "hbs": "4.4.0",
+
+```

@@ -1,0 +1,19 @@
+{
+  "id": "pkg-supertest",
+  "kind": "package-update",
+  "title": "Update supertest from 6.3.4 to 7.3.2",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "supertest is updated to 7.3.2 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "supertest",
+  "version": "7.3.2",
+  "instructions": "NightTrace has already installed supertest@7.3.2. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 50,
+  "reason": "outdated package supertest"
+}

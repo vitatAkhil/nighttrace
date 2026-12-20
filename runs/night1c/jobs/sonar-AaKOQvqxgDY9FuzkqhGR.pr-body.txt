@@ -1,0 +1,40 @@
+## NightTrace Job: sonar-AaKOQvqxgDY9FuzkqhGR
+
+**Title:** Fix SonarQube CODE_SMELL (MAJOR): Expected the Promise rejection reason to be an Error.
+**Kind:** issue-fix
+**Risk Score:** 35
+
+### What was picked
+Fix the SonarQube CODE_SMELL issue "Expected the Promise rejection reason to be an Error." in test/app.route.js. Make the minimal change needed. Run all tests to ensure no regressions.
+
+### Changes
+```
+test/app.route.js | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+I've successfully fixed the SonarQube CODE_SMELL issue by making minimal changes to `test/app.route.js`. 
+
+The problem was that `Promise.reject()` was being called without arguments in two test cases (lines 93 and 160), which violates the rule that expected the Promise rejection reason to be an Error object.
+
+I've changed:
+- Line 93: `return Promise.reject()` → `return Promise.reject(new Error('Rejected promise'))`
+- Line 160: `return Promise.reject()` → `return Promise.reject(new Error('Rejected promise'))`
+
+These changes ensure that all Promise rejections use proper Error objects as required by the SonarQube rule. All tests are still passing, confirming that my fix doesn't introduce any regressions.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

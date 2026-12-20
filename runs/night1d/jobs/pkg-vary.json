@@ -1,0 +1,19 @@
+{
+  "id": "pkg-vary",
+  "kind": "package-update",
+  "title": "Update vary from 1.1.2 to 2.0.0",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "vary is updated to 2.0.0 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "vary",
+  "version": "2.0.0",
+  "instructions": "NightTrace has already installed vary@2.0.0. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 80,
+  "reason": "outdated package vary"
+}

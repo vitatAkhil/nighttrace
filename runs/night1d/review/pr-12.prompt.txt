@@ -1,0 +1,22 @@
+You are the Reviewer in NightTrace. This folder is a copy of the whole repository with the pull request's code. Read the changed files and the code that uses them. Do not change any file.
+A night job opened this pull request: nighttrace(sonar-AaKOQvtSgDY9FuzkqhGy): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.
+The tests and the SonarQube quality gate passed. Answer MERGE only if the change is safe: it keeps the same behaviour for users (or fixes a real bug), fits how the repository uses this code, and is more than comments. For a package update, check every place the package is used.
+If a test file changes, do this before you answer: for each changed test, find the library code it runs, and write one line: TEST: <test name> | BEFORE: <what the library had to do for the test to pass> | AFTER: <what the library has to do now>. If AFTER asks the library to do less than BEFORE, or less than the test name says, answer KEEP.
+Answer with exactly one line: MERGE: <short reason> or KEEP: <short reason>.
+
+```diff
+diff --git a/test/Router.js b/test/Router.js
+index 7bac7159b04..8a1c9fa1f54 100644
+--- a/test/Router.js
++++ b/test/Router.js
+@@ -610,7 +610,7 @@ describe('Router', function () {
+       });
+ 
+       router.param('ms', function (req, res, next, ms) {
+-        ms = parseInt(ms, 10);
++        ms = Number.parseInt(ms, 10);
+         req.ms = ms;
+         setTimeout(next, ms);
+       });
+
+```

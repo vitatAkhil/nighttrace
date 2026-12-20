@@ -1,0 +1,17 @@
+{
+  "id": "pkg-encodeurl",
+  "kind": "package-update",
+  "title": "Update encodeurl from 2.0.3 to 3.0.1",
+  "riskScore": 80,
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "status": "gave-up",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [],
+  "testResults": [],
+  "gaveUpReason": "gave-up: encodeurl@3.0.1 needs Node 22+, but the project supports Node 18"
+}

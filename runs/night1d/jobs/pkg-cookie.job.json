@@ -1,0 +1,17 @@
+{
+  "id": "pkg-cookie",
+  "kind": "package-update",
+  "title": "Update cookie from 0.7.2 to 2.0.2",
+  "riskScore": 80,
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "status": "gave-up",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [],
+  "testResults": [],
+  "gaveUpReason": "gave-up: cookie@2.0.2 needs Node 22+, but the project supports Node 18"
+}

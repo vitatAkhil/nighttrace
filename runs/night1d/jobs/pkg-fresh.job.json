@@ -1,0 +1,17 @@
+{
+  "id": "pkg-fresh",
+  "kind": "package-update",
+  "title": "Update fresh from 2.0.0 to 3.0.0",
+  "riskScore": 70,
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "status": "gave-up",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [],
+  "testResults": [],
+  "gaveUpReason": "gave-up: fresh@3.0.0 needs Node 22+, but the project supports Node 18"
+}

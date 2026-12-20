@@ -1,0 +1,23 @@
+You are a coding assistant helping with a NightTrace job.
+
+Job: pkg-vary
+Title: Update vary from 1.1.2 to 2.0.0
+Kind: package-update
+
+Working directory: /home/viratakhil/express
+
+Instructions:
+NightTrace has already installed vary@2.0.0. Fix the code and tests that break because of the new version. Do not run npm install.
+
+Files to work with:
+- package.json
+- package-lock.json
+
+What "done" means:
+vary is updated to 2.0.0 and all tests pass
+
+Rules:
+- Change only what this job needs
+- Run npm test to verify your change
+- Do NOT commit, push, or install packages
+- When finished and tests pass, answer with the words JOB DONE

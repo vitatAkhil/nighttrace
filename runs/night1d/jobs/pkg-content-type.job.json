@@ -1,0 +1,17 @@
+{
+  "id": "pkg-content-type",
+  "kind": "package-update",
+  "title": "Update content-type from 2.1.0 to 3.1.1",
+  "riskScore": 80,
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "status": "gave-up",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [],
+  "testResults": [],
+  "gaveUpReason": "gave-up: content-type@3.1.1 needs Node 22+, but the project supports Node 18"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "pkg-eslint",
+  "kind": "package-update",
+  "title": "Update eslint from 8.47.0 to 10.17.0",
+  "riskScore": 50,
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "status": "gave-up",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [],
+  "testResults": [],
+  "gaveUpReason": "gave-up: eslint@10.17.0 needs Node 20+, but the project supports Node 18"
+}

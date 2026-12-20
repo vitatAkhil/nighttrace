@@ -1,0 +1,19 @@
+{
+  "id": "pkg-marked",
+  "kind": "package-update",
+  "title": "Update marked from 15.0.12 to 18.4.2",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "marked is updated to 18.4.2 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "marked",
+  "version": "18.4.2",
+  "instructions": "NightTrace has already installed marked@18.4.2. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 50,
+  "reason": "outdated package marked"
+}

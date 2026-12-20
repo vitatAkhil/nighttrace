@@ -1,0 +1,76 @@
+You are the Reviewer in NightTrace. This folder is a copy of the whole repository with the pull request's code. Read the changed files and the code that uses them. Do not change any file.
+A night job opened this pull request: nighttrace(sonar-AaKOQvs3gDY9FuzkqhGp): Fix SonarQube BUG (CRITICAL): Provide a compare function that depends on "String.localeCompare", to reliably sort elements alphabetically.
+The tests and the SonarQube quality gate passed. Answer MERGE only if the change is safe: it keeps the same behaviour for users (or fixes a real bug), fits how the repository uses this code, and is more than comments. For a package update, check every place the package is used.
+If a test file changes, do this before you answer: for each changed test, find the library code it runs, and write one line: TEST: <test name> | BEFORE: <what the library had to do for the test to pass> | AFTER: <what the library has to do now>. If AFTER asks the library to do less than BEFORE, or less than the test name says, answer KEEP.
+Answer with exactly one line: MERGE: <short reason> or KEEP: <short reason>.
+
+```diff
+diff --git a/test/app.router.js b/test/app.router.js
+index 9c3be57ccdc..5efd6d350fb 100644
+--- a/test/app.router.js
++++ b/test/app.router.js
+@@ -305,7 +305,7 @@ describe('app.router', function () {
+       var router = new express.Router({ mergeParams: true });
+ 
+       router.get('/:action', function (req, res) {
+-        var keys = Object.keys(req.params).sort();
++        var keys = Object.keys(req.params).sort(function(a, b) { return a.localeCompare(b); });
+         res.send(keys.map(function (k) { return [k, req.params[k]] }));
+       });
+ 
+@@ -321,7 +321,7 @@ describe('app.router', function () {
+       var router = new express.Router({ mergeParams: true });
+ 
+       router.get('/:thing', function (req, res) {
+-        var keys = Object.keys(req.params).sort();
++        var keys = Object.keys(req.params).sort(function(a, b) { return a.localeCompare(b); });
+         res.send(keys.map(function (k) { return [k, req.params[k]] }));
+       });
+ 
+@@ -337,7 +337,7 @@ describe('app.router', function () {
+       var router = new express.Router({ mergeParams: true });
+ 
+       router.get(/^\/(.*)\.(.*)/, function (req, res) {
+-        var keys = Object.keys(req.params).sort();
++        var keys = Object.keys(req.params).sort(function(a, b) { return a.localeCompare(b); });
+         res.send(keys.map(function (k) { return [k, req.params[k]] }));
+       });
+ 
+@@ -353,7 +353,7 @@ describe('app.router', function () {
+       var router = new express.Router({ mergeParams: true });
+ 
+       router.get(/\/(.*)/, function (req, res) {
+-        var keys = Object.keys(req.params).sort();
++        var keys = Object.keys(req.params).sort(function(a, b) { return a.localeCompare(b); });
+         res.send(keys.map(function (k) { return [k, req.params[k]] }));
+       });
+ 
+@@ -369,7 +369,7 @@ describe('app.router', function () {
+       var router = new express.Router({ mergeParams: true });
+ 
+       router.get(/\/name:(\w+)/, function (req, res) {
+-        var keys = Object.keys(req.params).sort();
++        var keys = Object.keys(req.params).sort(function(a, b) { return a.localeCompare(b); });
+         res.send(keys.map(function (k) { return [k, req.params[k]] }));
+       });
+ 
+@@ -385,7 +385,7 @@ describe('app.router', function () {
+       var router = new express.Router({ mergeParams: true });
+ 
+       router.get('/:name', function (req, res) {
+-        var keys = Object.keys(req.params).sort();
++        var keys = Object.keys(req.params).sort(function(a, b) { return a.localeCompare(b); });
+         res.send(keys.map(function (k) { return [k, req.params[k]] }));
+       });
+ 
+@@ -409,7 +409,7 @@ describe('app.router', function () {
+ 
+       app.use(/\/user\/id:(\d+)/, function (req, res, next) {
+         router(req, res, function (err) {
+-          var keys = Object.keys(req.params).sort();
++          var keys = Object.keys(req.params).sort(function(a, b) { return a.localeCompare(b); });
+           res.send(keys.map(function (k) { return [k, req.params[k]] }));
+         });
+       });
+
+```

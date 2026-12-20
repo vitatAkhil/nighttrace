@@ -1,0 +1,60 @@
+{
+  "id": "pkg-content-disposition",
+  "kind": "package-update",
+  "title": "Update content-disposition from 2.0.1 to 3.1.0",
+  "riskScore": 80,
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "status": "gave-up",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "exitCode": 1
+    },
+    {
+      "round": 2,
+      "exitCode": 1
+    },
+    {
+      "round": 3,
+      "exitCode": 1
+    },
+    {
+      "round": 4,
+      "exitCode": 1
+    }
+  ],
+  "testResults": [],
+  "omegaResults": [
+    {
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 233,
+      "summary": "{\"schema_version\":1,\"outcome\":{\"status\":\"failed\"},\"exit_code\":1,\"exit_classification\":\"failure\",\"tools\":{\"calls\":0,\"successes\":0,\"errors\":0,\"denials\":0},\"permissions\":{\"mode\":\"allow-and-record\",\"auto_"
+    },
+    {
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 209,
+      "summary": "{\"schema_version\":1,\"outcome\":{\"status\":\"failed\"},\"exit_code\":1,\"exit_classification\":\"failure\",\"tools\":{\"calls\":0,\"successes\":0,\"errors\":0,\"denials\":0},\"permissions\":{\"mode\":\"allow-and-record\",\"auto_"
+    },
+    {
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 233,
+      "summary": "{\"schema_version\":1,\"outcome\":{\"status\":\"failed\"},\"exit_code\":1,\"exit_classification\":\"failure\",\"tools\":{\"calls\":0,\"successes\":0,\"errors\":0,\"denials\":0},\"permissions\":{\"mode\":\"allow-and-record\",\"auto_"
+    },
+    {
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 231,
+      "summary": "{\"schema_version\":1,\"outcome\":{\"status\":\"failed\"},\"exit_code\":1,\"exit_classification\":\"failure\",\"tools\":{\"calls\":0,\"successes\":0,\"errors\":0,\"denials\":0},\"permissions\":{\"mode\":\"allow-and-record\",\"auto_"
+    }
+  ],
+  "gaveUpReason": "max rounds reached"
+}

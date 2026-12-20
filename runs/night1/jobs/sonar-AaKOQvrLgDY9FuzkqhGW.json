@@ -1,0 +1,16 @@
+{
+  "id": "sonar-AaKOQvrLgDY9FuzkqhGW",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube VULNERABILITY (MINOR): Using http protocol is insecure. Use https instead.",
+  "files": [
+    "test/res.redirect.js"
+  ],
+  "done": "SonarQube issue AaKOQvrLgDY9FuzkqhGW is resolved",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "instructions": "Fix the SonarQube VULNERABILITY issue \"Using http protocol is insecure. Use https instead.\" in test/res.redirect.js. Make the minimal change needed. Run all tests to ensure no regressions.",
+  "riskScore": 45,
+  "reason": "SonarQube issue AaKOQvrLgDY9FuzkqhGW"
+}

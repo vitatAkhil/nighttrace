@@ -1,0 +1,17 @@
+{
+  "id": "pkg-marked",
+  "kind": "package-update",
+  "title": "Update marked from 15.0.12 to 18.4.2",
+  "riskScore": 50,
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "status": "gave-up",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [],
+  "testResults": [],
+  "gaveUpReason": "gave-up: marked@18.4.2 needs Node 20+, but the project supports Node 18"
+}
