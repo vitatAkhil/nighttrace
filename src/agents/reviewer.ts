@@ -5,7 +5,8 @@
  * - closes package updates that move a package to a lower version, or that need a newer Node than the project supports
  *   (these checks do not wait for the SonarQube gate)
  * - asks Tirion (through Omega) to review every other PR in a copy of the whole repository,
- *   and merges it when Tirion answers MERGE (only after the tests and the SonarQube gate passed);
+ *   and merges it when Tirion answers MERGE (only after the tests and the SonarQube gate passed on the PR's
+ *   latest commit, and only that commit: gh pr merge --match-head-commit);
  *   if Tirion stops before it answers, the Reviewer resumes its session (up to 3 times)
  */
 import { tool, CommandSubagentRunner, createShellSubagentProfile, InMemoryTraceSink, LocalSandbox } from "@future-agi/omega-core";
@@ -18,10 +19,12 @@ import { runCommand } from "../run.js";
 import { runGh, onlyCommentsChanged, nodeTooNew } from "./jobs.js";
 import { compareVersions } from "../version.js";
 import { fakeFixReason } from "../fake-assert.js";
+import { shaMismatch, sonarAnalysedSha, mergeArgs } from "../exact-sha.js";
 
 interface OpenPr {
     number: number;
     headRefName: string;
+    headRefOid: string;
     title: string;
     isDraft: boolean;
 }
@@ -233,9 +236,9 @@ async function act(target: string, repo: string, pr: OpenPr, decision: Decision)
         return "keep";
     }
     if (decision.action === "merge") {
-        await runGh(target, ["pr", "comment", n, "--repo", repo, "--body", `NightTrace Reviewer (Tirion) approved: ${decision.reason}.`], 60_000);
+        await runGh(target, ["pr", "comment", n, "--repo", repo, "--body", `NightTrace Reviewer (Tirion) approved commit ${(pr.headRefOid ?? "").slice(0, 7)}: ${decision.reason}.`], 60_000);
         if (pr.isDraft) await runGh(target, ["pr", "ready", n, "--repo", repo], 60_000);
-        const merged = await runGh(target, ["pr", "merge", n, "--squash", "--delete-branch", "--repo", repo], 120_000);
+        const merged = await runGh(target, mergeArgs(pr.number, repo, pr.headRefOid ?? ""), 120_000);
         return merged.code === 0 ? "merge" : "keep";
     }
     return "wait";
@@ -258,7 +261,7 @@ export async function reviewOpenPrs(nightDir: string, target: string): Promise<{
     }
     let prs: OpenPr[] = [];
     try {
-        const list = await runGh(target, ["pr", "list", "--repo", repo, "--state", "open", "--limit", "100", "--json", "number,headRefName,title,isDraft"], 60_000);
+        const list = await runGh(target, ["pr", "list", "--repo", repo, "--state", "open", "--limit", "100", "--json", "number,headRefName,headRefOid,title,isDraft"], 60_000);
         const parsed = JSON.parse(list.stdout || "[]");
         prs = (Array.isArray(parsed) ? parsed : []).filter((p: OpenPr) => p.headRefName?.startsWith("nighttrace/"));
     } catch {
@@ -274,6 +277,12 @@ export async function reviewOpenPrs(nightDir: string, target: string): Promise<{
             if (!decision || decision.action === "wait") {
                 const tooNew = await enginesProblem(target, diff);
                 if (tooNew) decision = { action: "close", reason: tooNew };
+            }
+            if (!decision) {
+                // Merge only when SonarCloud analysed the PR's latest commit; otherwise wait for the next round.
+                const mismatch = shaMismatch(pr.headRefOid ?? "", await sonarAnalysedSha(process.env.SONAR_PROJECT_KEY ?? "", pr.number));
+                if (mismatch) decision = { action: "wait", reason: mismatch };
+                else await appendLog("Reviewer", `PR #${pr.number}: SonarQube analysed commit ${pr.headRefOid.slice(0, 7)}, the PR's latest commit`);
             }
             if (!decision) {
                 const review = await askTirion(nightDir, target, pr, diff);

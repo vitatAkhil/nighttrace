@@ -33,6 +33,7 @@ import { createReviewerTool } from "./agents/reviewer.js";
 import { readState, writeState } from "./state.js";
 import { appendLog, toIsoWithTz } from "./log.js";
 import { recordStart, hoursSinceFirstStart } from "./starts.js";
+import { shaMismatch, sonarAnalysedSha, mergeArgs } from "./exact-sha.js";
 import { resolve, basename } from "node:path";
 
 // ─── Time helpers ────────────────────────────────────────────────────
@@ -304,9 +305,18 @@ async function reCheckGates(nightDir: string, round: number, fetchFn?: typeof fe
 				await rc(gh, ["pr", "ready", String(job.prNumber), "--repo", targetRepo], { timeout: 30_000 });
 
 				if (autoMerge !== "off" && riskScore <= 40) {
-					await rc(gh, ["pr", "merge", "--squash", "--delete-branch", "--repo", targetRepo, String(job.prNumber)], { timeout: 30_000 });
-					job.status = "merged";
-					await appendLog("NightTrace", `round ${round}: merged ${job.id} (re-check)`);
+					// Merge only the PR's latest commit, and only when SonarCloud analysed that commit.
+					const view = await rc(gh, ["pr", "view", String(job.prNumber), "--repo", targetRepo, "--json", "headRefOid", "-q", ".headRefOid"], { timeout: 30_000 });
+					const headSha = view.stdout.trim();
+					const mismatch = shaMismatch(headSha, await sonarAnalysedSha(sonarProjectKey, job.prNumber, fetchFn));
+					const merged = mismatch ? undefined : await rc(gh, mergeArgs(job.prNumber, targetRepo, headSha), { timeout: 30_000 });
+					if (merged?.exitCode === 0) {
+						job.status = "merged";
+						await appendLog("NightTrace", `round ${round}: merged ${job.id} (re-check, commit ${headSha.slice(0, 7)})`);
+					} else {
+						job.status = "ready-for-review";
+						await appendLog("NightTrace", `round ${round}: ${job.id} ready for review (re-check: ${mismatch ?? "the merge did not go through"})`);
+					}
 				} else {
 					job.status = "ready-for-review";
 					await appendLog("NightTrace", `round ${round}: ${job.id} ready for review (re-check)`);
