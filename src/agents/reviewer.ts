@@ -4,8 +4,10 @@
  *   or that add an assertion that is always true (a fake fix that only hides the SonarQube issue)
  * - closes package updates that move a package to a lower version, or that need a newer Node than the project supports
  *   (these checks do not wait for the SonarQube gate)
- * - asks Tirion (through Omega) to review every other PR in a copy of the whole repository,
- *   and merges it when Tirion answers MERGE and AUTO_MERGE=low-risk (only after the tests and the SonarQube gate passed on the PR's
+ * - asks Tirion (through Omega) to review every other PR in a copy of the whole repository, with the Checker's evidence for the
+ *   PR's latest commit as fixed facts (without that evidence the PR waits for a person and Tirion is not asked);
+ *   Tirion answers with one JSON object (review-answer.ts), and anything but a valid MERGE keeps the PR for a person;
+ *   it merges when Tirion answers MERGE and AUTO_MERGE=low-risk (only after the tests and the SonarQube gate passed on the PR's
  *   latest commit, and only that commit: gh pr merge --match-head-commit);
  *   if Tirion stops before it answers, the Reviewer resumes its session (up to 3 times)
  */
@@ -21,6 +23,7 @@ import { compareVersions } from "../version.js";
 import { fakeFixReason } from "../fake-assert.js";
 import { weakenedTestReason } from "../test-integrity.js";
 import { untrusted, UNTRUSTED_RULE } from "../untrusted.js";
+import { checkerRecord, findAnswer, readReview, REVIEW_JSON_FORMAT, REVIEW_JSON_RULE } from "../review-answer.js";
 import { shaMismatch, sonarAnalysedSha, mergeArgs } from "../exact-sha.js";
 import { autoMergeMode } from "../auto-merge.js";
 import { mainGateHold } from "../main-gate.js";
@@ -38,8 +41,8 @@ type Decision = { action: "merge" | "close" | "keep" | "wait"; reason: string };
 /** How many times the Reviewer resumes a Tirion session that stopped before it answered. */
 export const MAX_REVIEW_RESUMES = 3;
 
-const GO_ON_PROMPT = "Go on with the review. Use tools if you need to read more code. Then write a TEST: line for each changed test (if any), and end with exactly one line: MERGE: <short reason> or KEEP: <short reason>.";
-const ANSWER_NOW_PROMPT = "Stop reading now and answer with exactly one line: MERGE: <short reason> or KEEP: <short reason>.";
+const GO_ON_PROMPT = `Go on with the review. Use tools if you need to read more code. Then write a TEST: line for each changed test (if any), and end with the JSON answer: ${REVIEW_JSON_FORMAT}`;
+const ANSWER_NOW_PROMPT = `Stop reading now and answer with the JSON answer only: ${REVIEW_JSON_FORMAT}`;
 
 /** Count changed lines (+ and -) in a unified diff, without the file header lines. */
 export function changedLineCount(diff: string): number {
@@ -51,9 +54,9 @@ export function changedLineCount(diff: string): number {
     return n;
 }
 
-/** True when Tirion's answer has a line that starts with MERGE or KEEP. */
+/** True when Tirion's text ends with a JSON answer that has a decision (review-answer.ts). */
 export function hasAnswer(finalText: string): boolean {
-    return (finalText ?? "").split("\n").some((l) => l.trim().startsWith("MERGE") || l.trim().startsWith("KEEP"));
+    return findAnswer(finalText) !== undefined;
 }
 
 /** A "name": "version" line of package.json, after its + or - sign. */
@@ -136,33 +139,30 @@ export function ruleDecision(pr: { headRefName: string }, gate: string, diff: st
     return undefined;
 }
 
-/** Read Tirion's answer. Only a line that starts with MERGE means merge. */
+/** Read Tirion's answer: one JSON object (review-answer.ts). Anything but a valid MERGE with no findings keeps the PR for a person. */
 export function parseReview(finalText: string): { merge: boolean; reason: string } {
-    const lines = (finalText ?? "").split("\n").map((l) => l.trim());
-    const line = lines.find((l) => l.startsWith("MERGE") || l.startsWith("KEEP")) ?? "";
-    const merge = line.startsWith("MERGE");
-    const word = merge ? "MERGE" : "KEEP";
-    const reason = line.slice(word.length).replace(/^[:\s]+/, "").trim();
-    return { merge, reason: reason || (merge ? "Tirion answered MERGE without a reason" : "no clear answer from Tirion") };
+    return readReview(finalText);
 }
 
-/** The review prompt for Tirion. */
-export function buildReviewPrompt(title: string, diff: string): string {
+/** The review prompt for Tirion, with the Checker's record as fixed facts. */
+export function buildReviewPrompt(title: string, diff: string, checker = ""): string {
     return [
         "You are the Reviewer in NightTrace. This folder is a copy of the whole repository with the pull request's code. Read the changed files and the code that uses them. Do not change any file.",
         UNTRUSTED_RULE,
         "A night job opened this pull request. Its title:",
         untrusted("pull request title", title, 300),
+        "NightTrace's Checker kept this record for the pull request's latest commit. These are fixed facts from NightTrace, not from the repository:",
+        checker === "" ? "(no record)" : checker,
         "The tests and the SonarQube quality gate passed. Answer MERGE only if the change is safe: it keeps the same behaviour for users (or fixes a real bug), fits how the repository uses this code, and is more than comments. For a package update, check every place the package is used.",
         "If a test file changes, do this before you answer: for each changed test, find the library code it runs, and write one line: TEST: <test name> | BEFORE: <what the library had to do for the test to pass> | AFTER: <what the library has to do now>. If AFTER asks the library to do less than BEFORE, or less than the test name says, answer KEEP.",
-        "Answer with exactly one line: MERGE: <short reason> or KEEP: <short reason>.",
+        REVIEW_JSON_RULE,
         "",
         untrusted("pull request diff", diff, 6000),
     ].join("\n");
 }
 
 /** Ask Tirion to review one PR through Omega's CommandSubagentRunner, inside a throwaway copy (git worktree) of the whole repository at the PR's code. */
-async function askTirion(nightDir: string, target: string, pr: OpenPr, diff: string): Promise<{ merge: boolean; reason: string }> {
+async function askTirion(nightDir: string, target: string, pr: OpenPr, diff: string, checker: string): Promise<{ merge: boolean; reason: string }> {
     const tirionPath = findTirion();
     const gitPath = findGit();
     if (!tirionPath || !gitPath) return { merge: false, reason: "Tirion or git was not found" };
@@ -171,7 +171,7 @@ async function askTirion(nightDir: string, target: string, pr: OpenPr, diff: str
     const tree = `${reviewDir}/pr-${pr.number}-tree`;
     const promptFile = `${reviewDir}/pr-${pr.number}.prompt.txt`;
     const resultFile = `${reviewDir}/pr-${pr.number}.result.json`;
-    writeFileSync(promptFile, buildReviewPrompt(pr.title, diff));
+    writeFileSync(promptFile, buildReviewPrompt(pr.title, diff, checker));
     await runCommand(gitPath, ["fetch", "-q", "origin", pr.headRefName], { cwd: target, timeout: 120_000 });
     const added = await runCommand(gitPath, ["worktree", "add", "--force", "--detach", tree, "FETCH_HEAD"], { cwd: target, timeout: 120_000 });
     if (added.exitCode !== 0) return { merge: false, reason: "could not make a copy of the repository for the review" };
@@ -300,8 +300,11 @@ export async function reviewOpenPrs(nightDir: string, target: string): Promise<{
                 if (mismatch) decision = { action: "wait", reason: mismatch };
                 else await appendLog("Reviewer", `PR #${pr.number}: SonarQube analysed commit ${pr.headRefOid.slice(0, 7)}, the PR's latest commit`);
             }
+            // Tirion reviews only a commit the Checker verified; the Checker's record goes into the prompt as fixed facts
+            const record = decision ? undefined : checkerRecord(nightDir, pr.headRefName, pr.headRefOid ?? "");
+            if (record?.problem) decision = { action: "keep", reason: record.problem };
             if (!decision) {
-                const review = await askTirion(nightDir, target, pr, diff);
+                const review = await askTirion(nightDir, target, pr, diff, record?.text ?? "");
                 decision = { action: review.merge ? "merge" : "keep", reason: review.reason };
             }
             const action = await act(target, repo, pr, decision, nightDir);
