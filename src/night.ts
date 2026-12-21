@@ -31,6 +31,7 @@ import { createJobsTool } from "./agents/jobs.js";
 import { createReportTool } from "./agents/report.js";
 import { createReviewerTool } from "./agents/reviewer.js";
 import { createReceiptsTool } from "./receipts.js";
+import { createApprovalsTool, idlePause, prStatesFromGitHub } from "./pauses.js";
 import { readState, writeState } from "./state.js";
 import { appendLog, toIsoWithTz } from "./log.js";
 import { recordStart, hoursSinceFirstStart } from "./starts.js";
@@ -189,6 +190,7 @@ function createRoundWorkflow(): any {
 			toolStep("jobs", "jobs"),
 				toolStep("review", "review"),
 			toolStep("receipts", "receipts"),
+			toolStep("approvals", "approvals"),
 			outputStep("final", { inputFrom: "nodes.jobs.content" })
 		]
 	}).workflow;
@@ -201,6 +203,7 @@ function createReportWorkflow(): any {
 		steps: [
 			inputStep(),
 			toolStep("receipts", "receipts"),
+			toolStep("approvals", "approvals"),
 			toolStep("report", "report"),
 			outputStep("final", { inputFrom: "nodes.report.content" })
 		]
@@ -217,6 +220,7 @@ function createRunner(nightDir: string, runId: string, trace: FileTraceSink) {
 	tools.register(createReportTool(nightDir));
 	tools.register(createReviewerTool(nightDir));
 	tools.register(createReceiptsTool(nightDir));
+	tools.register(createApprovalsTool(nightDir, { prStates: () => prStatesFromGitHub() }));
 
 	const runtime = new OmegaRuntime({
 		tools,
@@ -534,7 +538,8 @@ export async function runNight(nightDir: string, target: string, until?: string)
 
 		const waitTime = Math.min(getIdleMs(), effectiveStop - nowInTz());
 		if (waitTime <= 0) break;
-		await sleep(waitTime);
+		// The pause between two rounds is an Omega wait step around the sleep (src/pauses.ts)
+		await idlePause(nightDir, roundState.round, waitTime, sleep);
 	}
 
 		// ── Write morning report ────────────────────────────────────────
