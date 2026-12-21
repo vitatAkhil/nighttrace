@@ -970,8 +970,8 @@ test("buildTirionArgs: round 1 args", async () => {
 	assert.equal(args[2], "--cd");
 	assert.equal(args[3], "/tmp/target");
 	assert.ok(!args.includes("--resume"), "round 1 must not have --resume");
-	// Each flag is followed by its value (even indices are flags, odd are values)
-	for (let i = 0; i < args.length; i += 2) {
+	// Each flag is followed by its value (even indices are flags, odd are values), up to the two flags without a value
+	for (let i = 0; i < args.indexOf("--no-subagents"); i += 2) {
 		assert.ok(args[i].startsWith("--"), `args[${i}] should be a flag`);
 		assert.ok(!args[i + 1].startsWith("--"), `args[${i + 1}] should be a value, not a flag`);
 	}
@@ -994,8 +994,9 @@ test("buildTirionArgs: resume args", async () => {
 	// --prompt follows with its value
 	assert.equal(args[2], "--prompt");
 	assert.equal(args[3], "Continue with the job now.");
-	// Each flag is followed by its value
-	for (let i = 0; i < args.length; i += 2) {
+	assert.deepEqual(args.slice(-4), ["--max-model-requests", "150", "--no-subagents", "--no-memory-auto-save"]);
+	// Each flag is followed by its value, up to the two flags without a value
+	for (let i = 0; i < args.indexOf("--no-subagents"); i += 2) {
 		assert.ok(args[i].startsWith("--"), `args[${i}] should be a flag`);
 		assert.ok(!args[i + 1].startsWith("--"), `args[${i + 1}] should be a value, not a flag`);
 	}

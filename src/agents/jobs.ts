@@ -458,9 +458,24 @@ async function stepBranch(
 }
 
 /**
+ * The most model requests one Tirion turn may make (TIRION_MAX_REQUESTS, default 150).
+ * In 251 saved Tirion runs of our nights half needed 9 or fewer, the largest good one 108, and one runaway 332.
+ */
+export function maxModelRequests(env: NodeJS.ProcessEnv = process.env): number {
+    const n = Number.parseInt(env.TIRION_MAX_REQUESTS ?? "", 10);
+    return Number.isInteger(n) && n > 0 ? n : 150;
+}
+
+/** Flags every Tirion call of NightTrace gets: a cap on model requests, no helper agents, nothing saved to Tirion's own memory. */
+export function tirionLeadArgs(env: NodeJS.ProcessEnv = process.env): string[] {
+    return ["--max-model-requests", String(maxModelRequests(env)), "--no-subagents", "--no-memory-auto-save"];
+}
+
+/**
  * Build the tirion command arguments for one round.
  * Round 1: ["--prompt", "@<prompt file>", "--cd", target, ...].
  * Later rounds: ["--resume", sessionId, "--prompt", <message>, "--cd", target, ...].
+ * Every round ends with the flags of tirionLeadArgs().
  */
 export function buildTirionArgs(opts: {
     promptArg: string;
@@ -483,6 +498,7 @@ export function buildTirionArgs(opts: {
         "--format", "result-json",
         "--result-file", opts.resultFile,
         "--timeout", String(opts.timeoutSeconds),
+        ...tirionLeadArgs(),
     );
     return args;
 }
