@@ -9,6 +9,7 @@ import { basename } from "node:path";
 import { readStarts } from "./starts.js";
 import { toIsoWithTz } from "./log.js";
 import { omegaFacts, restarts, testRunsInLog, type OmegaFacts, type Restart } from "./brief-facts.js";
+import { approvalFacts, longestStretchMs, receiptFacts, type ApprovalFacts, type ReceiptFacts } from "./brief-proof.js";
 import { readGateResult, statusWord } from "./main-gate.js";
 import { verifiedByEvidence, type JobEvidence } from "./evidence.js";
 
@@ -60,6 +61,12 @@ export interface Brief {
 	mainGate?: { verdict: string; newCode: string; overall: string; sha: string };
 	/** What Omega recorded for the night (trace.json and journal.jsonl); undefined when there is no trace. */
 	omega?: OmegaFacts;
+	/** The proof receipts Omega's store holds for the night, by status; undefined when the night saved none. */
+	receipts?: ReceiptFacts;
+	/** The approvals Omega holds for a person, by state; undefined when the night asked for none. */
+	approvals?: ApprovalFacts;
+	/** The longest stretch the night process ran without a stop, such as "7h 03m". */
+	longest?: string;
 }
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -144,6 +151,7 @@ export function buildBrief(nightDir: string, logLines: string[], reviewerMerged:
 		.map((j) => ({ pr: j.prNumber ?? 0, risk: j.riskScore ?? 0, title: shortTitle(j.title) }))
 		.sort((a, b) => a.pr - b.pr);
 	const sonarKey = process.env.SONAR_PROJECT_KEY;
+	const stops = restarts(nightDir, starts, nightLines);
 	return {
 		repo,
 		night: basename(nightDir),
@@ -166,7 +174,10 @@ export function buildBrief(nightDir: string, logLines: string[], reviewerMerged:
 		mergedSonar: jobs.filter((j) => isMerged(j) && j.id.startsWith("sonar-")).length,
 		gatePassed: jobs.filter((j) => j.prNumber !== undefined && j.evidence?.sonar === "PASS").length,
 		skipReasons: jobs.filter((j) => j.status === "gave-up").map((j) => j.gaveUpReason ?? ""),
-		restarts: restarts(nightDir, starts, nightLines),
+		restarts: stops,
+		receipts: receiptFacts(nightDir),
+		approvals: approvalFacts(nightDir),
+		longest: starts.length > 0 ? formatDuration(longestStretchMs(starts, stops, nowMs)) : undefined,
 		mainGate: mainGateFacts(nightDir),
 		omega: omegaFacts(nightDir),
 		name: process.env.MAIL_NAME ?? "",
