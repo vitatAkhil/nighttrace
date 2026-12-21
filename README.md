@@ -16,7 +16,7 @@ It is built with the three Night Shift tools: **Tirion** fixes and reviews the c
 | Both together | No merge until SonarQube's gate passes on the exact commit that was pushed ([`src/exact-sha.ts`](src/exact-sha.ts)). A failed gate goes back to Tirion once, with the SonarQube issues. A pull request the Checker does not merge itself goes to a second Tirion, which reviews it with the Checker's evidence as fixed facts and must answer in JSON ([`src/review-answer.ts`](src/review-answer.ts)). |
 | Would a team leave it running? | [Safety](#safety-why-we-let-it-merge): only forks, only code and tests (never settings, CI files or build output), merging is opt-in, tests pass 3 times, no fix may weaken a test, nothing merges while `main`'s gate is red, the target's code and Tirion run with the logins hidden, and the Reviewer only reads. [What the nights taught us](#what-the-nights-taught-us): each mistake became a check. [Honest limits](#honest-limits). |
 | Morning report | [The Morning Brief](#the-morning-brief) by email, Slack and Discord, and the full report as an issue ([night 2](https://github.com/vitatAkhil/ws/issues/8)). Every number comes from saved state, not from a model. |
-| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 305 tests, 88.68% of lines covered ([Tests and coverage](#tests-and-coverage)). |
+| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 312 tests, 88.72% of lines covered ([Tests and coverage](#tests-and-coverage)). |
 | Check it yourself | `npm run verify` reads the published nights again with no keys: Omega's journal through Omega's own store, the 6-hour stretch, every kill and restart, and the evidence for every merge. `npm run plug-demo` kills a real night process in the middle of a fix and starts it again ([Check it yourself](#check-it-yourself)). |
 
 ## Results
@@ -66,6 +66,7 @@ PASS  night3   merge evidence             12 merged job(s), each with 3 passing 
 | No repeated work | `runs/<night>/jobs/*.job.json` | two jobs have the same pull request number, or a job did a step twice |
 | Merge evidence | `runs/<night>/jobs/*.job.json` | a merged job lacks 3 passing test runs, the guard, a commit or the gate step |
 | Omega proof receipts | `runs/<night>/receipts.json`, read back with Omega's `FileOmegaProofReceiptStore` from a copy (nights from 22 Dec on) | Omega's store refuses the file because a receipt was changed after it was made, or a merged job has no receipt |
+| Omega job workflows | `runs/<night>/job-journal.jsonl`, read back with Omega's `FileOmegaDurableTaskJournalStore` from a copy (nights from 22 Dec on) | Omega's store cannot read it, it is empty, or a record is not a valid journal record |
 
 The two steps Omega's journal shows as cut off in night 3 are the two SIGKILLs: the kill came before Omega could record the step's end, and the next start went on from the checkpoint. A check is skipped, not passed, when the night has no file for it: night 1 has no watch log, so `verify` does not claim its 6 hours. [`test/verify.test.ts`](test/verify.test.ts) runs the same checks on the published nights in every test run, so this README cannot drift away from the evidence.
 
@@ -100,13 +101,15 @@ When no safe work is left, the night waits and checks SonarQube again every 30 m
 
 | Omega API | Where | What for |
 |---|---|---|
-| `defineWorkflow`, `inputStep`, `toolStep`, `outputStep` | [`src/night.ts`](src/night.ts) | One workflow per round: scout, lead, jobs, review, receipts. One for the last receipts and the report. Each agent is an Omega `tool`. |
+| `defineWorkflow`, `inputStep`, `toolStep`, `outputStep` | [`src/night.ts`](src/night.ts) | One workflow per round: scout, lead, jobs, review, receipts. One for the last receipts and the report. And one workflow per job, with a step for each of branch, fix, test, guard, push and gate ([`src/job-workflow.ts`](src/job-workflow.ts)). Each agent is an Omega `tool`. |
 | `AgentWorkflowRunner` with `OmegaRuntime`, `ProviderRegistry`, `ToolRegistry` | [`src/night.ts`](src/night.ts) | Runs each round. A checkpoint is saved on every `workflow.checkpointed` event ([`src/checkpoint.ts`](src/checkpoint.ts)), and `runner.resume` goes on from it after a kill. |
 | `FileOmegaDurableTaskJournalStore` | [`src/night.ts`](src/night.ts) | The durable journal of the night: `runs/<night>/journal.jsonl`. |
 | `FileTraceSink`, `InMemoryTraceSink` | [`src/night.ts`](src/night.ts), [`src/agents/reviewer.ts`](src/agents/reviewer.ts) | The trace of every step: `runs/<night>/trace.json`. |
 | `CommandSubagentRunner`, `createShellSubagentProfile`, `LocalSandbox` | [`src/agents/jobs.ts`](src/agents/jobs.ts), [`src/agents/reviewer.ts`](src/agents/reviewer.ts) | Tirion runs as an Omega sub-agent, inside a sandbox rooted at the fork or at the review worktree. |
 | `FileOmegaDurableTaskJournalStore.list`, `isOmegaDurableTaskJournalRecord` | [`src/verify.ts`](src/verify.ts) | `npm run verify` reads each night's journal back through Omega's own store and counts the steps that succeeded and the steps a kill cut off. |
 | `createOmegaEvidenceProofReceipt`, `FileOmegaProofReceiptStore` | [`src/receipts.ts`](src/receipts.ts), [`src/verify.ts`](src/verify.ts) | One proof receipt for every job that reached an end: `runs/<night>/receipts.json`. `npm run verify` reads them back through the same store. |
+
+**Every job is its own Omega workflow.** The Jobs tool does not run a job's steps itself. It hands the steps that are left to [`src/job-workflow.ts`](src/job-workflow.ts), which builds one Omega workflow for the job with one step for each of branch, fix, test, guard, push and gate, and runs it with Omega's `AgentWorkflowRunner` and a durable journal (`runs/<night>/job-journal.jsonl`). So Omega's journal holds one record for every step of every job: `succeeded` for a finished step, and `failed` for the step where a job was given up, with no record for the steps after it. A start after a kill hands over only the steps that are left, as a new run in the same journal. The job never depends on the workflow: an error inside a step comes out again unchanged, and if Omega ends early the steps that did not run are run directly and the night log says so.
 
 **Every merge carries its evidence.** When a job reaches an end (merged, left for a person, or given up), the receipts step makes one Omega evidence receipt for it ([`src/receipts.ts`](src/receipts.ts)). The receipt names the commit and holds four checks: the test runs on that commit, the Checker's guard, SonarQube's gate on the pull request, and how the job ended, with the reason. A receipt is `passed` only for a merged job with 3 passing test runs, a passed guard and a passed gate on a known commit. A merged job without all of that gets `warning`, and a check that did not run is `skipped`, never `passed`. Omega puts a sha256 of the content into each receipt, and its store refuses to read a record that was changed later, so `npm run verify` fails when a receipt was edited after the night.
 
@@ -170,6 +173,7 @@ NightTrace saves its place after every step, in `runs/<night>/`:
 | `starts.json` | Every start of the night process, with its time |
 | `reviews.json` | The Reviewer's decisions, so a pull request is not reviewed twice |
 | `receipts.json` | One Omega proof receipt for every job that reached an end, in Omega's own store |
+| `job-journal.jsonl` | Omega's durable journal of the job workflows: one record for every step of every job |
 
 ```mermaid
 sequenceDiagram
@@ -265,6 +269,7 @@ You need Linux or WSL2 (we used Ubuntu on WSL2), Node.js 22.18 or newer, git, th
 | `NIGHT_LAST_JOB` | one hour before the stop | No new jobs after this time |
 | `NIGHT_DRILL` | `on` | The guard drill before every night. `off` skips it |
 | `TIRION_MAX_REQUESTS` | `150` | The most model requests one Tirion turn may make |
+| `NIGHT_JOB_WORKFLOW` | `on` | Each step of a job runs as a step of an Omega workflow of that job. `off` runs the steps directly |
 | `AUTO_MERGE` | `off` | `low-risk` lets the Checker and the Reviewer merge low-risk fixes. Our nights use `low-risk` |
 | `NIGHT_MAX_WAITING_PRS` | `20` | Stop opening pull requests when this many wait for a person |
 | `NIGHT_REPORT_ISSUE` | off | `on` opens the morning report as an issue on the fork |
@@ -291,7 +296,7 @@ Tirion fixed NightTrace before night 2 ([PR #15](https://github.com/vitatAkhil/n
 
 ## Tests and coverage
 
-NightTrace has 305 tests in 49 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **88.68% of lines, 86.72% of branches and 95.48% of functions** of the built code. To measure it yourself:
+NightTrace has 312 tests in 50 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **88.72% of lines, 86.65% of branches and 95.59% of functions** of the built code. To measure it yourself:
 
 ```bash
 npm run build
@@ -333,6 +338,7 @@ nighttrace/
 │   ├── switched-off.ts     finds fixes that switch a check off
 │   ├── evidence.ts         what the Checker saw on each commit
 │   ├── receipts.ts         one Omega proof receipt for every ended job
+│   ├── job-workflow.ts     one Omega workflow per job, a step for each job step
 │   ├── review-answer.ts    the Reviewer's fixed input and JSON answer
 │   ├── untrusted.ts        marks repository text in prompts as data
 │   ├── quality-gate.ts     SonarQube gate snapshots: new code and overall

@@ -16,6 +16,7 @@ import { isInScope } from "../scope.js";
 import { fakeFixReason } from "../fake-assert.js";
 import { weakenedTestReason } from "../test-integrity.js";
 import { switchedOffReason } from "../switched-off.js";
+import { runJobWorkflow } from "../job-workflow.js";
 import { jobEvidence, type JobEvidence } from "../evidence.js";
 import { mergeArgs } from "../exact-sha.js";
 import { autoMergeMode } from "../auto-merge.js";
@@ -1366,8 +1367,11 @@ export function createJobsTool(nightDir: string, deps?: { fetch?: typeof fetch }
                 let accumulatedTirionMessage = "";
                 let accumulatedDiffStat = "";
 
-                for (let i = Math.max(0, startIdx); i < JOB_STEPS.length; i++) {
-                    const step = JOB_STEPS[i];
+                // One step of the job. It gives false when the job stops at this step.
+                const runStep = async (wanted: JobStep): Promise<boolean> => {
+                let stepDone = false;
+                // A list of one step, so that the step's code below can leave with break when the job stops there.
+                for (const step of [wanted]) {
                     await appendLog("Jobs", `${jobId}: step ${step}`);
                     const card = readJobCard(nightDir, jobId);
 
@@ -1470,7 +1474,12 @@ export function createJobsTool(nightDir: string, deps?: { fetch?: typeof fetch }
                     jobRecord.steps = jobRecord.steps || [];
                     (jobRecord.steps as string[]).push(step);
                     await writeState(`${nightDir}/state.json`, { step: "jobs", target, jobs, onlyJobId });
+                    stepDone = true;
                 }
+                return stepDone;
+                };
+                // The steps that are left run as the steps of an Omega workflow of this job (src/job-workflow.ts).
+                await runJobWorkflow({ nightDir, jobId, steps: JOB_STEPS.slice(Math.max(0, startIdx)), runStep: (step) => runStep(step as JobStep) });
 
                 // Bug D: Write final status into the job record
                 if (jobGaveUp && job.status !== "already-fixed") {
