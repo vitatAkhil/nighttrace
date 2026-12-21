@@ -77,8 +77,8 @@ test("ruleDecision closes downgrades and comment-only PRs without waiting for th
     assert.strictEqual(ruleDecision({ headRefName: "nighttrace/pkg-accepts" }, "SUCCESS", pkgDiff("^1.3.9", "^2.0.0")), undefined);
 });
 
-test("parseReview says when Tirion answered MERGE without a reason", () => {
-    assert.deepStrictEqual(parseReview('{"decision": "MERGE", "findings": []}'), { merge: true, reason: "no reason given" });
+test("parseReview keeps a MERGE without a reason", () => {
+    assert.deepStrictEqual(parseReview('{"decision": "MERGE", "findings": []}'), { merge: false, reason: "Tirion's answer has no reason" });
     assert.deepStrictEqual(parseReview("MERGE"), { merge: false, reason: "Tirion gave no JSON answer" });
     assert.deepStrictEqual(parseReview("no answer"), { merge: false, reason: "Tirion gave no JSON answer" });
 });

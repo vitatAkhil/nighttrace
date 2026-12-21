@@ -64,3 +64,37 @@ test("the review prompt has the record as fixed facts before the repository's te
 	const src = readFileSync("src/agents/reviewer.ts", "utf8");
 	assert.ok(src.indexOf("checkerRecord(nightDir") < src.indexOf("await askTirion(nightDir"), "the record is read before Tirion is asked");
 });
+
+test("every malformed answer keeps the pull request for a person", () => {
+	const neither = "Tirion's decision was neither MERGE nor KEEP";
+	const noReason = "Tirion's answer has no reason";
+	const noList = "Tirion's answer has no findings list";
+	const cases: [string, string][] = [
+		["", "Tirion gave no JSON answer"],
+		["MERGE", "Tirion gave no JSON answer"],
+		['{"decision": "MERGE", "reason": "ok", "findings": [}', "Tirion gave no JSON answer"],
+		['{"reason": "ok", "findings": []}', "Tirion gave no JSON answer"],
+		['{"decision": "merge", "reason": "ok", "findings": []}', neither],
+		['{"decision": "APPROVE", "reason": "ok", "findings": []}', neither],
+		['{"decision": null, "reason": "ok", "findings": []}', neither],
+		['{"decision": ["MERGE"], "reason": "ok", "findings": []}', neither],
+		['{"decision": "MERGE", "findings": []}', noReason],
+		['{"decision": "MERGE", "reason": "", "findings": []}', noReason],
+		['{"decision": "MERGE", "reason": "   ", "findings": []}', noReason],
+		['{"decision": "MERGE", "reason": 42, "findings": []}', noReason],
+		['{"decision": "MERGE", "reason": "ok"}', noList],
+		['{"decision": "MERGE", "reason": "ok", "findings": null}', noList],
+		['{"decision": "MERGE", "reason": "ok", "findings": "none"}', noList],
+		['{"decision": "MERGE", "reason": "ok", "findings": {}}', noList],
+		['{"decision": "MERGE", "reason": "ok", "findings": 0}', noList],
+		['{"decision": "KEEP", "reason": "ok"}', noList],
+		['{"decision": "MERGE", "reason": "ok", "findings": [null]}', "Tirion answered MERGE but listed 1 problem(s): ok"],
+		['{"decision": "MERGE", "reason": "ok", "findings": [{}]}', "Tirion answered MERGE but listed 1 problem(s): ok"],
+		['{"decision": "MERGE", "reason": "ok", "findings": [{"file": "lib/a.js", "line": 3, "problem": "x"}]}', "Tirion answered MERGE but listed 1 problem(s): lib/a.js:3 x"],
+		['{"decision": "MERGE", "reason": "same behaviour", "findings": []} {"decision": "MERGE"}', noReason],
+	];
+	for (const [text, reason] of cases) {
+		assert.deepEqual(readReview(text), { merge: false, reason }, text);
+	}
+	assert.deepEqual(readReview('{"decision": "MERGE", "reason": "same behaviour", "findings": []}'), { merge: true, reason: "same behaviour" }, "the one complete MERGE");
+});

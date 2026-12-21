@@ -2,8 +2,10 @@
  * The Reviewer's fixed input and Tirion's answer.
  * - checkerRecord: the Checker's evidence for the pull request's latest commit (jobs/<id>.job.json), given to Tirion as fixed facts.
  *   Without evidence for that exact commit, Tirion is not asked and the pull request waits for a person.
- * - readReview: Tirion answers with one JSON object. Only a valid MERGE with no findings merges. No JSON, bad JSON,
- *   another decision or a MERGE that lists problems keeps the pull request for a person. A KEEP names the file and line of each problem.
+ * - readReview: Tirion answers with one JSON object with a decision, a reason and a findings list; all three are required.
+ *   Only a MERGE with an explicit empty findings list merges. No JSON, bad JSON, a missing or empty reason, a missing or
+ *   malformed findings list, another decision or a MERGE that lists problems keeps the pull request for a person.
+ *   A KEEP names the file and line of each problem.
  * The idea comes from the ECC project's orch-review skill (MIT): a fixed input record, a JSON answer, and keep when unsure. No ECC code or text is copied.
  */
 import { existsSync, readFileSync } from "node:fs";
@@ -13,7 +15,7 @@ import { verifiedByEvidence, type JobEvidence } from "./evidence.js";
 export const REVIEW_JSON_FORMAT = '{"decision": "MERGE" or "KEEP", "reason": "<short reason>", "findings": [{"file": "<path>", "line": <number>, "problem": "<what is wrong>"}]}';
 
 /** The answer rule in the review prompt. */
-export const REVIEW_JSON_RULE = `End your answer with one JSON object and nothing after it: ${REVIEW_JSON_FORMAT}. For KEEP, list each problem with its file and line. For MERGE, findings is []. Any other answer counts as KEEP.`;
+export const REVIEW_JSON_RULE = `End your answer with one JSON object and nothing after it: ${REVIEW_JSON_FORMAT}. All three fields are required. For KEEP, list each problem with its file and line. For MERGE, findings is []. Any other answer counts as KEEP.`;
 
 /** Tirion's answer before it is checked. */
 export interface ReviewAnswer {
@@ -59,18 +61,27 @@ function places(findings: unknown): string[] {
 	return out;
 }
 
-/** Tirion's review as merge or keep, from its JSON answer. Only a valid MERGE with no findings merges. */
+/** Why an answer is not a complete review answer, or undefined when it is: the decision, the reason and the findings list are all required. */
+export function answerProblem(answer: ReviewAnswer): string | undefined {
+	if (answer.decision !== "MERGE" && answer.decision !== "KEEP") return "Tirion's decision was neither MERGE nor KEEP";
+	if (typeof answer.reason !== "string" || answer.reason.trim() === "") return "Tirion's answer has no reason";
+	if (!Array.isArray(answer.findings)) return "Tirion's answer has no findings list";
+	return undefined;
+}
+
+/** Tirion's review as merge or keep, from its JSON answer. Only a complete MERGE answer with an explicit empty findings list merges. */
 export function readReview(finalText: string): { merge: boolean; reason: string } {
 	const answer = findAnswer(finalText);
 	if (!answer) return { merge: false, reason: "Tirion gave no JSON answer" };
-	const reason = typeof answer.reason === "string" && answer.reason.trim() !== "" ? answer.reason.trim().slice(0, 300) : "no reason given";
-	const found = places(answer.findings);
-	const listed = Array.isArray(answer.findings) ? answer.findings.length : 0;
+	const problem = answerProblem(answer);
+	if (problem) return { merge: false, reason: problem };
+	const reason = (answer.reason as string).trim().slice(0, 300);
+	const findings = answer.findings as unknown[];
+	const found = places(findings);
 	if (answer.decision === "MERGE") {
-		if (listed === 0) return { merge: true, reason };
-		return { merge: false, reason: `Tirion answered MERGE but listed ${listed} problem(s): ${found.length > 0 ? found.join("; ") : reason}` };
+		if (findings.length === 0) return { merge: true, reason };
+		return { merge: false, reason: `Tirion answered MERGE but listed ${findings.length} problem(s): ${found.length > 0 ? found.join("; ") : reason}` };
 	}
-	if (answer.decision !== "KEEP") return { merge: false, reason: "Tirion's decision was neither MERGE nor KEEP" };
 	return { merge: false, reason: found.length > 0 ? `${reason} (${found.join("; ")})` : `${reason} (Tirion named no file and line)` };
 }
 
