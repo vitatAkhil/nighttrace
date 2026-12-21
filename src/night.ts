@@ -33,7 +33,8 @@ import { createReviewerTool } from "./agents/reviewer.js";
 import { readState, writeState } from "./state.js";
 import { appendLog, toIsoWithTz } from "./log.js";
 import { recordStart, hoursSinceFirstStart } from "./starts.js";
-import { shaMismatch, sonarAnalysedSha, mergeArgs } from "./exact-sha.js";
+import { shaMismatch, sonarAnalysedSha, mergeArgs, testedMismatch } from "./exact-sha.js";
+import { jobEvidence } from "./evidence.js";
 import { autoMergeMode } from "./auto-merge.js";
 import { mainGateHold, saveMainEvidence } from "./main-gate.js";
 import { resolve, basename } from "node:path";
@@ -254,7 +255,8 @@ function loadRoundState(nightDir: string): RoundState | undefined {
 
 // ─── Re-check gates for waiting PRs ──────────────────────────────────
 
-async function reCheckGates(nightDir: string, round: number, fetchFn?: typeof fetch): Promise<void> {
+/** Re-check the gate of each PR that waits for it; keep evidence and merge only when the checks are for the PR's latest commit. */
+export async function reCheckGates(nightDir: string, round: number, fetchFn?: typeof fetch): Promise<void> {
 	const jobsDir = `${nightDir}/jobs`;
 	if (!existsSync(jobsDir)) return;
 
@@ -291,11 +293,14 @@ async function reCheckGates(nightDir: string, round: number, fetchFn?: typeof fe
 			if (gh) {
 				await rc(gh, ["pr", "ready", String(job.prNumber), "--repo", targetRepo], { timeout: 30_000 });
 
-				if (autoMerge !== "off" && riskScore <= 40) {
-					// Merge only the PR's latest commit, and only when SonarCloud analysed that commit.
-					const view = await rc(gh, ["pr", "view", String(job.prNumber), "--repo", targetRepo, "--json", "headRefOid", "-q", ".headRefOid"], { timeout: 30_000 });
-					const headSha = view.stdout.trim();
-					const mismatch = shaMismatch(headSha, await sonarAnalysedSha(sonarProjectKey, job.prNumber, fetchFn));
+				// The gate counts only for the commit SonarCloud analysed, and the test runs only for the commit they ran on:
+				// keep evidence, and merge, only when both are the PR's latest commit.
+				const view = await rc(gh, ["pr", "view", String(job.prNumber), "--repo", targetRepo, "--json", "headRefOid", "-q", ".headRefOid"], { timeout: 30_000 });
+				const headSha = view.stdout.trim();
+				const mismatch = shaMismatch(headSha, await sonarAnalysedSha(sonarProjectKey, job.prNumber, fetchFn)) ?? testedMismatch(headSha, job.testedSha);
+				if (!mismatch) job.evidence = jobEvidence(headSha, job.testResultsData ?? [], true, "OK");
+
+				if (autoMerge !== "off" && riskScore <= 40 && !job.holdReason) {
 					// ...and only while main's quality gate is green on main's latest commit
 					const hold = mismatch ? undefined : await mainGateHold(nightDir, fetchFn);
 					const merged = mismatch || hold ? undefined : await rc(gh, mergeArgs(job.prNumber, targetRepo, headSha), { timeout: 30_000 });
@@ -308,7 +313,8 @@ async function reCheckGates(nightDir: string, round: number, fetchFn?: typeof fe
 					}
 				} else {
 					job.status = "ready-for-review";
-					await appendLog("NightTrace", `round ${round}: ${job.id} ready for review (re-check)`);
+					const why = job.holdReason ? `: ${job.holdReason}` : "";
+					await appendLog("NightTrace", `round ${round}: ${job.id} ready for review (re-check${why})`);
 				}
 
 				const { writeFile } = await import("node:fs/promises");
