@@ -25,6 +25,7 @@ import {
 import { FileTraceSink } from "@future-agi/omega-core";
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { createCheckpointSaver } from "./checkpoint.js";
+import { createMapRoundWorkflow, createQueueTool, mapRunnerOptions, roundMapOn } from "./round-map.js";
 import { createScoutTool } from "./agents/scout.js";
 import { createLeadTool } from "./agents/lead.js";
 import { createJobsTool } from "./agents/jobs.js";
@@ -220,6 +221,7 @@ function createRunner(nightDir: string, runId: string, trace: FileTraceSink) {
 	tools.register(createReportTool(nightDir));
 	tools.register(createReviewerTool(nightDir));
 	tools.register(createReceiptsTool(nightDir));
+	tools.register(createQueueTool(nightDir));
 	tools.register(createApprovalsTool(nightDir, { prStates: () => prStatesFromGitHub() }));
 
 	const runtime = new OmegaRuntime({
@@ -228,9 +230,13 @@ function createRunner(nightDir: string, runId: string, trace: FileTraceSink) {
 		trace
 	});
 
+	// With the map step: the journal under this start's epoch, and a checkpoint store for the round's children (src/round-map.ts)
+	const durable = roundMapOn()
+		? mapRunnerOptions(nightDir, runId)
+		: { journal: { store: new FileOmegaDurableTaskJournalStore(`${nightDir}/journal.jsonl`), runId } };
 	return new AgentWorkflowRunner({
 		runtime,
-		journal: { store: new FileOmegaDurableTaskJournalStore(`${nightDir}/journal.jsonl`), runId },
+		...durable,
 		onEvent: createCheckpointSaver(nightDir)
 	});
 }
@@ -435,7 +441,7 @@ export async function runNight(nightDir: string, target: string, until?: string)
 		await appendLog("NightTrace", `round ${roundState.round} started`);
 
 		// Run the round workflow (scout → lead → jobs)
-		const workflow = createRoundWorkflow();
+		const workflow = roundMapOn() ? createMapRoundWorkflow() : createRoundWorkflow();
 
 		let result;
 		if (hasIncompleteCheckpoint(nightDir)) {
@@ -443,10 +449,12 @@ export async function runNight(nightDir: string, target: string, until?: string)
 				const saved = JSON.parse(readFileSync(`${nightDir}/checkpoint.json`, "utf8"));
 				result = await runner.resume(workflow, {
 					input: { target: resolvedTarget, doneJobIds: roundState.doneJobIds, gaveUpIds: roundState.gaveUpIds }
-				}, { checkpoint: saved.checkpoint });
+				}, roundMapOn() ? { checkpoint: saved.checkpoint, runId: saved.workflowRunId } : { checkpoint: saved.checkpoint });
+				if (roundMapOn() && result?.status !== "succeeded") throw new Error(`the resumed round ended ${result?.status}`);
 			} catch (err) {
-				// If resume fails, try fresh
-				result = await runner.run(workflow, {
+				// If resume fails, try fresh. With the map step the fresh try is the old round, with one jobs step.
+				if (roundMapOn()) await appendLog("NightTrace", `round ${roundState.round}: Omega could not resume the round (${err instanceof Error ? err.message.slice(0, 200) : "unknown error"}); it runs once more with one jobs step`);
+				result = await runner.run(createRoundWorkflow(), {
 					input: { target: resolvedTarget, doneJobIds: roundState.doneJobIds, gaveUpIds: roundState.gaveUpIds }
 				});
 			}
@@ -522,7 +530,7 @@ export async function runNight(nightDir: string, target: string, until?: string)
 
 			// Run the round workflow (scout → lead → jobs) in a new round
 			const runner = createRunner(nightDir, `${nightName}-round-${roundState.round}`, trace);
-			const workflow = createRoundWorkflow();
+			const workflow = roundMapOn() ? createMapRoundWorkflow() : createRoundWorkflow();
 			const result = await runner.run(workflow, {
 				input: { target: resolvedTarget, doneJobIds: roundState.doneJobIds, gaveUpIds: roundState.gaveUpIds }
 			});

@@ -432,8 +432,9 @@
 			// scout.json still exists
 			assert.ok(readFileSync(join(nightDir, "scout.json"), "utf8"));
 	
-			// job 1 was skipped on resume
-			const skipLine = log.find((l) => l.includes(`skip ${jobId1}`) && l.includes("(done"));
+			// job 1 was not run again on resume: Omega's map step goes on with the child that did not finish
+			const resumedAt = log.findIndex((l) => l.includes("resumed at round"));
+			const skipLine = resumedAt > 0 && !log.slice(resumedAt).some((l) => l.includes(`${jobId1}:`));
 			assert.ok(skipLine, `log should show ${jobId1} was skipped; got: ${log.join("\n")}`);
 		} catch (err) {
 			// On assertion failure, dump last 30 lines of each child's output
