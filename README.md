@@ -16,7 +16,7 @@ It is built with the three Night Shift tools: **Tirion** fixes and reviews the c
 | Both together | No merge until SonarQube's gate passes on the exact commit that was pushed ([`src/exact-sha.ts`](src/exact-sha.ts)). A failed gate goes back to Tirion once, with the SonarQube issues. A pull request the Checker does not merge itself goes to a second Tirion, which reviews it with the Checker's evidence as fixed facts and must answer in JSON ([`src/review-answer.ts`](src/review-answer.ts)). |
 | Would a team leave it running? | [Safety](#safety-why-we-let-it-merge): only forks, only code and tests (never settings, CI files or build output), merging is opt-in, tests pass 3 times, no fix may weaken a test, nothing merges while `main`'s gate is red, the target's code and Tirion run with the logins hidden, and the Reviewer only reads. [What the nights taught us](#what-the-nights-taught-us): each mistake became a check. [Honest limits](#honest-limits). |
 | Morning report | [The Morning Brief](#the-morning-brief) by email, Slack and Discord, and the full report as an issue ([night 2](https://github.com/vitatAkhil/ws/issues/8)). Every number comes from saved state, not from a model. |
-| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 335 tests, 89.53% of lines covered ([Tests and coverage](#tests-and-coverage)). |
+| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 339 tests, 89.73% of lines covered ([Tests and coverage](#tests-and-coverage)). |
 | Check it yourself | `npm run verify` reads the published nights again with no keys: Omega's journal through Omega's own store, the 6-hour stretch, every kill and restart, and the evidence for every merge. `npm run plug-demo` kills a real night process in the middle of a fix and starts it again ([Check it yourself](#check-it-yourself)). |
 
 ## Results
@@ -117,6 +117,8 @@ When no safe work is left, the night waits and checks SonarQube again every 30 m
 
 **The two places where NightTrace waits are Omega steps** ([`src/pauses.ts`](src/pauses.ts)). The pause between two rounds is an Omega `waitStep`: the run ends as `waiting` with the reason, and after the time has passed it is resumed and ends as `succeeded`. Omega has no clock here: NightTrace sleeps, and Omega holds the pause and its reason. A pull request that NightTrace may not merge is an Omega `approvalStep`: the run ends as `waiting` with the reason. NightTrace never answers it itself. When a person merged the pull request, the next round answers the approval as approved (Omega: `succeeded`), and when a person closed it, as declined (Omega: `refused`). Omega also keeps when an approval expires (3 days by default): one that still waits after that is named once in the night log as overdue, and keeps waiting. Every pause is kept in `runs/<night>/pauses.json` with what Omega answered.
 
+**An approval survives a kill, and the answer resumes the same Omega run** ([`src/pause-run.ts`](src/pause-run.ts)). When an approval starts to wait, NightTrace keeps the Omega checkpoint of that run in `runs/<night>/pause-checkpoints/` and saves the approval at once. When a person has decided, `runner.resume()` goes on from that checkpoint: the same run that waited ends as `succeeded` or `refused`, in a later round, a later night or after a kill. Omega's journal records tool steps only, and a wait or approval step is not one, so the checkpoint is what carries the waiting run. One test covers the whole way ([`test/approval-recovery.test.ts`](test/approval-recovery.test.ts)): a real process is killed while it asks for the second of three pull requests, the night starts again and asks only for what is missing, a person merges one pull request and closes another, both answers resume their waiting runs, and `npm run verify` reads the pauses and the receipts back.
+
 **Every merge carries its evidence.** When a job reaches an end (merged, left for a person, or given up), the receipts step makes one Omega evidence receipt for it ([`src/receipts.ts`](src/receipts.ts)). The receipt names the commit and holds four checks: the test runs on that commit, the Checker's guard, SonarQube's gate on the pull request, and how the job ended, with the reason. A receipt is `passed` only for a merged job with 3 passing test runs, a passed guard and a passed gate on a known commit. A merged job without all of that gets `warning`, and a check that did not run is `skipped`, never `passed`. Omega puts a sha256 of the content into each receipt, and its store refuses to read a record that was changed later, so `npm run verify` fails when a receipt was edited after the night.
 
 ### Tirion
@@ -184,6 +186,7 @@ NightTrace saves its place after every step, in `runs/<night>/`:
 | `job-trace.json` | Omega's trace of the job workflows |
 | `job-children/` | Omega's checkpoints of the round's children, one file per round |
 | `pauses.json` | Every pause of the night as an Omega wait or approval step: the reason and what Omega answered |
+| `pause-checkpoints/` | The Omega checkpoint of every approval that waits. The person's answer resumes that run |
 | `remembered.json` | The jobs the Lead left out because an earlier night gave up on them, with the night and the reason |
 
 ```mermaid
@@ -312,7 +315,7 @@ Tirion fixed NightTrace before night 2 ([PR #15](https://github.com/vitatAkhil/n
 
 ## Tests and coverage
 
-NightTrace has 335 tests in 55 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **89.53% of lines, 87.41% of branches and 96.44% of functions** of the built code. To measure it yourself:
+NightTrace has 339 tests in 56 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **89.73% of lines, 87.55% of branches and 96.53% of functions** of the built code. To measure it yourself:
 
 ```bash
 npm run build
@@ -361,6 +364,8 @@ nighttrace/
 │   ├── job-graph.ts        the job's graph: three named ends, error routes, retry, step times
 │   ├── round-map.ts        the jobs of a round as children of an Omega map step
 │   ├── pauses.ts           the wait between rounds and the wait for a person, as Omega steps
+│   ├── pause-run.ts        one pause as an Omega run, and the checkpoint an approval is resumed from
+│   ├── verify-omega.ts     verify's checks of the job steps and of the pauses
 │   ├── remembered.ts       give-ups of earlier nights that are not tried again
 │   ├── review-answer.ts    the Reviewer's fixed input and JSON answer
 │   ├── fixer-flags.ts      the Tirion flags that hold the Fixer to its rules

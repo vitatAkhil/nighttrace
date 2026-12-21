@@ -56,9 +56,10 @@ test("pauses: every open pull request is asked once, with its reason", async () 
 	try {
 		const asked = await askPerson(dir, AT);
 		const expiry = asked.map((p: { expiresAt: string }) => p.expiresAt);
+		const run = asked.map((p: { omegaRun: string }) => p.omegaRun);
 		assert.deepEqual(asked, [
-			{ kind: "approval", id: "pkg-a", reason: "a major version jump", status: "waiting", omega: ["waiting"], at: "2026-12-22T01:00:00.000Z", pullRequest: 7, expiresAt: expiry[0] },
-			{ kind: "approval", id: "sonar-b", reason: "the pull request is open and NightTrace may not merge it", status: "waiting", omega: ["waiting"], at: "2026-12-22T01:00:00.000Z", pullRequest: 8, expiresAt: expiry[1] },
+			{ kind: "approval", id: "pkg-a", reason: "a major version jump", status: "waiting", omega: ["waiting"], at: "2026-12-22T01:00:00.000Z", pullRequest: 7, expiresAt: expiry[0], checkpoint: "pause-checkpoints/pkg-a.json", omegaRun: run[0], expiresMs: 259200000 },
+			{ kind: "approval", id: "sonar-b", reason: "the pull request is open and NightTrace may not merge it", status: "waiting", omega: ["waiting"], at: "2026-12-22T01:00:00.000Z", pullRequest: 8, expiresAt: expiry[1], checkpoint: "pause-checkpoints/sonar-b.json", omegaRun: run[1], expiresMs: 259200000 },
 		]);
 		const left = new Date(expiry[0]).getTime() - Date.now();
 		assert.ok(left > approvalMs() - 60000 && left <= approvalMs(), "Omega set the expiry 3 days ahead");

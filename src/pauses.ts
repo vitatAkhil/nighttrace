@@ -9,26 +9,17 @@
  *     approval is answered as approved (Omega: succeeded), when a person closed it as declined (Omega: refused).
  *     Omega also keeps when the approval expires (3 days by default, NIGHT_APPROVAL_DAYS). An approval that still
  *     waits after that time is named once in the night log as overdue. It keeps waiting: only a person answers it.
+ *     The waiting run's Omega checkpoint is kept in runs/<night>/pause-checkpoints/ (src/pause-run.ts). The answer
+ *     resumes that same run from the checkpoint, also in a later night and after the process was stopped.
  *
  * Every pause is kept in runs/<night>/pauses.json with what Omega answered. A pause never stops the night: when
  * Omega cannot run the step, the night still sleeps and the pull request still waits, and the record says so.
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import {
-	AgentWorkflowRunner,
-	InMemoryTraceSink,
-	OmegaRuntime,
-	ProviderRegistry,
-	ToolRegistry,
-	approvalStep,
-	defineWorkflow,
-	inputStep,
-	outputStep,
-	tool,
-	waitStep,
-} from "@future-agi/omega-core";
+import { tool } from "@future-agi/omega-core";
 import { appendLog } from "./log.js";
+import { keepCheckpoint, pauseRunner, pauseWorkflow, resumeApproval, type SavedRun } from "./pause-run.js";
 
 /** The pauses of a night. */
 export const PAUSES_FILE = "pauses.json";
@@ -38,8 +29,8 @@ export interface Pause {
 	/** The round of a wait, or the job of an approval. */
 	id: string;
 	reason: string;
-	/** waiting, then resumed for a wait, and approved or declined for an approval. */
-	status: "waiting" | "resumed" | "approved" | "declined";
+	/** waiting, then resumed for a wait, and approved or declined for an approval. A wait that a stop of the process cut off is interrupted. */
+	status: "waiting" | "resumed" | "approved" | "declined" | "interrupted";
 	/** What Omega answered, in order: waiting first, then succeeded or refused. */
 	omega: string[];
 	at: string;
@@ -50,6 +41,14 @@ export interface Pause {
 	expiresAt?: string;
 	/** True once the night log has said that the approval waits longer than that. */
 	overdue?: boolean;
+	/** The file of the waiting approval's Omega checkpoint, inside the night's folder. The answer resumes that run. */
+	checkpoint?: string;
+	/** The id of the approval's Omega workflow run. */
+	omegaRun?: string;
+	/** How long Omega lets the approval wait, in ms. Kept so that the answer builds the same workflow. */
+	expiresMs?: number;
+	/** True when the answer resumed the waiting Omega run; false when a new run took the answer. */
+	resumed?: boolean;
 }
 
 /** The pauses kept for a night. */
@@ -80,21 +79,16 @@ export function approvalMs(setting: string | undefined = process.env.NIGHT_APPRO
 	return (Number.isFinite(days) && days > 0 ? days : 3) * 24 * 60 * 60 * 1000;
 }
 
-async function runPause(kind: "wait" | "approval", reason: string, answer?: { waitedMs: number } | { approved: boolean }, expiresAfterMs?: number): Promise<{ status: string; expiresAt?: string }> {
+async function runPause(kind: "wait" | "approval", reason: string, answer?: { waitedMs: number } | { approved: boolean }, expiresAfterMs?: number): Promise<{ status: string; expiresAt?: string; saved?: SavedRun }> {
 	try {
-		const expiry = expiresAfterMs === undefined ? {} : { expiresAfterMs };
-		const pause = kind === "wait" ? waitStep("pause", { reason }) : approvalStep("pause", { reason, ...expiry });
-		const workflow = defineWorkflow({
-			id: `nighttrace-${kind}`,
-			name: kind === "wait" ? "Wait for the next round" : "Wait for a person",
-			steps: [inputStep(), pause, outputStep("final", { inputFrom: "nodes.pause.content" })],
-		}).workflow;
-		const runner = new AgentWorkflowRunner({ runtime: new OmegaRuntime({ tools: new ToolRegistry(), providers: new ProviderRegistry(), trace: new InMemoryTraceSink() }) });
+		const workflow = pauseWorkflow(kind, reason, expiresAfterMs);
+		const held: { run?: SavedRun } = {};
+		const runner = pauseRunner(held);
 		const key = kind === "wait" ? "workflowResumes" : "workflowApprovals";
 		const options = answer === undefined ? { input: { reason } } : { input: { reason }, metadata: { [key]: { pause: answer } } };
 		const result = await runner.run(workflow, options);
 		const waiting = (result.output as { waiting?: { expiresAt?: string } } | undefined)?.waiting;
-		return { status: result.status, ...(waiting?.expiresAt ? { expiresAt: waiting.expiresAt } : {}) };
+		return { status: result.status, ...(waiting?.expiresAt ? { expiresAt: waiting.expiresAt } : {}), ...(result.status === "waiting" && held.run ? { saved: held.run } : {}) };
 	} catch (error) {
 		return { status: `error: ${error instanceof Error ? error.message : String(error)}` };
 	}
@@ -106,6 +100,10 @@ export async function idlePause(nightDir: string, round: number, waitMs: number,
 	const reason = `round ${round} is done; the next look at the repository is in ${minutes} minute(s)`;
 	const pause: Pause = { kind: "wait", id: `round-${round}`, reason, status: "waiting", omega: [await omegaPause("wait", reason)], at: now().toISOString() };
 	const pauses = readPauses(nightDir);
+	// A wait that still says waiting belongs to a start of the night that stopped during it
+	for (const earlier of pauses) {
+		if (earlier.kind === "wait" && earlier.status === "waiting") earlier.status = "interrupted";
+	}
 	pauses.push(pause);
 	savePauses(nightDir, pauses);
 	await sleep(waitMs);
@@ -132,12 +130,16 @@ export async function askPerson(nightDir: string, now: () => Date = () => new Da
 		const card = JSON.parse(readFileSync(join(jobs, file), "utf8")) as Card;
 		if (!card.id || card.status !== "ready-for-review" || pauses.some((p) => p.kind === "approval" && p.id === card.id)) continue;
 		const reason = card.holdReason ?? "the pull request is open and NightTrace may not merge it";
-		const omega = await runPause("approval", reason, undefined, approvalMs());
-		const pause: Pause = { kind: "approval", id: card.id, reason, status: "waiting", omega: [omega.status], at: now().toISOString(), pullRequest: card.prNumber, ...(repo ? { repo } : {}), ...(omega.expiresAt ? { expiresAt: omega.expiresAt } : {}) };
+		const expiresMs = approvalMs();
+		const omega = await runPause("approval", reason, undefined, expiresMs);
+		// The waiting run's checkpoint goes to disk first: the answer resumes this same Omega run
+		const kept = omega.saved ? { checkpoint: keepCheckpoint(nightDir, card.id, omega.saved), omegaRun: omega.saved.workflowRunId, expiresMs } : {};
+		const pause: Pause = { kind: "approval", id: card.id, reason, status: "waiting", omega: [omega.status], at: now().toISOString(), pullRequest: card.prNumber, ...(repo ? { repo } : {}), ...(omega.expiresAt ? { expiresAt: omega.expiresAt } : {}), ...kept };
 		pauses.push(pause);
+		// Saved at once: a stop of the process after this line cannot lose an approval that Omega holds
+		savePauses(nightDir, pauses);
 		asked.push(pause);
 	}
-	if (asked.length > 0) savePauses(nightDir, pauses);
 	return asked;
 }
 
@@ -151,11 +153,15 @@ export async function settleApprovals(nightDir: string, states: Map<string, stri
 	for (const pause of pauses) {
 		const state = states.get(pause.id);
 		if (pause.kind !== "approval" || pause.status !== "waiting" || pause.repo !== repo || (state !== "MERGED" && state !== "CLOSED")) continue;
-		pause.omega.push(await omegaPause("approval", pause.reason, { approved: state === "MERGED" }));
-		pause.status = state === "MERGED" ? "approved" : "declined";
+		const approved = state === "MERGED";
+		// The answer resumes the approval's own Omega run from its checkpoint. Without one, a new run takes the answer.
+		const resumed = await resumeApproval(nightDir, pause, approved);
+		pause.omega.push(resumed ?? (await omegaPause("approval", pause.reason, { approved })));
+		pause.resumed = resumed !== undefined;
+		pause.status = approved ? "approved" : "declined";
 		settled.push(pause);
+		savePauses(nightDir, pauses);
 	}
-	if (settled.length > 0) savePauses(nightDir, pauses);
 	return settled;
 }
 
@@ -188,7 +194,7 @@ export async function prStatesFromGitHub(repo: string | undefined = process.env.
  * The approvals step as an Omega tool. It answers the approvals a person decided, of this night and of earlier
  * nights, and asks for the pull requests that are still open. Without the pull request states nothing is answered.
  */
-export function createApprovalsTool(nightDir: string, deps: { prStates?: () => Promise<Map<string, string>> } = {}) {
+export function createApprovalsTool(nightDir: string, deps: { prStates?: () => Promise<Map<string, string>>; now?: () => Date } = {}) {
 	return tool({
 		name: "approvals",
 		description: "Ask a person for every pull request that waits, and note what the person decided.",
@@ -205,7 +211,7 @@ export function createApprovalsTool(nightDir: string, deps: { prStates?: () => P
 			for (const dir of nightsWithPauses(nightDir)) {
 				for (const pause of await settleApprovals(dir, states)) {
 					answered++;
-					await appendLog("NightTrace", `a person ${pause.status === "approved" ? "merged" : "closed"} the pull request of ${pause.id}: Omega approval ${pause.status} (${pause.omega[pause.omega.length - 1]})`);
+					await appendLog("NightTrace", `a person ${pause.status === "approved" ? "merged" : "closed"} the pull request of ${pause.id}: Omega approval ${pause.status} (${pause.omega[pause.omega.length - 1]})${pause.resumed ? ", by resuming the waiting Omega run from its checkpoint" : ""}`);
 				}
 			}
 			for (const dir of nightsWithPauses(nightDir)) {
@@ -214,7 +220,7 @@ export function createApprovalsTool(nightDir: string, deps: { prStates?: () => P
 					await appendLog("NightTrace", `${pause.id} is overdue: its pull request waits for a person since ${pause.at.slice(0, 10)}, longer than Omega's expiry of the approval (${pause.expiresAt})`);
 				}
 			}
-			const asked = await askPerson(nightDir);
+			const asked = await askPerson(nightDir, deps.now);
 			for (const pause of asked) {
 				await appendLog("NightTrace", `${pause.id} waits for a person: ${pause.reason} (Omega approval step: ${pause.omega[0]})`);
 			}

@@ -19,6 +19,8 @@ import { pathToFileURL } from "node:url";
 import { FileOmegaDurableTaskJournalStore, FileOmegaProofReceiptStore, isOmegaDurableTaskJournalRecord } from "@future-agi/omega-core";
 import { RECEIPTS_FILE } from "./receipts.js";
 import { JOB_JOURNAL_FILE } from "./job-workflow.js";
+import { PAUSES_FILE } from "./pauses.js";
+import { checkPauses, missingJobSteps } from "./verify-omega.js";
 
 export interface Check {
 	night: string;
@@ -250,8 +252,11 @@ export async function checkJobJournal(night: string, nightDir: string): Promise<
 		const runs = new Set(valid.map((r) => r.taskId)).size;
 		const done = valid.filter((r) => r.status === "succeeded").length;
 		const stopped = valid.filter((r) => r.status === "failed").length;
-		const detail = `${runs} job workflow run(s), ${valid.length} job step(s) read back by Omega's store: ${done} finished, ${stopped} where a job stopped, ${valid.length - done - stopped} cut off by a kill`;
-		return { night, name, result: valid.length > 0 && valid.length === records.length ? "PASS" : "FAIL", detail };
+		// Expected against recorded: every step the night's state says is done must have a record (src/verify-omega.ts)
+		const missing = missingJobSteps(night, nightDir, valid);
+		const steps = missing.length === 0 ? "every job step that the saved state says is done has a record" : `no record for ${missing.length} done job step(s): ${missing.slice(0, 5).join(", ")}`;
+		const detail = `${runs} job workflow run(s), ${valid.length} job step(s) read back by Omega's store: ${done} finished, ${stopped} where a job stopped, ${valid.length - done - stopped} cut off by a kill; ${steps}`;
+		return { night, name, result: valid.length > 0 && valid.length === records.length && missing.length === 0 ? "PASS" : "FAIL", detail };
 	} finally {
 		rmSync(tmp, { recursive: true, force: true });
 	}
@@ -272,6 +277,7 @@ export async function verifyNight(runsDir: string, night: string): Promise<Check
 		checkMerges(night, nightDir),
 		...(existsSync(join(nightDir, RECEIPTS_FILE)) ? [await checkReceipts(night, nightDir)] : []),
 		...(existsSync(join(nightDir, JOB_JOURNAL_FILE)) ? [await checkJobJournal(night, nightDir)] : []),
+		...(existsSync(join(nightDir, PAUSES_FILE)) ? [checkPauses(night, nightDir)] : []),
 	];
 }
 

@@ -134,7 +134,7 @@ test("verify: the job workflows check reads the job journal back through Omega's
 		await runJobWorkflow({ nightDir, jobId: "sonar-2", steps: STEPS, runStep: async (step: string) => step !== "test", now: () => 2 });
 		const check = await checkJobJournal("night9", nightDir);
 		assert.equal(check.result, "PASS");
-		assert.equal(check.detail, "2 job workflow run(s), 9 job step(s) read back by Omega's store: 8 finished, 1 where a job stopped, 0 cut off by a kill");
+		assert.equal(check.detail, "2 job workflow run(s), 9 job step(s) read back by Omega's store: 8 finished, 1 where a job stopped, 0 cut off by a kill; every job step that the saved state says is done has a record");
 		assert.equal((await verifyNight(runs, "night9")).at(-1)?.name, "Omega job workflows");
 		writeFileSync(join(nightDir, JOB_JOURNAL_FILE), "");
 		assert.equal((await checkJobJournal("night9", nightDir)).result, "FAIL");
