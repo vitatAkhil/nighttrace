@@ -7,6 +7,17 @@ NightTrace is a team of six agents that works on a real open-source repository w
 
 It is built with the three Night Shift tools: **Tirion** fixes and reviews the code, **Omega** runs the agents and saves their progress, and **SonarQube Cloud** finds the issues and gates every merge. The model runs locally (qwen3-coder on Ollama), so a night costs $0.
 
+## A 2-minute tour for judges
+
+| Judged on | Where to see it |
+|---|---|
+| Tirion and SonarQube | Every fix in a night is made by Tirion on a fork of a real project: [express](https://github.com/vitatAkhil/express/pulls?q=is%3Apr+head%3Anighttrace), [ws](https://github.com/vitatAkhil/ws/pulls?q=is%3Apr+head%3Anighttrace), [winston](https://github.com/vitatAkhil/winston/pulls?q=is%3Apr+head%3Anighttrace). Tirion also built NightTrace itself: [37 merged pull requests](https://github.com/vitatAkhil/nighttrace/pulls?q=is%3Apr+is%3Amerged). |
+| Omega | Six agents run as Omega tools, one workflow per round ([`src/night.ts`](src/night.ts)). A checkpoint, a journal and a job card are saved after every step ([`runs/night3/`](runs/night3)). Three SIGKILLs, three resumes at the saved step: finished jobs skipped, no pull request opened twice ([night 2](runs/night2-plug.log), [night 3](runs/night3-plug.log)). Nights ran 6 h 12 min to 8 h 32 min untouched ([Results](#results)). |
+| Both together | No merge until SonarQube's gate passes on the exact commit that was pushed ([`src/exact-sha.ts`](src/exact-sha.ts)). A failed gate goes back to Tirion once, with the SonarQube issues. A pull request the Checker does not merge itself goes to a second Tirion, which reviews it with the Checker's evidence as fixed facts and must answer in JSON ([`src/review-answer.ts`](src/review-answer.ts)). |
+| Would a team leave it running? | [Safety](#safety-why-we-let-it-merge): only forks, only `lib/` and `test/`, merging is opt-in, tests pass 3 times, no fix may weaken a test, and nothing merges while `main`'s gate is red. [What the nights taught us](#what-the-nights-taught-us): each mistake became a check. [Honest limits](#honest-limits). |
+| Morning report | [The Morning Brief](#the-morning-brief) by email, Slack and Discord, and the full report as an issue ([night 2](https://github.com/vitatAkhil/ws/issues/8)). Every number comes from saved state, not from a model. |
+| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 235 tests, 86.0% of lines covered ([Tests and coverage](#tests-and-coverage)). |
+
 ## Results
 
 Every time below comes from [`runs/night-shift.log`](runs/night-shift.log). The pull requests are on our forks of real projects, never on the upstream repositories.
@@ -40,7 +51,7 @@ flowchart LR
 | **Lead** | Picks at most 6 jobs per round: one job per rule per file, only in `lib/` and `test/`. It skips jobs that are finished, that already have a pull request, or that only a person can judge (hard-coded IPs, `http` URLs in tests, weak hashes, "add an assertion" issues). Those go to the "Needs a person" list. |
 | **Fixer** | Runs Tirion headless in the fork, with a prompt for one job. If Tirion stops before it says `JOB DONE`, the Fixer resumes the same Tirion session. |
 | **Checker** | Runs the tests 3 times, then the guard (see [Safety](#safety-why-we-let-it-merge)). It pushes a branch, opens a pull request, waits until SonarCloud has analysed that exact commit, and reads the quality gate. If the gate fails, Tirion gets the SonarQube issues and one more try. |
-| **Reviewer** | After each round it looks at every open NightTrace pull request again. Tirion reads the whole repository at the pull request's commit, in a separate git worktree, and answers `MERGE` or `KEEP` with a reason. For each changed test it must write what the test checked before and after. The reason is written on the pull request. |
+| **Reviewer** | After each round it looks at every open NightTrace pull request again. It needs the Checker's evidence for the pull request's latest commit (3 passing test runs, the guard and the gate); without it the pull request waits for a person. Then Tirion reads the whole repository at that commit, in a separate git worktree, with the Checker's record as fixed facts. For each changed test it must write what the test checked before and after. It answers with one JSON object: `MERGE` or `KEEP`, a reason, and the file and line of each problem. Anything but a valid `MERGE` leaves the pull request for a person. The reason is written on the pull request. |
 | **Reporter** | Writes the morning report (Markdown and HTML) from the saved job state, not from a model, and opens it as an issue on the fork. It also writes the [Morning Brief](#the-morning-brief) and sends it by email, Slack and Discord. |
 
 The six agents run as five Omega tools: the Fixer and the Checker are the two halves of the Jobs tool.
@@ -62,7 +73,7 @@ When no safe work is left, the night waits and checks SonarQube again every 30 m
 ### Tirion
 
 - **Fixer:** `tirion --prompt @<job prompt> --format result-json` in the fork, with the local model, and `--resume <session>` when it needs more turns.
-- **Reviewer:** a second Tirion session reads the whole repository at the pull request's commit and answers `MERGE` or `KEEP`.
+- **Reviewer:** a second Tirion session reads the whole repository at the pull request's commit and answers in JSON: `MERGE`, or `KEEP` with the file and line of each problem ([`src/review-answer.ts`](src/review-answer.ts)).
 - **Builder:** Tirion also built NightTrace itself. It wrote the changes into this repository from detailed specs, and every change went through tests and the SonarQube gate.
 
 ### SonarQube Cloud
@@ -78,12 +89,13 @@ A night only merges a pull request when all of these pass:
 
 1. **Only our forks.** NightTrace works only on repositories in `ALLOWED_FORKS` ([`src/tools.ts`](src/tools.ts)), never on the upstream repository.
 2. **Only `lib/` and `test/`.** Anything else goes to the "Needs a person" list.
-3. **The guard and the Reviewer refuse cheating fixes:** deleted test files, fewer test cases, changes that only add comments, assertions that are always true (such as `assert.ok(true)`), package "updates" that move to a lower version, and packages that need a newer Node than the project supports. The guard runs before the push.
+3. **The guard and the Reviewer refuse cheating fixes:** deleted test files, fewer test cases, changes that only add comments, assertions that are always true (such as `assert.ok(true)`), package "updates" that move to a lower version, and packages that need a newer Node than the project supports. They also refuse fixes that weaken a test: a changed test input or expected value, or fewer assertions ([`src/test-integrity.ts`](src/test-integrity.ts)). The guard runs before the push.
 4. **Tests pass 3 times in a row.**
-5. **The SonarQube gate passes on the pull request's latest commit**, and only that commit is merged.
-6. **Merging is opt-in, and low risk only.** NightTrace merges only with `AUTO_MERGE=low-risk`; without it, the Checker and the Reviewer leave every pull request for a person. Even then, a fix with a risk score over 40 waits for a person. Our nights use `low-risk`.
-7. **The Reviewer agrees** after it reads the whole repository.
+5. **The SonarQube gate passes on the pull request's latest commit**, and only that commit is merged. Nothing is merged while the gate on `main`'s latest commit is red or unknown ([`src/main-gate.ts`](src/main-gate.ts)).
+6. **Merging is opt-in.** NightTrace merges only with `AUTO_MERGE=low-risk`; without it, the Checker and the Reviewer leave every pull request for a person. Our nights use `low-risk`. Even then, the Checker merges only a small fix itself: a risk score of 40 or less, at most 15 changed lines, no test file changed and no major version update. Every other pull request goes to the Reviewer.
+7. **The Reviewer agrees** for every pull request the Checker did not merge: a second Tirion reads the whole repository and must give a valid `MERGE` answer in JSON.
 8. **One night at a time.** A lock file holds the running night's process id ([`src/lock.ts`](src/lock.ts)).
+9. **The target repository never gets NightTrace's keys.** `npm install`, `npm test` and the other programs of the target repository run with a clean environment ([`src/run.ts`](src/run.ts)).
 
 Each morning report has a **Safety checks** section that lists what these checks stopped that night.
 
@@ -164,6 +176,7 @@ At the end of the night the Reporter writes a one-page Morning Brief and sends i
 - **Slack and Discord:** a short card through an incoming webhook.
 - It is sent once per night, even after a restart (`runs/<night>/delivered.json`). A copy is kept as `runs/<night>/morning-brief.html`.
 - A channel with no setting is skipped. A failed send is logged and never stops the night.
+- A fix counts as verified only from the evidence the Checker saved on its exact commit: 3 passing test runs, the guard and the gate ([`src/evidence.ts`](src/evidence.ts)). A merged or waiting status alone is never counted.
 
 ## Run it yourself
 
@@ -213,6 +226,17 @@ Tirion fixed NightTrace before night 2 ([PR #15](https://github.com/vitatAkhil/n
 
 **Night 3** ran on the winston fork. It merged 12 pull requests and gave up 11 package updates, 8 of them because the new version needs a newer Node than winston supports (Node 12). We killed it twice while Tirion was fixing a job, and both times it went on from the saved step. But our first kill script did not find Tirion, because Tirion runs in its own process group. Looking into it, we found that stopping only the night process, or closing its terminal, left Tirion and its commands running, so a restarted night could run two Tirions on one branch. Now a stopped night stops everything it started, and a new start stops what a `kill -9` left ([PR #26](https://github.com/vitatAkhil/nighttrace/pull/26)). Night 3 also titled a pull request `Update async from  to 3.2.6`: winston's packages were not installed when the Scout looked, so npm gave no version. Now the Scout uses the version `package.json` asks for ([PR #28](https://github.com/vitatAkhil/nighttrace/pull/28)).
 
+## Tests and coverage
+
+NightTrace has 235 tests in 39 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **86.0% of lines, 83.5% of branches and 93.7% of functions** of the built code. To measure it yourself:
+
+```bash
+npm run build
+node --test --test-force-exit --experimental-test-coverage --test-coverage-include='dist/**' test/*.test.ts
+```
+
+The coverage number comes from Node, not from SonarQube. The project uses SonarQube Cloud's automatic analysis, which does not read coverage reports.
+
 ## Honest limits
 
 - The local model makes mistakes. The guard, the tests, the gate and the Reviewer catch most of them, but night 1 shows they did not catch everything at first. Each mistake became a new check.
@@ -221,6 +245,9 @@ Tirion fixed NightTrace before night 2 ([PR #15](https://github.com/vitatAkhil/n
 - Night 2's pull-the-plug kill hit a waiting night. Night 3's two kills hit Tirion in the middle of a fix, but we ran them by hand, because the old kill script did not find Tirion ([PR #26](https://github.com/vitatAkhil/nighttrace/pull/26) fixed the script).
 - After a `kill -9`, Tirion keeps running until the night starts again and stops it. With `scripts/run-night.sh` that is 30 seconds; without it, until you start the night again.
 - After a kill in the middle of a fix, the fix starts again with a new Tirion session; the killed session is not continued.
+- Text from the repository goes into Tirion's prompts between `UNTRUSTED` markers, but that alone cannot stop prompt injection: Tirion also reads the repository's files itself. The code checks (the guard, the tests, the gate on the exact commit and the `main` guard) decide every merge.
+- NightTrace and the target repository's programs run as the same user on the same machine. NightTrace's keys are not passed to them, but a program could still read files on disk.
+- Nights before 21 Dec saved no Checker evidence, so a Morning Brief made again for them would count 0 verified fixes.
 
 ## Project structure
 
@@ -234,6 +261,13 @@ nighttrace/
 │   ├── starts.ts           every start of a night
 │   ├── exact-sha.ts        exact-commit checks before a merge
 │   ├── fake-assert.ts      finds assertions that are always true
+│   ├── test-integrity.ts   finds fixes that weaken a test
+│   ├── evidence.ts         what the Checker saw on each commit
+│   ├── review-answer.ts    the Reviewer's fixed input and JSON answer
+│   ├── untrusted.ts        marks repository text in prompts as data
+│   ├── quality-gate.ts     SonarQube gate snapshots: new code and overall
+│   ├── main-gate.ts        merges only while main's gate is green
+│   ├── run.ts              runs the target repository's programs with a clean environment
 │   ├── lock.ts             one night at a time
 │   ├── morning.ts          safety-check lines, morning report issue
 │   ├── brief*.ts           the Morning Brief: facts from the saved state, email and chat cards
