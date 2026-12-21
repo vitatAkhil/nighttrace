@@ -2,13 +2,14 @@
  * Delivery: writes the Morning Brief card (morning-brief.html) and, with NIGHT_DELIVER=on, sends it to every channel that is set up:
  *   - Slack:   SLACK_WEBHOOK_URL   (an incoming webhook, https://hooks.slack.com/...)
  *   - Discord: DISCORD_WEBHOOK_URL (a channel webhook, https://discord.com/api/webhooks/...)
- *   - Email:   GMAIL_USER, GMAIL_APP_PASSWORD, MAIL_TO (Gmail with an app password); MAIL_NAME is the name in the greeting
+ *   - Email:   GMAIL_USER, GMAIL_APP_PASSWORD, MAIL_TO (Gmail with an app password). MAIL_TO can hold several addresses,
+ *              separated by commas: each person gets their own email, greeted by the name at the same place in MAIL_NAME.
  * Settings come from the environment, or from .env when they were added after the night started.
  * Each channel is sent once per night (delivered.json). A failure is logged and never stops the night.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { appendLog, toIsoWithTz } from "./log.js";
-import { buildBrief } from "./brief.js";
+import { buildBrief, type Brief } from "./brief.js";
 import { discordPayload, slackPayload } from "./brief-chat.js";
 import { briefEmailHtml } from "./brief-email.js";
 import { briefSubject, briefText } from "./brief-lines.js";
@@ -61,6 +62,26 @@ async function postJson(url: string, payload: object, fetchFn: typeof fetch): Pr
 	if (!res.ok) throw new Error(`the webhook answered HTTP ${res.status}`);
 }
 
+/** A person to email: the address, and the name for the greeting (empty for just "Good Morning"). */
+export interface MailRecipient {
+	to: string;
+	name: string;
+}
+
+/** The people in MAIL_TO ("a@example.com, b@example.com"), each with the name at the same place in MAIL_NAME ("Akhil, Sam"). */
+export function mailRecipients(to: string, names: string): MailRecipient[] {
+	const nameList = names.split(",").map((n) => n.trim());
+	return to.split(",").map((t) => t.trim()).filter((t) => t !== "").map((address, i) => ({ to: address, name: nameList[i] ?? "" }));
+}
+
+/** One email for each person, greeted by their own name and sent to them only; the subject is the same for all. */
+async function mailEach(brief: Brief, recipients: MailRecipient[], user: string, appPassword: string, sendMail: typeof sendGmail): Promise<void> {
+	for (const r of recipients) {
+		const own = { ...brief, name: r.name };
+		await sendMail({ user, appPassword, to: r.to, subject: briefSubject(own), html: briefEmailHtml(own), text: briefText(own) });
+	}
+}
+
 /** Write the Morning Brief and send it to Slack, Discord and email. Never throws. */
 export async function deliverBrief(nightDir: string, logLines: string[], reviewerMerged: number[], issueUrl?: string, opts: DeliverOptions = {}): Promise<Delivery[]> {
 	const results: Delivery[] = [];
@@ -70,7 +91,9 @@ export async function deliverBrief(nightDir: string, logLines: string[], reviewe
 			const value = process.env[name];
 			return value ? value : fileValues.get(name) ?? "";
 		};
-		const brief = { ...buildBrief(nightDir, logLines, reviewerMerged, issueUrl, opts.nowMs), name: setting("MAIL_NAME") };
+		const names = setting("MAIL_NAME");
+		// The saved copy and Slack greet the first name only, so the other names stay out of the runs folder.
+		const brief = { ...buildBrief(nightDir, logLines, reviewerMerged, issueUrl, opts.nowMs), name: names.split(",")[0].trim() };
 		const html = briefEmailHtml(brief);
 		writeFileSync(`${nightDir}/morning-brief.html`, html);
 		if (process.env.NIGHT_DELIVER !== "on") return results;
@@ -111,9 +134,9 @@ export async function deliverBrief(nightDir: string, logLines: string[], reviewe
 
 		const user = setting("GMAIL_USER");
 		const appPassword = setting("GMAIL_APP_PASSWORD").replaceAll(" ", "");
-		const to = setting("MAIL_TO");
-		await attempt("email", user && appPassword && to ? undefined : "GMAIL_USER, GMAIL_APP_PASSWORD and MAIL_TO are not all set",
-			() => sendMail({ user, appPassword, to, subject: briefSubject(brief), html, text: briefText(brief) }));
+		const recipients = mailRecipients(setting("MAIL_TO"), names);
+		await attempt("email", user && appPassword && recipients.length > 0 ? undefined : "GMAIL_USER, GMAIL_APP_PASSWORD and MAIL_TO are not all set",
+			() => mailEach(brief, recipients, user, appPassword, sendMail));
 	} catch (e) {
 		results.push({ channel: "all", sent: false, reason: (e as Error).message.slice(0, 200) });
 	}
