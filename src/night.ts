@@ -35,7 +35,7 @@ import { appendLog, toIsoWithTz } from "./log.js";
 import { recordStart, hoursSinceFirstStart } from "./starts.js";
 import { shaMismatch, sonarAnalysedSha, mergeArgs } from "./exact-sha.js";
 import { autoMergeMode } from "./auto-merge.js";
-import { mainGateHold } from "./main-gate.js";
+import { mainGateHold, saveMainEvidence } from "./main-gate.js";
 import { resolve, basename } from "node:path";
 
 // ─── Time helpers ────────────────────────────────────────────────────
@@ -401,6 +401,8 @@ export async function runNight(nightDir: string, target: string, until?: string)
 	// Persist target alongside already-saved roundState (preserve existing fields)
 	const currentState = readState(`${nightDir}/state.json`) ?? {};
 	writeState(`${nightDir}/state.json`, { ...currentState, target: resolvedTarget });
+	// Keep main's quality gate at the start of the night (once: a restart keeps the first one).
+	await saveMainEvidence(nightDir, "start");
 
 	// Hours worked are counted from the first start of the night (starts.json), not from this start.
 
@@ -526,6 +528,8 @@ export async function runNight(nightDir: string, target: string, until?: string)
 	}
 
 		// ── Write morning report ────────────────────────────────────────
+	// Keep main's quality gate at the end of the night, for the morning report and the Morning Brief.
+	await saveMainEvidence(nightDir, "end");
 	await appendLog("NightTrace", `Writing morning report at ${toIsoWithTz(new Date())}`);
 
 	const runner = createRunner(nightDir, `${nightName}-report`, trace);

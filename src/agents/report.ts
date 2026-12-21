@@ -10,6 +10,7 @@ import { appendLog } from "../log.js";
 import { safetyLines, postMorningIssue } from "../morning.js";
 import { readStarts, startLines } from "../starts.js";
 import { deliverBrief } from "../deliver.js";
+import { gateEvidenceLines } from "../main-gate.js";
 
 /** Escape &, <, >, " before any Markdown conversion. */
 function escapeHtml(s: string): string {
@@ -405,6 +406,9 @@ function buildMarkdown(
 		lines.push(...startLines(starts));
 		lines.push(``);
 	}
+
+	// Main's quality gate at the start and the end of the night, from the saved evidence only
+	lines.push(...gateEvidenceLines(nightDir));
 
 	// Numbers
 	lines.push(`## Numbers`);

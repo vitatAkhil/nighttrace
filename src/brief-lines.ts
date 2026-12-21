@@ -60,6 +60,15 @@ function gateLine(b: Brief): BriefLine {
 	return { parts: [{ text: `SonarQube quality gate: Passed on ${where}` }], tone: all ? "good" : "warn" };
 }
 
+/** Main's quality gate at the end of the night: green only for SUCCESS. */
+function mainGateLine(g: NonNullable<Brief["mainGate"]>): BriefLine {
+	return {
+		parts: [{ text: "Quality gate on main: " }, { text: g.verdict, bold: true }],
+		note: `(new code ${g.newCode}, overall check ${g.overall}, commit ${g.sha || "unknown"})`,
+		tone: g.verdict === "SUCCESS" ? "good" : "warn",
+	};
+}
+
 /** The "Needs you" line, with a link to the PR when one waits. */
 function needsLine(b: Brief): BriefLine {
 	const n = b.waiting.length;
@@ -81,6 +90,7 @@ export function briefLines(b: Brief): BriefLine[] {
 	if (b.needsPerson > 0) lines.push({ parts: [{ text: plural(b.needsPerson, "SonarQube issue", "SonarQube issues"), bold: true }, { text: " left for a person to decide" }], tone: "plain" });
 	lines.push(...b.restarts.map(restartLine));
 	if (b.prs > 0) lines.push(gateLine(b));
+	if (b.mainGate) lines.push(mainGateLine(b.mainGate));
 	lines.push(needsLine(b));
 	return lines;
 }

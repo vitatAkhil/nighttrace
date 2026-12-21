@@ -7,11 +7,16 @@
  * for a person. Every snapshot it reads is kept as runs/<night>/gate-main-<commit>.json.
  *
  * The guard is on whenever SONAR_PROJECT_KEY is set; NIGHT_MAIN_GATE=off turns it off.
+ *
+ * It also keeps main's gate at the start and at the end of each night (gate-start.json, gate-end.json and
+ * their -result.json files). The morning report and the Morning Brief show only this saved evidence.
  */
+import { existsSync } from "node:fs";
 import { appendLog } from "./log.js";
-import { conditionText, readGateSnapshot, saveSnapshot } from "./quality-gate.js";
-import type { QualityGateSnapshot } from "./quality-gate.js";
+import { conditionText, gateVerdict, readGateSnapshot, saveSnapshot } from "./quality-gate.js";
+import type { QualityGateSnapshot, Verdict } from "./quality-gate.js";
 import { runCommand } from "./run.js";
+import { readState, writeState } from "./state.js";
 import { findGh } from "./tools.js";
 
 /** Main's latest commit on GitHub (the default branch), or "" when GitHub cannot be asked. */
@@ -68,4 +73,80 @@ export async function mainGateHold(
 	const reason = holdReason(snapshot, mainSha);
 	await appendLog("NightTrace", reason ? `merge held: ${reason}` : `main's quality gate is green on ${mainSha.slice(0, 7)}: merging is allowed`);
 	return reason;
+}
+
+/** "Passed", "Failed" or "not verified" for a gate status. */
+export function statusWord(status: string): string {
+	if (status === "OK") return "Passed";
+	return status === "ERROR" ? "Failed" : "not verified";
+}
+
+/** The result kept for one end of the night: runs/<night>/gate-<name>-result.json. */
+export interface GateResultFile {
+	verdict: Verdict;
+	reason: string;
+	/** Main's latest commit when NightTrace looked. */
+	mainSha: string;
+	/** The SonarQube analysis of that commit, or "" when there was none. */
+	analysisId: string;
+	/** SonarQube's quality gate (new code), "unknown" when that commit was not analysed. */
+	newCode: "OK" | "ERROR" | "unknown";
+	/** NightTrace's overall check (the same limits on the whole code), "unknown" when that commit was not analysed. */
+	overall: "OK" | "ERROR" | "unknown";
+	at: string;
+}
+
+/** The saved result for the start or the end of a night, or undefined. */
+export function readGateResult(nightDir: string, name: "start" | "end"): GateResultFile | undefined {
+	return readState<GateResultFile>(`${nightDir}/gate-${name}-result.json`);
+}
+
+/**
+ * The night's evidence for main, at the start and at the end of the night: SonarQube's snapshot
+ * (gate-<name>.json) and the result for main's latest commit (gate-<name>-result.json). SUCCESS only when
+ * new code and overall code both passed on exactly that commit. The start is kept once, so a restart
+ * does not replace it. NightTrace waits up to waitMs for SonarQube to analyse main's latest commit.
+ */
+export async function saveMainEvidence(
+	nightDir: string,
+	name: "start" | "end",
+	fetchFn: typeof fetch = fetch,
+	waitMs = Number(process.env.NIGHTTRACE_MAIN_GATE_WAIT_MS ?? "600000"),
+	pollMs = Number(process.env.NIGHTTRACE_GATE_POLL_MS ?? "30000"),
+): Promise<GateResultFile | undefined> {
+	const projectKey = process.env.SONAR_PROJECT_KEY ?? "";
+	if (!projectKey) return undefined;
+	if (name === "start" && existsSync(`${nightDir}/gate-start-result.json`)) return readGateResult(nightDir, "start");
+	const { mainSha, snapshot } = await readMainSnapshot(projectKey, fetchFn, waitMs, pollMs);
+	if (snapshot) saveSnapshot(nightDir, name, snapshot);
+	const { verdict, reason } = gateVerdict(snapshot, mainSha);
+	const exact = snapshot?.analysedSha === mainSha ? snapshot : undefined;
+	const result: GateResultFile = {
+		verdict,
+		reason,
+		mainSha,
+		analysisId: exact?.analysisId ?? "",
+		newCode: exact?.newCode.status ?? "unknown",
+		overall: exact?.overall.status ?? "unknown",
+		at: new Date().toISOString(),
+	};
+	writeState(`${nightDir}/gate-${name}-result.json`, result);
+	await appendLog("NightTrace", `quality gate on main at the ${name} of the night: ${verdict} (${reason})`);
+	return result;
+}
+
+/** The "Quality gate on main" section of the morning report, from the saved evidence only. */
+export function gateEvidenceLines(nightDir: string): string[] {
+	const results: [string, GateResultFile | undefined][] = [["Start", readGateResult(nightDir, "start")], ["End", readGateResult(nightDir, "end")]];
+	if (!results.some(([, r]) => r)) return [];
+	const lines = ["## Quality gate on main", ""];
+	for (const [label, r] of results) {
+		if (!r) continue;
+		lines.push(`- ${label} of the night: **${r.verdict}** on commit ${r.mainSha.slice(0, 7) || "(unknown)"}, SonarQube analysis ${r.analysisId || "(none for that commit)"}`);
+		lines.push(`- ${label}, new code (SonarQube quality gate): ${statusWord(r.newCode)}`);
+		lines.push(`- ${label}, overall code (NightTrace overall check: the same limits on the whole code): ${statusWord(r.overall)}`);
+		if (r.verdict !== "SUCCESS") lines.push(`- ${label}, why: ${r.reason}`);
+	}
+	lines.push("");
+	return lines;
 }
