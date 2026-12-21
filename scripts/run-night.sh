@@ -7,6 +7,8 @@
 #   starts it again after 30 seconds, and NightTrace goes on from its saved state. At most 6 starts.
 # - A second night cannot start while one is running (NightTrace's lock file, exit code 2).
 # - Each start and stop goes to runs/<night>-watch.log with its time.
+# - Ctrl+C, a closed terminal or a kill of this script stops the night too: NightTrace stops Tirion and the
+#   command Tirion runs, then exits. Start the same command again to go on from the saved state.
 #
 # Usage: scripts/run-night.sh <path to the target repository>
 # Set TARGET_REPO and SONAR_PROJECT_KEY in the environment or in .env (see .env.example).
@@ -44,11 +46,26 @@ if [ -n "${PLUG_TEST_MINUTES:-}" ]; then
   say "pull-the-plug test armed: SIGKILL after $PLUG_TEST_MINUTES minutes, while Tirion is fixing a job"
 fi
 
+# The night runs in its own session and would go on without this script, so pass a stop on to it.
+stop_night() {
+  pid=$(cat "$runs/night.lock" 2>/dev/null)
+  if [ -n "$pid" ] && grep -q "cli.js" "/proc/$pid/cmdline" 2>/dev/null && kill -TERM "$pid"; then
+    for _ in $(seq 1 20); do kill -0 "$pid" 2>/dev/null || break; sleep 1; done
+  fi
+  say "stopped by $1; start the same command again to go on from the saved state"
+  exit 130
+}
+trap 'stop_night Ctrl+C' INT
+trap 'stop_night "a closed terminal"' HUP
+trap 'stop_night SIGTERM' TERM
+
 tries=0
 while [ "$(date +%s)" -lt "$stop_at" ]; do
   tries=$((tries + 1))
   say "starting the night process (start $tries)"
-  "${run[@]}" node --env-file-if-exists=.env dist/cli.js --target "$target" >> "$runs/$NIGHT_NAME.out" 2>&1
+  # In the background with wait, so a stop signal reaches this script at once.
+  "${run[@]}" node --env-file-if-exists=.env dist/cli.js --target "$target" >> "$runs/$NIGHT_NAME.out" 2>&1 &
+  wait $!
   code=$?
   say "the night process ended with code $code"
   if [ "$code" = 2 ]; then say "another night is running, so this runner stops"; break; fi
