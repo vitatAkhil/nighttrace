@@ -18,6 +18,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { FileOmegaDurableTaskJournalStore, FileOmegaProofReceiptStore, isOmegaDurableTaskJournalRecord } from "@future-agi/omega-core";
 import { RECEIPTS_FILE } from "./receipts.js";
+import { JOB_JOURNAL_FILE } from "./job-workflow.js";
 
 export interface Check {
 	night: string;
@@ -238,7 +239,25 @@ export async function checkReceipts(night: string, nightDir: string): Promise<Ch
 	}
 }
 
-/** Every check for one night folder. Nights from before the receipts have no receipts file and no receipts check. */
+/** The journal of the job workflows, read back through Omega's own store from a copy: one record for every step of every job. */
+export async function checkJobJournal(night: string, nightDir: string): Promise<Check> {
+	const name = "Omega job workflows";
+	const tmp = mkdtempSync(join(tmpdir(), "nighttrace-verify-"));
+	try {
+		copyFileSync(join(nightDir, JOB_JOURNAL_FILE), join(tmp, JOB_JOURNAL_FILE));
+		const records = await new FileOmegaDurableTaskJournalStore(join(tmp, JOB_JOURNAL_FILE)).list();
+		const valid = records.filter((r) => isOmegaDurableTaskJournalRecord(r));
+		const runs = new Set(valid.map((r) => r.taskId)).size;
+		const done = valid.filter((r) => r.status === "succeeded").length;
+		const stopped = valid.filter((r) => r.status === "failed").length;
+		const detail = `${runs} job workflow run(s), ${valid.length} job step(s) read back by Omega's store: ${done} finished, ${stopped} where a job stopped, ${valid.length - done - stopped} cut off by a kill`;
+		return { night, name, result: valid.length > 0 && valid.length === records.length ? "PASS" : "FAIL", detail };
+	} finally {
+		rmSync(tmp, { recursive: true, force: true });
+	}
+}
+
+/** Every check for one night folder. Nights from before 22 Dec have no receipts file and no job journal, and so no check for them. */
 export async function verifyNight(runsDir: string, night: string): Promise<Check[]> {
 	const nightDir = join(runsDir, night);
 	const watchFile = join(runsDir, `${night}-watch.log`);
@@ -252,6 +271,7 @@ export async function verifyNight(runsDir: string, night: string): Promise<Check
 		checkNoRepeats(night, nightDir),
 		checkMerges(night, nightDir),
 		...(existsSync(join(nightDir, RECEIPTS_FILE)) ? [await checkReceipts(night, nightDir)] : []),
+		...(existsSync(join(nightDir, JOB_JOURNAL_FILE)) ? [await checkJobJournal(night, nightDir)] : []),
 	];
 }
 
