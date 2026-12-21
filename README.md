@@ -16,7 +16,7 @@ It is built with the three Night Shift tools: **Tirion** fixes and reviews the c
 | Both together | No merge until SonarQube's gate passes on the exact commit that was pushed ([`src/exact-sha.ts`](src/exact-sha.ts)). A failed gate goes back to Tirion once, with the SonarQube issues. A pull request the Checker does not merge itself goes to a second Tirion, which reviews it with the Checker's evidence as fixed facts and must answer in JSON ([`src/review-answer.ts`](src/review-answer.ts)). |
 | Would a team leave it running? | [Safety](#safety-why-we-let-it-merge): only forks, only code and tests (never settings, CI files or build output), merging is opt-in, tests pass 3 times, no fix may weaken a test, nothing merges while `main`'s gate is red, the target's code and Tirion run with the logins hidden, and the Reviewer only reads. [What the nights taught us](#what-the-nights-taught-us): each mistake became a check. [Honest limits](#honest-limits). |
 | Morning report | [The Morning Brief](#the-morning-brief) by email, Slack and Discord, and the full report as an issue ([night 2](https://github.com/vitatAkhil/ws/issues/8)). Every number comes from saved state, not from a model. |
-| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 346 tests, 89.95% of lines covered ([Tests and coverage](#tests-and-coverage)). |
+| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 350 tests, 90.11% of lines covered ([Tests and coverage](#tests-and-coverage)). |
 | Check it yourself | `npm run verify` reads the published nights again with no keys: Omega's journal through Omega's own store, the 6-hour stretch, every kill and restart, and the evidence for every merge. `npm run plug-demo` kills a real night process in the middle of a fix and starts it again ([Check it yourself](#check-it-yourself)). |
 
 ## Results
@@ -67,7 +67,9 @@ PASS  night3   merge evidence             12 merged job(s), each with 3 passing 
 | No repeated work | `runs/<night>/jobs/*.job.json` | two jobs have the same pull request number, or a job did a step twice |
 | Merge evidence | `runs/<night>/jobs/*.job.json` | a merged job lacks 3 passing test runs, the guard, a commit or the gate step |
 | Omega proof receipts | `runs/<night>/receipts.json`, read back with Omega's `FileOmegaProofReceiptStore` from a copy (nights from 22 Dec on) | Omega's store refuses the file because a receipt was changed after it was made, or a merged job has no receipt |
-| Omega job workflows | `runs/<night>/job-journal.jsonl`, read back with Omega's `FileOmegaDurableTaskJournalStore` from a copy (nights from 22 Dec on) | Omega's store cannot read it, it is empty, or a record is not a valid journal record |
+| Omega job workflows | `runs/<night>/job-journal.jsonl`, read back with Omega's `FileOmegaDurableTaskJournalStore` from a copy (nights from 22 Dec on) | Omega's store cannot read it, it is empty, a record is not a valid journal record, or a step that the night's saved state says is done has no record |
+| Omega job graph | `runs/<night>/job-trace.json` (Omega's trace of the job workflows) against `job-journal.jsonl` and the job cards ([`src/verify-graph.ts`](src/verify-graph.ts)) | The trace and the journal name a different number of runs or of started steps, a step is out of the job's order or left out, a retry in the trace is not on `push` or `gate` or is not in the journal, or a run ended at `merged` while the job card does not say merged |
+| Omega pauses | `runs/<night>/pauses.json` and `pause-checkpoints/` | An approval's last Omega answer does not fit its state, or its checkpoint is missing, is not a waiting run, or belongs to another run |
 
 The two steps Omega's journal shows as cut off in night 3 are the two SIGKILLs: the kill came before Omega could record the step's end, and the next start went on from the checkpoint. A check is skipped, not passed, when the night has no file for it: night 1 has no watch log, so `verify` does not claim its 6 hours. [`test/verify.test.ts`](test/verify.test.ts) runs the same checks on the published nights in every test run, so this README cannot drift away from the evidence.
 
@@ -334,7 +336,7 @@ Tirion fixed NightTrace before night 2 ([PR #15](https://github.com/vitatAkhil/n
 
 ## Tests and coverage
 
-NightTrace has 346 tests in 59 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **89.95% of lines, 87.83% of branches and 96.79% of functions** of the built code. To measure it yourself:
+NightTrace has 350 tests in 60 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **90.11% of lines, 88.10% of branches and 96.90% of functions** of the built code. To measure it yourself:
 
 ```bash
 npm run build
@@ -387,6 +389,7 @@ nighttrace/
 │   ├── pauses.ts           the wait between rounds and the wait for a person, as Omega steps
 │   ├── pause-run.ts        one pause as an Omega run, and the checkpoint an approval is resumed from
 │   ├── verify-omega.ts     verify's checks of the job steps and of the pauses
+│   ├── verify-graph.ts     verify's check of the job graph: Omega's trace against its journal and the job cards
 │   ├── remembered.ts       give-ups of earlier nights that are not tried again
 │   ├── review-answer.ts    the Reviewer's fixed input and JSON answer
 │   ├── fixer-flags.ts      the Tirion flags that hold the Fixer to its rules
