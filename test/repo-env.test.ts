@@ -2,7 +2,8 @@
  * Programs that run a target repository's code get a clean environment:
  *   - repoEnv keeps only the basic settings (PATH, HOME, ...) and drops everything else
  *   - a program started with repoEnv cannot see NightTrace's own keys from .env
- *   - every npm call in the Scout, the Fixer, the Checker and the Reviewer passes repoEnv()
+ *   - every npm call in the Scout, the Fixer, the Checker and the Reviewer goes through runRepoCommand,
+ *     which passes repoEnv() and hides the login files (sandbox.test.ts)
  */
 import { test } from "node:test";
 import { strict as assert } from "node:assert";
@@ -35,20 +36,13 @@ test("a program started with repoEnv cannot see NightTrace's keys", async () => 
 	assert.ok(!result.stdout.includes(fakeKey), "a key reached the program");
 });
 
-test("every npm call that runs a target repository passes repoEnv()", () => {
-	const starts = ["runCommand(npmPath", 'runCommand("npm"', "runCommand(resolvedProg"];
+test("every npm call that runs a target repository goes through runRepoCommand", () => {
+	const direct = ["runCommand(npmPath", 'runCommand("npm"', "runCommand(resolvedProg"];
 	let calls = 0;
 	for (const file of ["src/agents/jobs.ts", "src/agents/scout.ts", "src/agents/reviewer.ts"]) {
 		const text = readFileSync(file, "utf8");
-		for (const start of starts) {
-			let at = text.indexOf(start);
-			while (at !== -1) {
-				const call = text.slice(at, text.indexOf("});", at) + 3);
-				assert.ok(call.includes("env: repoEnv()"), `${file}: ${call.split("\n")[0]} does not pass repoEnv()`);
-				calls++;
-				at = text.indexOf(start, at + 1);
-			}
-		}
+		for (const start of direct) assert.ok(!text.includes(start), `${file} starts npm with ${start}`);
+		calls += text.split("runRepoCommand(").length - 1;
 	}
 	assert.equal(calls, 8);
 });

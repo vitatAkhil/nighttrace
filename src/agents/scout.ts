@@ -6,7 +6,7 @@
  * Writes findings to runs/<night>/scout.json.
  */
 import { tool } from "@future-agi/omega-core";
-import { repoEnv, runCommand } from "../run.js";
+import { runCommand, runRepoCommand } from "../run.js";
 import { findNpm } from "../tools.js";
 import { appendLog } from "../log.js";
 import { readState, writeState } from "../state.js";
@@ -64,7 +64,7 @@ export function isNewScoutRound(savedRound: number | undefined, currentRound: nu
 async function detectTestCommand(target: string): Promise<string[]> {
 	const npmPath = findNpm();
 	if (!npmPath) return ["npm", "test"];
-	const result = await runCommand(npmPath, ["run", "--json"], { cwd: target, env: repoEnv() });
+	const result = await runRepoCommand(npmPath, ["run", "--json"], { cwd: target });
 	try {
 		const scripts = JSON.parse(result.stdout).scripts;
 		if (scripts?.test) {
@@ -92,7 +92,7 @@ export async function runTestsThreeTimes(
 		const args = testCmd.slice(1);
 		// For npm commands, resolve to absolute path
 		const resolvedProg = prog === "npm" ? (npmPath ?? "npm") : prog;
-		const result = await runCommand(resolvedProg, args, { cwd: target, env: repoEnv() });
+		const result = await runRepoCommand(resolvedProg, args, { cwd: target });
 		const passed = result.exitCode === 0;
 		runResults.push([passed]);
 		runResults.push([passed]);
@@ -128,11 +128,11 @@ export function declaredVersion(range: string | undefined): string {
  */
 export async function getOutdatedPackages(target: string): Promise<OutdatedPackage[]> {
 	const npmPath = findNpm();
-	const outdatedResult = await runCommand(npmPath ?? "npm", [
+	const outdatedResult = await runRepoCommand(npmPath ?? "npm", [
 		"outdated",
 		"--json",
 		"--long",
-	], { cwd: target, env: repoEnv() });
+	], { cwd: target });
 
 	if (outdatedResult.exitCode !== 0) {
 		// npm outdated exits 1 when packages ARE outdated — parse stdout anyway
