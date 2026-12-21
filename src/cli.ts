@@ -7,6 +7,9 @@ import { findTirion, findGit, findNpm, findGh, isForkRemote } from "./tools.js";
 import { runCommand } from "./run.js";
 import { resolve } from "node:path";
 import { takeLock, releaseLock } from "./lock.js";
+import { constants } from "node:os";
+import { appendLog } from "./log.js";
+import { RUNS_MARK, STILL_RUNNING_TEXT, logNow, stopNightPrograms } from "./leftovers.js";
 
 const nightName = process.env.NIGHT_NAME ?? new Date().toISOString().slice(0, 10);
 // Absolute, because Tirion runs inside the target folder and must still find the prompt and result files.
@@ -105,6 +108,16 @@ async function main(): Promise<void> {
   }
   process.on("exit", () => releaseLock(lockPath));
 
+  // Stop what the stopped night left running (its Tirion and the command Tirion runs), before any work.
+  // Then mark every program this night starts, so the next start or a stop signal can find them.
+  const left = stopNightPrograms(runsDir);
+  if (left.length > 0) {
+    const programs = left.length === 1 ? "1 program" : `${left.length} programs`;
+    await appendLog("NightTrace", `found ${programs} ${STILL_RUNNING_TEXT}: ${left.join(", ")}. Stopped them before going on.`);
+  }
+  process.env[RUNS_MARK] = runsDir;
+  for (const signal of STOP_SIGNALS) process.once(signal, () => stopNight(signal));
+
   // Skip preflight if requested (tests, etc.)
   if (process.env.NIGHTTRACE_SKIP_PREFLIGHT) {
     await runNight();
@@ -119,6 +132,26 @@ async function main(): Promise<void> {
 
   await preflight(target);
   await runNight();
+}
+
+/** The signals that stop a night: a closed terminal, Ctrl+C, and kill. */
+const STOP_SIGNALS = ["SIGHUP", "SIGINT", "SIGTERM"] as const;
+type StopSignal = (typeof STOP_SIGNALS)[number];
+const SIGNAL_TEXT: Record<StopSignal, string> = {
+  SIGHUP: "SIGHUP (the terminal was closed)",
+  SIGINT: "SIGINT (Ctrl+C)",
+  SIGTERM: "SIGTERM (kill)",
+};
+
+/**
+ * Stop Tirion and the programs it started, write one log line, and exit at once, so nothing new starts.
+ * The saved state stays as it is: the next start goes on from the last finished step.
+ */
+function stopNight(signal: StopSignal): void {
+  const stopped = stopNightPrograms(runsDir);
+  const what = stopped.length > 0 ? `stopped ${stopped.join(", ")}` : "no other program was running";
+  logNow("NightTrace", `got ${SIGNAL_TEXT[signal]}: ${what}. The saved state is kept: start the night again to go on.`);
+  process.exit(128 + constants.signals[signal]);
 }
 
 async function runNight(): Promise<void> {

@@ -4,6 +4,7 @@
  */
 import { existsSync, readFileSync } from "node:fs";
 import type { NightStart } from "./starts.js";
+import { STILL_RUNNING_TEXT } from "./leftovers.js";
 
 /** The steps of a job, in the order the Jobs agent runs them. */
 export const JOB_STEPS = ["branch", "fix", "test", "guard", "push", "gate"];
@@ -34,7 +35,8 @@ function endTimes(nightDir: string): string[] {
  */
 export function restarts(nightDir: string, starts: NightStart[], logLines: string[]): Restart[] {
 	const ends = endTimes(nightDir);
-	const times = logLines.map(lineTime);
+	// The line a new start writes about programs the stopped night left running is not a stop time.
+	const times = logLines.map((l) => (l.includes(STILL_RUNNING_TEXT) ? "" : lineTime(l)));
 	const result: Restart[] = [];
 	for (let i = 1; i < starts.length; i++) {
 		const from = starts[i - 1].at;
