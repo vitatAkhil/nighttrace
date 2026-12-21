@@ -18,6 +18,7 @@ import { tool } from "@future-agi/omega-core";
 import { appendLog } from "../log.js";
 import { readState, writeState } from "../state.js";
 import { isInScope } from "../scope.js";
+import { dropRemembered, rememberOn, rememberedGiveUps } from "../remembered.js";
 import { readFileSync, readdirSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 
 /* ------------------------------------------------------------------ */
@@ -455,6 +456,17 @@ export function createLeadTool(nightDir: string) {
 			if (needsPerson.length > 0) {
 				await appendLog("Lead", `skipped ${needsPerson.length} SonarQube issue(s) that a person must fix or review (outside the code and tests NightTrace may change, or review-only rules)`);
 				writeFileSync(`${nightDir}/needs-person.json`, JSON.stringify(needsPerson, null, 2));
+			}
+
+			// Leave out the jobs an earlier night on this repository gave up on for a lasting reason (src/remembered.ts)
+			if (rememberOn()) {
+				const { kept, dropped } = dropRemembered(candidates, rememberedGiveUps(nightDir, existingState.target));
+				if (dropped.length > 0) {
+					candidates.length = 0;
+					candidates.push(...kept);
+					await appendLog("Lead", `left out ${dropped.length} job(s) an earlier night gave up on, for example ${dropped[0].id} (${dropped[0].night}: ${dropped[0].reason})`);
+					writeFileSync(`${nightDir}/remembered.json`, JSON.stringify(dropped, null, 2));
+				}
 			}
 
 			// Sort by risk score (lowest first)
