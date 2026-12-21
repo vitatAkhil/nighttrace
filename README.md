@@ -11,12 +11,12 @@ It is built with the three Night Shift tools: **Tirion** fixes and reviews the c
 
 | Judged on | Where to see it |
 |---|---|
-| Tirion and SonarQube | Every fix in a night is made by Tirion on a fork of a real project: [express](https://github.com/vitatAkhil/express/pulls?q=is%3Apr+head%3Anighttrace), [ws](https://github.com/vitatAkhil/ws/pulls?q=is%3Apr+head%3Anighttrace), [winston](https://github.com/vitatAkhil/winston/pulls?q=is%3Apr+head%3Anighttrace). Tirion also built NightTrace itself: [37 merged pull requests](https://github.com/vitatAkhil/nighttrace/pulls?q=is%3Apr+is%3Amerged). |
+| Tirion and SonarQube | Every fix in a night is made by Tirion on a fork of a real project: [express](https://github.com/vitatAkhil/express/pulls?q=is%3Apr+head%3Anighttrace), [ws](https://github.com/vitatAkhil/ws/pulls?q=is%3Apr+head%3Anighttrace), [winston](https://github.com/vitatAkhil/winston/pulls?q=is%3Apr+head%3Anighttrace). Tirion also built NightTrace itself: [45 merged pull requests](https://github.com/vitatAkhil/nighttrace/pulls?q=is%3Apr+is%3Amerged). |
 | Omega | Six agents run as Omega tools, one workflow per round ([`src/night.ts`](src/night.ts)). A checkpoint, a journal and a job card are saved after every step ([`runs/night3/`](runs/night3)). Three SIGKILLs, three resumes at the saved step: finished jobs skipped, no pull request opened twice ([night 2](runs/night2-plug.log), [night 3](runs/night3-plug.log)). Nights ran 6 h 12 min to 8 h 32 min untouched ([Results](#results)). |
 | Both together | No merge until SonarQube's gate passes on the exact commit that was pushed ([`src/exact-sha.ts`](src/exact-sha.ts)). A failed gate goes back to Tirion once, with the SonarQube issues. A pull request the Checker does not merge itself goes to a second Tirion, which reviews it with the Checker's evidence as fixed facts and must answer in JSON ([`src/review-answer.ts`](src/review-answer.ts)). |
-| Would a team leave it running? | [Safety](#safety-why-we-let-it-merge): only forks, only `lib/` and `test/`, merging is opt-in, tests pass 3 times, no fix may weaken a test, and nothing merges while `main`'s gate is red. [What the nights taught us](#what-the-nights-taught-us): each mistake became a check. [Honest limits](#honest-limits). |
+| Would a team leave it running? | [Safety](#safety-why-we-let-it-merge): only forks, only `lib/` and `test/`, merging is opt-in, tests pass 3 times, no fix may weaken a test, nothing merges while `main`'s gate is red, the target's code and Tirion run with the logins hidden, and the Reviewer only reads. [What the nights taught us](#what-the-nights-taught-us): each mistake became a check. [Honest limits](#honest-limits). |
 | Morning report | [The Morning Brief](#the-morning-brief) by email, Slack and Discord, and the full report as an issue ([night 2](https://github.com/vitatAkhil/ws/issues/8)). Every number comes from saved state, not from a model. |
-| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 235 tests, 86.0% of lines covered ([Tests and coverage](#tests-and-coverage)). |
+| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 265 tests, 87.51% of lines covered ([Tests and coverage](#tests-and-coverage)). |
 
 ## Results
 
@@ -93,9 +93,9 @@ A night only merges a pull request when all of these pass:
 4. **Tests pass 3 times in a row.**
 5. **The SonarQube gate passes on the pull request's latest commit**, and only that commit is merged. Nothing is merged while the gate on `main`'s latest commit is red or unknown ([`src/main-gate.ts`](src/main-gate.ts)).
 6. **Merging is opt-in.** NightTrace merges only with `AUTO_MERGE=low-risk`; without it, the Checker and the Reviewer leave every pull request for a person. Our nights use `low-risk`. Even then, the Checker merges only a small fix itself: a risk score of 40 or less, at most 15 changed lines, no test file changed and no major version update. Every other pull request goes to the Reviewer.
-7. **The Reviewer agrees** for every pull request the Checker did not merge: a second Tirion reads the whole repository and must give a valid `MERGE` answer in JSON.
+7. **The Reviewer agrees** for every pull request the Checker did not merge: a second Tirion reads the whole repository and must give a valid `MERGE` answer in JSON. It only reads: it runs in Ask mode with read-only tools, so no shell command runs and no file changes, whatever the pull request's files say ([`src/agents/reviewer.ts`](src/agents/reviewer.ts)).
 8. **One night at a time.** A lock file holds the running night's process id ([`src/lock.ts`](src/lock.ts)).
-9. **The target repository never gets NightTrace's keys.** `npm install`, `npm test` and the other programs of the target repository run with a clean environment ([`src/run.ts`](src/run.ts)).
+9. **The target's code never gets NightTrace's keys or the logins.** `npm install`, `npm test` and the other npm commands of the target repository, and Tirion with every command it runs, get a clean environment without NightTrace's keys. They run inside bubblewrap, where `~/.config/gh` and `~/.ssh` are empty and `~/.npmrc`, `~/.git-credentials`, `~/.netrc` and NightTrace's `.env` are blank ([`src/run.ts`](src/run.ts)). Without a working bubblewrap they run with the clean environment only.
 
 Each morning report has a **Safety checks** section that lists what these checks stopped that night.
 
@@ -125,6 +125,8 @@ sequenceDiagram
 ```
 
 A night always goes on from its last finished step. If the kill hits Tirion in the middle of a fix, the fix step runs again on the same branch with a new Tirion session, because a session id is saved only when a Tirion run ends. The branch and the pull request are reused, so a job never gets a second branch or pull request, and the tests, the guard and the gate still run after the fix.
+
+**A kill in the middle of a gate fix** (Tirion's second try after a failed SonarQube gate) cannot let test runs from an older commit count for a newer one. The job keeps the commit its test runs ran on. On the next start, uncommitted changes go to `git stash` (kept, not deleted) and the gate fix starts again; a commit newer than the test runs gets the tests and the guard again, and is pushed, before SonarQube's result on that exact commit counts. [`test/gate-restart.test.ts`](test/gate-restart.test.ts) rebuilds what a kill leaves at each point: during the fix, after its tests, after its commit, after its push. A gate fix whose push fails gives up at once, with no evidence and no merge.
 
 **Stopping a night.** Tirion and the commands it runs are in their own process group, so stopping only the night process used to leave them running. [PR #26](https://github.com/vitatAkhil/nighttrace/pull/26) fixed this:
 
@@ -228,7 +230,7 @@ Tirion fixed NightTrace before night 2 ([PR #15](https://github.com/vitatAkhil/n
 
 ## Tests and coverage
 
-NightTrace has 235 tests in 39 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **86.0% of lines, 83.5% of branches and 93.7% of functions** of the built code. To measure it yourself:
+NightTrace has 265 tests in 41 files in [`test/`](test), run with Node's built-in test runner. On `main` (measured at `b1e69be`) all of them pass, and they cover **87.51% of lines, 85.45% of branches and 94.67% of functions** of the built code. To measure it yourself:
 
 ```bash
 npm run build
@@ -245,8 +247,11 @@ The coverage number comes from Node, not from SonarQube. The project uses SonarQ
 - Night 2's pull-the-plug kill hit a waiting night. Night 3's two kills hit Tirion in the middle of a fix, but we ran them by hand, because the old kill script did not find Tirion ([PR #26](https://github.com/vitatAkhil/nighttrace/pull/26) fixed the script).
 - After a `kill -9`, Tirion keeps running until the night starts again and stops it. With `scripts/run-night.sh` that is 30 seconds; without it, until you start the night again.
 - After a kill in the middle of a fix, the fix starts again with a new Tirion session; the killed session is not continued.
-- Text from the repository goes into Tirion's prompts between `UNTRUSTED` markers, but that alone cannot stop prompt injection: Tirion also reads the repository's files itself. The code checks (the guard, the tests, the gate on the exact commit and the `main` guard) decide every merge.
-- NightTrace and the target repository's programs run as the same user on the same machine. NightTrace's keys are not passed to them, but a program could still read files on disk.
+- Text from the repository goes into Tirion's prompts between `UNTRUSTED` markers, but that alone cannot stop prompt injection: Tirion also reads the repository's files itself. The Reviewer's Tirion only reads, so injected text cannot make it run a command or change a file, but it could still talk it into a wrong `MERGE`; the Fixer's Tirion can be steered too. The code checks (the guard, the tests, the gate on the exact commit and the `main` guard) decide every merge.
+- NightTrace and the target repository's programs run as the same user on the same machine. Inside bubblewrap the login folders and files are hidden, but the user's other files stay readable. Without bubblewrap (or where user namespaces are forbidden) only the clean environment protects the keys.
+- The guard and the test-integrity check compare text, not meaning. The header of [`src/test-integrity.ts`](src/test-integrity.ts) lists what they cannot see, for example an assertion that now checks another property.
+- On a pull request SonarQube judges only the new code. Whether `main` as a whole is clean is our own check: nothing merges while the gate on `main`'s latest commit is red or unknown.
+- Fewer merges by design: a pull request whose latest commit has no saved test runs or no SonarQube analysis waits for a person instead of being merged.
 - Nights before 21 Dec saved no Checker evidence, so a Morning Brief made again for them would count 0 verified fixes.
 
 ## Project structure
