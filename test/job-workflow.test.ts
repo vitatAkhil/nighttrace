@@ -15,6 +15,10 @@ const { JOB_JOURNAL_FILE, jobRunId, jobWorkflowOn, runJobWorkflow } = await impo
 
 const STEPS = ["branch", "fix", "test", "guard", "push", "gate"];
 
+// The job graph writes one line per job to the night log. Keep these tests' lines out of the repository's own log.
+const LOG_DIR = mkdtempSync(join(tmpdir(), "nighttrace-jobwf-log-"));
+process.env.NIGHTTRACE_RUNS_DIR = LOG_DIR;
+
 /** A night folder, and the records Omega's own store reads back from its job journal. */
 function night() {
 	const runs = mkdtempSync(join(tmpdir(), "nighttrace-jobwf-"));
@@ -29,7 +33,7 @@ test("job workflow: every step runs once and in order, and Omega's journal holds
 		const seen: string[] = [];
 		const result = await runJobWorkflow({ nightDir, jobId: "sonar-1", steps: STEPS, runStep: async (step: string) => { seen.push(step); return true; }, now: () => 42 });
 		assert.deepEqual(seen, STEPS);
-		assert.deepEqual(result, { ran: STEPS, stoppedAt: undefined, omega: "succeeded", runId: "night9-job-sonar-1-42" });
+		assert.deepEqual({ ...result, times: undefined }, { ran: STEPS, stoppedAt: undefined, omega: "succeeded", runId: "night9-job-sonar-1-42", end: "waits", times: undefined });
 		const all = await records();
 		assert.equal(all.length, 6);
 		assert.deepEqual([...new Set(all.map((r) => r.taskId))], ["night9-job-sonar-1-42"]);
@@ -48,7 +52,8 @@ test("job workflow: a job that stops ends at that step, which Omega records as f
 		assert.deepEqual(seen, ["branch", "fix", "test", "guard"]);
 		assert.deepEqual(result.ran, ["branch", "fix", "test", "guard"]);
 		assert.equal(result.stoppedAt, "guard");
-		assert.equal(result.omega, "failed");
+		assert.equal(result.omega, "succeeded");
+		assert.equal(result.end, "stopped");
 		const all = await records();
 		assert.equal(all.filter((r) => r.status === "succeeded").length, 3);
 		assert.equal(all.filter((r) => r.status === "failed").length, 1);
@@ -115,7 +120,7 @@ test("job workflow: when Omega cannot run the workflow, the steps still run and 
 		assert.equal(result.omega, "direct");
 		assert.match(readFileSync(join(runs, "night-shift.log"), "utf8"), /Jobs, sonar-6: Omega's job workflow ended early [(].*[)], so the steps that did not run are run directly/);
 	} finally {
-		delete process.env.NIGHTTRACE_RUNS_DIR;
+		process.env.NIGHTTRACE_RUNS_DIR = LOG_DIR;
 		rmSync(runs, { recursive: true, force: true });
 	}
 });

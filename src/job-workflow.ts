@@ -17,19 +17,8 @@
  *   - NIGHT_JOB_WORKFLOW=off runs the steps directly, as before this file
  */
 import { basename } from "node:path";
-import {
-	AgentWorkflowRunner,
-	FileOmegaDurableTaskJournalStore,
-	InMemoryTraceSink,
-	OmegaRuntime,
-	ProviderRegistry,
-	ToolRegistry,
-	defineWorkflow,
-	inputStep,
-	outputStep,
-	tool,
-	toolStep,
-} from "@future-agi/omega-core";
+import { AgentWorkflowRunner, FileOmegaDurableTaskJournalStore, OmegaRuntime, ProviderRegistry, ToolRegistry, tool } from "@future-agi/omega-core";
+import { RETRY_STEPS, endOf, jobGraph, jobTrace, retryBackoffMs, stepTimer, timesText, type JobEnd } from "./job-graph.js";
 import { appendLog } from "./log.js";
 
 /** The journal of the job workflows in a night's folder. */
@@ -45,6 +34,10 @@ export interface JobWorkflowResult {
 	omega: string;
 	/** The id of the workflow run in the journal. */
 	runId?: string;
+	/** The named end the job graph reached: merged, waits or stopped (src/job-graph.ts). */
+	end?: JobEnd;
+	/** Milliseconds per step, measured by Omega's step hooks. */
+	times?: Record<string, number>;
 }
 
 export interface JobWorkflowInput {
@@ -56,6 +49,10 @@ export interface JobWorkflowInput {
 	runStep: (step: string) => Promise<boolean>;
 	setting?: string;
 	now?: () => number;
+	/** The job's state after its last step, for the decision step: merged goes to the merged end. */
+	jobStatus?: () => string;
+	/** How long Omega waits before it retries a push or gate step. */
+	retryMs?: number;
 }
 
 /** Thrown inside a step's tool when the job stops there, so Omega records the step as failed and runs no later step. */
@@ -73,9 +70,9 @@ export function jobRunId(nightDir: string, jobId: string, now: number): string {
 
 /** Run the steps of one job as an Omega workflow. */
 export async function runJobWorkflow(input: JobWorkflowInput): Promise<JobWorkflowResult> {
-	const state = { ran: [] as string[], stoppedAt: undefined as string | undefined, failed: false, error: undefined as unknown };
+	const state = { ran: [] as string[], stoppedAt: undefined as string | undefined, failed: false, error: undefined as unknown, retry: false, retried: [] as string[] };
 	const once = async (step: string): Promise<boolean> => {
-		state.ran.push(step);
+		if (!state.ran.includes(step)) state.ran.push(step);
 		const goOn = await input.runStep(step);
 		if (!goOn) state.stoppedAt = step;
 		return goOn;
@@ -102,29 +99,41 @@ export async function runJobWorkflow(input: JobWorkflowInput): Promise<JobWorkfl
 				try {
 					goOn = await once(step);
 				} catch (error) {
+					// The first error of a push or gate step goes to Omega, which runs the step once more (src/job-graph.ts)
+					if (RETRY_STEPS.includes(step) && !state.retried.includes(step)) {
+						state.retried.push(step);
+						state.retry = true;
+						throw error;
+					}
 					state.failed = true;
 					state.error = error;
 					state.stoppedAt = step;
 				}
 				if (!goOn) throw new JobStopped(`the job stopped at step ${step}`);
-				return { status: "done", step };
+				return { status: "done", step, jobStatus: input.jobStatus?.() ?? "" };
 			},
 		}));
 	}
-	const last = input.steps[input.steps.length - 1];
-	const workflow = defineWorkflow({
-		id: "nighttrace-job",
-		name: "Job",
-		steps: [inputStep(), ...input.steps.map((step) => toolStep(step, `job-${step}`)), outputStep("final", { inputFrom: `nodes.${last}.content` })],
-	}).workflow;
+	// Omega asks this after a failed push or gate step: true once, for the error the step's tool handed on
+	const again = (): boolean => {
+		const wanted = state.retry;
+		state.retry = false;
+		return wanted;
+	};
+	const workflow = jobGraph(input.steps, again, input.retryMs ?? retryBackoffMs());
+	const timer = stepTimer();
 	const runId = jobRunId(input.nightDir, input.jobId, (input.now ?? Date.now)());
 	const runner = new AgentWorkflowRunner({
-		runtime: new OmegaRuntime({ tools, providers: new ProviderRegistry(), trace: new InMemoryTraceSink() }),
+		runtime: new OmegaRuntime({ tools, providers: new ProviderRegistry(), trace: jobTrace(input.nightDir) }),
 		journal: { store: new FileOmegaDurableTaskJournalStore(`${input.nightDir}/${JOB_JOURNAL_FILE}`), runId },
+		stepHooks: timer.hooks,
 	});
 	let omega = "failed";
+	let end: JobEnd | undefined;
 	try {
-		omega = (await runner.run(workflow, { input: { jobId: input.jobId } })).status;
+		const result = await runner.run(workflow, { input: { jobId: input.jobId } });
+		omega = result.status;
+		end = endOf(result.steps.map((s) => s.nodeId));
 	} catch (error) {
 		await appendLog("Jobs", `${input.jobId}: Omega's job workflow ended with an error (${error instanceof Error ? error.message : String(error)})`);
 	}
@@ -134,5 +143,6 @@ export async function runJobWorkflow(input: JobWorkflowInput): Promise<JobWorkfl
 		await direct();
 		omega = "direct";
 	}
-	return { ran: state.ran, stoppedAt: state.stoppedAt, omega, runId };
+	if (end) await appendLog("Jobs", `${input.jobId}: Omega job graph ended at ${end}; step times: ${timesText(timer.times)}`);
+	return { ran: state.ran, stoppedAt: state.stoppedAt, omega, runId, end, times: timer.times };
 }
