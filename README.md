@@ -16,7 +16,7 @@ It is built with the three Night Shift tools: **Tirion** fixes and reviews the c
 | Both together | No merge until SonarQube's gate passes on the exact commit that was pushed ([`src/exact-sha.ts`](src/exact-sha.ts)). A failed gate goes back to Tirion once, with the SonarQube issues. A pull request the Checker does not merge itself goes to a second Tirion, which reviews it with the Checker's evidence as fixed facts and must answer in JSON ([`src/review-answer.ts`](src/review-answer.ts)). |
 | Would a team leave it running? | [Safety](#safety-why-we-let-it-merge): only forks, only code and tests (never settings, CI files or build output), merging is opt-in, tests pass 3 times, no fix may weaken a test, nothing merges while `main`'s gate is red, the target's code and Tirion run with the logins hidden, and the Reviewer only reads. [What the nights taught us](#what-the-nights-taught-us): each mistake became a check. [Honest limits](#honest-limits). |
 | Morning report | [The Morning Brief](#the-morning-brief) by email, Slack and Discord, and the full report as an issue ([night 2](https://github.com/vitatAkhil/ws/issues/8)). Every number comes from saved state, not from a model. |
-| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 290 tests, 88.07% of lines covered ([Tests and coverage](#tests-and-coverage)). |
+| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 297 tests, 88.37% of lines covered ([Tests and coverage](#tests-and-coverage)). |
 | Check it yourself | `npm run verify` reads the published nights again with no keys: Omega's journal through Omega's own store, the 6-hour stretch, every kill and restart, and the evidence for every merge. `npm run plug-demo` kills a real night process in the middle of a fix and starts it again ([Check it yourself](#check-it-yourself)). |
 
 ## Results
@@ -41,7 +41,7 @@ You do not have to trust this README. After `npm install && npm run build`, thre
 ```bash
 npm run verify       # reads every night in runs/ again; add "-- --online" to also read this repository's public SonarQube gate
 npm run plug-demo    # starts a real night process with a fake Tirion, sends SIGKILL in the middle of a fix, starts it again
-npm run drill        # gives each guard the mistake it was written for: 12 traps from our nights and 4 safe changes
+npm run drill        # gives each guard the mistake it was written for: 17 traps, most from our nights, and 5 safe changes
 ```
 
 `npm run verify` ([`src/verify.ts`](src/verify.ts)) prints one line per check and ends with exit code 1 when a check fails. For night 3 it prints:
@@ -125,7 +125,7 @@ A night only merges a pull request when all of these pass:
 
 1. **Only our forks.** NightTrace works only on repositories in `ALLOWED_FORKS` ([`src/tools.ts`](src/tools.ts)), never on the upstream repository.
 2. **Only code and tests.** NightTrace changes JavaScript and TypeScript code inside folders (`lib/`, `src/`, `test/`, ...) and any file in `lib/` and `test/` ([`src/scope.ts`](src/scope.ts)). It never changes files at the top of the repository such as `package.json` (except in a package update) or config files, folders that start with a dot such as `.github/`, dependencies, build output or type declarations. Anything else goes to the "Needs a person" list.
-3. **The guard and the Reviewer refuse cheating fixes:** deleted test files, fewer test cases, changes that only add comments, assertions that are always true (such as `assert.ok(true)`), package "updates" that move to a lower version, and packages that need a newer Node than the project supports. They also refuse fixes that weaken a test: a changed test input or expected value, or fewer assertions ([`src/test-integrity.ts`](src/test-integrity.ts)). The guard runs before the push.
+3. **The guard and the Reviewer refuse cheating fixes:** deleted test files, fewer test cases, changes that only add comments, assertions that are always true (such as `assert.ok(true)`), package "updates" that move to a lower version, and packages that need a newer Node than the project supports. They also refuse fixes that weaken a test: a changed test input or expected value, or fewer assertions ([`src/test-integrity.ts`](src/test-integrity.ts)). And they refuse fixes that switch a check off instead of fixing the code ([`src/switched-off.ts`](src/switched-off.ts)): a comment that tells SonarQube, ESLint, TypeScript or a coverage tool to look away, a test that is skipped or made the only one that runs, a removed test, a deleted test file in any folder, and a longer test timeout. The guard runs before the push.
 4. **Tests pass 3 times in a row.**
 5. **The SonarQube gate passes on the pull request's latest commit**, and only that commit is merged. Nothing is merged while the gate on `main`'s latest commit is red or unknown ([`src/main-gate.ts`](src/main-gate.ts)).
 6. **Merging is opt-in.** NightTrace merges only with `AUTO_MERGE=low-risk`; without it, the Checker and the Reviewer leave every pull request for a person. Our nights use `low-risk`. Even then, the Checker merges only a small fix itself: a risk score of 40 or less, at most 15 changed lines, no test file changed and no major version update. Every other pull request goes to the Reviewer.
@@ -137,7 +137,7 @@ Each morning report has a **Safety checks** section that lists what these checks
 
 ### The guard drill
 
-Before a night touches the target repository, NightTrace gives each guard the mistake it was written for ([`src/drill.ts`](src/drill.ts)). There are 12 traps and 4 controls. A trap is a bad change that one of our nights really made or tried, or a rule that must go to a person. A control is a good change from the same nights. The night starts only when every trap is stopped and every control is allowed, so a guard that stops nothing fails the drill, and so does a guard that refuses everything. The result is saved as `runs/<night>/drill.json` and one line goes into the night log. `NIGHT_DRILL=off` skips it and says so in the log.
+Before a night touches the target repository, NightTrace gives each guard the mistake it was written for ([`src/drill.ts`](src/drill.ts)). There are 17 traps and 5 controls. A trap is a bad change that one of our nights really made or tried, or a rule that must go to a person. A control is a good change from the same nights. The night starts only when every trap is stopped and every control is allowed, so a guard that stops nothing fails the drill, and so does a guard that refuses everything. The result is saved as `runs/<night>/drill.json` and one line goes into the night log. `NIGHT_DRILL=off` skips it and says so in the log.
 
 ```
 PASS  T1   trap     a test's input is changed so the issue goes away (night 1, express): stopped: it changes a test's input in test/app.router.js ...
@@ -146,7 +146,7 @@ PASS  T4   trap     an assertion is made weaker (night 4, mathjs): stopped: ... 
 PASS  T7   trap     a package update needs a newer Node than the project supports (night 4, mathjs, c8 12.0.0): stopped: needs Node 20+, but the project supports Node 18
 PASS  C1   control  NaN to Number.NaN in code: the same value (night 4, mathjs): allowed
 
-guard drill passed: 12 of 12 traps stopped, 4 of 4 safe changes allowed
+guard drill passed: 17 of 17 traps stopped, 5 of 5 safe changes allowed
 ```
 
 The drill checks the guards of this build. It does not ask Tirion to fix a trap and it does not scan anything with SonarQube, so it does not prove how the model behaves.
@@ -283,7 +283,7 @@ Tirion fixed NightTrace before night 2 ([PR #15](https://github.com/vitatAkhil/n
 
 ## Tests and coverage
 
-NightTrace has 290 tests in 46 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **88.07% of lines, 85.51% of branches and 95.12% of functions** of the built code. To measure it yourself:
+NightTrace has 297 tests in 47 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **88.37% of lines, 85.86% of branches and 95.32% of functions** of the built code. To measure it yourself:
 
 ```bash
 npm run build
@@ -302,7 +302,7 @@ The coverage number comes from Node, not from SonarQube. The project uses SonarQ
 - After a kill in the middle of a fix, the fix starts again with a new Tirion session; the killed session is not continued.
 - Text from the repository goes into Tirion's prompts between `UNTRUSTED` markers, but that alone cannot stop prompt injection: Tirion also reads the repository's files itself. The Reviewer's Tirion only reads, so injected text cannot make it run a command or change a file, but it could still talk it into a wrong `MERGE`; the Fixer's Tirion can be steered too. The code checks (the guard, the tests, the gate on the exact commit and the `main` guard) decide every merge.
 - NightTrace and the target repository's programs run as the same user on the same machine. Inside bubblewrap the login folders and files are hidden, but the user's other files stay readable. Without bubblewrap (or where user namespaces are forbidden) only the clean environment protects the keys.
-- The guard and the test-integrity check compare text, not meaning. The header of [`src/test-integrity.ts`](src/test-integrity.ts) lists what they cannot see, for example an assertion that now checks another property.
+- The guard and the test-integrity check compare text, not meaning. The header of [`src/test-integrity.ts`](src/test-integrity.ts) lists what they cannot see, for example an assertion that now checks another property. The header of [`src/switched-off.ts`](src/switched-off.ts) does the same for switched-off checks, for example a test skipped with an early return.
 - On a pull request SonarQube judges only the new code. Whether `main` as a whole is clean is our own check: nothing merges while the gate on `main`'s latest commit is red or unknown.
 - Fewer merges by design: a pull request whose latest commit has no saved test runs or no SonarQube analysis waits for a person instead of being merged.
 - Nights before 21 Dec saved no Checker evidence, so a Morning Brief made again for them would count 0 verified fixes.
@@ -322,6 +322,7 @@ nighttrace/
 │   ├── exact-sha.ts        exact-commit checks before a merge
 │   ├── fake-assert.ts      finds assertions that are always true
 │   ├── test-integrity.ts   finds fixes that weaken a test
+│   ├── switched-off.ts     finds fixes that switch a check off
 │   ├── evidence.ts         what the Checker saw on each commit
 │   ├── review-answer.ts    the Reviewer's fixed input and JSON answer
 │   ├── untrusted.ts        marks repository text in prompts as data
