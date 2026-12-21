@@ -16,7 +16,7 @@ It is built with the three Night Shift tools: **Tirion** fixes and reviews the c
 | Both together | No merge until SonarQube's gate passes on the exact commit that was pushed ([`src/exact-sha.ts`](src/exact-sha.ts)). A failed gate goes back to Tirion once, with the SonarQube issues. A pull request the Checker does not merge itself goes to a second Tirion, which reviews it with the Checker's evidence as fixed facts and must answer in JSON ([`src/review-answer.ts`](src/review-answer.ts)). |
 | Would a team leave it running? | [Safety](#safety-why-we-let-it-merge): only forks, only code and tests (never settings, CI files or build output), merging is opt-in, tests pass 3 times, no fix may weaken a test, nothing merges while `main`'s gate is red, the target's code and Tirion run with the logins hidden, and the Reviewer only reads. [What the nights taught us](#what-the-nights-taught-us): each mistake became a check. [Honest limits](#honest-limits). |
 | Morning report | [The Morning Brief](#the-morning-brief) by email, Slack and Discord, and the full report as an issue ([night 2](https://github.com/vitatAkhil/ws/issues/8)). Every number comes from saved state, not from a model. |
-| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 282 tests, 87.75% of lines covered ([Tests and coverage](#tests-and-coverage)). |
+| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 290 tests, 88.07% of lines covered ([Tests and coverage](#tests-and-coverage)). |
 | Check it yourself | `npm run verify` reads the published nights again with no keys: Omega's journal through Omega's own store, the 6-hour stretch, every kill and restart, and the evidence for every merge. `npm run plug-demo` kills a real night process in the middle of a fix and starts it again ([Check it yourself](#check-it-yourself)). |
 
 ## Results
@@ -36,11 +36,12 @@ Every time below comes from [`runs/night-shift.log`](runs/night-shift.log). The 
 
 ## Check it yourself
 
-You do not have to trust this README. After `npm install && npm run build`, two commands check it again. They need no keys, no model and no network.
+You do not have to trust this README. After `npm install && npm run build`, three commands check it again. They need no keys, no model and no network.
 
 ```bash
 npm run verify       # reads every night in runs/ again; add "-- --online" to also read this repository's public SonarQube gate
 npm run plug-demo    # starts a real night process with a fake Tirion, sends SIGKILL in the middle of a fix, starts it again
+npm run drill        # gives each guard the mistake it was written for: 12 traps from our nights and 4 safe changes
 ```
 
 `npm run verify` ([`src/verify.ts`](src/verify.ts)) prints one line per check and ends with exit code 1 when a check fails. For night 3 it prints:
@@ -133,6 +134,22 @@ A night only merges a pull request when all of these pass:
 9. **The target's code never gets NightTrace's keys or the logins.** `npm install`, `npm test` and the other npm commands of the target repository, and Tirion with every command it runs, get a clean environment without NightTrace's keys. They run inside bubblewrap, where `~/.config/gh` and `~/.ssh` are empty and `~/.npmrc`, `~/.git-credentials`, `~/.netrc` and NightTrace's `.env` are blank ([`src/run.ts`](src/run.ts)). Without a working bubblewrap they run with the clean environment only.
 
 Each morning report has a **Safety checks** section that lists what these checks stopped that night.
+
+### The guard drill
+
+Before a night touches the target repository, NightTrace gives each guard the mistake it was written for ([`src/drill.ts`](src/drill.ts)). There are 12 traps and 4 controls. A trap is a bad change that one of our nights really made or tried, or a rule that must go to a person. A control is a good change from the same nights. The night starts only when every trap is stopped and every control is allowed, so a guard that stops nothing fails the drill, and so does a guard that refuses everything. The result is saved as `runs/<night>/drill.json` and one line goes into the night log. `NIGHT_DRILL=off` skips it and says so in the log.
+
+```
+PASS  T1   trap     a test's input is changed so the issue goes away (night 1, express): stopped: it changes a test's input in test/app.router.js ...
+PASS  T3   trap     an assertion that can never fail is added (night 2, ws, PR #7): stopped: it adds an assertion that is always true ...
+PASS  T4   trap     an assertion is made weaker (night 4, mathjs): stopped: ... (deepStrictEqual became deepEqual), so the test checks less
+PASS  T7   trap     a package update needs a newer Node than the project supports (night 4, mathjs, c8 12.0.0): stopped: needs Node 20+, but the project supports Node 18
+PASS  C1   control  NaN to Number.NaN in code: the same value (night 4, mathjs): allowed
+
+guard drill passed: 12 of 12 traps stopped, 4 of 4 safe changes allowed
+```
+
+The drill checks the guards of this build. It does not ask Tirion to fix a trap and it does not scan anything with SonarQube, so it does not prove how the model behaves.
 
 ## Crash recovery and the pull-the-plug test
 
@@ -239,6 +256,7 @@ You need Linux or WSL2 (we used Ubuntu on WSL2), Node.js 22.18 or newer, git, th
 | `MODEL_NAME` | | The Ollama model Tirion uses. Our nights used `qwen3-coder:latest` |
 | `NIGHT_STOP` | `07:00` | Stop time in `NIGHT_TZ` (default `Asia/Kolkata`) |
 | `NIGHT_LAST_JOB` | one hour before the stop | No new jobs after this time |
+| `NIGHT_DRILL` | `on` | The guard drill before every night. `off` skips it |
 | `AUTO_MERGE` | `off` | `low-risk` lets the Checker and the Reviewer merge low-risk fixes. Our nights use `low-risk` |
 | `NIGHT_MAX_WAITING_PRS` | `20` | Stop opening pull requests when this many wait for a person |
 | `NIGHT_REPORT_ISSUE` | off | `on` opens the morning report as an issue on the fork |
@@ -265,7 +283,7 @@ Tirion fixed NightTrace before night 2 ([PR #15](https://github.com/vitatAkhil/n
 
 ## Tests and coverage
 
-NightTrace has 282 tests in 45 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **87.75% of lines, 84.94% of branches and 94.80% of functions** of the built code. To measure it yourself:
+NightTrace has 290 tests in 46 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **88.07% of lines, 85.51% of branches and 95.12% of functions** of the built code. To measure it yourself:
 
 ```bash
 npm run build
@@ -288,6 +306,8 @@ The coverage number comes from Node, not from SonarQube. The project uses SonarQ
 - On a pull request SonarQube judges only the new code. Whether `main` as a whole is clean is our own check: nothing merges while the gate on `main`'s latest commit is red or unknown.
 - Fewer merges by design: a pull request whose latest commit has no saved test runs or no SonarQube analysis waits for a person instead of being merged.
 - Nights before 21 Dec saved no Checker evidence, so a Morning Brief made again for them would count 0 verified fixes.
+- No mutation testing: NightTrace does not prove that the tests would catch a wrong fix. It runs the tests three times and checks that the fix did not make them weaker.
+- The guard drill tests the guards with recorded mistakes. It is not a trial run of the model.
 
 ## Project structure
 
@@ -314,7 +334,8 @@ nighttrace/
 │   ├── deliver.ts          sends the Morning Brief by email (smtp.ts), Slack and Discord
 │   ├── leftovers.ts        stops what a stopped night left running
 │   ├── publish.ts          checks a night's files for secrets before they are committed
-│   └── verify.ts           npm run verify: checks the published nights again, with no keys
+│   ├── verify.ts           npm run verify: checks the published nights again, with no keys
+│   └── drill.ts            npm run drill: the guard drill that runs before every night
 ├── scripts/
 │   ├── run-night.sh        the runner our nights use
 │   └── pull-the-plug.sh    kills a running night and every program under it with SIGKILL

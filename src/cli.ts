@@ -131,6 +131,15 @@ async function main(): Promise<void> {
   }
 
   await preflight(target);
+
+  // The guard drill: the night starts only when every guard still stops the mistake it was written for (src/drill.ts).
+  const { drillBeforeNight } = await import("./drill.js");
+  const drillProblem = await drillBeforeNight(`${runsDir}/${nightName}`);
+  if (drillProblem) {
+    console.error(`NightTrace did not start: ${drillProblem}`);
+    process.exit(4);
+  }
+
   await runNight();
 }
 
