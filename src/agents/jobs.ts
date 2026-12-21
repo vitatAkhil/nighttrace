@@ -1118,7 +1118,12 @@ async function stepGate(
         }
 
         await commitChanges(target, job, `nighttrace(${job.id}): gate fix for ${job.title || job.id}`);
-        await stepPush(target, job, nightDir, card, testResult.testResults, guardResult.details ?? "", diffStat, fixResult.finalMessage ?? "");
+        const pushResult = await stepPush(target, job, nightDir, card, testResult.testResults, guardResult.details ?? "", diffStat, fixResult.finalMessage ?? "");
+        if (!pushResult.ok) {
+            // The gate fix's commit is not on the fork, so SonarQube can never analyse it: stop here, with no evidence
+            await appendLog("Checker", `${job.id}: the gate fix was not pushed: ${pushResult.error}`);
+            return { ok: false, error: `gave-up: gate fix not pushed: ${pushResult.error}`, status: "gave-up" };
+        }
 
         // After re-push, get the new sha and wait for it
         let newSha = "";
