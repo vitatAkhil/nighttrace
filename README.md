@@ -343,7 +343,7 @@ npm run build
 node --test --test-force-exit --experimental-test-coverage --test-coverage-include='dist/**' test/*.test.ts
 ```
 
-The coverage number comes from Node, not from SonarQube. The project uses SonarQube Cloud's automatic analysis, which does not read coverage reports.
+SonarQube Cloud shows the coverage too. A GitHub workflow ([`.github/workflows/sonar.yml`](.github/workflows/sonar.yml)) runs all tests with `npm run coverage` on every push to `main` and on every pull request, and sends the report with the scan. So the quality gate also asks for at least 80% coverage on new code. SonarQube counts the lines of the TypeScript source and Node counts the built code, so the two numbers differ a little.
 
 ## Honest limits
 
