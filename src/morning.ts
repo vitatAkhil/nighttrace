@@ -2,7 +2,8 @@
  * Morning extras for the report.
  * - safetyLines: the bad PRs the Reviewer's safety checks closed tonight
  * - postMorningIssue: opens the morning report as a GitHub issue on the fork,
- *   only with NIGHT_REPORT_ISSUE=on, only on a fork in ALLOWED_FORKS, and once per night
+ *   only with NIGHT_REPORT_ISSUE=on, only on a fork in ALLOWED_FORKS, and once per night;
+ *   a fork with Issues turned off is skipped with a calm log line
  */
 import { existsSync, readFileSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
@@ -90,6 +91,11 @@ export async function postMorningIssue(nightDir: string, md: string): Promise<Mo
 		const args = ["issue", "create", "--repo", repo, "--title", issueTitle(nightName, day), "--body-file", bodyPath];
 		const result = await runCommand(gh, args, { timeout: 60_000 });
 		if (result.exitCode !== 0) {
+			// Issues turned off on the fork is a setting, not a failure: say so calmly; the report stays in the runs folder
+			if (result.stderr.includes("has disabled issues")) {
+				await appendLog("Reporter", `Issues are turned off on ${repo}, so the morning report stays in the runs folder (${nightName}/morning-report.md)`);
+				return { posted: false, reason: `Issues are turned off on ${repo}` };
+			}
 			const reason = `gh issue create failed: ${result.stderr.trim().slice(0, 200)}`;
 			await appendLog("Reporter", `Could not open the morning issue: ${reason}`);
 			return { posted: false, reason };
