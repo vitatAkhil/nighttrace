@@ -1268,8 +1268,10 @@ export function createJobsTool(nightDir: string, deps?: { fetch?: typeof fetch }
         name: "jobs",
         description: "Process each selected job through Fixer and Checker steps.",
         inputSchema: {},
-        execute: async () => {
+        execute: async (input?: { mapJobId?: unknown }) => {
             const fetchFn = deps?.fetch;
+            // As a child of the round's map step this call is for one job (src/round-map.ts). It is not saved to the state.
+            const mapJobId = typeof input?.mapJobId === "string" ? input.mapJobId : undefined;
             const state = readState<NightState>(`${nightDir}/state.json`);
             const jobs: Record<string, JobState> = state?.jobs ?? {};
             if (!state?.target) {
@@ -1311,8 +1313,9 @@ export function createJobsTool(nightDir: string, deps?: { fetch?: typeof fetch }
                 return { status: "fork-check-failed", jobCount: 0 };
             }
 
-            const jobIds = onlyJobId
-                ? Object.keys(jobs).filter((id) => id === onlyJobId)
+            const wantedJobId = mapJobId ?? onlyJobId;
+            const jobIds = wantedJobId
+                ? Object.keys(jobs).filter((id) => id === wantedJobId)
                 : Object.keys(jobs);
 
             // Count jobs that are queued or in-progress
@@ -1520,7 +1523,7 @@ export function createJobsTool(nightDir: string, deps?: { fetch?: typeof fetch }
 
             await writeState(`${nightDir}/state.json`, { step: "jobs", target, jobs, onlyJobId });
             await writeFile(`${nightDir}/jobs.json`, JSON.stringify({ processed: Object.keys(jobs).length, jobs }));
-            await appendLog("Jobs", "All jobs processed");
+            await appendLog("Jobs", mapJobId ? `${mapJobId}: the round's map step is done with this job` : "All jobs processed");
             return { status: "ok", jobCount: jobCount || 0 };
         },
     });

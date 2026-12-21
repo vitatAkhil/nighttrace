@@ -16,7 +16,7 @@ It is built with the three Night Shift tools: **Tirion** fixes and reviews the c
 | Both together | No merge until SonarQube's gate passes on the exact commit that was pushed ([`src/exact-sha.ts`](src/exact-sha.ts)). A failed gate goes back to Tirion once, with the SonarQube issues. A pull request the Checker does not merge itself goes to a second Tirion, which reviews it with the Checker's evidence as fixed facts and must answer in JSON ([`src/review-answer.ts`](src/review-answer.ts)). |
 | Would a team leave it running? | [Safety](#safety-why-we-let-it-merge): only forks, only code and tests (never settings, CI files or build output), merging is opt-in, tests pass 3 times, no fix may weaken a test, nothing merges while `main`'s gate is red, the target's code and Tirion run with the logins hidden, and the Reviewer only reads. [What the nights taught us](#what-the-nights-taught-us): each mistake became a check. [Honest limits](#honest-limits). |
 | Morning report | [The Morning Brief](#the-morning-brief) by email, Slack and Discord, and the full report as an issue ([night 2](https://github.com/vitatAkhil/ws/issues/8)). Every number comes from saved state, not from a model. |
-| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 331 tests, 89.31% of lines covered ([Tests and coverage](#tests-and-coverage)). |
+| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 335 tests, 89.53% of lines covered ([Tests and coverage](#tests-and-coverage)). |
 | Check it yourself | `npm run verify` reads the published nights again with no keys: Omega's journal through Omega's own store, the 6-hour stretch, every kill and restart, and the evidence for every merge. `npm run plug-demo` kills a real night process in the middle of a fix and starts it again ([Check it yourself](#check-it-yourself)). |
 
 ## Results
@@ -101,7 +101,7 @@ When no safe work is left, the night waits and checks SonarQube again every 30 m
 
 | Omega API | Where | What for |
 |---|---|---|
-| `defineWorkflow`, `inputStep`, `toolStep`, `outputStep` | [`src/night.ts`](src/night.ts) | One workflow per round: scout, lead, jobs, review, receipts, approvals. One for the last receipts, the approvals and the report. And one workflow per job, with a step for each of branch, fix, test, guard, push and gate ([`src/job-workflow.ts`](src/job-workflow.ts)). Each agent is an Omega `tool`. |
+| `defineWorkflow`, `inputStep`, `toolStep`, `outputStep` | [`src/night.ts`](src/night.ts) | One workflow per round: scout, lead, queue, jobs (a `mapStep`, one child workflow per job), review, receipts, approvals. One for the last receipts, the approvals and the report. And one workflow per job, with a step for each of branch, fix, test, guard, push and gate ([`src/job-workflow.ts`](src/job-workflow.ts)). Each agent is an Omega `tool`. |
 | `AgentWorkflowRunner` with `OmegaRuntime`, `ProviderRegistry`, `ToolRegistry` | [`src/night.ts`](src/night.ts) | Runs each round. A checkpoint is saved on every `workflow.checkpointed` event ([`src/checkpoint.ts`](src/checkpoint.ts)), and `runner.resume` goes on from it after a kill. |
 | `FileOmegaDurableTaskJournalStore` | [`src/night.ts`](src/night.ts) | The durable journal of the night: `runs/<night>/journal.jsonl`. |
 | `FileTraceSink`, `InMemoryTraceSink` | [`src/night.ts`](src/night.ts), [`src/agents/reviewer.ts`](src/agents/reviewer.ts) | The trace of every step: `runs/<night>/trace.json`. |
@@ -110,6 +110,8 @@ When no safe work is left, the night waits and checks SonarQube again every 30 m
 | `createOmegaEvidenceProofReceipt`, `FileOmegaProofReceiptStore` | [`src/receipts.ts`](src/receipts.ts), [`src/verify.ts`](src/verify.ts) | One proof receipt for every job that reached an end: `runs/<night>/receipts.json`. `npm run verify` reads them back through the same store. |
 
 **Every job is its own Omega workflow.** The Jobs tool does not run a job's steps itself. It hands the steps that are left to [`src/job-workflow.ts`](src/job-workflow.ts), which builds one Omega workflow for the job with one step for each of branch, fix, test, guard, push and gate, and runs it with Omega's `AgentWorkflowRunner` and a durable journal (`runs/<night>/job-journal.jsonl`). So Omega's journal holds one record for every step of every job: `succeeded` for a finished step, and `failed` for the step where a job was given up, with no record for the steps after it. A start after a kill hands over only the steps that are left, as a new run in the same journal. The job never depends on the workflow: an error inside a step comes out again unchanged, and if Omega ends early the steps that did not run are run directly and the night log says so.
+
+**The jobs of a round are children of the round's workflow** ([`src/round-map.ts`](src/round-map.ts)). A small `queue` step lists the jobs that have work, and an Omega `mapStep` runs one child workflow per job, one at a time. Omega keeps a checkpoint for every child (`FileWorkflowChildCheckpointStore`). After a kill, `runner.resume()` goes on from the round's checkpoint and runs only the children that did not finish. Each start of the night writes its journal records under its own epoch: Omega refuses to run a step again whose record says started, because it cannot know how far the step got, and NightTrace does know, from the step each job saves. A test kills a real process in the middle of the second job and checks that the resume runs the second and third job and not the first ([`test/round-map.test.ts`](test/round-map.test.ts)). If Omega cannot resume a round, the round runs once more with one jobs step, and the night log says so.
 
 **The job workflow is a graph with three named ends** ([`src/job-graph.ts`](src/job-graph.ts)). After the last step an Omega `decisionStep` routes on the job's state to `merged` or to `waits` (for the gate or for a person). A step that fails leaves by an Omega error route to `stopped`. So how a job ended is a place in the graph, not only a field in a file. An error inside a push or gate step (the network, GitHub, SonarQube) is retried once by Omega's own retry policy; a job that is given up is never retried. Omega's step hooks measure every step, the night log gets one line per job with the end and the step times, and the steps go to `runs/<night>/job-trace.json` through Omega's `FileTraceSink`.
 
@@ -180,6 +182,7 @@ NightTrace saves its place after every step, in `runs/<night>/`:
 | `receipts.json` | One Omega proof receipt for every job that reached an end, in Omega's own store |
 | `job-journal.jsonl` | Omega's durable journal of the job workflows: one record for every step of every job |
 | `job-trace.json` | Omega's trace of the job workflows |
+| `job-children/` | Omega's checkpoints of the round's children, one file per round |
 | `pauses.json` | Every pause of the night as an Omega wait or approval step: the reason and what Omega answered |
 | `remembered.json` | The jobs the Lead left out because an earlier night gave up on them, with the night and the reason |
 
@@ -279,6 +282,7 @@ You need Linux or WSL2 (we used Ubuntu on WSL2), Node.js 22.18 or newer, git, th
 | `TIRION_MAX_REQUESTS` | `150` | The most model requests one Tirion turn may make |
 | `NIGHT_JOB_WORKFLOW` | `on` | Each step of a job runs as a step of an Omega workflow of that job. `off` runs the steps directly |
 | `NIGHT_STEP_RETRY_MS` | `5000` | How long Omega waits before it retries a push or gate step after an error |
+| `NIGHT_JOBS_MAP` | `on` | The jobs of a round run as children of an Omega map step, each with its own checkpoint. `off` keeps one jobs step |
 | `NIGHT_FIXER_STRICT` | `on` | Tirion holds the Fixer to its rules with four flags (rules as instructions, a hook, a required shell sandbox, denied tools). `off` leaves them out |
 | `NIGHT_REMEMBER` | `on` | Leave out a job an earlier night on the same repository gave up on for a lasting reason. `off` tries every job again |
 | `NIGHT_APPROVAL_DAYS` | `3` | After this many days a pull request that still waits for a person is named as overdue in the night log |
@@ -308,7 +312,7 @@ Tirion fixed NightTrace before night 2 ([PR #15](https://github.com/vitatAkhil/n
 
 ## Tests and coverage
 
-NightTrace has 331 tests in 54 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **89.31% of lines, 87.53% of branches and 95.93% of functions** of the built code. To measure it yourself:
+NightTrace has 335 tests in 55 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **89.53% of lines, 87.41% of branches and 96.44% of functions** of the built code. To measure it yourself:
 
 ```bash
 npm run build
@@ -335,6 +339,7 @@ The coverage number comes from Node, not from SonarQube. The project uses SonarQ
 - The hook that stops the Fixer's commits, pushes and installs reads the text of a shell command. A command that hides those words, for example inside a script file, is not seen. The hidden logins and the guard are the checks behind it.
 - No mutation testing: NightTrace does not prove that the tests would catch a wrong fix. It runs the tests three times and checks that the fix did not make them weaker.
 - The guard drill tests the guards with recorded mistakes. It is not a trial run of the model.
+- The map step's kill-and-resume is proven by a test that kills a real process. Nights 2 and 3, whose kills are shown above, ran before the map step.
 
 ## Project structure
 
@@ -354,6 +359,7 @@ nighttrace/
 │   ├── receipts.ts         one Omega proof receipt for every ended job
 │   ├── job-workflow.ts     one Omega workflow per job, a step for each job step
 │   ├── job-graph.ts        the job's graph: three named ends, error routes, retry, step times
+│   ├── round-map.ts        the jobs of a round as children of an Omega map step
 │   ├── pauses.ts           the wait between rounds and the wait for a person, as Omega steps
 │   ├── remembered.ts       give-ups of earlier nights that are not tried again
 │   ├── review-answer.ts    the Reviewer's fixed input and JSON answer
