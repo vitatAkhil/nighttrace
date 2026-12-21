@@ -423,6 +423,10 @@ export function createLeadTool(nightDir: string) {
 						continue;
 					}
 
+				if (changesMeaning(issue)) {
+					needsPerson.push({ key: issue.key, file: issue.file, message: `${issue.message} (a person must check it: unlike isNaN and isFinite, Number.isNaN and Number.isFinite do not turn the value into a number first)` });
+					continue;
+				}
 				if (!isSonarIssueInScope(issue.file)) {
 					needsPerson.push({ key: issue.key, file: issue.file, message: issue.message });
 					continue;
@@ -603,6 +607,16 @@ export const MAX_WAITING_PRS = Number(process.env.NIGHT_MAX_WAITING_PRS) || 20;
  * night 2 the model "fixed" such tests with assertions that are always true.
  */
 export const REVIEW_ONLY_RULES = new Set(["javascript:S1313", "javascript:S5332", "javascript:S4790", "javascript:S2699"]);
+
+/**
+ * SonarQube's S7773 also asks for Number.isNaN over isNaN and Number.isFinite over isFinite. These are not the same:
+ * isNaN and isFinite turn the value into a number first, so isNaN("abc") is true but Number.isNaN("abc") is false.
+ * Such a fix can change results for values that are not numbers, and passing tests do not prove it is safe,
+ * so a person decides it. Number.NaN, Number.parseInt and Number.parseFloat are the same values, so those fixes stay.
+ */
+export function changesMeaning(issue: { rule?: string; message?: string }): boolean {
+	return (issue.rule ?? "").endsWith(":S7773") && /`(isNaN|isFinite)`/.test(issue.message ?? "");
+}
 
 /** How many NightTrace PRs are open and waiting for a person. */
 export function countWaiting(prStates: Map<string, string>): number {
