@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert";
 import { changedLineCount, gateFromRollup, ruleDecision, parseReview, buildReviewPrompt, hasAnswer, packageChanges, MAX_REVIEW_RESUMES } from "../dist/agents/reviewer.js";
+import { REVIEW_JSON_RULE } from "../dist/review-answer.js";
 
 const codeDiff = ["--- a/test/a.js", "+++ b/test/a.js", "@@ -1 +1 @@", "-  x = parseInt(s, 10);", "+  x = Number.parseInt(s, 10);"].join("\n");
 
@@ -28,15 +29,16 @@ test("ruleDecision sends big changes to Tirion too", () => {
     assert.strictEqual(ruleDecision({ headRefName: "nighttrace/sonar-a" }, "SUCCESS", big), undefined);
 });
 
-test("parseReview merges only on a MERGE line", () => {
-    assert.deepStrictEqual(parseReview("MERGE: same behaviour, fixes the smell"), { merge: true, reason: "same behaviour, fixes the smell" });
-    assert.deepStrictEqual(parseReview("Some text\nKEEP: changes behaviour"), { merge: false, reason: "changes behaviour" });
-    assert.deepStrictEqual(parseReview("I think it is fine"), { merge: false, reason: "no clear answer from Tirion" });
+test("parseReview merges only on a JSON MERGE answer; a plain MERGE line no longer merges", () => {
+    assert.deepStrictEqual(parseReview('{"decision": "MERGE", "reason": "same behaviour, fixes the smell", "findings": []}'), { merge: true, reason: "same behaviour, fixes the smell" });
+    assert.deepStrictEqual(parseReview("MERGE: same behaviour, fixes the smell"), { merge: false, reason: "Tirion gave no JSON answer" });
+    assert.deepStrictEqual(parseReview("Some text\nKEEP: changes behaviour"), { merge: false, reason: "Tirion gave no JSON answer" });
+    assert.deepStrictEqual(parseReview("I think it is fine"), { merge: false, reason: "Tirion gave no JSON answer" });
 });
 
-test("buildReviewPrompt asks for one MERGE or KEEP line", () => {
+test("buildReviewPrompt asks for one JSON answer", () => {
     const p = buildReviewPrompt("Fix parseInt", codeDiff);
-    assert.ok(p.includes("MERGE: <short reason> or KEEP: <short reason>"));
+    assert.ok(p.includes(REVIEW_JSON_RULE));
     assert.ok(p.includes("Number.parseInt"));
 });
 
@@ -46,10 +48,11 @@ test("buildReviewPrompt asks for BEFORE and AFTER lines for changed tests", () =
     assert.ok(p.includes("AFTER:"));
 });
 
-test("hasAnswer finds a MERGE or KEEP line", () => {
+test("hasAnswer finds a JSON answer, not a plain MERGE or KEEP line", () => {
     assert.strictEqual(hasAnswer("Let me look at the code first:"), false);
-    assert.strictEqual(hasAnswer("TEST: a | BEFORE: x | AFTER: y\nKEEP: the test is weaker"), true);
-    assert.strictEqual(hasAnswer("  MERGE: same behaviour"), true);
+    assert.strictEqual(hasAnswer("TEST: a | BEFORE: x | AFTER: y\nKEEP: the test is weaker"), false);
+    assert.strictEqual(hasAnswer("  MERGE: same behaviour"), false);
+    assert.strictEqual(hasAnswer('TEST: a | BEFORE: x | AFTER: y {"decision": "KEEP", "reason": "the test is weaker", "findings": []}'), true);
     assert.strictEqual(MAX_REVIEW_RESUMES, 3);
 });
 

@@ -78,8 +78,9 @@ test("ruleDecision closes downgrades and comment-only PRs without waiting for th
 });
 
 test("parseReview says when Tirion answered MERGE without a reason", () => {
-    assert.deepStrictEqual(parseReview("MERGE"), { merge: true, reason: "Tirion answered MERGE without a reason" });
-    assert.deepStrictEqual(parseReview("no answer"), { merge: false, reason: "no clear answer from Tirion" });
+    assert.deepStrictEqual(parseReview('{"decision": "MERGE", "findings": []}'), { merge: true, reason: "no reason given" });
+    assert.deepStrictEqual(parseReview("MERGE"), { merge: false, reason: "Tirion gave no JSON answer" });
+    assert.deepStrictEqual(parseReview("no answer"), { merge: false, reason: "Tirion gave no JSON answer" });
 });
 
 test("Lead skips downgrades and makes one job per SonarQube rule per file", async () => {
