@@ -11,7 +11,9 @@
     "test": "node --test --test-force-exit test/*.test.ts",
     "lint": "eslint src/**/*.ts",
     "night": "npm run build && node --env-file-if-exists=.env dist/cli.js",
-    "publish-night": "node dist/publish.js"
+    "publish-night": "node dist/publish.js",
+    "verify": "node dist/verify.js",
+    "plug-demo": "node --test --test-force-exit test/crash-resume.test.ts"
   },
   "dependencies": {
     "@future-agi/omega-core": "^1.5.0"
