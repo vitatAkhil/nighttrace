@@ -1,0 +1,1300 @@
+{
+  "flakyTests": [],
+  "outdatedPackages": [
+    {
+      "name": "@babel/cli",
+      "current": "7.25.6",
+      "wanted": "7.29.20",
+      "latest": "8.1.8",
+      "location": "/home/viratakhil/winston/node_modules/@babel/cli",
+      "risk": "medium"
+    },
+    {
+      "name": "@babel/core",
+      "current": "7.28.5",
+      "wanted": "7.29.21",
+      "latest": "8.1.9",
+      "location": "/home/viratakhil/winston/node_modules/@babel/core",
+      "risk": "medium"
+    },
+    {
+      "name": "@babel/preset-env",
+      "current": "7.29.7",
+      "wanted": "7.29.20",
+      "latest": "8.1.5",
+      "location": "/home/viratakhil/winston/node_modules/@babel/preset-env",
+      "risk": "medium"
+    },
+    {
+      "name": "@eslint/eslintrc",
+      "current": "3.3.5",
+      "wanted": "3.3.7",
+      "latest": "3.3.7",
+      "location": "/home/viratakhil/winston/node_modules/@eslint/eslintrc",
+      "risk": "low"
+    },
+    {
+      "name": "eslint",
+      "current": "10.5.0",
+      "wanted": "10.17.0",
+      "latest": "10.17.0",
+      "location": "/home/viratakhil/winston/node_modules/eslint",
+      "risk": "low"
+    },
+    {
+      "name": "is-stream",
+      "current": "2.0.1",
+      "wanted": "2.0.1",
+      "latest": "4.0.1",
+      "location": "/home/viratakhil/winston/node_modules/is-stream",
+      "risk": "high"
+    },
+    {
+      "name": "jest",
+      "current": "30.4.2",
+      "wanted": "30.5.2",
+      "latest": "30.5.2",
+      "location": "/home/viratakhil/winston/node_modules/jest",
+      "risk": "low"
+    },
+    {
+      "name": "readable-stream",
+      "current": "3.6.2",
+      "wanted": "3.6.2",
+      "latest": "4.8.0",
+      "location": "/home/viratakhil/winston/node_modules/readable-stream",
+      "risk": "high"
+    },
+    {
+      "name": "rimraf",
+      "current": "5.0.10",
+      "wanted": "5.0.10",
+      "latest": "6.1.6",
+      "location": "/home/viratakhil/winston/node_modules/rimraf",
+      "risk": "medium"
+    },
+    {
+      "name": "safe-stable-stringify",
+      "current": "2.5.0",
+      "wanted": "2.5.0",
+      "latest": "3.0.1",
+      "location": "/home/viratakhil/winston/node_modules/safe-stable-stringify",
+      "risk": "high"
+    },
+    {
+      "name": "stack-trace",
+      "current": "0.0.10",
+      "wanted": "0.0.10",
+      "latest": "1.0.0",
+      "location": "/home/viratakhil/winston/node_modules/stack-trace",
+      "risk": "high"
+    },
+    {
+      "name": "through2",
+      "current": "4.0.2",
+      "wanted": "4.0.2",
+      "latest": "5.0.14",
+      "location": "/home/viratakhil/winston/node_modules/through2",
+      "risk": "medium"
+    }
+  ],
+  "sonarQubeIssues": [
+    {
+      "key": "AaKUA-nWi3wRhyAg8sdK",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 991
+    },
+    {
+      "key": "AaKUA-m2i3wRhyAg8scV",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/exception-stream.test.js",
+      "rule": "javascript:S2699",
+      "line": 58
+    },
+    {
+      "key": "AaKUA-mZi3wRhyAg8scG",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger-legacy.test.js",
+      "rule": "javascript:S2699",
+      "line": 73
+    },
+    {
+      "key": "AaKUA-mZi3wRhyAg8scH",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger-legacy.test.js",
+      "rule": "javascript:S2699",
+      "line": 84
+    },
+    {
+      "key": "AaKUA-mZi3wRhyAg8scI",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger-legacy.test.js",
+      "rule": "javascript:S2699",
+      "line": 97
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8scg",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 70
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sch",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 98
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sci",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 124
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8scs",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 274
+    },
+    {
+      "key": "AaKUA-nQi3wRhyAg8scZ",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/winston.test.js",
+      "rule": "javascript:S2699",
+      "line": 13
+    },
+    {
+      "key": "AaKUA-nQi3wRhyAg8sca",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/winston.test.js",
+      "rule": "javascript:S2699",
+      "line": 21
+    },
+    {
+      "key": "AaKUA-nQi3wRhyAg8scb",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/winston.test.js",
+      "rule": "javascript:S2699",
+      "line": 75
+    },
+    {
+      "key": "AaKUA-nQi3wRhyAg8scc",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/winston.test.js",
+      "rule": "javascript:S2699",
+      "line": 79
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sdT",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 1122
+    },
+    {
+      "key": "AaKUA-pmi3wRhyAg8sdz",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Either remove this useless object instantiation of \"winston[name]\" or use it.",
+      "file": "test/helpers/handler-tests.js",
+      "rule": "javascript:S1848",
+      "line": 26
+    },
+    {
+      "key": "AaKUA-koi3wRhyAg8sb7",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/transports/http.test.js",
+      "rule": "javascript:S2699",
+      "line": 167
+    },
+    {
+      "key": "AaKUA-m3i3wRhyAg8scY",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/profiler.test.js",
+      "rule": "javascript:S2699",
+      "line": 40
+    },
+    {
+      "key": "AaKUA-qEi3wRhyAg8sd1",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/integration/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 7
+    },
+    {
+      "key": "AaKUA-qEi3wRhyAg8sd2",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/integration/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 11
+    },
+    {
+      "key": "AaKUA-j4i3wRhyAg8sb2",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/transports/00-file-stress.test.js",
+      "rule": "javascript:S2699",
+      "line": 154
+    },
+    {
+      "key": "AaKUA-oci3wRhyAg8sde",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/container.test.js",
+      "rule": "javascript:S2699",
+      "line": 81
+    },
+    {
+      "key": "AaKUA-oci3wRhyAg8sdf",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/container.test.js",
+      "rule": "javascript:S2699",
+      "line": 90
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sc8",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 756
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sdE",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 871
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sdF",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 889
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sdG",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 907
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sdH",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 926
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sdI",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 948
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sdL",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 1016
+    },
+    {
+      "key": "AaKUA-m1i3wRhyAg8scO",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/create-logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 8
+    },
+    {
+      "key": "AaKUA-m1i3wRhyAg8scP",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/create-logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 16
+    },
+    {
+      "key": "AaKUA-m1i3wRhyAg8scQ",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/create-logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 36
+    },
+    {
+      "key": "AaKUA-m1i3wRhyAg8scR",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/create-logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 54
+    },
+    {
+      "key": "AaKUA-m1i3wRhyAg8scS",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/create-logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 72
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8scd",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 26
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sce",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 39
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8scf",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 52
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8scj",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 143
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sck",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 150
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8scl",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 166
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8scm",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 191
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8scn",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 207
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sco",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 221
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8scp",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 245
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8scq",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 252
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8scr",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 264
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sct",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 283
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8scu",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 302
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8scv",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 331
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8scw",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 368
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8scx",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 407
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8scy",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 441
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8scz",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 478
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sc0",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 512
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sc1",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 541
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sc2",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 570
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sc3",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 605
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sc4",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 645
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sc5",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 659
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sc6",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 675
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sc7",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 712
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sc9",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 781
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sc-",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 794
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sc_",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 807
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sdA",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 820
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sdB",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 836
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sdC",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 845
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sdD",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 854
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sdJ",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 970
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sdM",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 1030
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sdN",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 1042
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sdO",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 1051
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sdP",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 1060
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sdQ",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 1071
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sdR",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 1085
+    },
+    {
+      "key": "AaKUA-nWi3wRhyAg8sdS",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/logger.test.js",
+      "rule": "javascript:S2699",
+      "line": 1103
+    },
+    {
+      "key": "AaKUA-koi3wRhyAg8sb6",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/transports/http.test.js",
+      "rule": "javascript:S2699",
+      "line": 153
+    },
+    {
+      "key": "AaKUA-qpi3wRhyAg8sd3",
+      "type": "VULNERABILITY",
+      "severity": "MAJOR",
+      "message": "Use full commit SHA hash for this dependency.",
+      "file": ".github/workflows/ci.yml",
+      "rule": "githubactions:S7637",
+      "line": 50
+    },
+    {
+      "key": "AaKUA-kni3wRhyAg8sb3",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/transports/http.test.js",
+      "rule": "javascript:S2699",
+      "line": 69
+    },
+    {
+      "key": "AaKUA-koi3wRhyAg8sb4",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/transports/http.test.js",
+      "rule": "javascript:S2699",
+      "line": 89
+    },
+    {
+      "key": "AaKUA-koi3wRhyAg8sb5",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/transports/http.test.js",
+      "rule": "javascript:S2699",
+      "line": 118
+    },
+    {
+      "key": "AaKUA-lri3wRhyAg8sb8",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/transports/error.test.js",
+      "rule": "javascript:S2699",
+      "line": 50
+    },
+    {
+      "key": "AaKUA-lri3wRhyAg8sb9",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/transports/error.test.js",
+      "rule": "javascript:S2699",
+      "line": 57
+    },
+    {
+      "key": "AaKUA-lri3wRhyAg8sb-",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/transports/error.test.js",
+      "rule": "javascript:S2699",
+      "line": 68
+    },
+    {
+      "key": "AaKUA-lri3wRhyAg8sb_",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/transports/error.test.js",
+      "rule": "javascript:S2699",
+      "line": 75
+    },
+    {
+      "key": "AaKUA-lri3wRhyAg8scA",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/transports/error.test.js",
+      "rule": "javascript:S2699",
+      "line": 87
+    },
+    {
+      "key": "AaKUA-lri3wRhyAg8scB",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/transports/error.test.js",
+      "rule": "javascript:S2699",
+      "line": 94
+    },
+    {
+      "key": "AaKUA-lri3wRhyAg8scC",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/transports/error.test.js",
+      "rule": "javascript:S2699",
+      "line": 107
+    },
+    {
+      "key": "AaKUA-lri3wRhyAg8scD",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/transports/error.test.js",
+      "rule": "javascript:S2699",
+      "line": 114
+    },
+    {
+      "key": "AaKUA-pKi3wRhyAg8sdg",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/formats/errors.test.js",
+      "rule": "javascript:S2699",
+      "line": 39
+    },
+    {
+      "key": "AaKUA-pKi3wRhyAg8sdh",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/formats/errors.test.js",
+      "rule": "javascript:S2699",
+      "line": 48
+    },
+    {
+      "key": "AaKUA-pKi3wRhyAg8sdi",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/formats/errors.test.js",
+      "rule": "javascript:S2699",
+      "line": 65
+    },
+    {
+      "key": "AaKUA-pKi3wRhyAg8sdj",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/formats/errors.test.js",
+      "rule": "javascript:S2699",
+      "line": 79
+    },
+    {
+      "key": "AaKUA-pKi3wRhyAg8sdk",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/formats/errors.test.js",
+      "rule": "javascript:S2699",
+      "line": 101
+    },
+    {
+      "key": "AaKUA-pKi3wRhyAg8sdl",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/formats/errors.test.js",
+      "rule": "javascript:S2699",
+      "line": 116
+    },
+    {
+      "key": "AaKUA-pKi3wRhyAg8sdm",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/formats/errors.test.js",
+      "rule": "javascript:S2699",
+      "line": 138
+    },
+    {
+      "key": "AaKUA-pKi3wRhyAg8sdn",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/formats/errors.test.js",
+      "rule": "javascript:S2699",
+      "line": 147
+    },
+    {
+      "key": "AaKUA-pKi3wRhyAg8sdo",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/formats/errors.test.js",
+      "rule": "javascript:S2699",
+      "line": 164
+    },
+    {
+      "key": "AaKUA-pKi3wRhyAg8sdp",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/formats/errors.test.js",
+      "rule": "javascript:S2699",
+      "line": 178
+    },
+    {
+      "key": "AaKUA-pKi3wRhyAg8sdq",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/formats/errors.test.js",
+      "rule": "javascript:S2699",
+      "line": 200
+    },
+    {
+      "key": "AaKUA-pKi3wRhyAg8sdr",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/formats/errors.test.js",
+      "rule": "javascript:S2699",
+      "line": 215
+    },
+    {
+      "key": "AaKUA-pKi3wRhyAg8sds",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/formats/errors.test.js",
+      "rule": "javascript:S2699",
+      "line": 237
+    },
+    {
+      "key": "AaKUA-pKi3wRhyAg8sdt",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/formats/errors.test.js",
+      "rule": "javascript:S2699",
+      "line": 248
+    },
+    {
+      "key": "AaKUA-iDi3wRhyAg8sbs",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/transports/console.test.js",
+      "rule": "javascript:S2699",
+      "line": 62
+    },
+    {
+      "key": "AaKUA-oci3wRhyAg8sda",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/container.test.js",
+      "rule": "javascript:S2699",
+      "line": 39
+    },
+    {
+      "key": "AaKUA-oci3wRhyAg8sdb",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/container.test.js",
+      "rule": "javascript:S2699",
+      "line": 44
+    },
+    {
+      "key": "AaKUA-j4i3wRhyAg8sb0",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/transports/00-file-stress.test.js",
+      "rule": "javascript:S2699",
+      "line": 70
+    },
+    {
+      "key": "AaKUA-j4i3wRhyAg8sb1",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/transports/00-file-stress.test.js",
+      "rule": "javascript:S2699",
+      "line": 114
+    },
+    {
+      "key": "AaKUA-mDi3wRhyAg8scE",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/tail-file.test.js",
+      "rule": "javascript:S2699",
+      "line": 59
+    },
+    {
+      "key": "AaKUA-mDi3wRhyAg8scF",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/tail-file.test.js",
+      "rule": "javascript:S2699",
+      "line": 64
+    },
+    {
+      "key": "AaKUA-qDi3wRhyAg8sd0",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/integration/formats.test.js",
+      "rule": "javascript:S2699",
+      "line": 34
+    },
+    {
+      "key": "AaKUA-mxi3wRhyAg8scJ",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/config/config.test.js",
+      "rule": "javascript:S2699",
+      "line": 13
+    },
+    {
+      "key": "AaKUA-oci3wRhyAg8sdV",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/container.test.js",
+      "rule": "javascript:S2699",
+      "line": 17
+    },
+    {
+      "key": "AaKUA-oci3wRhyAg8sdW",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/container.test.js",
+      "rule": "javascript:S2699",
+      "line": 22
+    },
+    {
+      "key": "AaKUA-oci3wRhyAg8sdX",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/container.test.js",
+      "rule": "javascript:S2699",
+      "line": 26
+    },
+    {
+      "key": "AaKUA-oci3wRhyAg8sdY",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/container.test.js",
+      "rule": "javascript:S2699",
+      "line": 30
+    },
+    {
+      "key": "AaKUA-oci3wRhyAg8sdZ",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/container.test.js",
+      "rule": "javascript:S2699",
+      "line": 34
+    },
+    {
+      "key": "AaKUA-oci3wRhyAg8sdc",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/container.test.js",
+      "rule": "javascript:S2699",
+      "line": 55
+    },
+    {
+      "key": "AaKUA-oci3wRhyAg8sdd",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/container.test.js",
+      "rule": "javascript:S2699",
+      "line": 64
+    },
+    {
+      "key": "AaKUA-m2i3wRhyAg8scT",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/exception-stream.test.js",
+      "rule": "javascript:S2699",
+      "line": 25
+    },
+    {
+      "key": "AaKUA-m2i3wRhyAg8scU",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/exception-stream.test.js",
+      "rule": "javascript:S2699",
+      "line": 37
+    },
+    {
+      "key": "AaKUA-mzi3wRhyAg8scK",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/log-exception.test.js",
+      "rule": "javascript:S2699",
+      "line": 23
+    },
+    {
+      "key": "AaKUA-mzi3wRhyAg8scL",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/log-exception.test.js",
+      "rule": "javascript:S2699",
+      "line": 37
+    },
+    {
+      "key": "AaKUA-mzi3wRhyAg8scM",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/log-exception.test.js",
+      "rule": "javascript:S2699",
+      "line": 53
+    },
+    {
+      "key": "AaKUA-m3i3wRhyAg8scW",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/profiler.test.js",
+      "rule": "javascript:S2699",
+      "line": 14
+    },
+    {
+      "key": "AaKUA-m3i3wRhyAg8scX",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/profiler.test.js",
+      "rule": "javascript:S2699",
+      "line": 20
+    },
+    {
+      "key": "AaKUA-j4i3wRhyAg8sbz",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/transports/00-file-stress.test.js",
+      "rule": "javascript:S2699",
+      "line": 31
+    },
+    {
+      "key": "AaKUA-iDi3wRhyAg8sbt",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/transports/console.test.js",
+      "rule": "javascript:S2699",
+      "line": 93
+    },
+    {
+      "key": "AaKUA-iDi3wRhyAg8sbu",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/transports/console.test.js",
+      "rule": "javascript:S2699",
+      "line": 101
+    },
+    {
+      "key": "AaKUA-iDi3wRhyAg8sbv",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/transports/console.test.js",
+      "rule": "javascript:S2699",
+      "line": 121
+    },
+    {
+      "key": "AaKUA-j2i3wRhyAg8sbw",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/transports/stream.test.js",
+      "rule": "javascript:S2699",
+      "line": 12
+    },
+    {
+      "key": "AaKUA-j2i3wRhyAg8sbx",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/transports/stream.test.js",
+      "rule": "javascript:S2699",
+      "line": 27
+    },
+    {
+      "key": "AaKUA-j2i3wRhyAg8sby",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "message": "Add at least one assertion to this test case.",
+      "file": "test/unit/winston/transports/stream.test.js",
+      "rule": "javascript:S2699",
+      "line": 43
+    }
+  ]
+}

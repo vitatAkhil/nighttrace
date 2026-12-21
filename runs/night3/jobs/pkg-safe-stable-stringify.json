@@ -1,0 +1,19 @@
+{
+  "id": "pkg-safe-stable-stringify",
+  "kind": "package-update",
+  "title": "Update safe-stable-stringify from 2.5.0 to 3.0.1",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "safe-stable-stringify is updated to 3.0.1 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "safe-stable-stringify",
+  "version": "3.0.1",
+  "instructions": "NightTrace has already installed safe-stable-stringify@3.0.1. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 80,
+  "reason": "outdated package safe-stable-stringify"
+}

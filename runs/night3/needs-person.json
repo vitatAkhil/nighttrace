@@ -1,0 +1,97 @@
+[
+  {
+    "key": "AaKUA-nWi3wRhyAg8sdK",
+    "file": "test/unit/winston/logger.test.js",
+    "message": "Add at least one assertion to this test case. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKUA-m2i3wRhyAg8scV",
+    "file": "test/unit/winston/exception-stream.test.js",
+    "message": "Add at least one assertion to this test case. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKUA-mZi3wRhyAg8scG",
+    "file": "test/unit/winston/logger-legacy.test.js",
+    "message": "Add at least one assertion to this test case. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKUA-nQi3wRhyAg8scZ",
+    "file": "test/unit/winston/winston.test.js",
+    "message": "Add at least one assertion to this test case. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKUA-koi3wRhyAg8sb7",
+    "file": "test/unit/winston/transports/http.test.js",
+    "message": "Add at least one assertion to this test case. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKUA-m3i3wRhyAg8scY",
+    "file": "test/unit/winston/profiler.test.js",
+    "message": "Add at least one assertion to this test case. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKUA-qEi3wRhyAg8sd1",
+    "file": "test/integration/logger.test.js",
+    "message": "Add at least one assertion to this test case. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKUA-j4i3wRhyAg8sb2",
+    "file": "test/unit/winston/transports/00-file-stress.test.js",
+    "message": "Add at least one assertion to this test case. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKUA-oci3wRhyAg8sde",
+    "file": "test/unit/winston/container.test.js",
+    "message": "Add at least one assertion to this test case. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKUA-m1i3wRhyAg8scO",
+    "file": "test/unit/winston/create-logger.test.js",
+    "message": "Add at least one assertion to this test case. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKUA-qpi3wRhyAg8sd3",
+    "file": ".github/workflows/ci.yml",
+    "message": "Use full commit SHA hash for this dependency."
+  },
+  {
+    "key": "AaKUA-lri3wRhyAg8sb8",
+    "file": "test/unit/winston/transports/error.test.js",
+    "message": "Add at least one assertion to this test case. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKUA-pKi3wRhyAg8sdg",
+    "file": "test/unit/formats/errors.test.js",
+    "message": "Add at least one assertion to this test case. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKUA-iDi3wRhyAg8sbs",
+    "file": "test/unit/winston/transports/console.test.js",
+    "message": "Add at least one assertion to this test case. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKUA-mDi3wRhyAg8scE",
+    "file": "test/unit/winston/tail-file.test.js",
+    "message": "Add at least one assertion to this test case. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKUA-qDi3wRhyAg8sd0",
+    "file": "test/integration/formats.test.js",
+    "message": "Add at least one assertion to this test case. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKUA-mxi3wRhyAg8scJ",
+    "file": "test/unit/winston/config/config.test.js",
+    "message": "Add at least one assertion to this test case. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKUA-mzi3wRhyAg8scK",
+    "file": "test/unit/winston/log-exception.test.js",
+    "message": "Add at least one assertion to this test case. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKUA-j2i3wRhyAg8sbw",
+    "file": "test/unit/winston/transports/stream.test.js",
+    "message": "Add at least one assertion to this test case. (review it in SonarQube)"
+  }
+]

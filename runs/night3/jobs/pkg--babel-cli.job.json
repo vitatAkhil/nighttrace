@@ -1,0 +1,17 @@
+{
+  "id": "pkg--babel-cli",
+  "kind": "package-update",
+  "title": "Update @babel/cli from 7.25.6 to 8.1.8",
+  "riskScore": 50,
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "status": "gave-up",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [],
+  "testResults": [],
+  "gaveUpReason": "gave-up: npm install failed"
+}

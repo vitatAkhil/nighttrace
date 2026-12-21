@@ -1,0 +1,17 @@
+{
+  "id": "pkg-is-stream",
+  "kind": "package-update",
+  "title": "Update is-stream from 2.0.1 to 4.0.1",
+  "riskScore": 80,
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "status": "gave-up",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [],
+  "testResults": [],
+  "gaveUpReason": "gave-up: is-stream@4.0.1 needs Node 18+, but the project supports Node 12"
+}

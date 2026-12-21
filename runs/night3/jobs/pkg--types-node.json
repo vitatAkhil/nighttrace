@@ -1,0 +1,19 @@
+{
+  "id": "pkg--types-node",
+  "kind": "package-update",
+  "title": "Update @types/node from 25.9.3 to 26.6.12",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "@types/node is updated to 26.6.12 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "@types/node",
+  "version": "26.6.12",
+  "instructions": "NightTrace has already installed @types/node@26.6.12. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 50,
+  "reason": "outdated package @types/node"
+}

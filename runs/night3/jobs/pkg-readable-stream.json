@@ -1,0 +1,19 @@
+{
+  "id": "pkg-readable-stream",
+  "kind": "package-update",
+  "title": "Update readable-stream from 3.6.2 to 4.8.0",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "readable-stream is updated to 4.8.0 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "readable-stream",
+  "version": "4.8.0",
+  "instructions": "NightTrace has already installed readable-stream@4.8.0. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 80,
+  "reason": "outdated package readable-stream"
+}

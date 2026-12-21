@@ -1,0 +1,17 @@
+{
+  "id": "pkg-stack-trace",
+  "kind": "package-update",
+  "title": "Update stack-trace from 0.0.10 to 1.0.0",
+  "riskScore": 80,
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "status": "gave-up",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [],
+  "testResults": [],
+  "gaveUpReason": "gave-up: stack-trace@1.0.0 needs Node 20+, but the project supports Node 12"
+}

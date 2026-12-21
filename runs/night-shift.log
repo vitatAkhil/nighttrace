@@ -3683,3 +3683,982 @@
 2026-12-20T20:08:43+05:30, Reporter, Wrote morning report: 10 jobs, 1 rounds
 2026-12-20T20:08:45+05:30, Reporter, Opened the morning report as an issue: https://github.com/vitatAkhil/ws/issues/8
 2026-12-20T20:08:45+05:30, NightTrace, Night finished: 2026-12-20T20:08:45+05:30 after 1 rounds
+2026-12-20T23:00:04+05:30, NightTrace, Night started: 2026-12-20T23:00:04+05:30 (stop 07:00)
+2026-12-20T23:00:04+05:30, NightTrace, round 1 started
+2026-12-20T23:00:04+05:30, Scout, Running test suite 3 times
+2026-12-20T23:00:04+05:30, Scout, Test run 1/3: failed
+2026-12-20T23:00:04+05:30, Scout, Test run 2/3: failed
+2026-12-20T23:00:04+05:30, Scout, Test run 3/3: failed
+2026-12-20T23:00:04+05:30, Scout, Found 0 flaky test(s)
+2026-12-20T23:00:04+05:30, Scout, Checking for outdated packages
+2026-12-20T23:00:05+05:30, Scout, Found 11 outdated package(s)
+2026-12-20T23:00:05+05:30, Scout, Reading SonarQube issues
+2026-12-20T23:00:05+05:30, Scout, Found 140 open SonarQube issue(s)
+2026-12-20T23:00:05+05:30, Scout, Scout complete: 0 flaky tests, 11 outdated packages, 140 SonarQube issues
+2026-12-20T23:00:05+05:30, Lead, Reading scout findings
+2026-12-20T23:00:06+05:30, Lead, skipped 19 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-20T23:00:06+05:30, Lead, Job pkg-async: Update async from  to 3.2.6 (risk: 70)
+2026-12-20T23:00:06+05:30, Lead, Job sonar-AaKUA-pmi3wRhyAg8sdz: Fix SonarQube BUG (MAJOR): Either remove this useless object instantiation of "winston[name]" or use it. (risk: 40)
+2026-12-20T23:00:06+05:30, Lead, Job sonar-AaKUA-pMi3wRhyAg8sdu: Fix SonarQube BUG (MAJOR): Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. (risk: 40)
+2026-12-20T23:00:06+05:30, Lead, Job sonar-AaKUA-pli3wRhyAg8sdy: Fix SonarQube BUG (MAJOR): Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. (risk: 40)
+2026-12-20T23:00:06+05:30, Lead, Job sonar-AaKUA-pii3wRhyAg8sdv: Fix SonarQube BUG (MAJOR): Expected an assignment or function call and instead saw an expression. (risk: 40)
+2026-12-20T23:00:06+05:30, Lead, Job sonar-AaKUA-pii3wRhyAg8sdw: Fix SonarQube BUG (MAJOR): Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. (risk: 40)
+2026-12-20T23:00:06+05:30, Lead, Selected 6 jobs for the night
+2026-12-20T23:00:06+05:30, Jobs, pkg-async: step branch
+2026-12-20T23:00:07+05:30, Jobs, pkg-async: step fix
+2026-12-20T23:00:07+05:30, Fixer, pkg-async: running npm install
+2026-12-20T23:00:12+05:30, Fixer, pkg-async: installing async@3.2.6
+2026-12-20T23:00:12+05:30, Fixer, pkg-async: round 1
+2026-12-20T23:01:20+05:30, Fixer, pkg-async: fix completed in round 1
+2026-12-20T23:01:20+05:30, Jobs, pkg-async: step test
+2026-12-20T23:02:02+05:30, Fixer, pkg-async: test run 1/3 passed
+2026-12-20T23:02:45+05:30, Fixer, pkg-async: test run 2/3 passed
+2026-12-20T23:03:27+05:30, Fixer, pkg-async: test run 3/3 passed
+2026-12-20T23:03:27+05:30, Jobs, pkg-async: step guard
+2026-12-20T23:03:27+05:30, Jobs, pkg-async: step push
+2026-12-20T23:03:32+05:30, Checker, pkg-async: PR #1 created: https://github.com/vitatAkhil/winston/pull/1
+2026-12-20T23:03:32+05:30, Jobs, pkg-async: step gate
+2026-12-20T23:03:32+05:30, Checker, pkg-async: waiting for commit 5af3680 in SonarCloud
+2026-12-20T23:04:03+05:30, Checker, pkg-async: polling quality gate for PR #1
+2026-12-20T23:04:03+05:30, Checker, pkg-async: gate status = OK
+2026-12-20T23:04:06+05:30, Jobs, pkg-async: put packages back to master's versions
+2026-12-20T23:04:06+05:30, Jobs, sonar-AaKUA-pmi3wRhyAg8sdz: step branch
+2026-12-20T23:04:07+05:30, Jobs, sonar-AaKUA-pmi3wRhyAg8sdz: step fix
+2026-12-20T23:04:07+05:30, Fixer, sonar-AaKUA-pmi3wRhyAg8sdz: round 1
+2026-12-20T23:06:10+05:30, Fixer, sonar-AaKUA-pmi3wRhyAg8sdz: fix completed in round 1
+2026-12-20T23:06:10+05:30, Fixer, sonar-AaKUA-pmi3wRhyAg8sdz: Tirion made no change; the SonarQube issue stays open
+2026-12-20T23:06:11+05:30, Jobs, sonar-AaKUA-pMi3wRhyAg8sdu: step branch
+2026-12-20T23:06:11+05:30, Jobs, sonar-AaKUA-pMi3wRhyAg8sdu: step fix
+2026-12-20T23:06:11+05:30, Fixer, sonar-AaKUA-pMi3wRhyAg8sdu: round 1
+2026-12-20T23:07:49+05:30, Fixer, sonar-AaKUA-pMi3wRhyAg8sdu: round 2
+2026-12-20T23:07:52+05:30, Fixer, sonar-AaKUA-pMi3wRhyAg8sdu: fix completed in round 2
+2026-12-20T23:07:52+05:30, Jobs, sonar-AaKUA-pMi3wRhyAg8sdu: step test
+2026-12-20T23:08:34+05:30, Fixer, sonar-AaKUA-pMi3wRhyAg8sdu: test run 1/3 passed
+2026-12-20T23:09:16+05:30, Fixer, sonar-AaKUA-pMi3wRhyAg8sdu: test run 2/3 passed
+2026-12-20T23:09:59+05:30, Fixer, sonar-AaKUA-pMi3wRhyAg8sdu: test run 3/3 passed
+2026-12-20T23:09:59+05:30, Jobs, sonar-AaKUA-pMi3wRhyAg8sdu: step guard
+2026-12-20T23:09:59+05:30, Jobs, sonar-AaKUA-pMi3wRhyAg8sdu: step push
+2026-12-20T23:10:04+05:30, Checker, sonar-AaKUA-pMi3wRhyAg8sdu: PR #2 created: https://github.com/vitatAkhil/winston/pull/2
+2026-12-20T23:10:04+05:30, Jobs, sonar-AaKUA-pMi3wRhyAg8sdu: step gate
+2026-12-20T23:10:04+05:30, Checker, sonar-AaKUA-pMi3wRhyAg8sdu: waiting for commit 299f907 in SonarCloud
+2026-12-20T23:10:34+05:30, Checker, sonar-AaKUA-pMi3wRhyAg8sdu: polling quality gate for PR #2
+2026-12-20T23:10:35+05:30, Checker, sonar-AaKUA-pMi3wRhyAg8sdu: gate status = OK
+2026-12-20T23:10:38+05:30, Jobs, sonar-AaKUA-pli3wRhyAg8sdy: step branch
+2026-12-20T23:10:38+05:30, Jobs, sonar-AaKUA-pli3wRhyAg8sdy: step fix
+2026-12-20T23:10:38+05:30, Fixer, sonar-AaKUA-pli3wRhyAg8sdy: round 1
+2026-12-20T23:12:14+05:30, Fixer, sonar-AaKUA-pli3wRhyAg8sdy: fix completed in round 1
+2026-12-20T23:12:14+05:30, Jobs, sonar-AaKUA-pli3wRhyAg8sdy: step test
+2026-12-20T23:12:56+05:30, Fixer, sonar-AaKUA-pli3wRhyAg8sdy: test run 1/3 passed
+2026-12-20T23:13:38+05:30, Fixer, sonar-AaKUA-pli3wRhyAg8sdy: test run 2/3 passed
+2026-12-20T23:14:20+05:30, Fixer, sonar-AaKUA-pli3wRhyAg8sdy: test run 3/3 passed
+2026-12-20T23:14:20+05:30, Jobs, sonar-AaKUA-pli3wRhyAg8sdy: step guard
+2026-12-20T23:14:20+05:30, Jobs, sonar-AaKUA-pli3wRhyAg8sdy: step push
+2026-12-20T23:14:26+05:30, Checker, sonar-AaKUA-pli3wRhyAg8sdy: PR #3 created: https://github.com/vitatAkhil/winston/pull/3
+2026-12-20T23:14:26+05:30, Jobs, sonar-AaKUA-pli3wRhyAg8sdy: step gate
+2026-12-20T23:14:26+05:30, Checker, sonar-AaKUA-pli3wRhyAg8sdy: waiting for commit 3b12eed in SonarCloud
+2026-12-20T23:14:57+05:30, Checker, sonar-AaKUA-pli3wRhyAg8sdy: polling quality gate for PR #3
+2026-12-20T23:14:57+05:30, Checker, sonar-AaKUA-pli3wRhyAg8sdy: gate status = OK
+2026-12-20T23:15:00+05:30, Jobs, sonar-AaKUA-pii3wRhyAg8sdv: step branch
+2026-12-20T23:15:00+05:30, Jobs, sonar-AaKUA-pii3wRhyAg8sdv: step fix
+2026-12-20T23:15:00+05:30, Fixer, sonar-AaKUA-pii3wRhyAg8sdv: round 1
+2026-12-20T23:16:40+05:30, Fixer, sonar-AaKUA-pii3wRhyAg8sdv: round 2
+2026-12-20T23:16:44+05:30, Fixer, sonar-AaKUA-pii3wRhyAg8sdv: fix completed in round 2
+2026-12-20T23:16:44+05:30, Jobs, sonar-AaKUA-pii3wRhyAg8sdv: step test
+2026-12-20T23:17:26+05:30, Fixer, sonar-AaKUA-pii3wRhyAg8sdv: test run 1/3 passed
+2026-12-20T23:18:08+05:30, Fixer, sonar-AaKUA-pii3wRhyAg8sdv: test run 2/3 passed
+2026-12-20T23:18:50+05:30, Fixer, sonar-AaKUA-pii3wRhyAg8sdv: test run 3/3 passed
+2026-12-20T23:18:50+05:30, Jobs, sonar-AaKUA-pii3wRhyAg8sdv: step guard
+2026-12-20T23:18:50+05:30, Jobs, sonar-AaKUA-pii3wRhyAg8sdv: step push
+2026-12-20T23:18:56+05:30, Checker, sonar-AaKUA-pii3wRhyAg8sdv: PR #4 created: https://github.com/vitatAkhil/winston/pull/4
+2026-12-20T23:18:56+05:30, Jobs, sonar-AaKUA-pii3wRhyAg8sdv: step gate
+2026-12-20T23:18:56+05:30, Checker, sonar-AaKUA-pii3wRhyAg8sdv: waiting for commit 1f1913e in SonarCloud
+2026-12-20T23:19:57+05:30, Checker, sonar-AaKUA-pii3wRhyAg8sdv: polling quality gate for PR #4
+2026-12-20T23:19:57+05:30, Checker, sonar-AaKUA-pii3wRhyAg8sdv: gate status = OK
+2026-12-20T23:20:00+05:30, Jobs, sonar-AaKUA-pii3wRhyAg8sdw: step branch
+2026-12-20T23:20:01+05:30, Jobs, sonar-AaKUA-pii3wRhyAg8sdw: step fix
+2026-12-20T23:20:01+05:30, Fixer, sonar-AaKUA-pii3wRhyAg8sdw: round 1
+2026-12-20T23:21:41+05:30, Fixer, sonar-AaKUA-pii3wRhyAg8sdw: fix completed in round 1
+2026-12-20T23:21:41+05:30, Jobs, sonar-AaKUA-pii3wRhyAg8sdw: step test
+2026-12-20T23:22:23+05:30, Fixer, sonar-AaKUA-pii3wRhyAg8sdw: test run 1/3 passed
+2026-12-20T23:23:06+05:30, Fixer, sonar-AaKUA-pii3wRhyAg8sdw: test run 2/3 passed
+2026-12-20T23:23:48+05:30, Fixer, sonar-AaKUA-pii3wRhyAg8sdw: test run 3/3 passed
+2026-12-20T23:23:48+05:30, Jobs, sonar-AaKUA-pii3wRhyAg8sdw: step guard
+2026-12-20T23:23:48+05:30, Jobs, sonar-AaKUA-pii3wRhyAg8sdw: step push
+2026-12-20T23:23:53+05:30, Checker, sonar-AaKUA-pii3wRhyAg8sdw: PR #5 created: https://github.com/vitatAkhil/winston/pull/5
+2026-12-20T23:23:53+05:30, Jobs, sonar-AaKUA-pii3wRhyAg8sdw: step gate
+2026-12-20T23:23:53+05:30, Checker, sonar-AaKUA-pii3wRhyAg8sdw: waiting for commit 5279d9f in SonarCloud
+2026-12-20T23:24:24+05:30, Checker, sonar-AaKUA-pii3wRhyAg8sdw: polling quality gate for PR #5
+2026-12-20T23:24:24+05:30, Checker, sonar-AaKUA-pii3wRhyAg8sdw: gate status = OK
+2026-12-20T23:24:27+05:30, Jobs, All jobs processed
+2026-12-20T23:24:29+05:30, Reviewer, PR #5: SonarQube analysed commit 5279d9f, the PR's latest commit
+2026-12-20T23:26:08+05:30, Reviewer, PR #5 (nighttrace/sonar-AaKUA-pii3wRhyAg8sdw): merge - This change fixes a SonarQube quality gate issue by properly handling a rejected promise in a test helper, without changing any library behavior.
+2026-12-20T23:26:09+05:30, Reviewer, PR #4: SonarQube analysed commit 1f1913e, the PR's latest commit
+2026-12-20T23:26:26+05:30, Reviewer, PR #4 (nighttrace/sonar-AaKUA-pii3wRhyAg8sdv): merge - This change removes a redundant code line that was causing a SonarQube MAJOR bug without altering any functional behavior. The test still properly handles and unhandles rejections as intended.
+2026-12-20T23:26:27+05:30, Reviewer, PR #3: SonarQube analysed commit 3b12eed, the PR's latest commit
+2026-12-20T23:26:50+05:30, Reviewer, PR #3 (nighttrace/sonar-AaKUA-pli3wRhyAg8sdy): merge - This change fixes a SonarQube quality gate issue by properly handling a rejected promise in a test file, which doesn't alter the library's behavior but satisfies code quality requirements.
+2026-12-20T23:26:52+05:30, Reviewer, PR #2: SonarQube analysed commit 299f907, the PR's latest commit
+2026-12-20T23:29:43+05:30, Reviewer, PR #2 (nighttrace/sonar-AaKUA-pMi3wRhyAg8sdu): merge - This change fixes a SonarQube MAJOR bug by properly handling an unhandled promise rejection in a test fixture file. The modification is minimal, safe, and doesn't alter any functional behavior of the library. It simply makes the code compliant with static analysis requirements.
+2026-12-20T23:29:45+05:30, Reviewer, PR #1: SonarQube analysed commit 5af3680, the PR's latest commit
+2026-12-20T23:32:06+05:30, Reviewer, PR #1 (nighttrace/pkg-async): merge - This is a safe minor version update that maintains backward compatibility and doesn't change any functionality.
+2026-12-20T23:32:06+05:30, Reviewer, open PRs: 5; merged 5, closed 0, left for a person 0
+2026-12-20T23:32:06+05:30, NightTrace, round 1 done
+2026-12-20T23:32:06+05:30, NightTrace, round 2 started
+2026-12-20T23:32:06+05:30, Scout, Running test suite 3 times
+2026-12-20T23:32:36+05:30, Scout, Test run 1/3: failed
+2026-12-20T23:33:06+05:30, Scout, Test run 2/3: failed
+2026-12-20T23:33:36+05:30, Scout, Test run 3/3: failed
+2026-12-20T23:33:36+05:30, Scout, Found 0 flaky test(s)
+2026-12-20T23:33:36+05:30, Scout, Checking for outdated packages
+2026-12-20T23:33:37+05:30, Scout, Found 15 outdated package(s)
+2026-12-20T23:33:37+05:30, Scout, Reading SonarQube issues
+2026-12-20T23:33:37+05:30, Scout, Found 136 open SonarQube issue(s)
+2026-12-20T23:33:37+05:30, Scout, Scout complete: 0 flaky tests, 15 outdated packages, 136 SonarQube issues
+2026-12-20T23:33:37+05:30, Lead, Reading scout findings
+2026-12-20T23:33:38+05:30, Lead, skipped 19 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-20T23:33:38+05:30, Lead, Job pkg--colors-colors: Update @colors/colors from 1.6.0 to 1.6.1 (risk: 20)
+2026-12-20T23:33:38+05:30, Lead, Job sonar-AaKUA-pki3wRhyAg8sdx: Fix SonarQube BUG (MAJOR): Expected an assignment or function call and instead saw an expression. (risk: 40)
+2026-12-20T23:33:38+05:30, Lead, Job pkg--dabh-diagnostics: Update @dabh/diagnostics from 2.0.8 to 2.0.9 (risk: 20)
+2026-12-20T23:33:38+05:30, Lead, Job pkg--eslint-eslintrc: Update @eslint/eslintrc from 3.3.5 to 3.3.7 (risk: 20)
+2026-12-20T23:33:38+05:30, Lead, Job pkg-eslint: Update eslint from 10.5.0 to 10.17.0 (risk: 20)
+2026-12-20T23:33:38+05:30, Lead, Job pkg-jest: Update jest from 30.4.2 to 30.5.2 (risk: 20)
+2026-12-20T23:33:38+05:30, Lead, Selected 6 jobs for the night
+2026-12-20T23:33:38+05:30, Jobs, skip pkg-async (done: ready-for-review)
+2026-12-20T23:33:38+05:30, Jobs, skip sonar-AaKUA-pmi3wRhyAg8sdz (done: already-fixed)
+2026-12-20T23:33:38+05:30, Jobs, skip sonar-AaKUA-pMi3wRhyAg8sdu (done: ready-for-review)
+2026-12-20T23:33:38+05:30, Jobs, skip sonar-AaKUA-pli3wRhyAg8sdy (done: ready-for-review)
+2026-12-20T23:33:38+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdv (done: ready-for-review)
+2026-12-20T23:33:38+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdw (done: ready-for-review)
+2026-12-20T23:33:38+05:30, Jobs, pkg--colors-colors: step branch
+2026-12-20T23:33:39+05:30, Jobs, pkg--colors-colors: step fix
+2026-12-20T23:33:39+05:30, Fixer, pkg--colors-colors: installing @colors/colors@1.6.1
+2026-12-20T23:33:45+05:30, Fixer, pkg--colors-colors: round 1
+2026-12-20T23:34:39+05:30, Fixer, pkg--colors-colors: round 2
+2026-12-20T23:35:28+05:30, Fixer, pkg--colors-colors: round 3
+2026-12-20T23:35:32+05:30, Fixer, pkg--colors-colors: fix completed in round 3
+2026-12-20T23:35:32+05:30, Jobs, pkg--colors-colors: step test
+2026-12-20T23:36:14+05:30, Fixer, pkg--colors-colors: test run 1/3 passed
+2026-12-20T23:36:56+05:30, Fixer, pkg--colors-colors: test run 2/3 passed
+2026-12-20T23:37:39+05:30, Fixer, pkg--colors-colors: test run 3/3 passed
+2026-12-20T23:37:39+05:30, Jobs, pkg--colors-colors: step guard
+2026-12-20T23:37:39+05:30, Jobs, pkg--colors-colors: step push
+2026-12-20T23:37:44+05:30, Checker, pkg--colors-colors: PR #6 created: https://github.com/vitatAkhil/winston/pull/6
+2026-12-20T23:37:44+05:30, Jobs, pkg--colors-colors: step gate
+2026-12-20T23:37:44+05:30, Checker, pkg--colors-colors: waiting for commit 692cd76 in SonarCloud
+2026-12-20T23:38:15+05:30, Checker, pkg--colors-colors: polling quality gate for PR #6
+2026-12-20T23:38:15+05:30, Checker, pkg--colors-colors: gate status = OK
+2026-12-20T23:38:20+05:30, Checker, pkg--colors-colors: merged! (commit 692cd76)
+2026-12-20T23:38:21+05:30, Jobs, pkg--colors-colors: put packages back to master's versions
+2026-12-20T23:38:21+05:30, Jobs, sonar-AaKUA-pki3wRhyAg8sdx: step branch
+2026-12-20T23:38:22+05:30, Jobs, sonar-AaKUA-pki3wRhyAg8sdx: step fix
+2026-12-20T23:38:22+05:30, Fixer, sonar-AaKUA-pki3wRhyAg8sdx: round 1
+2026-12-20T23:38:54+05:30, NightTrace, Night started: 2026-12-20T23:38:54+05:30 (stop 07:00)
+2026-12-20T23:38:54+05:30, NightTrace, start 2 of this night; the first start was 2026-12-20T23:00:04+05:30
+2026-12-20T23:38:54+05:30, NightTrace, resumed at round 1, step init
+2026-12-20T23:38:54+05:30, NightTrace, round 1 started
+2026-12-20T23:38:54+05:30, Jobs, skip pkg-async (done: ready-for-review)
+2026-12-20T23:38:54+05:30, Jobs, skip sonar-AaKUA-pmi3wRhyAg8sdz (done: already-fixed)
+2026-12-20T23:38:54+05:30, Jobs, skip sonar-AaKUA-pMi3wRhyAg8sdu (done: ready-for-review)
+2026-12-20T23:38:54+05:30, Jobs, skip sonar-AaKUA-pli3wRhyAg8sdy (done: ready-for-review)
+2026-12-20T23:38:54+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdv (done: ready-for-review)
+2026-12-20T23:38:54+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdw (done: ready-for-review)
+2026-12-20T23:38:54+05:30, Jobs, skip pkg--colors-colors (done: merged)
+2026-12-20T23:38:54+05:30, Jobs, sonar-AaKUA-pki3wRhyAg8sdx: resume at fix
+2026-12-20T23:38:54+05:30, Jobs, sonar-AaKUA-pki3wRhyAg8sdx: step fix
+2026-12-20T23:38:54+05:30, Fixer, sonar-AaKUA-pki3wRhyAg8sdx: round 1
+2026-12-20T23:42:33+05:30, Fixer, sonar-AaKUA-pki3wRhyAg8sdx: fix completed in round 1
+2026-12-20T23:42:33+05:30, Jobs, sonar-AaKUA-pki3wRhyAg8sdx: step test
+2026-12-20T23:43:15+05:30, Fixer, sonar-AaKUA-pki3wRhyAg8sdx: test run 1/3 passed
+2026-12-20T23:43:57+05:30, Fixer, sonar-AaKUA-pki3wRhyAg8sdx: test run 2/3 passed
+2026-12-20T23:44:39+05:30, Fixer, sonar-AaKUA-pki3wRhyAg8sdx: test run 3/3 passed
+2026-12-20T23:44:39+05:30, Jobs, sonar-AaKUA-pki3wRhyAg8sdx: step guard
+2026-12-20T23:44:39+05:30, Jobs, sonar-AaKUA-pki3wRhyAg8sdx: step push
+2026-12-20T23:44:45+05:30, Checker, sonar-AaKUA-pki3wRhyAg8sdx: PR #7 created: https://github.com/vitatAkhil/winston/pull/7
+2026-12-20T23:44:45+05:30, Jobs, sonar-AaKUA-pki3wRhyAg8sdx: step gate
+2026-12-20T23:44:45+05:30, Checker, sonar-AaKUA-pki3wRhyAg8sdx: waiting for commit 4338df7 in SonarCloud
+2026-12-20T23:45:16+05:30, Checker, sonar-AaKUA-pki3wRhyAg8sdx: polling quality gate for PR #7
+2026-12-20T23:45:16+05:30, Checker, sonar-AaKUA-pki3wRhyAg8sdx: gate status = OK
+2026-12-20T23:45:19+05:30, Jobs, pkg--dabh-diagnostics: step branch
+2026-12-20T23:45:20+05:30, Jobs, pkg--dabh-diagnostics: step fix
+2026-12-20T23:45:20+05:30, Fixer, pkg--dabh-diagnostics: installing @dabh/diagnostics@2.0.9
+2026-12-20T23:45:24+05:30, Fixer, pkg--dabh-diagnostics: round 1
+2026-12-20T23:46:16+05:30, Fixer, pkg--dabh-diagnostics: fix completed in round 1
+2026-12-20T23:46:16+05:30, Jobs, pkg--dabh-diagnostics: step test
+2026-12-20T23:46:59+05:30, Fixer, pkg--dabh-diagnostics: test run 1/3 passed
+2026-12-20T23:47:41+05:30, Fixer, pkg--dabh-diagnostics: test run 2/3 passed
+2026-12-20T23:48:23+05:30, Fixer, pkg--dabh-diagnostics: test run 3/3 passed
+2026-12-20T23:48:23+05:30, Jobs, pkg--dabh-diagnostics: step guard
+2026-12-20T23:48:23+05:30, Jobs, pkg--dabh-diagnostics: step push
+2026-12-20T23:48:28+05:30, Checker, pkg--dabh-diagnostics: PR #8 created: https://github.com/vitatAkhil/winston/pull/8
+2026-12-20T23:48:28+05:30, Jobs, pkg--dabh-diagnostics: step gate
+2026-12-20T23:48:28+05:30, Checker, pkg--dabh-diagnostics: waiting for commit 96735d8 in SonarCloud
+2026-12-20T23:48:59+05:30, Checker, pkg--dabh-diagnostics: polling quality gate for PR #8
+2026-12-20T23:48:59+05:30, Checker, pkg--dabh-diagnostics: gate status = OK
+2026-12-20T23:49:05+05:30, Checker, pkg--dabh-diagnostics: merged! (commit 96735d8)
+2026-12-20T23:49:06+05:30, Jobs, pkg--dabh-diagnostics: put packages back to master's versions
+2026-12-20T23:49:06+05:30, Jobs, pkg--eslint-eslintrc: step branch
+2026-12-20T23:49:07+05:30, Jobs, pkg--eslint-eslintrc: step fix
+2026-12-20T23:49:07+05:30, Fixer, pkg--eslint-eslintrc: installing @eslint/eslintrc@3.3.7
+2026-12-20T23:49:08+05:30, Fixer, pkg--eslint-eslintrc: @eslint/eslintrc@3.3.7 needs Node 18+, but the project supports Node 12
+2026-12-20T23:49:08+05:30, Fixer, pkg--eslint-eslintrc: gave up: gave-up: @eslint/eslintrc@3.3.7 needs Node 18+, but the project supports Node 12
+2026-12-20T23:49:08+05:30, Jobs, pkg--eslint-eslintrc: put packages back to master's versions
+2026-12-20T23:49:08+05:30, Jobs, pkg-eslint: step branch
+2026-12-20T23:49:09+05:30, Jobs, pkg-eslint: step fix
+2026-12-20T23:49:09+05:30, Fixer, pkg-eslint: installing eslint@10.17.0
+2026-12-20T23:49:11+05:30, Fixer, pkg-eslint: eslint@10.17.0 needs Node 20+, but the project supports Node 12
+2026-12-20T23:49:11+05:30, Fixer, pkg-eslint: gave up: gave-up: eslint@10.17.0 needs Node 20+, but the project supports Node 12
+2026-12-20T23:49:12+05:30, Jobs, pkg-eslint: put packages back to master's versions
+2026-12-20T23:49:12+05:30, Jobs, pkg-jest: step branch
+2026-12-20T23:49:13+05:30, Jobs, pkg-jest: step fix
+2026-12-20T23:49:13+05:30, Fixer, pkg-jest: installing jest@30.5.2
+2026-12-20T23:49:21+05:30, Fixer, pkg-jest: jest@30.5.2 needs Node 18+, but the project supports Node 12
+2026-12-20T23:49:21+05:30, Fixer, pkg-jest: gave up: gave-up: jest@30.5.2 needs Node 18+, but the project supports Node 12
+2026-12-20T23:49:23+05:30, Jobs, pkg-jest: put packages back to master's versions
+2026-12-20T23:49:23+05:30, Jobs, All jobs processed
+2026-12-20T23:49:25+05:30, Reviewer, PR #7: SonarQube analysed commit 4338df7, the PR's latest commit
+2026-12-20T23:49:45+05:30, Reviewer, PR #7 (nighttrace/sonar-AaKUA-pki3wRhyAg8sdx): merge - This change properly initializes the exception handling for the test, ensuring transports will handle exceptions as expected before calling unhandle(), which is a necessary step for testing the exception handling functionality.
+2026-12-20T23:49:45+05:30, Reviewer, open PRs: 1; merged 1, closed 0, left for a person 0
+2026-12-20T23:49:45+05:30, NightTrace, round 1 done
+2026-12-20T23:49:45+05:30, NightTrace, round 2 started
+2026-12-20T23:49:45+05:30, Scout, Running test suite 3 times
+2026-12-20T23:50:15+05:30, Scout, Test run 1/3: failed
+2026-12-20T23:50:45+05:30, Scout, Test run 2/3: failed
+2026-12-20T23:51:15+05:30, Scout, Test run 3/3: failed
+2026-12-20T23:51:15+05:30, Scout, Found 0 flaky test(s)
+2026-12-20T23:51:15+05:30, Scout, Checking for outdated packages
+2026-12-20T23:51:16+05:30, Scout, Found 13 outdated package(s)
+2026-12-20T23:51:16+05:30, Scout, Reading SonarQube issues
+2026-12-20T23:51:16+05:30, Scout, Found 135 open SonarQube issue(s)
+2026-12-20T23:51:16+05:30, Scout, Scout complete: 0 flaky tests, 13 outdated packages, 135 SonarQube issues
+2026-12-20T23:51:16+05:30, Lead, Reading scout findings
+2026-12-20T23:51:17+05:30, Lead, skipped 19 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-20T23:51:17+05:30, Lead, Job pkg--babel-cli: Update @babel/cli from 7.25.6 to 8.1.8 (risk: 50)
+2026-12-20T23:51:17+05:30, Lead, Job sonar-AaKUA-mzi3wRhyAg8scN: Fix SonarQube CODE_SMELL (BLOCKER): Add some tests to this file or delete it. (risk: 50)
+2026-12-20T23:51:17+05:30, Lead, Job pkg--babel-core: Update @babel/core from 7.28.5 to 8.1.9 (risk: 50)
+2026-12-20T23:51:17+05:30, Lead, Job pkg--babel-preset-env: Update @babel/preset-env from 7.29.7 to 8.1.5 (risk: 50)
+2026-12-20T23:51:17+05:30, Lead, Job pkg--types-node: Update @types/node from 25.9.3 to 26.6.12 (risk: 50)
+2026-12-20T23:51:17+05:30, Lead, Job pkg-rimraf: Update rimraf from 5.0.10 to 6.1.5 (risk: 50)
+2026-12-20T23:51:17+05:30, Lead, Selected 6 jobs for the night
+2026-12-20T23:51:17+05:30, Jobs, skip pkg-async (done: ready-for-review)
+2026-12-20T23:51:17+05:30, Jobs, skip sonar-AaKUA-pmi3wRhyAg8sdz (done: already-fixed)
+2026-12-20T23:51:17+05:30, Jobs, skip sonar-AaKUA-pMi3wRhyAg8sdu (done: ready-for-review)
+2026-12-20T23:51:17+05:30, Jobs, skip sonar-AaKUA-pli3wRhyAg8sdy (done: ready-for-review)
+2026-12-20T23:51:17+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdv (done: ready-for-review)
+2026-12-20T23:51:17+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdw (done: ready-for-review)
+2026-12-20T23:51:17+05:30, Jobs, skip pkg--colors-colors (done: merged)
+2026-12-20T23:51:17+05:30, Jobs, skip sonar-AaKUA-pki3wRhyAg8sdx (done: ready-for-review)
+2026-12-20T23:51:17+05:30, Jobs, skip pkg--dabh-diagnostics (done: merged)
+2026-12-20T23:51:17+05:30, Jobs, skip pkg--eslint-eslintrc (done: gave-up)
+2026-12-20T23:51:17+05:30, Jobs, skip pkg-eslint (done: gave-up)
+2026-12-20T23:51:17+05:30, Jobs, skip pkg-jest (done: gave-up)
+2026-12-20T23:51:17+05:30, Jobs, pkg--babel-cli: step branch
+2026-12-20T23:51:18+05:30, Jobs, pkg--babel-cli: step fix
+2026-12-20T23:51:18+05:30, Fixer, pkg--babel-cli: installing @babel/cli@8.1.8
+2026-12-20T23:51:18+05:30, Fixer, pkg--babel-cli: gave up: gave-up: npm install failed
+2026-12-20T23:51:19+05:30, Jobs, pkg--babel-cli: put packages back to master's versions
+2026-12-20T23:51:19+05:30, Jobs, sonar-AaKUA-mzi3wRhyAg8scN: step branch
+2026-12-20T23:51:20+05:30, Jobs, sonar-AaKUA-mzi3wRhyAg8scN: step fix
+2026-12-20T23:51:20+05:30, Fixer, sonar-AaKUA-mzi3wRhyAg8scN: round 1
+2026-12-20T23:51:47+05:30, Fixer, sonar-AaKUA-mzi3wRhyAg8scN: fix completed in round 1
+2026-12-20T23:51:47+05:30, Jobs, sonar-AaKUA-mzi3wRhyAg8scN: step test
+2026-12-20T23:52:29+05:30, Fixer, sonar-AaKUA-mzi3wRhyAg8scN: test run 1/3 passed
+2026-12-20T23:53:11+05:30, Fixer, sonar-AaKUA-mzi3wRhyAg8scN: test run 2/3 passed
+2026-12-20T23:53:53+05:30, Fixer, sonar-AaKUA-mzi3wRhyAg8scN: test run 3/3 passed
+2026-12-20T23:53:53+05:30, Jobs, sonar-AaKUA-mzi3wRhyAg8scN: step guard
+2026-12-20T23:53:53+05:30, Jobs, sonar-AaKUA-mzi3wRhyAg8scN: step push
+2026-12-20T23:53:58+05:30, Checker, sonar-AaKUA-mzi3wRhyAg8scN: PR #9 created: https://github.com/vitatAkhil/winston/pull/9
+2026-12-20T23:53:58+05:30, Jobs, sonar-AaKUA-mzi3wRhyAg8scN: step gate
+2026-12-20T23:53:58+05:30, Checker, sonar-AaKUA-mzi3wRhyAg8scN: waiting for commit c7c0811 in SonarCloud
+2026-12-20T23:54:30+05:30, Checker, sonar-AaKUA-mzi3wRhyAg8scN: polling quality gate for PR #9
+2026-12-20T23:54:30+05:30, Checker, sonar-AaKUA-mzi3wRhyAg8scN: gate status = OK
+2026-12-20T23:54:33+05:30, Jobs, pkg--babel-core: step branch
+2026-12-20T23:54:33+05:30, Jobs, pkg--babel-core: step fix
+2026-12-20T23:54:33+05:30, Fixer, pkg--babel-core: installing @babel/core@8.1.9
+2026-12-20T23:55:01+05:30, Fixer, pkg--babel-core: @babel/core@8.1.9 needs Node 22+, but the project supports Node 12
+2026-12-20T23:55:01+05:30, Fixer, pkg--babel-core: gave up: gave-up: @babel/core@8.1.9 needs Node 22+, but the project supports Node 12
+2026-12-20T23:55:02+05:30, Jobs, pkg--babel-core: put packages back to master's versions
+2026-12-20T23:55:02+05:30, Jobs, pkg--babel-preset-env: step branch
+2026-12-20T23:55:03+05:30, Jobs, pkg--babel-preset-env: step fix
+2026-12-20T23:55:03+05:30, Fixer, pkg--babel-preset-env: installing @babel/preset-env@8.1.5
+2026-12-20T23:55:03+05:30, Fixer, pkg--babel-preset-env: gave up: gave-up: npm install failed
+2026-12-20T23:55:04+05:30, Jobs, pkg--babel-preset-env: put packages back to master's versions
+2026-12-20T23:55:04+05:30, Jobs, pkg--types-node: step branch
+2026-12-20T23:55:05+05:30, Jobs, pkg--types-node: step fix
+2026-12-20T23:55:05+05:30, Fixer, pkg--types-node: installing @types/node@26.6.12
+2026-12-20T23:55:07+05:30, Fixer, pkg--types-node: round 1
+2026-12-20T23:56:48+05:30, NightTrace, Night started: 2026-12-20T23:56:48+05:30 (stop 07:00)
+2026-12-20T23:56:48+05:30, NightTrace, start 3 of this night; the first start was 2026-12-20T23:00:04+05:30
+2026-12-20T23:56:48+05:30, NightTrace, resumed at round 1, step init
+2026-12-20T23:56:48+05:30, NightTrace, round 1 started
+2026-12-20T23:56:48+05:30, Jobs, skip pkg-async (done: ready-for-review)
+2026-12-20T23:56:48+05:30, Jobs, skip sonar-AaKUA-pmi3wRhyAg8sdz (done: already-fixed)
+2026-12-20T23:56:48+05:30, Jobs, skip sonar-AaKUA-pMi3wRhyAg8sdu (done: ready-for-review)
+2026-12-20T23:56:48+05:30, Jobs, skip sonar-AaKUA-pli3wRhyAg8sdy (done: ready-for-review)
+2026-12-20T23:56:48+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdv (done: ready-for-review)
+2026-12-20T23:56:48+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdw (done: ready-for-review)
+2026-12-20T23:56:48+05:30, Jobs, skip pkg--colors-colors (done: merged)
+2026-12-20T23:56:48+05:30, Jobs, skip sonar-AaKUA-pki3wRhyAg8sdx (done: ready-for-review)
+2026-12-20T23:56:48+05:30, Jobs, skip pkg--dabh-diagnostics (done: merged)
+2026-12-20T23:56:48+05:30, Jobs, skip pkg--eslint-eslintrc (done: gave-up)
+2026-12-20T23:56:48+05:30, Jobs, skip pkg-eslint (done: gave-up)
+2026-12-20T23:56:48+05:30, Jobs, skip pkg-jest (done: gave-up)
+2026-12-20T23:56:48+05:30, Jobs, skip pkg--babel-cli (done: gave-up)
+2026-12-20T23:56:48+05:30, Jobs, skip sonar-AaKUA-mzi3wRhyAg8scN (done: ready-for-review)
+2026-12-20T23:56:48+05:30, Jobs, skip pkg--babel-core (done: gave-up)
+2026-12-20T23:56:48+05:30, Jobs, skip pkg--babel-preset-env (done: gave-up)
+2026-12-20T23:56:48+05:30, Jobs, pkg--types-node: resume at fix
+2026-12-20T23:56:48+05:30, Jobs, pkg--types-node: step fix
+2026-12-20T23:56:48+05:30, Fixer, pkg--types-node: installing @types/node@26.6.12
+2026-12-20T23:56:49+05:30, Fixer, pkg--types-node: round 1
+2026-12-20T23:58:56+05:30, Fixer, pkg--types-node: fix completed in round 1
+2026-12-20T23:58:56+05:30, Jobs, pkg--types-node: step test
+2026-12-20T23:59:38+05:30, Fixer, pkg--types-node: test run 1/3 passed
+2026-12-21T00:00:20+05:30, Fixer, pkg--types-node: test run 2/3 passed
+2026-12-21T00:01:03+05:30, Fixer, pkg--types-node: test run 3/3 passed
+2026-12-21T00:01:03+05:30, Jobs, pkg--types-node: step guard
+2026-12-21T00:01:03+05:30, Jobs, pkg--types-node: step push
+2026-12-21T00:01:08+05:30, Checker, pkg--types-node: PR #10 created: https://github.com/vitatAkhil/winston/pull/10
+2026-12-21T00:01:08+05:30, Jobs, pkg--types-node: step gate
+2026-12-21T00:01:08+05:30, Checker, pkg--types-node: waiting for commit 59f4858 in SonarCloud
+2026-12-21T00:01:39+05:30, Checker, pkg--types-node: polling quality gate for PR #10
+2026-12-21T00:01:39+05:30, Checker, pkg--types-node: gate status = OK
+2026-12-21T00:01:43+05:30, Jobs, pkg--types-node: put packages back to master's versions
+2026-12-21T00:01:43+05:30, Jobs, pkg-rimraf: step branch
+2026-12-21T00:01:43+05:30, Jobs, pkg-rimraf: step fix
+2026-12-21T00:01:43+05:30, Fixer, pkg-rimraf: installing rimraf@6.1.5
+2026-12-21T00:01:48+05:30, Fixer, pkg-rimraf: rimraf@6.1.5 needs Node 20+, but the project supports Node 12
+2026-12-21T00:01:48+05:30, Fixer, pkg-rimraf: gave up: gave-up: rimraf@6.1.5 needs Node 20+, but the project supports Node 12
+2026-12-21T00:01:49+05:30, Jobs, pkg-rimraf: put packages back to master's versions
+2026-12-21T00:01:49+05:30, Jobs, All jobs processed
+2026-12-21T00:01:52+05:30, Reviewer, PR #10: SonarQube analysed commit 59f4858, the PR's latest commit
+2026-12-21T00:05:57+05:30, Reviewer, PR #10 (nighttrace/pkg--types-node): merge - This is a standard dependency update that improves TypeScript type definitions without changing runtime behavior or breaking existing functionality. The one failing test was pre-existing and unrelated to this change, as it's a logic error in the stress test rather than an issue caused by the @types/node version update.
+2026-12-21T00:05:58+05:30, Reviewer, PR #9: SonarQube analysed commit c7c0811, the PR's latest commit
+2026-12-21T00:06:18+05:30, Reviewer, PR #9 (nighttrace/sonar-AaKUA-mzi3wRhyAg8scN): merge - This change adds a test to satisfy SonarQube requirements without modifying functionality.
+2026-12-21T00:06:18+05:30, Reviewer, open PRs: 2; merged 2, closed 0, left for a person 0
+2026-12-21T00:06:18+05:30, NightTrace, round 1 done
+2026-12-21T00:06:18+05:30, NightTrace, round 2 started
+2026-12-21T00:06:18+05:30, Scout, Running test suite 3 times
+2026-12-21T00:06:48+05:30, Scout, Test run 1/3: failed
+2026-12-21T00:07:18+05:30, Scout, Test run 2/3: failed
+2026-12-21T00:07:48+05:30, Scout, Test run 3/3: failed
+2026-12-21T00:07:48+05:30, Scout, Found 0 flaky test(s)
+2026-12-21T00:07:48+05:30, Scout, Checking for outdated packages
+2026-12-21T00:07:50+05:30, Scout, Found 13 outdated package(s)
+2026-12-21T00:07:50+05:30, Scout, Reading SonarQube issues
+2026-12-21T00:07:50+05:30, Scout, Found 134 open SonarQube issue(s)
+2026-12-21T00:07:50+05:30, Scout, Scout complete: 0 flaky tests, 13 outdated packages, 134 SonarQube issues
+2026-12-21T00:07:50+05:30, Lead, Reading scout findings
+2026-12-21T00:07:51+05:30, Lead, skipped 19 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-21T00:07:51+05:30, Lead, Job pkg-through2: Update through2 from 4.0.2 to 5.0.14 (risk: 50)
+2026-12-21T00:07:51+05:30, Lead, Job sonar-AaKUA-obi3wRhyAg8sdU: Fix SonarQube CODE_SMELL (BLOCKER): Add some tests to this file or delete it. (risk: 50)
+2026-12-21T00:07:51+05:30, Lead, Job pkg-is-stream: Update is-stream from 2.0.1 to 4.0.1 (risk: 80)
+2026-12-21T00:07:51+05:30, Lead, Job pkg-readable-stream: Update readable-stream from 3.6.2 to 4.8.0 (risk: 80)
+2026-12-21T00:07:51+05:30, Lead, Job pkg-safe-stable-stringify: Update safe-stable-stringify from 2.5.0 to 3.0.1 (risk: 80)
+2026-12-21T00:07:51+05:30, Lead, Job pkg-stack-trace: Update stack-trace from 0.0.10 to 1.0.0 (risk: 80)
+2026-12-21T00:07:51+05:30, Lead, Selected 6 jobs for the night
+2026-12-21T00:07:51+05:30, Jobs, skip pkg-async (done: ready-for-review)
+2026-12-21T00:07:51+05:30, Jobs, skip sonar-AaKUA-pmi3wRhyAg8sdz (done: already-fixed)
+2026-12-21T00:07:51+05:30, Jobs, skip sonar-AaKUA-pMi3wRhyAg8sdu (done: ready-for-review)
+2026-12-21T00:07:51+05:30, Jobs, skip sonar-AaKUA-pli3wRhyAg8sdy (done: ready-for-review)
+2026-12-21T00:07:51+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdv (done: ready-for-review)
+2026-12-21T00:07:51+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdw (done: ready-for-review)
+2026-12-21T00:07:51+05:30, Jobs, skip pkg--colors-colors (done: merged)
+2026-12-21T00:07:51+05:30, Jobs, skip sonar-AaKUA-pki3wRhyAg8sdx (done: ready-for-review)
+2026-12-21T00:07:51+05:30, Jobs, skip pkg--dabh-diagnostics (done: merged)
+2026-12-21T00:07:51+05:30, Jobs, skip pkg--eslint-eslintrc (done: gave-up)
+2026-12-21T00:07:51+05:30, Jobs, skip pkg-eslint (done: gave-up)
+2026-12-21T00:07:51+05:30, Jobs, skip pkg-jest (done: gave-up)
+2026-12-21T00:07:51+05:30, Jobs, skip pkg--babel-cli (done: gave-up)
+2026-12-21T00:07:51+05:30, Jobs, skip sonar-AaKUA-mzi3wRhyAg8scN (done: ready-for-review)
+2026-12-21T00:07:51+05:30, Jobs, skip pkg--babel-core (done: gave-up)
+2026-12-21T00:07:51+05:30, Jobs, skip pkg--babel-preset-env (done: gave-up)
+2026-12-21T00:07:51+05:30, Jobs, skip pkg--types-node (done: ready-for-review)
+2026-12-21T00:07:51+05:30, Jobs, skip pkg-rimraf (done: gave-up)
+2026-12-21T00:07:51+05:30, Jobs, pkg-through2: step branch
+2026-12-21T00:07:52+05:30, Jobs, pkg-through2: step fix
+2026-12-21T00:07:52+05:30, Fixer, pkg-through2: installing through2@5.0.14
+2026-12-21T00:07:55+05:30, Fixer, pkg-through2: round 1
+2026-12-21T00:08:42+05:30, Fixer, pkg-through2: fix completed in round 1
+2026-12-21T00:08:42+05:30, Jobs, pkg-through2: step test
+2026-12-21T00:08:49+05:30, Fixer, pkg-through2: test run 1/3 failed
+2026-12-21T00:08:49+05:30, Fixer, pkg-through2: installing through2@5.0.14
+2026-12-21T00:08:50+05:30, Fixer, pkg-through2: round 1
+2026-12-21T00:21:16+05:30, Fixer, pkg-through2: round 2
+2026-12-21T00:22:16+05:30, Fixer, pkg-through2: round 3
+2026-12-21T00:22:21+05:30, Fixer, pkg-through2: fix completed in round 3
+2026-12-21T00:23:04+05:30, Fixer, pkg-through2: test run 1/3 passed
+2026-12-21T00:23:47+05:30, Fixer, pkg-through2: test run 2/3 passed
+2026-12-21T00:24:29+05:30, Fixer, pkg-through2: test run 3/3 passed
+2026-12-21T00:24:29+05:30, Jobs, pkg-through2: step guard
+2026-12-21T00:24:29+05:30, Fixer, pkg-through2: gave up: guard: out-of-scope files: jest.config.js
+2026-12-21T00:24:30+05:30, Jobs, pkg-through2: put packages back to master's versions
+2026-12-21T00:24:30+05:30, Jobs, sonar-AaKUA-obi3wRhyAg8sdU: step branch
+2026-12-21T00:24:30+05:30, Jobs, sonar-AaKUA-obi3wRhyAg8sdU: step fix
+2026-12-21T00:24:30+05:30, Fixer, sonar-AaKUA-obi3wRhyAg8sdU: round 1
+2026-12-21T00:25:32+05:30, Fixer, sonar-AaKUA-obi3wRhyAg8sdU: fix completed in round 1
+2026-12-21T00:25:32+05:30, Jobs, sonar-AaKUA-obi3wRhyAg8sdU: step test
+2026-12-21T00:26:14+05:30, Fixer, sonar-AaKUA-obi3wRhyAg8sdU: test run 1/3 passed
+2026-12-21T00:26:56+05:30, Fixer, sonar-AaKUA-obi3wRhyAg8sdU: test run 2/3 passed
+2026-12-21T00:27:38+05:30, Fixer, sonar-AaKUA-obi3wRhyAg8sdU: test run 3/3 passed
+2026-12-21T00:27:38+05:30, Jobs, sonar-AaKUA-obi3wRhyAg8sdU: step guard
+2026-12-21T00:27:38+05:30, Jobs, sonar-AaKUA-obi3wRhyAg8sdU: step push
+2026-12-21T00:27:44+05:30, Checker, sonar-AaKUA-obi3wRhyAg8sdU: PR #11 created: https://github.com/vitatAkhil/winston/pull/11
+2026-12-21T00:27:44+05:30, Jobs, sonar-AaKUA-obi3wRhyAg8sdU: step gate
+2026-12-21T00:27:44+05:30, Checker, sonar-AaKUA-obi3wRhyAg8sdU: waiting for commit 54e5fe9 in SonarCloud
+2026-12-21T00:28:45+05:30, Checker, sonar-AaKUA-obi3wRhyAg8sdU: polling quality gate for PR #11
+2026-12-21T00:28:45+05:30, Checker, sonar-AaKUA-obi3wRhyAg8sdU: gate status = OK
+2026-12-21T00:28:49+05:30, Jobs, pkg-is-stream: step branch
+2026-12-21T00:28:49+05:30, Jobs, pkg-is-stream: step fix
+2026-12-21T00:28:49+05:30, Fixer, pkg-is-stream: installing is-stream@4.0.1
+2026-12-21T00:28:53+05:30, Fixer, pkg-is-stream: is-stream@4.0.1 needs Node 18+, but the project supports Node 12
+2026-12-21T00:28:53+05:30, Fixer, pkg-is-stream: gave up: gave-up: is-stream@4.0.1 needs Node 18+, but the project supports Node 12
+2026-12-21T00:28:54+05:30, Jobs, pkg-is-stream: put packages back to master's versions
+2026-12-21T00:28:54+05:30, Jobs, pkg-readable-stream: step branch
+2026-12-21T00:28:55+05:30, Jobs, pkg-readable-stream: step fix
+2026-12-21T00:28:55+05:30, Fixer, pkg-readable-stream: installing readable-stream@4.8.0
+2026-12-21T00:28:56+05:30, Fixer, pkg-readable-stream: round 1
+2026-12-21T00:30:22+05:30, Fixer, pkg-readable-stream: round 2
+2026-12-21T00:31:18+05:30, Fixer, pkg-readable-stream: round 3
+2026-12-21T00:31:23+05:30, Fixer, pkg-readable-stream: fix completed in round 3
+2026-12-21T00:31:23+05:30, Jobs, pkg-readable-stream: step test
+2026-12-21T00:32:06+05:30, Fixer, pkg-readable-stream: test run 1/3 passed
+2026-12-21T00:32:48+05:30, Fixer, pkg-readable-stream: test run 2/3 passed
+2026-12-21T00:33:30+05:30, Fixer, pkg-readable-stream: test run 3/3 passed
+2026-12-21T00:33:30+05:30, Jobs, pkg-readable-stream: step guard
+2026-12-21T00:33:30+05:30, Jobs, pkg-readable-stream: step push
+2026-12-21T00:33:35+05:30, Checker, pkg-readable-stream: PR #12 created: https://github.com/vitatAkhil/winston/pull/12
+2026-12-21T00:33:35+05:30, Jobs, pkg-readable-stream: step gate
+2026-12-21T00:33:35+05:30, Checker, pkg-readable-stream: waiting for commit be8945b in SonarCloud
+2026-12-21T00:34:06+05:30, Checker, pkg-readable-stream: polling quality gate for PR #12
+2026-12-21T00:34:07+05:30, Checker, pkg-readable-stream: gate status = OK
+2026-12-21T00:34:10+05:30, Jobs, pkg-readable-stream: put packages back to master's versions
+2026-12-21T00:34:10+05:30, Jobs, pkg-safe-stable-stringify: step branch
+2026-12-21T00:34:11+05:30, Jobs, pkg-safe-stable-stringify: step fix
+2026-12-21T00:34:11+05:30, Fixer, pkg-safe-stable-stringify: installing safe-stable-stringify@3.0.1
+2026-12-21T00:34:16+05:30, Fixer, pkg-safe-stable-stringify: safe-stable-stringify@3.0.1 needs Node 18+, but the project supports Node 12
+2026-12-21T00:34:16+05:30, Fixer, pkg-safe-stable-stringify: gave up: gave-up: safe-stable-stringify@3.0.1 needs Node 18+, but the project supports Node 12
+2026-12-21T00:34:17+05:30, Jobs, pkg-safe-stable-stringify: put packages back to master's versions
+2026-12-21T00:34:17+05:30, Jobs, pkg-stack-trace: step branch
+2026-12-21T00:34:18+05:30, Jobs, pkg-stack-trace: step fix
+2026-12-21T00:34:18+05:30, Fixer, pkg-stack-trace: installing stack-trace@1.0.0
+2026-12-21T00:34:18+05:30, Fixer, pkg-stack-trace: stack-trace@1.0.0 needs Node 20+, but the project supports Node 12
+2026-12-21T00:34:18+05:30, Fixer, pkg-stack-trace: gave up: gave-up: stack-trace@1.0.0 needs Node 20+, but the project supports Node 12
+2026-12-21T00:34:19+05:30, Jobs, pkg-stack-trace: put packages back to master's versions
+2026-12-21T00:34:19+05:30, Jobs, All jobs processed
+2026-12-21T00:34:22+05:30, Reviewer, PR #12: SonarQube analysed commit be8945b, the PR's latest commit
+2026-12-21T00:34:47+05:30, Reviewer, PR #12 (nighttrace/pkg-readable-stream): merge - The update to readable-stream 4.8.0 maintains backward compatibility with existing code using standard stream APIs, and all tests continue to pass.
+2026-12-21T00:34:48+05:30, Reviewer, PR #11: SonarQube analysed commit 54e5fe9, the PR's latest commit
+2026-12-21T00:35:20+05:30, Reviewer, PR #11 (nighttrace/sonar-AaKUA-obi3wRhyAg8sdU): merge - Adds necessary test coverage to satisfy SonarQube quality gate without changing functionality.
+2026-12-21T00:35:20+05:30, Reviewer, open PRs: 2; merged 2, closed 0, left for a person 0
+2026-12-21T00:35:20+05:30, NightTrace, round 2 done
+2026-12-21T00:35:20+05:30, NightTrace, round 3 started
+2026-12-21T00:35:20+05:30, Scout, Running test suite 3 times
+2026-12-21T00:35:50+05:30, Scout, Test run 1/3: failed
+2026-12-21T00:36:20+05:30, Scout, Test run 2/3: failed
+2026-12-21T00:36:50+05:30, Scout, Test run 3/3: failed
+2026-12-21T00:36:50+05:30, Scout, Found 0 flaky test(s)
+2026-12-21T00:36:50+05:30, Scout, Checking for outdated packages
+2026-12-21T00:36:51+05:30, Scout, Found 12 outdated package(s)
+2026-12-21T00:36:51+05:30, Scout, Reading SonarQube issues
+2026-12-21T00:36:52+05:30, Scout, Found 133 open SonarQube issue(s)
+2026-12-21T00:36:52+05:30, Scout, Scout complete: 0 flaky tests, 12 outdated packages, 133 SonarQube issues
+2026-12-21T00:36:52+05:30, Lead, Reading scout findings
+2026-12-21T00:36:52+05:30, Lead, skipped 19 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-21T00:36:52+05:30, Lead, No candidates found
+2026-12-21T00:36:52+05:30, Jobs, skip pkg-async (done: ready-for-review)
+2026-12-21T00:36:52+05:30, Jobs, skip sonar-AaKUA-pmi3wRhyAg8sdz (done: already-fixed)
+2026-12-21T00:36:52+05:30, Jobs, skip sonar-AaKUA-pMi3wRhyAg8sdu (done: ready-for-review)
+2026-12-21T00:36:52+05:30, Jobs, skip sonar-AaKUA-pli3wRhyAg8sdy (done: ready-for-review)
+2026-12-21T00:36:52+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdv (done: ready-for-review)
+2026-12-21T00:36:52+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdw (done: ready-for-review)
+2026-12-21T00:36:52+05:30, Jobs, skip pkg--colors-colors (done: merged)
+2026-12-21T00:36:52+05:30, Jobs, skip sonar-AaKUA-pki3wRhyAg8sdx (done: ready-for-review)
+2026-12-21T00:36:52+05:30, Jobs, skip pkg--dabh-diagnostics (done: merged)
+2026-12-21T00:36:52+05:30, Jobs, skip pkg--eslint-eslintrc (done: gave-up)
+2026-12-21T00:36:52+05:30, Jobs, skip pkg-eslint (done: gave-up)
+2026-12-21T00:36:52+05:30, Jobs, skip pkg-jest (done: gave-up)
+2026-12-21T00:36:52+05:30, Jobs, skip pkg--babel-cli (done: gave-up)
+2026-12-21T00:36:52+05:30, Jobs, skip sonar-AaKUA-mzi3wRhyAg8scN (done: ready-for-review)
+2026-12-21T00:36:52+05:30, Jobs, skip pkg--babel-core (done: gave-up)
+2026-12-21T00:36:52+05:30, Jobs, skip pkg--babel-preset-env (done: gave-up)
+2026-12-21T00:36:52+05:30, Jobs, skip pkg--types-node (done: ready-for-review)
+2026-12-21T00:36:52+05:30, Jobs, skip pkg-rimraf (done: gave-up)
+2026-12-21T00:36:52+05:30, Jobs, skip pkg-through2 (done: gave-up)
+2026-12-21T00:36:52+05:30, Jobs, skip sonar-AaKUA-obi3wRhyAg8sdU (done: ready-for-review)
+2026-12-21T00:36:52+05:30, Jobs, skip pkg-is-stream (done: gave-up)
+2026-12-21T00:36:52+05:30, Jobs, skip pkg-readable-stream (done: ready-for-review)
+2026-12-21T00:36:52+05:30, Jobs, skip pkg-safe-stable-stringify (done: gave-up)
+2026-12-21T00:36:52+05:30, Jobs, skip pkg-stack-trace (done: gave-up)
+2026-12-21T00:36:52+05:30, Jobs, All jobs processed
+2026-12-21T00:36:53+05:30, Reviewer, open PRs: 0; merged 0, closed 0, left for a person 0
+2026-12-21T00:36:53+05:30, NightTrace, round 3: no new jobs
+2026-12-21T00:36:53+05:30, NightTrace, Idle period started: 2026-12-21T00:36:53+05:30
+2026-12-21T00:36:53+05:30, NightTrace, round 3: idle re-check at 2026-12-21T00:36:53+05:30
+2026-12-21T00:36:53+05:30, NightTrace, round 3: starting new round due to idle re-check
+2026-12-21T00:36:53+05:30, Scout, Running test suite 3 times
+2026-12-21T00:37:23+05:30, Scout, Test run 1/3: failed
+2026-12-21T00:37:53+05:30, Scout, Test run 2/3: failed
+2026-12-21T00:38:23+05:30, Scout, Test run 3/3: failed
+2026-12-21T00:38:23+05:30, Scout, Found 0 flaky test(s)
+2026-12-21T00:38:23+05:30, Scout, Checking for outdated packages
+2026-12-21T00:38:24+05:30, Scout, Found 12 outdated package(s)
+2026-12-21T00:38:24+05:30, Scout, Reading SonarQube issues
+2026-12-21T00:38:24+05:30, Scout, Found 133 open SonarQube issue(s)
+2026-12-21T00:38:24+05:30, Scout, Scout complete: 0 flaky tests, 12 outdated packages, 133 SonarQube issues
+2026-12-21T00:38:24+05:30, Lead, Reading scout findings
+2026-12-21T00:38:25+05:30, Lead, skipped 19 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-21T00:38:25+05:30, Lead, No candidates found
+2026-12-21T00:38:25+05:30, Jobs, skip pkg-async (done: ready-for-review)
+2026-12-21T00:38:25+05:30, Jobs, skip sonar-AaKUA-pmi3wRhyAg8sdz (done: already-fixed)
+2026-12-21T00:38:25+05:30, Jobs, skip sonar-AaKUA-pMi3wRhyAg8sdu (done: ready-for-review)
+2026-12-21T00:38:25+05:30, Jobs, skip sonar-AaKUA-pli3wRhyAg8sdy (done: ready-for-review)
+2026-12-21T00:38:25+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdv (done: ready-for-review)
+2026-12-21T00:38:25+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdw (done: ready-for-review)
+2026-12-21T00:38:25+05:30, Jobs, skip pkg--colors-colors (done: merged)
+2026-12-21T00:38:25+05:30, Jobs, skip sonar-AaKUA-pki3wRhyAg8sdx (done: ready-for-review)
+2026-12-21T00:38:25+05:30, Jobs, skip pkg--dabh-diagnostics (done: merged)
+2026-12-21T00:38:25+05:30, Jobs, skip pkg--eslint-eslintrc (done: gave-up)
+2026-12-21T00:38:25+05:30, Jobs, skip pkg-eslint (done: gave-up)
+2026-12-21T00:38:25+05:30, Jobs, skip pkg-jest (done: gave-up)
+2026-12-21T00:38:25+05:30, Jobs, skip pkg--babel-cli (done: gave-up)
+2026-12-21T00:38:25+05:30, Jobs, skip sonar-AaKUA-mzi3wRhyAg8scN (done: ready-for-review)
+2026-12-21T00:38:25+05:30, Jobs, skip pkg--babel-core (done: gave-up)
+2026-12-21T00:38:25+05:30, Jobs, skip pkg--babel-preset-env (done: gave-up)
+2026-12-21T00:38:25+05:30, Jobs, skip pkg--types-node (done: ready-for-review)
+2026-12-21T00:38:25+05:30, Jobs, skip pkg-rimraf (done: gave-up)
+2026-12-21T00:38:25+05:30, Jobs, skip pkg-through2 (done: gave-up)
+2026-12-21T00:38:25+05:30, Jobs, skip sonar-AaKUA-obi3wRhyAg8sdU (done: ready-for-review)
+2026-12-21T00:38:25+05:30, Jobs, skip pkg-is-stream (done: gave-up)
+2026-12-21T00:38:25+05:30, Jobs, skip pkg-readable-stream (done: ready-for-review)
+2026-12-21T00:38:25+05:30, Jobs, skip pkg-safe-stable-stringify (done: gave-up)
+2026-12-21T00:38:25+05:30, Jobs, skip pkg-stack-trace (done: gave-up)
+2026-12-21T00:38:25+05:30, Jobs, All jobs processed
+2026-12-21T00:38:25+05:30, Reviewer, open PRs: 0; merged 0, closed 0, left for a person 0
+2026-12-21T00:38:25+05:30, NightTrace, round 4: idle re-check found 0 new jobs
+2026-12-21T01:08:25+05:30, NightTrace, round 4: idle re-check at 2026-12-21T01:08:25+05:30
+2026-12-21T01:08:25+05:30, NightTrace, round 4: starting new round due to idle re-check
+2026-12-21T01:08:25+05:30, Scout, Running test suite 3 times
+2026-12-21T01:08:55+05:30, Scout, Test run 1/3: failed
+2026-12-21T01:09:25+05:30, Scout, Test run 2/3: failed
+2026-12-21T01:09:55+05:30, Scout, Test run 3/3: failed
+2026-12-21T01:09:55+05:30, Scout, Found 0 flaky test(s)
+2026-12-21T01:09:55+05:30, Scout, Checking for outdated packages
+2026-12-21T01:09:57+05:30, Scout, Found 12 outdated package(s)
+2026-12-21T01:09:57+05:30, Scout, Reading SonarQube issues
+2026-12-21T01:09:57+05:30, Scout, Found 133 open SonarQube issue(s)
+2026-12-21T01:09:57+05:30, Scout, Scout complete: 0 flaky tests, 12 outdated packages, 133 SonarQube issues
+2026-12-21T01:09:57+05:30, Lead, Reading scout findings
+2026-12-21T01:09:58+05:30, Lead, skipped 19 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-21T01:09:58+05:30, Lead, No candidates found
+2026-12-21T01:09:58+05:30, Jobs, skip pkg-async (done: ready-for-review)
+2026-12-21T01:09:58+05:30, Jobs, skip sonar-AaKUA-pmi3wRhyAg8sdz (done: already-fixed)
+2026-12-21T01:09:58+05:30, Jobs, skip sonar-AaKUA-pMi3wRhyAg8sdu (done: ready-for-review)
+2026-12-21T01:09:58+05:30, Jobs, skip sonar-AaKUA-pli3wRhyAg8sdy (done: ready-for-review)
+2026-12-21T01:09:58+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdv (done: ready-for-review)
+2026-12-21T01:09:58+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdw (done: ready-for-review)
+2026-12-21T01:09:58+05:30, Jobs, skip pkg--colors-colors (done: merged)
+2026-12-21T01:09:58+05:30, Jobs, skip sonar-AaKUA-pki3wRhyAg8sdx (done: ready-for-review)
+2026-12-21T01:09:58+05:30, Jobs, skip pkg--dabh-diagnostics (done: merged)
+2026-12-21T01:09:58+05:30, Jobs, skip pkg--eslint-eslintrc (done: gave-up)
+2026-12-21T01:09:58+05:30, Jobs, skip pkg-eslint (done: gave-up)
+2026-12-21T01:09:58+05:30, Jobs, skip pkg-jest (done: gave-up)
+2026-12-21T01:09:58+05:30, Jobs, skip pkg--babel-cli (done: gave-up)
+2026-12-21T01:09:58+05:30, Jobs, skip sonar-AaKUA-mzi3wRhyAg8scN (done: ready-for-review)
+2026-12-21T01:09:58+05:30, Jobs, skip pkg--babel-core (done: gave-up)
+2026-12-21T01:09:58+05:30, Jobs, skip pkg--babel-preset-env (done: gave-up)
+2026-12-21T01:09:58+05:30, Jobs, skip pkg--types-node (done: ready-for-review)
+2026-12-21T01:09:58+05:30, Jobs, skip pkg-rimraf (done: gave-up)
+2026-12-21T01:09:58+05:30, Jobs, skip pkg-through2 (done: gave-up)
+2026-12-21T01:09:58+05:30, Jobs, skip sonar-AaKUA-obi3wRhyAg8sdU (done: ready-for-review)
+2026-12-21T01:09:58+05:30, Jobs, skip pkg-is-stream (done: gave-up)
+2026-12-21T01:09:58+05:30, Jobs, skip pkg-readable-stream (done: ready-for-review)
+2026-12-21T01:09:58+05:30, Jobs, skip pkg-safe-stable-stringify (done: gave-up)
+2026-12-21T01:09:58+05:30, Jobs, skip pkg-stack-trace (done: gave-up)
+2026-12-21T01:09:58+05:30, Jobs, All jobs processed
+2026-12-21T01:09:58+05:30, Reviewer, open PRs: 0; merged 0, closed 0, left for a person 0
+2026-12-21T01:09:58+05:30, NightTrace, round 5: idle re-check found 0 new jobs
+2026-12-21T01:39:58+05:30, NightTrace, round 5: idle re-check at 2026-12-21T01:39:58+05:30
+2026-12-21T01:39:58+05:30, NightTrace, round 5: starting new round due to idle re-check
+2026-12-21T01:39:58+05:30, Scout, Running test suite 3 times
+2026-12-21T01:40:28+05:30, Scout, Test run 1/3: failed
+2026-12-21T01:40:58+05:30, Scout, Test run 2/3: failed
+2026-12-21T01:41:28+05:30, Scout, Test run 3/3: failed
+2026-12-21T01:41:28+05:30, Scout, Found 0 flaky test(s)
+2026-12-21T01:41:28+05:30, Scout, Checking for outdated packages
+2026-12-21T01:41:30+05:30, Scout, Found 12 outdated package(s)
+2026-12-21T01:41:30+05:30, Scout, Reading SonarQube issues
+2026-12-21T01:41:30+05:30, Scout, Found 133 open SonarQube issue(s)
+2026-12-21T01:41:30+05:30, Scout, Scout complete: 0 flaky tests, 12 outdated packages, 133 SonarQube issues
+2026-12-21T01:41:30+05:30, Lead, Reading scout findings
+2026-12-21T01:41:31+05:30, Lead, skipped 19 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-21T01:41:31+05:30, Lead, No candidates found
+2026-12-21T01:41:31+05:30, Jobs, skip pkg-async (done: ready-for-review)
+2026-12-21T01:41:31+05:30, Jobs, skip sonar-AaKUA-pmi3wRhyAg8sdz (done: already-fixed)
+2026-12-21T01:41:31+05:30, Jobs, skip sonar-AaKUA-pMi3wRhyAg8sdu (done: ready-for-review)
+2026-12-21T01:41:31+05:30, Jobs, skip sonar-AaKUA-pli3wRhyAg8sdy (done: ready-for-review)
+2026-12-21T01:41:31+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdv (done: ready-for-review)
+2026-12-21T01:41:31+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdw (done: ready-for-review)
+2026-12-21T01:41:31+05:30, Jobs, skip pkg--colors-colors (done: merged)
+2026-12-21T01:41:31+05:30, Jobs, skip sonar-AaKUA-pki3wRhyAg8sdx (done: ready-for-review)
+2026-12-21T01:41:31+05:30, Jobs, skip pkg--dabh-diagnostics (done: merged)
+2026-12-21T01:41:31+05:30, Jobs, skip pkg--eslint-eslintrc (done: gave-up)
+2026-12-21T01:41:31+05:30, Jobs, skip pkg-eslint (done: gave-up)
+2026-12-21T01:41:31+05:30, Jobs, skip pkg-jest (done: gave-up)
+2026-12-21T01:41:31+05:30, Jobs, skip pkg--babel-cli (done: gave-up)
+2026-12-21T01:41:31+05:30, Jobs, skip sonar-AaKUA-mzi3wRhyAg8scN (done: ready-for-review)
+2026-12-21T01:41:31+05:30, Jobs, skip pkg--babel-core (done: gave-up)
+2026-12-21T01:41:31+05:30, Jobs, skip pkg--babel-preset-env (done: gave-up)
+2026-12-21T01:41:31+05:30, Jobs, skip pkg--types-node (done: ready-for-review)
+2026-12-21T01:41:31+05:30, Jobs, skip pkg-rimraf (done: gave-up)
+2026-12-21T01:41:31+05:30, Jobs, skip pkg-through2 (done: gave-up)
+2026-12-21T01:41:31+05:30, Jobs, skip sonar-AaKUA-obi3wRhyAg8sdU (done: ready-for-review)
+2026-12-21T01:41:31+05:30, Jobs, skip pkg-is-stream (done: gave-up)
+2026-12-21T01:41:31+05:30, Jobs, skip pkg-readable-stream (done: ready-for-review)
+2026-12-21T01:41:31+05:30, Jobs, skip pkg-safe-stable-stringify (done: gave-up)
+2026-12-21T01:41:31+05:30, Jobs, skip pkg-stack-trace (done: gave-up)
+2026-12-21T01:41:31+05:30, Jobs, All jobs processed
+2026-12-21T01:41:31+05:30, Reviewer, open PRs: 0; merged 0, closed 0, left for a person 0
+2026-12-21T01:41:31+05:30, NightTrace, round 6: idle re-check found 0 new jobs
+2026-12-21T02:11:31+05:30, NightTrace, round 6: idle re-check at 2026-12-21T02:11:31+05:30
+2026-12-21T02:11:31+05:30, NightTrace, round 6: starting new round due to idle re-check
+2026-12-21T02:11:32+05:30, Scout, Running test suite 3 times
+2026-12-21T02:12:02+05:30, Scout, Test run 1/3: failed
+2026-12-21T02:12:32+05:30, Scout, Test run 2/3: failed
+2026-12-21T02:13:02+05:30, Scout, Test run 3/3: failed
+2026-12-21T02:13:02+05:30, Scout, Found 0 flaky test(s)
+2026-12-21T02:13:02+05:30, Scout, Checking for outdated packages
+2026-12-21T02:13:03+05:30, Scout, Found 12 outdated package(s)
+2026-12-21T02:13:03+05:30, Scout, Reading SonarQube issues
+2026-12-21T02:13:03+05:30, Scout, Found 133 open SonarQube issue(s)
+2026-12-21T02:13:03+05:30, Scout, Scout complete: 0 flaky tests, 12 outdated packages, 133 SonarQube issues
+2026-12-21T02:13:03+05:30, Lead, Reading scout findings
+2026-12-21T02:13:04+05:30, Lead, skipped 19 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-21T02:13:04+05:30, Lead, No candidates found
+2026-12-21T02:13:04+05:30, Jobs, skip pkg-async (done: ready-for-review)
+2026-12-21T02:13:04+05:30, Jobs, skip sonar-AaKUA-pmi3wRhyAg8sdz (done: already-fixed)
+2026-12-21T02:13:04+05:30, Jobs, skip sonar-AaKUA-pMi3wRhyAg8sdu (done: ready-for-review)
+2026-12-21T02:13:04+05:30, Jobs, skip sonar-AaKUA-pli3wRhyAg8sdy (done: ready-for-review)
+2026-12-21T02:13:04+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdv (done: ready-for-review)
+2026-12-21T02:13:04+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdw (done: ready-for-review)
+2026-12-21T02:13:04+05:30, Jobs, skip pkg--colors-colors (done: merged)
+2026-12-21T02:13:04+05:30, Jobs, skip sonar-AaKUA-pki3wRhyAg8sdx (done: ready-for-review)
+2026-12-21T02:13:04+05:30, Jobs, skip pkg--dabh-diagnostics (done: merged)
+2026-12-21T02:13:04+05:30, Jobs, skip pkg--eslint-eslintrc (done: gave-up)
+2026-12-21T02:13:04+05:30, Jobs, skip pkg-eslint (done: gave-up)
+2026-12-21T02:13:04+05:30, Jobs, skip pkg-jest (done: gave-up)
+2026-12-21T02:13:04+05:30, Jobs, skip pkg--babel-cli (done: gave-up)
+2026-12-21T02:13:04+05:30, Jobs, skip sonar-AaKUA-mzi3wRhyAg8scN (done: ready-for-review)
+2026-12-21T02:13:04+05:30, Jobs, skip pkg--babel-core (done: gave-up)
+2026-12-21T02:13:04+05:30, Jobs, skip pkg--babel-preset-env (done: gave-up)
+2026-12-21T02:13:04+05:30, Jobs, skip pkg--types-node (done: ready-for-review)
+2026-12-21T02:13:04+05:30, Jobs, skip pkg-rimraf (done: gave-up)
+2026-12-21T02:13:04+05:30, Jobs, skip pkg-through2 (done: gave-up)
+2026-12-21T02:13:04+05:30, Jobs, skip sonar-AaKUA-obi3wRhyAg8sdU (done: ready-for-review)
+2026-12-21T02:13:04+05:30, Jobs, skip pkg-is-stream (done: gave-up)
+2026-12-21T02:13:04+05:30, Jobs, skip pkg-readable-stream (done: ready-for-review)
+2026-12-21T02:13:04+05:30, Jobs, skip pkg-safe-stable-stringify (done: gave-up)
+2026-12-21T02:13:04+05:30, Jobs, skip pkg-stack-trace (done: gave-up)
+2026-12-21T02:13:04+05:30, Jobs, All jobs processed
+2026-12-21T02:13:04+05:30, Reviewer, open PRs: 0; merged 0, closed 0, left for a person 0
+2026-12-21T02:13:04+05:30, NightTrace, round 7: idle re-check found 0 new jobs
+2026-12-21T02:43:04+05:30, NightTrace, round 7: idle re-check at 2026-12-21T02:43:04+05:30
+2026-12-21T02:43:04+05:30, NightTrace, round 7: starting new round due to idle re-check
+2026-12-21T02:43:04+05:30, Scout, Running test suite 3 times
+2026-12-21T02:43:35+05:30, Scout, Test run 1/3: failed
+2026-12-21T02:44:05+05:30, Scout, Test run 2/3: failed
+2026-12-21T02:44:35+05:30, Scout, Test run 3/3: failed
+2026-12-21T02:44:35+05:30, Scout, Found 0 flaky test(s)
+2026-12-21T02:44:35+05:30, Scout, Checking for outdated packages
+2026-12-21T02:44:36+05:30, Scout, Found 12 outdated package(s)
+2026-12-21T02:44:36+05:30, Scout, Reading SonarQube issues
+2026-12-21T02:44:36+05:30, Scout, Found 133 open SonarQube issue(s)
+2026-12-21T02:44:36+05:30, Scout, Scout complete: 0 flaky tests, 12 outdated packages, 133 SonarQube issues
+2026-12-21T02:44:36+05:30, Lead, Reading scout findings
+2026-12-21T02:44:37+05:30, Lead, skipped 19 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-21T02:44:37+05:30, Lead, No candidates found
+2026-12-21T02:44:37+05:30, Jobs, skip pkg-async (done: ready-for-review)
+2026-12-21T02:44:37+05:30, Jobs, skip sonar-AaKUA-pmi3wRhyAg8sdz (done: already-fixed)
+2026-12-21T02:44:37+05:30, Jobs, skip sonar-AaKUA-pMi3wRhyAg8sdu (done: ready-for-review)
+2026-12-21T02:44:37+05:30, Jobs, skip sonar-AaKUA-pli3wRhyAg8sdy (done: ready-for-review)
+2026-12-21T02:44:37+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdv (done: ready-for-review)
+2026-12-21T02:44:37+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdw (done: ready-for-review)
+2026-12-21T02:44:37+05:30, Jobs, skip pkg--colors-colors (done: merged)
+2026-12-21T02:44:37+05:30, Jobs, skip sonar-AaKUA-pki3wRhyAg8sdx (done: ready-for-review)
+2026-12-21T02:44:37+05:30, Jobs, skip pkg--dabh-diagnostics (done: merged)
+2026-12-21T02:44:37+05:30, Jobs, skip pkg--eslint-eslintrc (done: gave-up)
+2026-12-21T02:44:37+05:30, Jobs, skip pkg-eslint (done: gave-up)
+2026-12-21T02:44:37+05:30, Jobs, skip pkg-jest (done: gave-up)
+2026-12-21T02:44:37+05:30, Jobs, skip pkg--babel-cli (done: gave-up)
+2026-12-21T02:44:37+05:30, Jobs, skip sonar-AaKUA-mzi3wRhyAg8scN (done: ready-for-review)
+2026-12-21T02:44:37+05:30, Jobs, skip pkg--babel-core (done: gave-up)
+2026-12-21T02:44:37+05:30, Jobs, skip pkg--babel-preset-env (done: gave-up)
+2026-12-21T02:44:37+05:30, Jobs, skip pkg--types-node (done: ready-for-review)
+2026-12-21T02:44:37+05:30, Jobs, skip pkg-rimraf (done: gave-up)
+2026-12-21T02:44:37+05:30, Jobs, skip pkg-through2 (done: gave-up)
+2026-12-21T02:44:37+05:30, Jobs, skip sonar-AaKUA-obi3wRhyAg8sdU (done: ready-for-review)
+2026-12-21T02:44:37+05:30, Jobs, skip pkg-is-stream (done: gave-up)
+2026-12-21T02:44:37+05:30, Jobs, skip pkg-readable-stream (done: ready-for-review)
+2026-12-21T02:44:37+05:30, Jobs, skip pkg-safe-stable-stringify (done: gave-up)
+2026-12-21T02:44:37+05:30, Jobs, skip pkg-stack-trace (done: gave-up)
+2026-12-21T02:44:37+05:30, Jobs, All jobs processed
+2026-12-21T02:44:38+05:30, Reviewer, open PRs: 0; merged 0, closed 0, left for a person 0
+2026-12-21T02:44:38+05:30, NightTrace, round 8: idle re-check found 0 new jobs
+2026-12-21T03:14:38+05:30, NightTrace, round 8: idle re-check at 2026-12-21T03:14:38+05:30
+2026-12-21T03:14:38+05:30, NightTrace, round 8: starting new round due to idle re-check
+2026-12-21T03:14:38+05:30, Scout, Running test suite 3 times
+2026-12-21T03:15:08+05:30, Scout, Test run 1/3: failed
+2026-12-21T03:15:38+05:30, Scout, Test run 2/3: failed
+2026-12-21T03:16:08+05:30, Scout, Test run 3/3: failed
+2026-12-21T03:16:08+05:30, Scout, Found 0 flaky test(s)
+2026-12-21T03:16:08+05:30, Scout, Checking for outdated packages
+2026-12-21T03:16:09+05:30, Scout, Found 12 outdated package(s)
+2026-12-21T03:16:09+05:30, Scout, Reading SonarQube issues
+2026-12-21T03:16:10+05:30, Scout, Found 133 open SonarQube issue(s)
+2026-12-21T03:16:10+05:30, Scout, Scout complete: 0 flaky tests, 12 outdated packages, 133 SonarQube issues
+2026-12-21T03:16:10+05:30, Lead, Reading scout findings
+2026-12-21T03:16:11+05:30, Lead, skipped 19 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-21T03:16:11+05:30, Lead, No candidates found
+2026-12-21T03:16:11+05:30, Jobs, skip pkg-async (done: ready-for-review)
+2026-12-21T03:16:11+05:30, Jobs, skip sonar-AaKUA-pmi3wRhyAg8sdz (done: already-fixed)
+2026-12-21T03:16:11+05:30, Jobs, skip sonar-AaKUA-pMi3wRhyAg8sdu (done: ready-for-review)
+2026-12-21T03:16:11+05:30, Jobs, skip sonar-AaKUA-pli3wRhyAg8sdy (done: ready-for-review)
+2026-12-21T03:16:11+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdv (done: ready-for-review)
+2026-12-21T03:16:11+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdw (done: ready-for-review)
+2026-12-21T03:16:11+05:30, Jobs, skip pkg--colors-colors (done: merged)
+2026-12-21T03:16:11+05:30, Jobs, skip sonar-AaKUA-pki3wRhyAg8sdx (done: ready-for-review)
+2026-12-21T03:16:11+05:30, Jobs, skip pkg--dabh-diagnostics (done: merged)
+2026-12-21T03:16:11+05:30, Jobs, skip pkg--eslint-eslintrc (done: gave-up)
+2026-12-21T03:16:11+05:30, Jobs, skip pkg-eslint (done: gave-up)
+2026-12-21T03:16:11+05:30, Jobs, skip pkg-jest (done: gave-up)
+2026-12-21T03:16:11+05:30, Jobs, skip pkg--babel-cli (done: gave-up)
+2026-12-21T03:16:11+05:30, Jobs, skip sonar-AaKUA-mzi3wRhyAg8scN (done: ready-for-review)
+2026-12-21T03:16:11+05:30, Jobs, skip pkg--babel-core (done: gave-up)
+2026-12-21T03:16:11+05:30, Jobs, skip pkg--babel-preset-env (done: gave-up)
+2026-12-21T03:16:11+05:30, Jobs, skip pkg--types-node (done: ready-for-review)
+2026-12-21T03:16:11+05:30, Jobs, skip pkg-rimraf (done: gave-up)
+2026-12-21T03:16:11+05:30, Jobs, skip pkg-through2 (done: gave-up)
+2026-12-21T03:16:11+05:30, Jobs, skip sonar-AaKUA-obi3wRhyAg8sdU (done: ready-for-review)
+2026-12-21T03:16:11+05:30, Jobs, skip pkg-is-stream (done: gave-up)
+2026-12-21T03:16:11+05:30, Jobs, skip pkg-readable-stream (done: ready-for-review)
+2026-12-21T03:16:11+05:30, Jobs, skip pkg-safe-stable-stringify (done: gave-up)
+2026-12-21T03:16:11+05:30, Jobs, skip pkg-stack-trace (done: gave-up)
+2026-12-21T03:16:11+05:30, Jobs, All jobs processed
+2026-12-21T03:16:11+05:30, Reviewer, open PRs: 0; merged 0, closed 0, left for a person 0
+2026-12-21T03:16:11+05:30, NightTrace, round 9: idle re-check found 0 new jobs
+2026-12-21T03:46:11+05:30, NightTrace, round 9: idle re-check at 2026-12-21T03:46:11+05:30
+2026-12-21T03:46:11+05:30, NightTrace, round 9: starting new round due to idle re-check
+2026-12-21T03:46:11+05:30, Scout, Running test suite 3 times
+2026-12-21T03:46:41+05:30, Scout, Test run 1/3: failed
+2026-12-21T03:47:11+05:30, Scout, Test run 2/3: failed
+2026-12-21T03:47:41+05:30, Scout, Test run 3/3: failed
+2026-12-21T03:47:41+05:30, Scout, Found 0 flaky test(s)
+2026-12-21T03:47:41+05:30, Scout, Checking for outdated packages
+2026-12-21T03:47:43+05:30, Scout, Found 12 outdated package(s)
+2026-12-21T03:47:43+05:30, Scout, Reading SonarQube issues
+2026-12-21T03:47:44+05:30, Scout, Found 133 open SonarQube issue(s)
+2026-12-21T03:47:44+05:30, Scout, Scout complete: 0 flaky tests, 12 outdated packages, 133 SonarQube issues
+2026-12-21T03:47:44+05:30, Lead, Reading scout findings
+2026-12-21T03:47:44+05:30, Lead, skipped 19 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-21T03:47:44+05:30, Lead, No candidates found
+2026-12-21T03:47:44+05:30, Jobs, skip pkg-async (done: ready-for-review)
+2026-12-21T03:47:44+05:30, Jobs, skip sonar-AaKUA-pmi3wRhyAg8sdz (done: already-fixed)
+2026-12-21T03:47:44+05:30, Jobs, skip sonar-AaKUA-pMi3wRhyAg8sdu (done: ready-for-review)
+2026-12-21T03:47:44+05:30, Jobs, skip sonar-AaKUA-pli3wRhyAg8sdy (done: ready-for-review)
+2026-12-21T03:47:44+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdv (done: ready-for-review)
+2026-12-21T03:47:44+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdw (done: ready-for-review)
+2026-12-21T03:47:44+05:30, Jobs, skip pkg--colors-colors (done: merged)
+2026-12-21T03:47:44+05:30, Jobs, skip sonar-AaKUA-pki3wRhyAg8sdx (done: ready-for-review)
+2026-12-21T03:47:44+05:30, Jobs, skip pkg--dabh-diagnostics (done: merged)
+2026-12-21T03:47:44+05:30, Jobs, skip pkg--eslint-eslintrc (done: gave-up)
+2026-12-21T03:47:44+05:30, Jobs, skip pkg-eslint (done: gave-up)
+2026-12-21T03:47:44+05:30, Jobs, skip pkg-jest (done: gave-up)
+2026-12-21T03:47:44+05:30, Jobs, skip pkg--babel-cli (done: gave-up)
+2026-12-21T03:47:44+05:30, Jobs, skip sonar-AaKUA-mzi3wRhyAg8scN (done: ready-for-review)
+2026-12-21T03:47:44+05:30, Jobs, skip pkg--babel-core (done: gave-up)
+2026-12-21T03:47:44+05:30, Jobs, skip pkg--babel-preset-env (done: gave-up)
+2026-12-21T03:47:44+05:30, Jobs, skip pkg--types-node (done: ready-for-review)
+2026-12-21T03:47:44+05:30, Jobs, skip pkg-rimraf (done: gave-up)
+2026-12-21T03:47:44+05:30, Jobs, skip pkg-through2 (done: gave-up)
+2026-12-21T03:47:44+05:30, Jobs, skip sonar-AaKUA-obi3wRhyAg8sdU (done: ready-for-review)
+2026-12-21T03:47:44+05:30, Jobs, skip pkg-is-stream (done: gave-up)
+2026-12-21T03:47:44+05:30, Jobs, skip pkg-readable-stream (done: ready-for-review)
+2026-12-21T03:47:44+05:30, Jobs, skip pkg-safe-stable-stringify (done: gave-up)
+2026-12-21T03:47:44+05:30, Jobs, skip pkg-stack-trace (done: gave-up)
+2026-12-21T03:47:44+05:30, Jobs, All jobs processed
+2026-12-21T03:47:45+05:30, Reviewer, open PRs: 0; merged 0, closed 0, left for a person 0
+2026-12-21T03:47:45+05:30, NightTrace, round 10: idle re-check found 0 new jobs
+2026-12-21T04:17:45+05:30, NightTrace, round 10: idle re-check at 2026-12-21T04:17:45+05:30
+2026-12-21T04:17:45+05:30, NightTrace, round 10: starting new round due to idle re-check
+2026-12-21T04:17:45+05:30, Scout, Running test suite 3 times
+2026-12-21T04:18:15+05:30, Scout, Test run 1/3: failed
+2026-12-21T04:18:45+05:30, Scout, Test run 2/3: failed
+2026-12-21T04:19:15+05:30, Scout, Test run 3/3: failed
+2026-12-21T04:19:15+05:30, Scout, Found 0 flaky test(s)
+2026-12-21T04:19:15+05:30, Scout, Checking for outdated packages
+2026-12-21T04:19:16+05:30, Scout, Found 12 outdated package(s)
+2026-12-21T04:19:16+05:30, Scout, Reading SonarQube issues
+2026-12-21T04:19:17+05:30, Scout, Found 133 open SonarQube issue(s)
+2026-12-21T04:19:17+05:30, Scout, Scout complete: 0 flaky tests, 12 outdated packages, 133 SonarQube issues
+2026-12-21T04:19:17+05:30, Lead, Reading scout findings
+2026-12-21T04:19:18+05:30, Lead, skipped 19 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-21T04:19:18+05:30, Lead, No candidates found
+2026-12-21T04:19:18+05:30, Jobs, skip pkg-async (done: ready-for-review)
+2026-12-21T04:19:18+05:30, Jobs, skip sonar-AaKUA-pmi3wRhyAg8sdz (done: already-fixed)
+2026-12-21T04:19:18+05:30, Jobs, skip sonar-AaKUA-pMi3wRhyAg8sdu (done: ready-for-review)
+2026-12-21T04:19:18+05:30, Jobs, skip sonar-AaKUA-pli3wRhyAg8sdy (done: ready-for-review)
+2026-12-21T04:19:18+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdv (done: ready-for-review)
+2026-12-21T04:19:18+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdw (done: ready-for-review)
+2026-12-21T04:19:18+05:30, Jobs, skip pkg--colors-colors (done: merged)
+2026-12-21T04:19:18+05:30, Jobs, skip sonar-AaKUA-pki3wRhyAg8sdx (done: ready-for-review)
+2026-12-21T04:19:18+05:30, Jobs, skip pkg--dabh-diagnostics (done: merged)
+2026-12-21T04:19:18+05:30, Jobs, skip pkg--eslint-eslintrc (done: gave-up)
+2026-12-21T04:19:18+05:30, Jobs, skip pkg-eslint (done: gave-up)
+2026-12-21T04:19:18+05:30, Jobs, skip pkg-jest (done: gave-up)
+2026-12-21T04:19:18+05:30, Jobs, skip pkg--babel-cli (done: gave-up)
+2026-12-21T04:19:18+05:30, Jobs, skip sonar-AaKUA-mzi3wRhyAg8scN (done: ready-for-review)
+2026-12-21T04:19:18+05:30, Jobs, skip pkg--babel-core (done: gave-up)
+2026-12-21T04:19:18+05:30, Jobs, skip pkg--babel-preset-env (done: gave-up)
+2026-12-21T04:19:18+05:30, Jobs, skip pkg--types-node (done: ready-for-review)
+2026-12-21T04:19:18+05:30, Jobs, skip pkg-rimraf (done: gave-up)
+2026-12-21T04:19:18+05:30, Jobs, skip pkg-through2 (done: gave-up)
+2026-12-21T04:19:18+05:30, Jobs, skip sonar-AaKUA-obi3wRhyAg8sdU (done: ready-for-review)
+2026-12-21T04:19:18+05:30, Jobs, skip pkg-is-stream (done: gave-up)
+2026-12-21T04:19:18+05:30, Jobs, skip pkg-readable-stream (done: ready-for-review)
+2026-12-21T04:19:18+05:30, Jobs, skip pkg-safe-stable-stringify (done: gave-up)
+2026-12-21T04:19:18+05:30, Jobs, skip pkg-stack-trace (done: gave-up)
+2026-12-21T04:19:18+05:30, Jobs, All jobs processed
+2026-12-21T04:19:18+05:30, Reviewer, open PRs: 0; merged 0, closed 0, left for a person 0
+2026-12-21T04:19:18+05:30, NightTrace, round 11: idle re-check found 0 new jobs
+2026-12-21T04:49:18+05:30, NightTrace, round 11: idle re-check at 2026-12-21T04:49:18+05:30
+2026-12-21T04:49:18+05:30, NightTrace, round 11: starting new round due to idle re-check
+2026-12-21T04:49:18+05:30, Scout, Running test suite 3 times
+2026-12-21T04:49:49+05:30, Scout, Test run 1/3: failed
+2026-12-21T04:50:19+05:30, Scout, Test run 2/3: failed
+2026-12-21T04:50:49+05:30, Scout, Test run 3/3: failed
+2026-12-21T04:50:49+05:30, Scout, Found 0 flaky test(s)
+2026-12-21T04:50:49+05:30, Scout, Checking for outdated packages
+2026-12-21T04:50:50+05:30, Scout, Found 12 outdated package(s)
+2026-12-21T04:50:50+05:30, Scout, Reading SonarQube issues
+2026-12-21T04:50:50+05:30, Scout, Found 133 open SonarQube issue(s)
+2026-12-21T04:50:50+05:30, Scout, Scout complete: 0 flaky tests, 12 outdated packages, 133 SonarQube issues
+2026-12-21T04:50:50+05:30, Lead, Reading scout findings
+2026-12-21T04:50:51+05:30, Lead, skipped 19 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-21T04:50:51+05:30, Lead, No candidates found
+2026-12-21T04:50:51+05:30, Jobs, skip pkg-async (done: ready-for-review)
+2026-12-21T04:50:51+05:30, Jobs, skip sonar-AaKUA-pmi3wRhyAg8sdz (done: already-fixed)
+2026-12-21T04:50:51+05:30, Jobs, skip sonar-AaKUA-pMi3wRhyAg8sdu (done: ready-for-review)
+2026-12-21T04:50:51+05:30, Jobs, skip sonar-AaKUA-pli3wRhyAg8sdy (done: ready-for-review)
+2026-12-21T04:50:51+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdv (done: ready-for-review)
+2026-12-21T04:50:51+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdw (done: ready-for-review)
+2026-12-21T04:50:51+05:30, Jobs, skip pkg--colors-colors (done: merged)
+2026-12-21T04:50:51+05:30, Jobs, skip sonar-AaKUA-pki3wRhyAg8sdx (done: ready-for-review)
+2026-12-21T04:50:51+05:30, Jobs, skip pkg--dabh-diagnostics (done: merged)
+2026-12-21T04:50:51+05:30, Jobs, skip pkg--eslint-eslintrc (done: gave-up)
+2026-12-21T04:50:51+05:30, Jobs, skip pkg-eslint (done: gave-up)
+2026-12-21T04:50:51+05:30, Jobs, skip pkg-jest (done: gave-up)
+2026-12-21T04:50:51+05:30, Jobs, skip pkg--babel-cli (done: gave-up)
+2026-12-21T04:50:51+05:30, Jobs, skip sonar-AaKUA-mzi3wRhyAg8scN (done: ready-for-review)
+2026-12-21T04:50:51+05:30, Jobs, skip pkg--babel-core (done: gave-up)
+2026-12-21T04:50:51+05:30, Jobs, skip pkg--babel-preset-env (done: gave-up)
+2026-12-21T04:50:51+05:30, Jobs, skip pkg--types-node (done: ready-for-review)
+2026-12-21T04:50:51+05:30, Jobs, skip pkg-rimraf (done: gave-up)
+2026-12-21T04:50:51+05:30, Jobs, skip pkg-through2 (done: gave-up)
+2026-12-21T04:50:51+05:30, Jobs, skip sonar-AaKUA-obi3wRhyAg8sdU (done: ready-for-review)
+2026-12-21T04:50:51+05:30, Jobs, skip pkg-is-stream (done: gave-up)
+2026-12-21T04:50:51+05:30, Jobs, skip pkg-readable-stream (done: ready-for-review)
+2026-12-21T04:50:51+05:30, Jobs, skip pkg-safe-stable-stringify (done: gave-up)
+2026-12-21T04:50:51+05:30, Jobs, skip pkg-stack-trace (done: gave-up)
+2026-12-21T04:50:51+05:30, Jobs, All jobs processed
+2026-12-21T04:50:52+05:30, Reviewer, open PRs: 0; merged 0, closed 0, left for a person 0
+2026-12-21T04:50:52+05:30, NightTrace, round 12: idle re-check found 0 new jobs
+2026-12-21T05:20:52+05:30, NightTrace, round 12: idle re-check at 2026-12-21T05:20:52+05:30
+2026-12-21T05:20:52+05:30, NightTrace, round 12: starting new round due to idle re-check
+2026-12-21T05:20:52+05:30, Scout, Running test suite 3 times
+2026-12-21T05:21:22+05:30, Scout, Test run 1/3: failed
+2026-12-21T05:21:52+05:30, Scout, Test run 2/3: failed
+2026-12-21T05:22:22+05:30, Scout, Test run 3/3: failed
+2026-12-21T05:22:22+05:30, Scout, Found 0 flaky test(s)
+2026-12-21T05:22:22+05:30, Scout, Checking for outdated packages
+2026-12-21T05:22:23+05:30, Scout, Found 12 outdated package(s)
+2026-12-21T05:22:23+05:30, Scout, Reading SonarQube issues
+2026-12-21T05:22:23+05:30, Scout, Found 133 open SonarQube issue(s)
+2026-12-21T05:22:23+05:30, Scout, Scout complete: 0 flaky tests, 12 outdated packages, 133 SonarQube issues
+2026-12-21T05:22:23+05:30, Lead, Reading scout findings
+2026-12-21T05:22:24+05:30, Lead, skipped 19 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-21T05:22:24+05:30, Lead, No candidates found
+2026-12-21T05:22:24+05:30, Jobs, skip pkg-async (done: ready-for-review)
+2026-12-21T05:22:24+05:30, Jobs, skip sonar-AaKUA-pmi3wRhyAg8sdz (done: already-fixed)
+2026-12-21T05:22:24+05:30, Jobs, skip sonar-AaKUA-pMi3wRhyAg8sdu (done: ready-for-review)
+2026-12-21T05:22:24+05:30, Jobs, skip sonar-AaKUA-pli3wRhyAg8sdy (done: ready-for-review)
+2026-12-21T05:22:24+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdv (done: ready-for-review)
+2026-12-21T05:22:24+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdw (done: ready-for-review)
+2026-12-21T05:22:24+05:30, Jobs, skip pkg--colors-colors (done: merged)
+2026-12-21T05:22:24+05:30, Jobs, skip sonar-AaKUA-pki3wRhyAg8sdx (done: ready-for-review)
+2026-12-21T05:22:24+05:30, Jobs, skip pkg--dabh-diagnostics (done: merged)
+2026-12-21T05:22:24+05:30, Jobs, skip pkg--eslint-eslintrc (done: gave-up)
+2026-12-21T05:22:24+05:30, Jobs, skip pkg-eslint (done: gave-up)
+2026-12-21T05:22:24+05:30, Jobs, skip pkg-jest (done: gave-up)
+2026-12-21T05:22:24+05:30, Jobs, skip pkg--babel-cli (done: gave-up)
+2026-12-21T05:22:24+05:30, Jobs, skip sonar-AaKUA-mzi3wRhyAg8scN (done: ready-for-review)
+2026-12-21T05:22:24+05:30, Jobs, skip pkg--babel-core (done: gave-up)
+2026-12-21T05:22:24+05:30, Jobs, skip pkg--babel-preset-env (done: gave-up)
+2026-12-21T05:22:24+05:30, Jobs, skip pkg--types-node (done: ready-for-review)
+2026-12-21T05:22:24+05:30, Jobs, skip pkg-rimraf (done: gave-up)
+2026-12-21T05:22:24+05:30, Jobs, skip pkg-through2 (done: gave-up)
+2026-12-21T05:22:24+05:30, Jobs, skip sonar-AaKUA-obi3wRhyAg8sdU (done: ready-for-review)
+2026-12-21T05:22:24+05:30, Jobs, skip pkg-is-stream (done: gave-up)
+2026-12-21T05:22:24+05:30, Jobs, skip pkg-readable-stream (done: ready-for-review)
+2026-12-21T05:22:24+05:30, Jobs, skip pkg-safe-stable-stringify (done: gave-up)
+2026-12-21T05:22:24+05:30, Jobs, skip pkg-stack-trace (done: gave-up)
+2026-12-21T05:22:24+05:30, Jobs, All jobs processed
+2026-12-21T05:22:25+05:30, Reviewer, open PRs: 0; merged 0, closed 0, left for a person 0
+2026-12-21T05:22:25+05:30, NightTrace, round 13: idle re-check found 0 new jobs
+2026-12-21T05:52:25+05:30, NightTrace, round 13: idle re-check at 2026-12-21T05:52:25+05:30
+2026-12-21T05:52:25+05:30, NightTrace, round 13: starting new round due to idle re-check
+2026-12-21T05:52:25+05:30, Scout, Running test suite 3 times
+2026-12-21T05:52:55+05:30, Scout, Test run 1/3: failed
+2026-12-21T05:53:25+05:30, Scout, Test run 2/3: failed
+2026-12-21T05:53:55+05:30, Scout, Test run 3/3: failed
+2026-12-21T05:53:55+05:30, Scout, Found 0 flaky test(s)
+2026-12-21T05:53:55+05:30, Scout, Checking for outdated packages
+2026-12-21T05:53:57+05:30, Scout, Found 12 outdated package(s)
+2026-12-21T05:53:57+05:30, Scout, Reading SonarQube issues
+2026-12-21T05:53:57+05:30, Scout, Found 133 open SonarQube issue(s)
+2026-12-21T05:53:57+05:30, Scout, Scout complete: 0 flaky tests, 12 outdated packages, 133 SonarQube issues
+2026-12-21T05:53:57+05:30, Lead, Reading scout findings
+2026-12-21T05:53:58+05:30, Lead, skipped 19 SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)
+2026-12-21T05:53:58+05:30, Lead, No candidates found
+2026-12-21T05:53:58+05:30, Jobs, skip pkg-async (done: ready-for-review)
+2026-12-21T05:53:58+05:30, Jobs, skip sonar-AaKUA-pmi3wRhyAg8sdz (done: already-fixed)
+2026-12-21T05:53:58+05:30, Jobs, skip sonar-AaKUA-pMi3wRhyAg8sdu (done: ready-for-review)
+2026-12-21T05:53:58+05:30, Jobs, skip sonar-AaKUA-pli3wRhyAg8sdy (done: ready-for-review)
+2026-12-21T05:53:58+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdv (done: ready-for-review)
+2026-12-21T05:53:58+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdw (done: ready-for-review)
+2026-12-21T05:53:58+05:30, Jobs, skip pkg--colors-colors (done: merged)
+2026-12-21T05:53:58+05:30, Jobs, skip sonar-AaKUA-pki3wRhyAg8sdx (done: ready-for-review)
+2026-12-21T05:53:58+05:30, Jobs, skip pkg--dabh-diagnostics (done: merged)
+2026-12-21T05:53:58+05:30, Jobs, skip pkg--eslint-eslintrc (done: gave-up)
+2026-12-21T05:53:58+05:30, Jobs, skip pkg-eslint (done: gave-up)
+2026-12-21T05:53:58+05:30, Jobs, skip pkg-jest (done: gave-up)
+2026-12-21T05:53:58+05:30, Jobs, skip pkg--babel-cli (done: gave-up)
+2026-12-21T05:53:58+05:30, Jobs, skip sonar-AaKUA-mzi3wRhyAg8scN (done: ready-for-review)
+2026-12-21T05:53:58+05:30, Jobs, skip pkg--babel-core (done: gave-up)
+2026-12-21T05:53:58+05:30, Jobs, skip pkg--babel-preset-env (done: gave-up)
+2026-12-21T05:53:58+05:30, Jobs, skip pkg--types-node (done: ready-for-review)
+2026-12-21T05:53:58+05:30, Jobs, skip pkg-rimraf (done: gave-up)
+2026-12-21T05:53:58+05:30, Jobs, skip pkg-through2 (done: gave-up)
+2026-12-21T05:53:58+05:30, Jobs, skip sonar-AaKUA-obi3wRhyAg8sdU (done: ready-for-review)
+2026-12-21T05:53:58+05:30, Jobs, skip pkg-is-stream (done: gave-up)
+2026-12-21T05:53:58+05:30, Jobs, skip pkg-readable-stream (done: ready-for-review)
+2026-12-21T05:53:58+05:30, Jobs, skip pkg-safe-stable-stringify (done: gave-up)
+2026-12-21T05:53:58+05:30, Jobs, skip pkg-stack-trace (done: gave-up)
+2026-12-21T05:53:58+05:30, Jobs, All jobs processed
+2026-12-21T05:53:59+05:30, Reviewer, open PRs: 0; merged 0, closed 0, left for a person 0
+2026-12-21T05:53:59+05:30, NightTrace, round 14: idle re-check found 0 new jobs
+2026-12-21T06:23:59+05:30, NightTrace, round 14: idle re-check at 2026-12-21T06:23:59+05:30
+2026-12-21T06:53:59+05:30, NightTrace, round 14: idle re-check at 2026-12-21T06:53:59+05:30
+2026-12-21T07:00:00+05:30, NightTrace, Writing morning report at 2026-12-21T07:00:00+05:30
+2026-12-21T07:00:00+05:30, Reporter, Wrote morning report: 24 jobs, 13 rounds
+2026-12-21T07:00:00+05:30, Reporter, Could not open the morning issue: gh issue create failed: the 'vitatAkhil/winston' repository has disabled issues
+2026-12-21T07:00:03+05:30, Reporter, Sent the Morning Brief to Slack
+2026-12-21T07:00:09+05:30, Reporter, Sent the Morning Brief to email
+2026-12-21T07:00:09+05:30, NightTrace, Night finished: 2026-12-21T07:00:09+05:30 after 13 rounds

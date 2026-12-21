@@ -1,0 +1,52 @@
+{
+  "id": "sonar-AaKUA-pMi3wRhyAg8sdu",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube BUG (MAJOR): Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+  "riskScore": 40,
+  "files": [
+    "test/helpers/scripts/default-rejections.js"
+  ],
+  "status": "merged",
+  "steps": [
+    "branch",
+    "fix",
+    "test",
+    "guard",
+    "push",
+    "gate"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "exitCode": 0
+    },
+    {
+      "round": 2,
+      "exitCode": 0,
+      "sessionId": "sess_5fee5b5b0348162a"
+    }
+  ],
+  "testResults": [
+    {
+      "run": 1,
+      "passed": true,
+      "output": "on Format option\n      ✓ should create multiple files correctly with rotation Function (22 ms)\n    Archive option\n      ✓ should archive log file when max size is exceeded (64 ms)\n      ✓ should not archive log file when max size is exceeded (64 ms)\n    Maxsize option\n      ✓ should create a new file the configured max size is exceeded (42 ms)\n      ✓ should not exceed max size for any file (43 ms)\n    Maxfiles option\n      ✓ should not exceed the max files (5004 ms)\n      ✓ should delete the oldest file when maxfiles is met (2 ms)\n    Tailable option\n      ✓ should write to original file and older files will be in ascending order (23 ms)\n      ✓ should write to the newest file and older files will be in descending order (23 ms)\n    Lazy option\n      ✓ should not create log file until needed when lazy is enabled (1 ms)\n      ✓ should create log files on initializaiton when lazy is enabled (21 ms)\n    Stream Option\n      ✎ todo should display the deprecation notice\n      ✎ todo should write to the stream when logged to with expected object\n    Flushing on end (issue #1504)\n      ✓ should flush all messages to file when logger.end() is called (3 ms)\n      ✓ should flush all messages when transport finish event is used (2 ms)\n\nPASS test/unit/winston/transports/00-file-stress.test.js (41.132 s)\n  File (stress)\n    ✓ should handle a high volume of writes (10130 ms)\n    ✓ should handle a high volume of large writes (10449 ms)\n    ✓ should handle a high volume of large writes synchronous (10019 ms)\n    ✓ should handle a high volume of writes with lazy option enabled (10116 ms)\n\nA worker process has failed to exit gracefully and has been force exited. This is likely caused by tests leaking due to improper teardown. Try running with --detectOpenHandles to find leaks. Active timers can also cause this, ensure that .unref() was called on them.\nTest Suites: 22 passed, 22 total\nTests:       3 todo, 237 passed, 240 total\nSnapshots:   0 total\nTime:        41.803 s, estimated 42 s\n"
+    },
+    {
+      "run": 2,
+      "passed": true,
+      "output": "ion Format option\n      ✓ should create multiple files correctly with rotation Function (23 ms)\n    Archive option\n      ✓ should archive log file when max size is exceeded (64 ms)\n      ✓ should not archive log file when max size is exceeded (65 ms)\n    Maxsize option\n      ✓ should create a new file the configured max size is exceeded (42 ms)\n      ✓ should not exceed max size for any file (44 ms)\n    Maxfiles option\n      ✓ should not exceed the max files (5003 ms)\n      ✓ should delete the oldest file when maxfiles is met (3 ms)\n    Tailable option\n      ✓ should write to original file and older files will be in ascending order (23 ms)\n      ✓ should write to the newest file and older files will be in descending order (23 ms)\n    Lazy option\n      ✓ should not create log file until needed when lazy is enabled (2 ms)\n      ✓ should create log files on initializaiton when lazy is enabled (22 ms)\n    Stream Option\n      ✎ todo should display the deprecation notice\n      ✎ todo should write to the stream when logged to with expected object\n    Flushing on end (issue #1504)\n      ✓ should flush all messages to file when logger.end() is called (4 ms)\n      ✓ should flush all messages when transport finish event is used (2 ms)\n\nPASS test/unit/winston/transports/00-file-stress.test.js (41.12 s)\n  File (stress)\n    ✓ should handle a high volume of writes (10139 ms)\n    ✓ should handle a high volume of large writes (10433 ms)\n    ✓ should handle a high volume of large writes synchronous (10017 ms)\n    ✓ should handle a high volume of writes with lazy option enabled (10116 ms)\n\nA worker process has failed to exit gracefully and has been force exited. This is likely caused by tests leaking due to improper teardown. Try running with --detectOpenHandles to find leaks. Active timers can also cause this, ensure that .unref() was called on them.\nTest Suites: 22 passed, 22 total\nTests:       3 todo, 237 passed, 240 total\nSnapshots:   0 total\nTime:        41.802 s, estimated 42 s\n"
+    },
+    {
+      "run": 3,
+      "passed": true,
+      "output": "on Format option\n      ✓ should create multiple files correctly with rotation Function (22 ms)\n    Archive option\n      ✓ should archive log file when max size is exceeded (63 ms)\n      ✓ should not archive log file when max size is exceeded (65 ms)\n    Maxsize option\n      ✓ should create a new file the configured max size is exceeded (44 ms)\n      ✓ should not exceed max size for any file (44 ms)\n    Maxfiles option\n      ✓ should not exceed the max files (5003 ms)\n      ✓ should delete the oldest file when maxfiles is met (3 ms)\n    Tailable option\n      ✓ should write to original file and older files will be in ascending order (24 ms)\n      ✓ should write to the newest file and older files will be in descending order (23 ms)\n    Lazy option\n      ✓ should not create log file until needed when lazy is enabled (1 ms)\n      ✓ should create log files on initializaiton when lazy is enabled (22 ms)\n    Stream Option\n      ✎ todo should display the deprecation notice\n      ✎ todo should write to the stream when logged to with expected object\n    Flushing on end (issue #1504)\n      ✓ should flush all messages to file when logger.end() is called (4 ms)\n      ✓ should flush all messages when transport finish event is used (1 ms)\n\nPASS test/unit/winston/transports/00-file-stress.test.js (41.121 s)\n  File (stress)\n    ✓ should handle a high volume of writes (10134 ms)\n    ✓ should handle a high volume of large writes (10447 ms)\n    ✓ should handle a high volume of large writes synchronous (10018 ms)\n    ✓ should handle a high volume of writes with lazy option enabled (10116 ms)\n\nA worker process has failed to exit gracefully and has been force exited. This is likely caused by tests leaking due to improper teardown. Try running with --detectOpenHandles to find leaks. Active timers can also cause this, ensure that .unref() was called on them.\nTest Suites: 22 passed, 22 total\nTests:       3 todo, 237 passed, 240 total\nSnapshots:   0 total\nTime:        41.806 s, estimated 42 s\n"
+    }
+  ],
+  "commitHash": "299f907d784e830cc204d46eb198b9aaf86d46f9",
+  "guardDetails": "all checks passed",
+  "prNumber": 2,
+  "prUrl": "https://github.com/vitatAkhil/winston/pull/2",
+  "holdReason": "the fix also changes tests",
+  "reviewNote": "This change fixes a SonarQube MAJOR bug by properly handling an unhandled promise rejection in a test fixture file. The modification is minimal, safe, and doesn't alter any functional behavior of the library. It simply makes the code compliant with static analysis requirements."
+}

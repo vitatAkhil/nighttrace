@@ -1,0 +1,35 @@
+You are the Reviewer in NightTrace. This folder is a copy of the whole repository with the pull request's code. Read the changed files and the code that uses them. Do not change any file.
+A night job opened this pull request: nighttrace(pkg-async): Update async from  to 3.2.6
+The tests and the SonarQube quality gate passed. Answer MERGE only if the change is safe: it keeps the same behaviour for users (or fixes a real bug), fits how the repository uses this code, and is more than comments. For a package update, check every place the package is used.
+If a test file changes, do this before you answer: for each changed test, find the library code it runs, and write one line: TEST: <test name> | BEFORE: <what the library had to do for the test to pass> | AFTER: <what the library has to do now>. If AFTER asks the library to do less than BEFORE, or less than the test name says, answer KEEP.
+Answer with exactly one line: MERGE: <short reason> or KEEP: <short reason>.
+
+```diff
+diff --git a/package-lock.json b/package-lock.json
+index 0a17e82c0..a610fe08e 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -11,7 +11,7 @@
+ 			"dependencies": {
+ 				"@colors/colors": "^1.6.0",
+ 				"@dabh/diagnostics": "^2.0.8",
+-				"async": "^3.2.3",
++				"async": "^3.2.6",
+ 				"is-stream": "^2.0.0",
+ 				"logform": "^2.7.0",
+ 				"one-time": "^1.0.0",
+diff --git a/package.json b/package.json
+index 637784f1a..05821a38b 100644
+--- a/package.json
++++ b/package.json
+@@ -26,7 +26,7 @@
+ 	"dependencies": {
+ 		"@colors/colors": "^1.6.0",
+ 		"@dabh/diagnostics": "^2.0.8",
+-		"async": "^3.2.3",
++		"async": "^3.2.6",
+ 		"is-stream": "^2.0.0",
+ 		"logform": "^2.7.0",
+ 		"one-time": "^1.0.0",
+
+```
