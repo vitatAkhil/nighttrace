@@ -14,6 +14,7 @@ import { repoEnv, runCommand } from "../run.js";
 import { findTirion, findGit, findNpm, findGh, isForkRemote } from "../tools.js";
 import { fakeFixReason } from "../fake-assert.js";
 import { weakenedTestReason } from "../test-integrity.js";
+import { jobEvidence, type JobEvidence } from "../evidence.js";
 import { mergeArgs } from "../exact-sha.js";
 import { autoMergeMode } from "../auto-merge.js";
 import { mainGateHold } from "../main-gate.js";
@@ -105,6 +106,8 @@ interface JobState {
     testResultsData?: TestResultData[];
     omegaTirionResults?: OmegaTirionResult[];
     holdReason?: string;
+    /** What the Checker saw on the exact commit it pushed: test runs, guard and SonarQube's gate (evidence.ts). */
+    evidence?: JobEvidence;
 }
 
 interface TestResultData {
@@ -1043,6 +1046,11 @@ async function stepGate(
         pushedSha = shaResult.stdout.trim();
     }
 
+    // The evidence is about this commit and these test runs; a gate fix below replaces both.
+    // After a restart the runs come from the saved job state.
+    let checkedSha = pushedSha;
+    let checkedRuns: { passed: boolean }[] = testResults.length > 0 ? testResults : job.testResultsData ?? [];
+
     // Wait for SonarCloud to analyze the pushed commit
     if (pushedSha) {
         await appendLog("Checker", `${job.id}: waiting for commit ${pushedSha.slice(0, 7)} in SonarCloud`);
@@ -1084,6 +1092,7 @@ async function stepGate(
         if (!testResult.ok) {
             return { ok: false, error: "gave-up: tests fail after gate fix", status: "gave-up" };
         }
+        checkedRuns = testResult.testResults;
 
         const guardResult = await stepGuard(target, job, card);
         if (!guardResult.ok) {
@@ -1099,6 +1108,7 @@ async function stepGate(
             const shaResult2 = await runCommand(gitPath, ["rev-parse", "HEAD"], { cwd: target, timeout: TIMEOUT_GIT });
             newSha = shaResult2.stdout.trim();
         }
+        checkedSha = newSha;
         if (newSha) {
             const found = await waitForNewCommit(
                 sonarProjectKey, job.prNumber, newSha,
@@ -1131,6 +1141,9 @@ async function stepGate(
     }
 
     // Gate is OK — apply merge rule
+    // The guard passed: this step runs only after it, and a gate fix stops when it fails.
+    job.evidence = jobEvidence(checkedSha, checkedRuns, true, "OK");
+    await appendLog("Checker", `${job.id}: evidence kept for ${checkedSha.slice(0, 7)}: ${checkedRuns.length} test run(s), guard passed, gate passed`);
     const autoMerge = getAutoMerge();
     const riskScore = job.riskScore ?? 50;
 
@@ -1336,6 +1349,7 @@ export function createJobsTool(nightDir: string, deps?: { fetch?: typeof fetch }
                         const result = await stepTest(job, target, nightDir);
                         jobRecord.testResults = result.testResults;
                         accumulatedTestResults = result.testResults;
+                        job.testResultsData = result.testResults;
                         if (!result.ok) {
                             // Send back to Tirion with --resume and last 40 lines of test output
                             const lastFail = result.testResults.find(tr => !tr.passed);
@@ -1359,6 +1373,7 @@ export function createJobsTool(nightDir: string, deps?: { fetch?: typeof fetch }
                             const testResult2 = await stepTest(job, target, nightDir);
                             jobRecord.testResults = testResult2.testResults;
                             accumulatedTestResults = testResult2.testResults;
+                            job.testResultsData = testResult2.testResults;
                             if (!testResult2.ok) {
                                 job.status = "gave-up"; jobGaveUp = true;
                                 giveUpReason = "tests fail"; break;
@@ -1413,6 +1428,7 @@ export function createJobsTool(nightDir: string, deps?: { fetch?: typeof fetch }
                 // Fix: Copy the giveUp reason to jobRecord so it shows in morning report
                 if (job.gaveUpReason) jobRecord.gaveUpReason = job.gaveUpReason;
                 if (job.holdReason) jobRecord.holdReason = job.holdReason;
+                if (job.evidence) jobRecord.evidence = job.evidence;
 
                 await writeFile(`${jobsDir}/${jobId}.job.json`, JSON.stringify(jobRecord, null, 2));
                 await writeState(`${nightDir}/state.json`, { step: "jobs", target, jobs, onlyJobId });

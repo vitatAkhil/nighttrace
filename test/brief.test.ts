@@ -31,10 +31,11 @@ function seedNight(name: string): string {
 	const night = join(runs, name);
 	mkdirSync(join(night, "jobs"), { recursive: true });
 	const pass = [{ run: 1, passed: true }, { run: 2, passed: true }, { run: 3, passed: true }];
+	const evidence = { sha: "c05fac91262750964948c95eb4db777b42c200b6", tests: { runs: 3, passed: 3 }, guard: "PASS", sonar: "PASS", checkedAt: "2026-12-21T01:00:00.000Z" };
 	const jobs = [
-		{ id: "a", title: "Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt`.", status: "merged", prNumber: 1, testResultsData: pass },
-		{ id: "b", title: "Fix SonarQube CODE_SMELL (BLOCKER): Add an assertion.", status: "ready-for-review", riskScore: 50, prNumber: 2, testResultsData: pass },
-		{ id: "c", title: "Update pkg", status: "ready-for-review", riskScore: 10, prNumber: 3, testResultsData: pass },
+		{ id: "a", title: "Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt`.", status: "merged", prNumber: 1, testResultsData: pass, evidence },
+		{ id: "b", title: "Fix SonarQube CODE_SMELL (BLOCKER): Add an assertion.", status: "ready-for-review", riskScore: 50, prNumber: 2, testResultsData: pass, evidence },
+		{ id: "c", title: "Update pkg", status: "ready-for-review", riskScore: 10, prNumber: 3, testResultsData: pass, evidence },
 		{ id: "d", title: "Fix tests", status: "gave-up", testResultsData: [{ run: 1, passed: false }] },
 	];
 	for (const j of jobs) writeFileSync(join(night, "jobs", `${j.id}.job.json`), JSON.stringify(j));
@@ -51,7 +52,7 @@ test("brief: facts come from job state, starts and the log of this night", () =>
 	assert.equal(b.duration, "8h 12m");
 	assert.equal(b.starts, 2);
 	assert.equal(b.jobs, 4);
-	assert.equal(b.verified, 3, "merged and waiting jobs passed the tests and the gate");
+	assert.equal(b.verified, 3, "jobs whose evidence shows the tests, the guard and the gate passed");
 	assert.equal(b.merged, 2, "PR #3 was merged by the Reviewer");
 	assert.equal(b.prs, 3);
 	assert.equal(`${b.testsPassed}/${b.testsRun}`, "9/10");
