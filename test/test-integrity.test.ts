@@ -57,7 +57,8 @@ test("the Checker refuses a weakened test before it opens a PR, and Tirion is to
 	const weakened = jobs.indexOf("if (weakened) reasons.push(weakened);");
 	const refuse = jobs.indexOf('if (reasons.length > 0) return { ok: false, details: reasons.join("; ") };');
 	assert.ok(skip !== -1 && skip < weakened && weakened < refuse, "the guard adds a weakened test to its reasons before it refuses");
-	assert.ok(jobs.includes("- Never change what a test checks to make an issue go away: keep each test's inputs and expected values, and fix the library code instead"));
+	assert.ok(jobs.includes("...FIXER_RULES.map"), "the prompt lists the rules of src/fixer-flags.ts");
+	assert.ok(readFileSync("src/fixer-flags.ts", "utf8").includes("Never change what a test checks to make an issue go away: keep each test's inputs and expected values, and fix the library code instead"));
 });
 
 test("untrusted text is cleaned, cut, and kept between markers it cannot close", () => {
