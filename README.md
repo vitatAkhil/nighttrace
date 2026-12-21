@@ -16,7 +16,7 @@ It is built with the three Night Shift tools: **Tirion** fixes and reviews the c
 | Both together | No merge until SonarQube's gate passes on the exact commit that was pushed ([`src/exact-sha.ts`](src/exact-sha.ts)). A failed gate goes back to Tirion once, with the SonarQube issues. A pull request the Checker does not merge itself goes to a second Tirion, which reviews it with the Checker's evidence as fixed facts and must answer in JSON ([`src/review-answer.ts`](src/review-answer.ts)). |
 | Would a team leave it running? | [Safety](#safety-why-we-let-it-merge): only forks, only code and tests (never settings, CI files or build output), merging is opt-in, tests pass 3 times, no fix may weaken a test, nothing merges while `main`'s gate is red, the target's code and Tirion run with the logins hidden, and the Reviewer only reads. [What the nights taught us](#what-the-nights-taught-us): each mistake became a check. [Honest limits](#honest-limits). |
 | Morning report | [The Morning Brief](#the-morning-brief) by email, Slack and Discord, and the full report as an issue ([night 2](https://github.com/vitatAkhil/ws/issues/8)). Every number comes from saved state, not from a model. |
-| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 339 tests, 89.73% of lines covered ([Tests and coverage](#tests-and-coverage)). |
+| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 341 tests, 89.78% of lines covered ([Tests and coverage](#tests-and-coverage)). |
 | Check it yourself | `npm run verify` reads the published nights again with no keys: Omega's journal through Omega's own store, the 6-hour stretch, every kill and restart, and the evidence for every merge. `npm run plug-demo` kills a real night process in the middle of a fix and starts it again ([Check it yourself](#check-it-yourself)). |
 
 ## Results
@@ -42,6 +42,7 @@ You do not have to trust this README. After `npm install && npm run build`, thre
 npm run verify       # reads every night in runs/ again; add "-- --online" to also read this repository's public SonarQube gate
 npm run plug-demo    # starts a real night process with a fake Tirion, sends SIGKILL in the middle of a fix, starts it again
 npm run drill        # gives each guard the mistake it was written for: 17 traps, most from our nights, and 5 safe changes
+npm run mutants      # plants 10 defects in a copy of the safety checks: the tests must catch each one
 ```
 
 `npm run verify` ([`src/verify.ts`](src/verify.ts)) prints one line per check and ends with exit code 1 when a check fails. For night 3 it prints:
@@ -168,6 +169,20 @@ guard drill passed: 17 of 17 traps stopped, 5 of 5 safe changes allowed
 ```
 
 The drill checks the guards of this build. It does not ask Tirion to fix a trap and it does not scan anything with SonarQube, so it does not prove how the model behaves.
+
+### The mutation demo
+
+The drill asks whether the guards stop a bad change. `npm run mutants` asks the question one level up: would our tests notice if a guard itself were broken ([`src/mutants.ts`](src/mutants.ts))? It copies the built code to a temp folder and plants one small defect at a time in a safety check, for example "a job counts as verified although one of its test runs failed" or "a review that says MERGE but lists problems still merges". Then it runs the test file of that check. A test must fail. The same tests run on the untouched copy first and must pass, so a failure comes from the defect alone.
+
+```
+CAUGHT  failed-test-run: a job counts as verified although one of its test runs failed (test/evidence.test.ts)
+CAUGHT  merge-with-findings: a review that says MERGE but lists problems still merges (test/review-answer.test.ts)
+CAUGHT  older-commit-analysed: a pull request may merge although SonarQube analysed an older commit (test/exact-sha.test.ts)
+...
+mutation demo passed: 10 of 10 planted defects caught by the tests
+```
+
+The ten defects are chosen by hand in the checks that decide about a merge: the evidence, the Reviewer's answer, the exact commit, the gate, fake assertions, the merge switch and the scope. This is a small demonstration, not a mutation score of the whole code base. It also runs as a test, so a safety check that loses its test fails the build.
 
 ## Crash recovery and the pull-the-plug test
 
@@ -315,7 +330,7 @@ Tirion fixed NightTrace before night 2 ([PR #15](https://github.com/vitatAkhil/n
 
 ## Tests and coverage
 
-NightTrace has 339 tests in 56 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **89.73% of lines, 87.55% of branches and 96.53% of functions** of the built code. To measure it yourself:
+NightTrace has 341 tests in 57 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **89.78% of lines, 87.64% of branches and 96.59% of functions** of the built code. To measure it yourself:
 
 ```bash
 npm run build
@@ -342,6 +357,7 @@ The coverage number comes from Node, not from SonarQube. The project uses SonarQ
 - The hook that stops the Fixer's commits, pushes and installs reads the text of a shell command. A command that hides those words, for example inside a script file, is not seen. The hidden logins and the guard are the checks behind it.
 - No mutation testing: NightTrace does not prove that the tests would catch a wrong fix. It runs the tests three times and checks that the fix did not make them weaker.
 - The guard drill tests the guards with recorded mistakes. It is not a trial run of the model.
+- The mutation demo plants 10 defects chosen by hand in the safety checks. It is not a mutation score of the whole code base.
 - The map step's kill-and-resume is proven by a test that kills a real process. Nights 2 and 3, whose kills are shown above, ran before the map step.
 
 ## Project structure
@@ -380,6 +396,7 @@ nighttrace/
 │   ├── leftovers.ts        stops what a stopped night left running
 │   ├── publish.ts          checks a night's files for secrets before they are committed
 │   ├── verify.ts           npm run verify: checks the published nights again, with no keys
+│   ├── mutants.ts          npm run mutants: plants defects in a copy of the safety checks; the tests must catch them
 │   └── drill.ts            npm run drill: the guard drill that runs before every night
 ├── scripts/
 │   ├── run-night.sh        the runner our nights use

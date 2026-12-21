@@ -14,7 +14,8 @@
     "publish-night": "node dist/publish.js",
     "verify": "node dist/verify.js",
     "plug-demo": "node --test --test-force-exit test/crash-resume.test.ts",
-    "drill": "node dist/drill.js"
+    "drill": "node dist/drill.js",
+    "mutants": "node dist/mutants.js"
   },
   "dependencies": {
     "@future-agi/omega-core": "^1.5.0"
