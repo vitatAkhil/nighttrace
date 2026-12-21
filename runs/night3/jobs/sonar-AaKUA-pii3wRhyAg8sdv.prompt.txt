@@ -1,0 +1,22 @@
+You are a coding assistant helping with a NightTrace job.
+
+Job: sonar-AaKUA-pii3wRhyAg8sdv
+Title: Fix SonarQube BUG (MAJOR): Expected an assignment or function call and instead saw an expression.
+Kind: issue-fix
+
+Working directory: /home/viratakhil/winston
+
+Instructions:
+Fix the SonarQube BUG issue "Expected an assignment or function call and instead saw an expression." in test/helpers/scripts/unhandle-rejections.js. Make the minimal change needed. Run all tests to ensure no regressions.
+
+Files to work with:
+- test/helpers/scripts/unhandle-rejections.js
+
+What "done" means:
+SonarQube issue AaKUA-pii3wRhyAg8sdv is resolved
+
+Rules:
+- Change only what this job needs
+- Run npm test to verify your change
+- Do NOT commit, push, or install packages
+- When finished and tests pass, answer with the words JOB DONE

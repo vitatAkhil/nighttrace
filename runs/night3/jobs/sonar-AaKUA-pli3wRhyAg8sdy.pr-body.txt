@@ -1,0 +1,30 @@
+## NightTrace Job: sonar-AaKUA-pli3wRhyAg8sdy
+
+**Title:** Fix SonarQube BUG (MAJOR): Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+**Kind:** issue-fix
+**Risk Score:** 40
+
+### What was picked
+Fix the SonarQube BUG issue "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator." in test/helpers/scripts/log-rejections.js. Make the minimal change needed. Run all tests to ensure no regressions.
+
+### Changes
+```
+test/helpers/scripts/log-rejections.js | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

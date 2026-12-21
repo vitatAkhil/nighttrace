@@ -1,0 +1,46 @@
+{
+  "id": "pkg--dabh-diagnostics",
+  "kind": "package-update",
+  "title": "Update @dabh/diagnostics from 2.0.8 to 2.0.9",
+  "riskScore": 20,
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "status": "merged",
+  "steps": [
+    "branch",
+    "fix",
+    "test",
+    "guard",
+    "push",
+    "gate"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "exitCode": 0
+    }
+  ],
+  "testResults": [
+    {
+      "run": 1,
+      "passed": true,
+      "output": "ion Format option\n      ✓ should create multiple files correctly with rotation Function (23 ms)\n    Archive option\n      ✓ should archive log file when max size is exceeded (65 ms)\n      ✓ should not archive log file when max size is exceeded (62 ms)\n    Maxsize option\n      ✓ should create a new file the configured max size is exceeded (46 ms)\n      ✓ should not exceed max size for any file (42 ms)\n    Maxfiles option\n      ✓ should not exceed the max files (5003 ms)\n      ✓ should delete the oldest file when maxfiles is met (2 ms)\n    Tailable option\n      ✓ should write to original file and older files will be in ascending order (22 ms)\n      ✓ should write to the newest file and older files will be in descending order (22 ms)\n    Lazy option\n      ✓ should not create log file until needed when lazy is enabled (2 ms)\n      ✓ should create log files on initializaiton when lazy is enabled (21 ms)\n    Stream Option\n      ✎ todo should display the deprecation notice\n      ✎ todo should write to the stream when logged to with expected object\n    Flushing on end (issue #1504)\n      ✓ should flush all messages to file when logger.end() is called (4 ms)\n      ✓ should flush all messages when transport finish event is used (2 ms)\n\nPASS test/unit/winston/transports/00-file-stress.test.js (41.107 s)\n  File (stress)\n    ✓ should handle a high volume of writes (10130 ms)\n    ✓ should handle a high volume of large writes (10445 ms)\n    ✓ should handle a high volume of large writes synchronous (10019 ms)\n    ✓ should handle a high volume of writes with lazy option enabled (10116 ms)\n\nA worker process has failed to exit gracefully and has been force exited. This is likely caused by tests leaking due to improper teardown. Try running with --detectOpenHandles to find leaks. Active timers can also cause this, ensure that .unref() was called on them.\nTest Suites: 22 passed, 22 total\nTests:       3 todo, 237 passed, 240 total\nSnapshots:   0 total\nTime:        41.78 s, estimated 42 s\n"
+    },
+    {
+      "run": 2,
+      "passed": true,
+      "output": "ion Format option\n      ✓ should create multiple files correctly with rotation Function (24 ms)\n    Archive option\n      ✓ should archive log file when max size is exceeded (65 ms)\n      ✓ should not archive log file when max size is exceeded (63 ms)\n    Maxsize option\n      ✓ should create a new file the configured max size is exceeded (46 ms)\n      ✓ should not exceed max size for any file (43 ms)\n    Maxfiles option\n      ✓ should not exceed the max files (5003 ms)\n      ✓ should delete the oldest file when maxfiles is met (2 ms)\n    Tailable option\n      ✓ should write to original file and older files will be in ascending order (23 ms)\n      ✓ should write to the newest file and older files will be in descending order (22 ms)\n    Lazy option\n      ✓ should not create log file until needed when lazy is enabled (1 ms)\n      ✓ should create log files on initializaiton when lazy is enabled (21 ms)\n    Stream Option\n      ✎ todo should display the deprecation notice\n      ✎ todo should write to the stream when logged to with expected object\n    Flushing on end (issue #1504)\n      ✓ should flush all messages to file when logger.end() is called (3 ms)\n      ✓ should flush all messages when transport finish event is used (2 ms)\n\nPASS test/unit/winston/transports/00-file-stress.test.js (41.16 s)\n  File (stress)\n    ✓ should handle a high volume of writes (10133 ms)\n    ✓ should handle a high volume of large writes (10484 ms)\n    ✓ should handle a high volume of large writes synchronous (10018 ms)\n    ✓ should handle a high volume of writes with lazy option enabled (10118 ms)\n\nA worker process has failed to exit gracefully and has been force exited. This is likely caused by tests leaking due to improper teardown. Try running with --detectOpenHandles to find leaks. Active timers can also cause this, ensure that .unref() was called on them.\nTest Suites: 22 passed, 22 total\nTests:       3 todo, 237 passed, 240 total\nSnapshots:   0 total\nTime:        41.855 s, estimated 42 s\n"
+    },
+    {
+      "run": 3,
+      "passed": true,
+      "output": "ion Format option\n      ✓ should create multiple files correctly with rotation Function (24 ms)\n    Archive option\n      ✓ should archive log file when max size is exceeded (65 ms)\n      ✓ should not archive log file when max size is exceeded (64 ms)\n    Maxsize option\n      ✓ should create a new file the configured max size is exceeded (43 ms)\n      ✓ should not exceed max size for any file (42 ms)\n    Maxfiles option\n      ✓ should not exceed the max files (5004 ms)\n      ✓ should delete the oldest file when maxfiles is met (2 ms)\n    Tailable option\n      ✓ should write to original file and older files will be in ascending order (22 ms)\n      ✓ should write to the newest file and older files will be in descending order (22 ms)\n    Lazy option\n      ✓ should not create log file until needed when lazy is enabled (1 ms)\n      ✓ should create log files on initializaiton when lazy is enabled (21 ms)\n    Stream Option\n      ✎ todo should display the deprecation notice\n      ✎ todo should write to the stream when logged to with expected object\n    Flushing on end (issue #1504)\n      ✓ should flush all messages to file when logger.end() is called (4 ms)\n      ✓ should flush all messages when transport finish event is used (1 ms)\n\nPASS test/unit/winston/transports/00-file-stress.test.js (41.156 s)\n  File (stress)\n    ✓ should handle a high volume of writes (10133 ms)\n    ✓ should handle a high volume of large writes (10461 ms)\n    ✓ should handle a high volume of large writes synchronous (10018 ms)\n    ✓ should handle a high volume of writes with lazy option enabled (10114 ms)\n\nA worker process has failed to exit gracefully and has been force exited. This is likely caused by tests leaking due to improper teardown. Try running with --detectOpenHandles to find leaks. Active timers can also cause this, ensure that .unref() was called on them.\nTest Suites: 22 passed, 22 total\nTests:       3 todo, 237 passed, 240 total\nSnapshots:   0 total\nTime:        41.85 s, estimated 42 s\n"
+    }
+  ],
+  "commitHash": "96735d82a020558ff5d5da66736f0653628dcba3",
+  "guardDetails": "all checks passed",
+  "prNumber": 8,
+  "prUrl": "https://github.com/vitatAkhil/winston/pull/8"
+}

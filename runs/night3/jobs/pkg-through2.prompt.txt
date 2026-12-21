@@ -1,0 +1,42 @@
+Tests failed. Last output:
+    By default "node_modules" folder is ignored by transformers.
+
+    Here's what you can do:
+     • If you are trying to use ECMAScript Modules, see https://jestjs.io/docs/ecmascript-modules for how to enable it.
+     • If you are trying to use TypeScript, see https://jestjs.io/docs/getting-started#using-typescript
+     • To have some of your "node_modules" files transformed, you can specify a custom "transformIgnorePatterns" in your config.
+     • If you need a custom transformation, specify a "transform" option in your config.
+     • If you simply want to mock your non-JS modules (e.g. binary assets) you can stub them out with the "moduleNameMapper" config option.
+
+    You'll find more details and examples of these config options in the docs:
+    https://jestjs.io/docs/configuration
+    For information about custom transformations, see:
+    https://jestjs.io/docs/code-transformation
+
+    Details:
+
+    /home/viratakhil/winston/node_modules/through2/through2.js:8
+    import { Transform } from 'readable-stream'
+    ^^^^^^
+
+    SyntaxError: Cannot use import statement outside a module
+
+       9 | const assume = require('assume'),
+      10 |     fs = require('fs'),
+    > 11 |     through = require('through2'),
+         |               ^
+      12 |     spawn = require('child_process').spawn,
+      13 |     stream = require('stream'),
+      14 |     winston = require('../../lib/winston'),
+
+      at ModuleExecutor.compile (node_modules/jest-runtime/build/index.js:2104:44)
+      at Object.require (test/helpers/index.js:11:15)
+      at Object.require (test/integration/formats.test.js:14:15)
+
+
+Test Suites: 8 failed, 14 passed, 22 total
+Tests:       2 todo, 126 passed, 128 total
+Snapshots:   0 total
+Time:        6.49 s, estimated 82 s
+
+Fix the issue and run npm test. When it passes, answer JOB DONE.

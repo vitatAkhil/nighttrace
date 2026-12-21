@@ -1,0 +1,19 @@
+{
+  "id": "pkg-stack-trace",
+  "kind": "package-update",
+  "title": "Update stack-trace from 0.0.10 to 1.0.0",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "stack-trace is updated to 1.0.0 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "stack-trace",
+  "version": "1.0.0",
+  "instructions": "NightTrace has already installed stack-trace@1.0.0. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 80,
+  "reason": "outdated package stack-trace"
+}

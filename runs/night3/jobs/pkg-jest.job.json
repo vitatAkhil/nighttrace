@@ -1,0 +1,17 @@
+{
+  "id": "pkg-jest",
+  "kind": "package-update",
+  "title": "Update jest from 30.4.2 to 30.5.2",
+  "riskScore": 20,
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "status": "gave-up",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [],
+  "testResults": [],
+  "gaveUpReason": "gave-up: jest@30.5.2 needs Node 18+, but the project supports Node 12"
+}

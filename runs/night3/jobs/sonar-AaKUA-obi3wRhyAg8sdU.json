@@ -1,0 +1,16 @@
+{
+  "id": "sonar-AaKUA-obi3wRhyAg8sdU",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube CODE_SMELL (BLOCKER): Add some tests to this file or delete it.",
+  "files": [
+    "test/unit/winston/rejection-handler.test.js"
+  ],
+  "done": "SonarQube issue AaKUA-obi3wRhyAg8sdU is resolved",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "instructions": "Fix the SonarQube CODE_SMELL issue \"Add some tests to this file or delete it.\" in test/unit/winston/rejection-handler.test.js. Make the minimal change needed. Run all tests to ensure no regressions.",
+  "riskScore": 50,
+  "reason": "SonarQube issue AaKUA-obi3wRhyAg8sdU"
+}

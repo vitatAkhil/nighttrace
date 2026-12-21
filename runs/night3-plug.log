@@ -1,0 +1,50 @@
+2026-12-20T17:30:03+00:00 pull-the-plug test: waiting 20 minutes
+2026-12-20T23:36:33+05:30 stopped the first kill-test script (4145804): it looked for Tirion only in the night's process group, but Tirion runs in its own group
+2026-12-20T23:38:23+05:30 manual pull-the-plug (the owner asked): night process 4145816, Tirion fixing a job as process 4177818. Running now:
+4145816 4145816 node --env-file-if-exists=.env dist/cli.js --target /home/viratakhil/winston
+4177818 4177818 /home/viratakhil/.local/bin/tirion --prompt @/home/viratakhil/nightcrew/runs/night3/jobs/sonar-AaKUA-pki3wRhyAg8sdx.prompt.txt --cd /home/virata
+4177831 4177831 /proc/self/exe __tirion_telemetry_sender /home/viratakhil/.tirion/telemetry/telemetry.db 4177818-1797790102680112242
+2026-12-20T23:38:23+05:30 last lines of the night log before the kill:
+2026-12-20T23:38:21+05:30, Jobs, sonar-AaKUA-pki3wRhyAg8sdx: step branch
+2026-12-20T23:38:22+05:30, Jobs, sonar-AaKUA-pki3wRhyAg8sdx: step fix
+2026-12-20T23:38:22+05:30, Fixer, sonar-AaKUA-pki3wRhyAg8sdx: round 1
+2026-12-20T23:38:23+05:30 PLUG PULLED: sent SIGKILL to the night process and all 3 processes under it, Tirion included
+2026-12-20T23:38:25+05:30 processes still alive after the kill: 0
+2026-12-20T23:38:55+05:30 the night started again as process 4178285
+2026-12-20T23:40:25+05:30 night log after the restart:
+2026-12-20T23:38:54+05:30, Jobs, skip sonar-AaKUA-pMi3wRhyAg8sdu (done: ready-for-review)
+2026-12-20T23:38:54+05:30, Jobs, skip sonar-AaKUA-pli3wRhyAg8sdy (done: ready-for-review)
+2026-12-20T23:38:54+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdv (done: ready-for-review)
+2026-12-20T23:38:54+05:30, Jobs, skip sonar-AaKUA-pii3wRhyAg8sdw (done: ready-for-review)
+2026-12-20T23:38:54+05:30, Jobs, skip pkg--colors-colors (done: merged)
+2026-12-20T23:38:54+05:30, Jobs, sonar-AaKUA-pki3wRhyAg8sdx: resume at fix
+2026-12-20T23:38:54+05:30, Jobs, sonar-AaKUA-pki3wRhyAg8sdx: step fix
+2026-12-20T23:38:54+05:30, Fixer, sonar-AaKUA-pki3wRhyAg8sdx: round 1
+2026-12-20T23:55:17+05:30 manual pull-the-plug test 2: waiting for Tirion to work on a fix for 60 seconds
+2026-12-20T23:56:17+05:30 night process 4178285, Tirion fixing a job as process 335 for 60+ seconds. Running now:
+    335     335 /home/viratakhil/.local/bin/tirion --prompt @/home/viratakhil/nightcrew/runs/night3/jobs/pkg--types-node.prompt.txt --cd /home/viratakhil/winsto
+    344     344 /proc/self/exe __tirion_telemetry_sender /home/viratakhil/.tirion/telemetry/telemetry.db 335-1797791107703564203
+   1006     335 /home/viratakhil/.local/bin/tirion __tirion_session_network
+   1538    1538 /usr/bin/bwrap --die-with-parent --new-session --unshare-user --unshare-ipc --ro-bind / / --dev /dev --bind /home/viratakhil/.bun /home/viratakh
+   1540    1540 /usr/bin/bash -c { npm run test:typescript && __tirion_check_status=0 || __tirion_check_status=$?; { printf 'check 0 %s\n' "$__tirion_check_stat
+   1541    1540 npm run test:typescript
+   1552    1540 sh -c npx --package typescript tsc --project test
+   1553    1540 npm exec tsc --project test
+4178285 4178285 node --env-file-if-exists=.env dist/cli.js --target /home/viratakhil/winston
+2026-12-20T23:56:17+05:30 last lines of the night log before the kill:
+2026-12-20T23:55:04+05:30, Jobs, pkg--types-node: step branch
+2026-12-20T23:55:05+05:30, Jobs, pkg--types-node: step fix
+2026-12-20T23:55:05+05:30, Fixer, pkg--types-node: installing @types/node@26.6.12
+2026-12-20T23:55:07+05:30, Fixer, pkg--types-node: round 1
+2026-12-20T23:56:17+05:30 PLUG PULLED (test 2): sent SIGKILL to the night process and all 9 processes under it, Tirion included
+2026-12-20T23:56:19+05:30 processes still alive after the kill: 0
+2026-12-20T23:56:49+05:30 the night started again as process 1645
+2026-12-20T23:58:19+05:30 night log after the restart:
+2026-12-20T23:56:48+05:30, Jobs, skip pkg--babel-cli (done: gave-up)
+2026-12-20T23:56:48+05:30, Jobs, skip sonar-AaKUA-mzi3wRhyAg8scN (done: ready-for-review)
+2026-12-20T23:56:48+05:30, Jobs, skip pkg--babel-core (done: gave-up)
+2026-12-20T23:56:48+05:30, Jobs, skip pkg--babel-preset-env (done: gave-up)
+2026-12-20T23:56:48+05:30, Jobs, pkg--types-node: resume at fix
+2026-12-20T23:56:48+05:30, Jobs, pkg--types-node: step fix
+2026-12-20T23:56:48+05:30, Fixer, pkg--types-node: installing @types/node@26.6.12
+2026-12-20T23:56:49+05:30, Fixer, pkg--types-node: round 1

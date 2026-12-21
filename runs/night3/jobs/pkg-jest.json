@@ -1,0 +1,19 @@
+{
+  "id": "pkg-jest",
+  "kind": "package-update",
+  "title": "Update jest from 30.4.2 to 30.5.2",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "jest is updated to 30.5.2 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "jest",
+  "version": "30.5.2",
+  "instructions": "NightTrace has already installed jest@30.5.2. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 20,
+  "reason": "outdated package jest"
+}

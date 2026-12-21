@@ -1,0 +1,19 @@
+{
+  "id": "pkg--dabh-diagnostics",
+  "kind": "package-update",
+  "title": "Update @dabh/diagnostics from 2.0.8 to 2.0.9",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "@dabh/diagnostics is updated to 2.0.9 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "@dabh/diagnostics",
+  "version": "2.0.9",
+  "instructions": "NightTrace has already installed @dabh/diagnostics@2.0.9. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 20,
+  "reason": "outdated package @dabh/diagnostics"
+}

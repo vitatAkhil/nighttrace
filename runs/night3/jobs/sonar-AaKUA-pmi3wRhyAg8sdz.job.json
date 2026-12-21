@@ -1,0 +1,21 @@
+{
+  "id": "sonar-AaKUA-pmi3wRhyAg8sdz",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube BUG (MAJOR): Either remove this useless object instantiation of \"winston[name]\" or use it.",
+  "riskScore": 40,
+  "files": [
+    "test/helpers/handler-tests.js"
+  ],
+  "status": "already-fixed",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "exitCode": 0
+    }
+  ],
+  "testResults": [],
+  "gaveUpReason": "Tirion made no change"
+}

@@ -1,0 +1,22 @@
+You are a coding assistant helping with a NightTrace job.
+
+Job: sonar-AaKUA-mzi3wRhyAg8scN
+Title: Fix SonarQube CODE_SMELL (BLOCKER): Add some tests to this file or delete it.
+Kind: issue-fix
+
+Working directory: /home/viratakhil/winston
+
+Instructions:
+Fix the SonarQube CODE_SMELL issue "Add some tests to this file or delete it." in test/unit/winston/exception-handler.test.js. Make the minimal change needed. Run all tests to ensure no regressions.
+
+Files to work with:
+- test/unit/winston/exception-handler.test.js
+
+What "done" means:
+SonarQube issue AaKUA-mzi3wRhyAg8scN is resolved
+
+Rules:
+- Change only what this job needs
+- Run npm test to verify your change
+- Do NOT commit, push, or install packages
+- When finished and tests pass, answer with the words JOB DONE

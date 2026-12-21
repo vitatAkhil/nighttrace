@@ -1,0 +1,19 @@
+{
+  "id": "pkg--babel-core",
+  "kind": "package-update",
+  "title": "Update @babel/core from 7.28.5 to 8.1.9",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "@babel/core is updated to 8.1.9 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "@babel/core",
+  "version": "8.1.9",
+  "instructions": "NightTrace has already installed @babel/core@8.1.9. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 50,
+  "reason": "outdated package @babel/core"
+}

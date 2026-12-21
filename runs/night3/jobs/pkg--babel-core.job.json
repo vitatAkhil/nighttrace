@@ -1,0 +1,17 @@
+{
+  "id": "pkg--babel-core",
+  "kind": "package-update",
+  "title": "Update @babel/core from 7.28.5 to 8.1.9",
+  "riskScore": 50,
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "status": "gave-up",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [],
+  "testResults": [],
+  "gaveUpReason": "gave-up: @babel/core@8.1.9 needs Node 22+, but the project supports Node 12"
+}

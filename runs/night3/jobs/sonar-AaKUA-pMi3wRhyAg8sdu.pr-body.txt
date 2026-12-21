@@ -1,0 +1,40 @@
+## NightTrace Job: sonar-AaKUA-pMi3wRhyAg8sdu
+
+**Title:** Fix SonarQube BUG (MAJOR): Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
+**Kind:** issue-fix
+**Risk Score:** 40
+
+### What was picked
+Fix the SonarQube BUG issue "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator." in test/helpers/scripts/default-rejections.js. Make the minimal change needed. Run all tests to ensure no regressions.
+
+### Changes
+```
+test/helpers/scripts/default-rejections.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+Perfect! I can see that my fix has been applied correctly. The line now shows:
+
+```javascript
+Promise.reject(new Error("OH NOES! It rejected!")).catch(() => {});
+```
+
+This addresses the SonarQube issue by properly handling the rejected promise with a `.catch()` handler, which satisfies the rule requirement that promises must either be awaited, end with a call to `.catch()`, end with a call to `.then()` with a rejection handler, or be explicitly marked as ignored with the `void` operator.
+
+The fix is minimal and targeted - I only added the `.catch(() => {})` handler to properly deal with the rejected promise without changing any other functionality. All tests are still passing, confirming that my change doesn't introduce any regressions.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

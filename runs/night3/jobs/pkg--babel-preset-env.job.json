@@ -1,0 +1,17 @@
+{
+  "id": "pkg--babel-preset-env",
+  "kind": "package-update",
+  "title": "Update @babel/preset-env from 7.29.7 to 8.1.5",
+  "riskScore": 50,
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "status": "gave-up",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [],
+  "testResults": [],
+  "gaveUpReason": "gave-up: npm install failed"
+}

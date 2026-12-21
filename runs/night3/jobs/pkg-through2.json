@@ -1,0 +1,19 @@
+{
+  "id": "pkg-through2",
+  "kind": "package-update",
+  "title": "Update through2 from 4.0.2 to 5.0.14",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "through2 is updated to 5.0.14 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "through2",
+  "version": "5.0.14",
+  "instructions": "NightTrace has already installed through2@5.0.14. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 50,
+  "reason": "outdated package through2"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "pkg-rimraf",
+  "kind": "package-update",
+  "title": "Update rimraf from 5.0.10 to 6.1.5",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "rimraf is updated to 6.1.5 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "rimraf",
+  "version": "6.1.5",
+  "instructions": "NightTrace has already installed rimraf@6.1.5. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 50,
+  "reason": "outdated package rimraf"
+}

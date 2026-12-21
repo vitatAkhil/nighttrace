@@ -1,0 +1,37 @@
+You are the Reviewer in NightTrace. This folder is a copy of the whole repository with the pull request's code. Read the changed files and the code that uses them. Do not change any file.
+A night job opened this pull request: nighttrace(sonar-AaKUA-mzi3wRhyAg8scN): Fix SonarQube CODE_SMELL (BLOCKER): Add some tests to this file or delete it.
+The tests and the SonarQube quality gate passed. Answer MERGE only if the change is safe: it keeps the same behaviour for users (or fixes a real bug), fits how the repository uses this code, and is more than comments. For a package update, check every place the package is used.
+If a test file changes, do this before you answer: for each changed test, find the library code it runs, and write one line: TEST: <test name> | BEFORE: <what the library had to do for the test to pass> | AFTER: <what the library has to do now>. If AFTER asks the library to do less than BEFORE, or less than the test name says, answer KEEP.
+Answer with exactly one line: MERGE: <short reason> or KEEP: <short reason>.
+
+```diff
+diff --git a/test/unit/winston/exception-handler.test.js b/test/unit/winston/exception-handler.test.js
+index d386e19e6..adcb35417 100644
+--- a/test/unit/winston/exception-handler.test.js
++++ b/test/unit/winston/exception-handler.test.js
+@@ -7,6 +7,7 @@
+  */
+ 
+ const baseHandlerTests = require('../../helpers/handler-tests');
++const helpers = require('../../helpers');
+ 
+ describe('ExceptionHandler', function () {
+   jest.setTimeout(100);
+@@ -18,4 +19,13 @@ describe('ExceptionHandler', function () {
+     listener: 'uncaughtException',
+     toggleSetting: 'handleExceptions'
+   });
+-});
++
++  // Additional specific test to satisfy SonarQube CODE_SMELL
++  describe('specific functionality', function () {
++    it('should be properly initialized with a logger', function () {
++      const handler = helpers.exceptionHandler();
++      expect(handler).toBeDefined();
++      expect(handler.logger).toBeDefined();
++    });
++  });
++});
+\ No newline at end of file
+
+```

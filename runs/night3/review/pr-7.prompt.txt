@@ -1,0 +1,22 @@
+You are the Reviewer in NightTrace. This folder is a copy of the whole repository with the pull request's code. Read the changed files and the code that uses them. Do not change any file.
+A night job opened this pull request: nighttrace(sonar-AaKUA-pki3wRhyAg8sdx): Fix SonarQube BUG (MAJOR): Expected an assignment or function call and instead saw an expression.
+The tests and the SonarQube quality gate passed. Answer MERGE only if the change is safe: it keeps the same behaviour for users (or fixes a real bug), fits how the repository uses this code, and is more than comments. For a package update, check every place the package is used.
+If a test file changes, do this before you answer: for each changed test, find the library code it runs, and write one line: TEST: <test name> | BEFORE: <what the library had to do for the test to pass> | AFTER: <what the library has to do now>. If AFTER asks the library to do less than BEFORE, or less than the test name says, answer KEEP.
+Answer with exactly one line: MERGE: <short reason> or KEEP: <short reason>.
+
+```diff
+diff --git a/test/helpers/scripts/unhandle-exceptions.js b/test/helpers/scripts/unhandle-exceptions.js
+index 3c84a5270..7b4f9b3c5 100644
+--- a/test/helpers/scripts/unhandle-exceptions.js
++++ b/test/helpers/scripts/unhandle-exceptions.js
+@@ -18,7 +18,7 @@ var logger = winston.createLogger({
+   ]
+ });
+ 
+-logger.transports[0].transport.handleExceptions;
++logger.transports[0].transport.handleExceptions = true;
+ 
+ logger.exceptions.handle();
+ logger.exceptions.unhandle();
+
+```

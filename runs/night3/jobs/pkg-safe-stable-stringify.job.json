@@ -1,0 +1,17 @@
+{
+  "id": "pkg-safe-stable-stringify",
+  "kind": "package-update",
+  "title": "Update safe-stable-stringify from 2.5.0 to 3.0.1",
+  "riskScore": 80,
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "status": "gave-up",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [],
+  "testResults": [],
+  "gaveUpReason": "gave-up: safe-stable-stringify@3.0.1 needs Node 18+, but the project supports Node 12"
+}

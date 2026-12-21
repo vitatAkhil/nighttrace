@@ -1,0 +1,10 @@
+2026-12-20T23:00:01+05:30 night night3: target /home/viratakhil/winston, stop 07:00, last new job 06:00
+2026-12-20T23:00:03+05:30 pull-the-plug test armed: SIGKILL after 20 minutes, while Tirion is fixing a job
+2026-12-20T23:00:03+05:30 starting the night process (start 1)
+2026-12-20T23:38:23+05:30 the night process ended with code 137
+2026-12-20T23:38:53+05:30 starting the night process (start 2)
+2026-12-20T23:56:17+05:30 the night process ended with code 137
+2026-12-20T23:56:47+05:30 starting the night process (start 3)
+2026-12-21T07:00:09+05:30 the night process ended with code 0
+2026-12-21T07:00:09+05:30 the night finished normally
+2026-12-21T07:00:09+05:30 runner done

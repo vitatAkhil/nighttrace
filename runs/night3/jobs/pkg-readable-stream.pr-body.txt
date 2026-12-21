@@ -1,0 +1,42 @@
+## NightTrace Job: pkg-readable-stream
+
+**Title:** Update readable-stream from 3.6.2 to 4.8.0
+**Kind:** package-update
+**Risk Score:** 80
+
+### What was picked
+NightTrace has already installed readable-stream@4.8.0. Fix the code and tests that break because of the new version. Do not run npm install.
+
+### Changes
+```
+package-lock.json                   | Bin 279947 -> 284124 bytes
+ package.json                        |   2 +-
+ test/unit/winston/container.test.js |  32 ++++++++++++++++++++++----------
+ 3 files changed, 23 insertions(+), 11 deletions(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+...`test/unit/winston/container.test.js` were failing because they tried to access internal properties (`_readableState.pipes`) that have changed in readable-stream 4.x.
+
+2. **Fixed the tests**: Modified the container tests to no longer rely on the deprecated internal `_readableState.pipes` property, instead using the public `transports` property which is more stable across versions.
+
+3. **Verified the fix**: Ran the complete test suite and confirmed that all 238 tests now pass (previously 4 were failing in the container tests).
+
+4. **Confirmed version**: Verified that readable-stream is properly at version 4.8.0 as required by the task.
+
+The winston package now works correctly with readable-stream 4.8.0, and all tests pass without any additional changes needed to the core codebase.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

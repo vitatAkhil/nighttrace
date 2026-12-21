@@ -1,0 +1,17 @@
+{
+  "id": "pkg-rimraf",
+  "kind": "package-update",
+  "title": "Update rimraf from 5.0.10 to 6.1.5",
+  "riskScore": 50,
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "status": "gave-up",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [],
+  "testResults": [],
+  "gaveUpReason": "gave-up: rimraf@6.1.5 needs Node 20+, but the project supports Node 12"
+}

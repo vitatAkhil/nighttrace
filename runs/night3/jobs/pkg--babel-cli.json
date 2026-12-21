@@ -1,0 +1,19 @@
+{
+  "id": "pkg--babel-cli",
+  "kind": "package-update",
+  "title": "Update @babel/cli from 7.25.6 to 8.1.8",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "@babel/cli is updated to 8.1.8 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "@babel/cli",
+  "version": "8.1.8",
+  "instructions": "NightTrace has already installed @babel/cli@8.1.8. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 50,
+  "reason": "outdated package @babel/cli"
+}
