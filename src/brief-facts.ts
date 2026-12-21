@@ -117,3 +117,31 @@ export function nightLabel(night: string): string {
 	const m = /^night(\d+)$/i.exec(night);
 	return m ? `NIGHT ${m[1].padStart(2, "0")}` : night.toUpperCase();
 }
+
+/** What Omega recorded for the night: workflow runs, steps, tool runs and checkpoints (trace.json), and journal entries (journal.jsonl). */
+export interface OmegaFacts {
+	workflows: number;
+	steps: number;
+	tools: number;
+	checkpoints: number;
+	journal: number;
+}
+
+/** Omega's own record of the night, counted from its trace and its journal; undefined without a trace, or when the trace is not a list of events. */
+export function omegaFacts(nightDir: string): OmegaFacts | undefined {
+	const tracePath = `${nightDir}/trace.json`;
+	if (!existsSync(tracePath)) return undefined;
+	let events: { kind?: string }[];
+	try {
+		const parsed: unknown = JSON.parse(readFileSync(tracePath, "utf8"));
+		if (!Array.isArray(parsed)) return undefined;
+		events = parsed as { kind?: string }[];
+	} catch {
+		return undefined;
+	}
+	const count = (kind: string) => events.filter((e) => e.kind === kind).length;
+	// The journal has one JSON object per line, so each entry is a line that starts with "{"
+	const journalPath = `${nightDir}/journal.jsonl`;
+	const journal = existsSync(journalPath) ? (readFileSync(journalPath, "utf8").match(/^[{]/gm) ?? []).length : 0;
+	return { workflows: count("workflow.started"), steps: count("workflow.step.started"), tools: count("tool.started"), checkpoints: count("workflow.checkpointed"), journal };
+}

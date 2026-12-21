@@ -8,7 +8,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename } from "node:path";
 import { readStarts } from "./starts.js";
 import { toIsoWithTz } from "./log.js";
-import { restarts, testRunsInLog, type Restart } from "./brief-facts.js";
+import { omegaFacts, restarts, testRunsInLog, type OmegaFacts, type Restart } from "./brief-facts.js";
 import { readGateResult, statusWord } from "./main-gate.js";
 import { verifiedByEvidence, type JobEvidence } from "./evidence.js";
 
@@ -58,6 +58,8 @@ export interface Brief {
 	links: { brief?: string; prs: string; sonar?: string; logs: string };
 	/** Main's quality gate at the end of the night, from the saved evidence (gate-end-result.json); undefined when none was kept. */
 	mainGate?: { verdict: string; newCode: string; overall: string; sha: string };
+	/** What Omega recorded for the night (trace.json and journal.jsonl); undefined when there is no trace. */
+	omega?: OmegaFacts;
 }
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -166,6 +168,7 @@ export function buildBrief(nightDir: string, logLines: string[], reviewerMerged:
 		skipReasons: jobs.filter((j) => j.status === "gave-up").map((j) => j.gaveUpReason ?? ""),
 		restarts: restarts(nightDir, starts, nightLines),
 		mainGate: mainGateFacts(nightDir),
+		omega: omegaFacts(nightDir),
 		name: process.env.MAIL_NAME ?? "",
 		links: {
 			brief: issueUrl,

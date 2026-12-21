@@ -1,6 +1,7 @@
 /**
  * Morning Brief email tests: restarts from the watch log, grouped skip reasons, the short lines,
- * subject and preview text, the HTML email, the Slack message and the two-part (text and HTML) message.
+ * subject and preview text, the HTML email, the Slack message and the two-part (text and HTML) message,
+ * and the Omega line: Omega's own record of the night.
  */
 import { test } from "node:test";
 import { strict as assert } from "node:assert";
@@ -15,7 +16,7 @@ process.env.TARGET_REPO = "owner/repo";
 process.env.SONAR_PROJECT_KEY = "owner_repo";
 
 const { buildBrief } = await import("../dist/brief.js");
-const { restarts, testRunsInLog, clockText, stepText, skipSummary, shortDay, nightLabel } = await import("../dist/brief-facts.js");
+const { restarts, testRunsInLog, clockText, stepText, skipSummary, shortDay, nightLabel, omegaFacts } = await import("../dist/brief-facts.js");
 const { briefLines, briefSubject, preheader, briefText } = await import("../dist/brief-lines.js");
 const { briefEmailHtml } = await import("../dist/brief-email.js");
 const { slackPayload } = await import("../dist/brief-chat.js");
@@ -153,4 +154,28 @@ test("smtp: with a text part the message is multipart/alternative, text first", 
 	assert.equal(Buffer.from(lines.slice(textStart, textEnd).join(""), "base64").toString("utf8"), "hi ".repeat(60));
 	assert.ok(lines.every((l) => l.length <= 76 && !l.startsWith(".")));
 	assert.ok(!mimeMessage({ user: "a@b.c", appPassword: fakeKey, to: "d@e.f", subject: "s", html: "<p>x</p>" }).includes("multipart"));
+});
+
+test("Omega line: Omega's own record of the night, counted from its trace and its journal", () => {
+	const night = seedNight("night7");
+	const kinds = ["workflow.started", "workflow.step.started", "workflow.step.started", "tool.started", "workflow.checkpointed", "workflow.checkpointed", "workflow.checkpointed", "workflow.finished"];
+	writeFileSync(join(night, "trace.json"), JSON.stringify(kinds.map((kind, i) => ({ id: `evt_${i}`, kind }))));
+	writeFileSync(join(night, "journal.jsonl"), `{"entry":1}
+{"entry":2}
+`);
+	assert.deepEqual(omegaFacts(night), { workflows: 1, steps: 2, tools: 1, checkpoints: 3, journal: 2 });
+	const b = buildBrief(night, LOG, [2], undefined, MORNING);
+	assert.ok(briefText(b).includes("- Omega ran the night: 1 workflow, 2 steps, 3 checkpoints saved (1 tool run, 2 journal entries)"));
+	assert.equal(briefLines(b).length, 10, "one line more than a night without a trace");
+	assert.ok(briefEmailHtml(b).includes("1 workflow, 2 steps"));
+	assert.ok(JSON.stringify(slackPayload(b)).includes("Omega ran the night"));
+	assert.equal(omegaFacts(join(runs, "no-such-night")), undefined);
+	writeFileSync(join(night, "trace.json"), "{ not json");
+	assert.equal(omegaFacts(night), undefined, "a half-written trace gives no line");
+	assert.equal(briefLines(buildBrief(night, LOG, [2], undefined, MORNING)).length, 9);
+});
+
+test("Omega line: night 3's real trace and journal", () => {
+	const night3 = join(import.meta.dirname, "..", "runs", "night3");
+	assert.deepEqual(omegaFacts(night3), { workflows: 19, steps: 101, tools: 67, checkpoints: 116, journal: 132 });
 });

@@ -2,7 +2,7 @@
  * The Morning Brief as short lines. The same lines go into the email, its plain-text part and Slack,
  * so every channel says the same thing. Also the subject, the inbox preview text and the links.
  */
-import { clockText, nightLabel, shortDay, skipSummary, stepText, type Restart } from "./brief-facts.js";
+import { clockText, nightLabel, shortDay, skipSummary, stepText, type OmegaFacts, type Restart } from "./brief-facts.js";
 import type { Brief } from "./brief.js";
 
 /** One part of a line: bold or plain text. */
@@ -89,6 +89,7 @@ export function briefLines(b: Brief): BriefLine[] {
 	if (b.gaveUp > 0) lines.push({ parts: [{ text: `${plural(b.gaveUp, "job", "jobs")} skipped safely`, bold: true }], note: `(${skipSummary(b.skipReasons)})`, tone: "plain" });
 	if (b.needsPerson > 0) lines.push({ parts: [{ text: plural(b.needsPerson, "SonarQube issue", "SonarQube issues"), bold: true }, { text: " left for a person to decide" }], tone: "plain" });
 	lines.push(...b.restarts.map(restartLine));
+	if (b.omega && b.omega.workflows > 0) lines.push(omegaLine(b.omega));
 	if (b.prs > 0) lines.push(gateLine(b));
 	if (b.mainGate) lines.push(mainGateLine(b.mainGate));
 	lines.push(needsLine(b));
@@ -142,4 +143,17 @@ export function briefText(b: Brief): string {
 		"Written by NightTrace from saved job state, not by a model.",
 		"",
 	].join("\n");
+}
+
+/** "Omega ran the night: 19 workflows, 101 steps, 116 checkpoints saved (67 tool runs, 132 journal entries)": Omega's own record. */
+function omegaLine(o: OmegaFacts): BriefLine {
+	return {
+		parts: [
+			{ text: "Omega ran the night: " },
+			{ text: `${plural(o.workflows, "workflow", "workflows")}, ${plural(o.steps, "step", "steps")}`, bold: true },
+			{ text: `, ${plural(o.checkpoints, "checkpoint", "checkpoints")} saved` },
+		],
+		note: `(${plural(o.tools, "tool run", "tool runs")}, ${plural(o.journal, "journal entry", "journal entries")})`,
+		tone: "plain",
+	};
 }

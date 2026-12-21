@@ -14,15 +14,13 @@
     "publish-night": "node dist/publish.js"
   },
   "dependencies": {
-    "@future-agi/omega-core": "^1.5.0",
-    "@future-agi/omega-sdk": "^1.5.0",
-    "@future-agi/omega-memory": "^1.5.0"
+    "@future-agi/omega-core": "^1.5.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
-    "typescript": "^5.0.0",
     "@typescript-eslint/eslint-plugin": "^7.0.0",
     "@typescript-eslint/parser": "^7.0.0",
-    "eslint": "^8.0.0"
+    "eslint": "^8.0.0",
+    "typescript": "^5.0.0"
   }
 }
