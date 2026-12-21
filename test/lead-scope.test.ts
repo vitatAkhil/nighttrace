@@ -24,3 +24,8 @@ test("isSonarIssueInScope: returns false for package.json", () => {
 test("isSonarIssueInScope: returns false for undefined", () => {
     assert.equal(isSonarIssueInScope(undefined), false);
 });
+
+test("isSonarIssueInScope: returns true for code outside lib/, such as mathjs's src/", () => {
+    assert.ok(isSonarIssueInScope("src/function/arithmetic/add.js"));
+    assert.equal(isSonarIssueInScope("gulpfile.js"), false);
+});

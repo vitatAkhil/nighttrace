@@ -638,7 +638,7 @@ test("report: includes 'Needs a person' section when needs-person.json exists", 
       "should contain issue details");
     
     // Check that the explanatory text is present
-    assert.ok(md.includes("NightTrace only changes lib/ and test/"), 
+    assert.ok(md.includes("NightTrace changes only code and tests"), 
       "should contain explanatory text");
   } finally {
     cleanup(base);

@@ -12,6 +12,7 @@ import { appendLog } from "../log.js";
 import { readState, writeState } from "../state.js";
 import { agentEnv, repoSandbox, runCommand, runRepoCommand } from "../run.js";
 import { findTirion, findGit, findNpm, findGh, isForkRemote } from "../tools.js";
+import { isInScope } from "../scope.js";
 import { fakeFixReason } from "../fake-assert.js";
 import { weakenedTestReason } from "../test-integrity.js";
 import { jobEvidence, type JobEvidence } from "../evidence.js";
@@ -826,12 +827,12 @@ async function stepGuard(
         reasons.push(".github/ file changed");
     }
 
-    // e. Check for out-of-scope file changes
-    const scopeDirs = ["lib/", "test/"];
-    const allScope = [...cardFiles, ...scopeDirs];
+    // e. Check for out-of-scope file changes: only code and tests NightTrace may change (src/scope.ts), the card's files,
+    // and for a package update package.json and its lock file
+    const allScope = [...cardFiles];
     if (job.kind === "package-update") allScope.push("package.json", "package-lock.json");
     const outOfScope = entries.filter(e =>
-        !allScope.some(sf => typeof sf === "string" && (e.path === sf || e.path.startsWith(sf)))
+        !isInScope(e.path) && !allScope.some(sf => typeof sf === "string" && (e.path === sf || e.path.startsWith(sf)))
     );
     if (outOfScope.length > 0) {
         reasons.push(`out-of-scope files: ${outOfScope.map(e => e.path).join(", ")}`);
