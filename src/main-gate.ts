@@ -13,8 +13,8 @@
  */
 import { existsSync } from "node:fs";
 import { appendLog } from "./log.js";
-import { conditionText, gateVerdict, readGateSnapshot, saveSnapshot } from "./quality-gate.js";
-import type { QualityGateSnapshot, Verdict } from "./quality-gate.js";
+import { conditionText, gateVerdict, readGateEvidence, saveSnapshot } from "./quality-gate.js";
+import type { GateStatus, QualityGateSnapshot, Verdict } from "./quality-gate.js";
 import { runCommand } from "./run.js";
 import { readState, writeState } from "./state.js";
 import { findGh } from "./tools.js";
@@ -28,10 +28,12 @@ export async function mainHeadSha(repo: string): Promise<string> {
 	return result.exitCode === 0 && /^[0-9a-f]{40}$/.test(sha) ? sha : "";
 }
 
-/** Why NightTrace must not merge now, or undefined when main's gate is green on main's latest commit. */
-export function holdReason(snapshot: QualityGateSnapshot | undefined, mainSha: string): string | undefined {
+/** Why NightTrace must not merge now, or undefined when main's gate is green on main's latest commit (why: the reason no snapshot was read). */
+export function holdReason(snapshot: QualityGateSnapshot | undefined, mainSha: string, why = ""): string | undefined {
 	if (!mainSha) return "GitHub did not give main's latest commit";
-	if (snapshot?.analysedSha !== mainSha) return `SonarQube has not analysed main's latest commit ${mainSha.slice(0, 7)} yet`;
+	const notYet = `SonarQube has not analysed main's latest commit ${mainSha.slice(0, 7)} yet`;
+	if (!snapshot) return why ? `${notYet} (${why})` : notYet;
+	if (snapshot.analysedSha !== mainSha) return notYet;
 	if (snapshot.newCode.status !== "OK") {
 		const failed = snapshot.newCode.conditions.filter((c) => c.status === "ERROR").map(conditionText);
 		return `main's quality gate is red on ${mainSha.slice(0, 7)}: ${failed.join("; ") || "the gate did not pass"}`;
@@ -45,15 +47,15 @@ export async function readMainSnapshot(
 	fetchFn: typeof fetch,
 	waitMs: number,
 	pollMs: number,
-): Promise<{ mainSha: string; snapshot?: QualityGateSnapshot }> {
+): Promise<{ mainSha: string; snapshot?: QualityGateSnapshot; reason: string }> {
 	const mainSha = await mainHeadSha(process.env.TARGET_REPO ?? "");
 	const end = Date.now() + waitMs;
-	let snapshot = await readGateSnapshot(projectKey, "", fetchFn);
-	while (mainSha && snapshot?.analysedSha !== mainSha && Date.now() < end) {
+	let reading = await readGateEvidence(projectKey, "", fetchFn);
+	while (mainSha && reading.snapshot?.analysedSha !== mainSha && Date.now() < end) {
 		await new Promise((resolve) => setTimeout(resolve, pollMs));
-		snapshot = await readGateSnapshot(projectKey, "", fetchFn);
+		reading = await readGateEvidence(projectKey, "", fetchFn);
 	}
-	return { mainSha, snapshot };
+	return { mainSha, snapshot: reading.snapshot, reason: reading.reason };
 }
 
 /**
@@ -68,9 +70,9 @@ export async function mainGateHold(
 ): Promise<string | undefined> {
 	const projectKey = process.env.SONAR_PROJECT_KEY ?? "";
 	if (!projectKey || process.env.NIGHT_MAIN_GATE === "off") return undefined;
-	const { mainSha, snapshot } = await readMainSnapshot(projectKey, fetchFn, waitMs, pollMs);
+	const { mainSha, snapshot, reason: why } = await readMainSnapshot(projectKey, fetchFn, waitMs, pollMs);
 	if (snapshot) saveSnapshot(nightDir, `main-${snapshot.analysedSha.slice(0, 7)}`, snapshot);
-	const reason = holdReason(snapshot, mainSha);
+	const reason = holdReason(snapshot, mainSha, why);
 	await appendLog("NightTrace", reason ? `merge held: ${reason}` : `main's quality gate is green on ${mainSha.slice(0, 7)}: merging is allowed`);
 	return reason;
 }
@@ -89,10 +91,10 @@ export interface GateResultFile {
 	mainSha: string;
 	/** The SonarQube analysis of that commit, or "" when there was none. */
 	analysisId: string;
-	/** SonarQube's quality gate (new code), "unknown" when that commit was not analysed. */
-	newCode: "OK" | "ERROR" | "unknown";
-	/** NightTrace's overall check (the same limits on the whole code), "unknown" when that commit was not analysed. */
-	overall: "OK" | "ERROR" | "unknown";
+	/** SonarQube's quality gate (new code); UNKNOWN when it gave no pass or fail, or that commit was not analysed. */
+	newCode: GateStatus;
+	/** NightTrace's overall check (the same limits on the whole code); UNKNOWN when a measurement is missing, or that commit was not analysed. */
+	overall: GateStatus;
 	at: string;
 }
 
@@ -117,17 +119,17 @@ export async function saveMainEvidence(
 	const projectKey = process.env.SONAR_PROJECT_KEY ?? "";
 	if (!projectKey) return undefined;
 	if (name === "start" && existsSync(`${nightDir}/gate-start-result.json`)) return readGateResult(nightDir, "start");
-	const { mainSha, snapshot } = await readMainSnapshot(projectKey, fetchFn, waitMs, pollMs);
+	const { mainSha, snapshot, reason: why } = await readMainSnapshot(projectKey, fetchFn, waitMs, pollMs);
 	if (snapshot) saveSnapshot(nightDir, name, snapshot);
-	const { verdict, reason } = gateVerdict(snapshot, mainSha);
+	const { verdict, reason } = gateVerdict(snapshot, mainSha, why);
 	const exact = snapshot?.analysedSha === mainSha ? snapshot : undefined;
 	const result: GateResultFile = {
 		verdict,
 		reason,
 		mainSha,
 		analysisId: exact?.analysisId ?? "",
-		newCode: exact?.newCode.status ?? "unknown",
-		overall: exact?.overall.status ?? "unknown",
+		newCode: exact?.newCode.status ?? "UNKNOWN",
+		overall: exact?.overall.status ?? "UNKNOWN",
 		at: new Date().toISOString(),
 	};
 	writeState(`${nightDir}/gate-${name}-result.json`, result);
