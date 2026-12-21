@@ -11,6 +11,8 @@ export interface Mail {
 	to: string;
 	subject: string;
 	html: string;
+	/** A plain-text copy; with it the message has a text part and an HTML part. */
+	text?: string;
 }
 
 /** One line for a mail header or command: no CR or LF, so a value cannot add a header or a command. */
@@ -18,19 +20,30 @@ export function oneLine(s: string): string {
 	return s.replaceAll("\r", " ").replaceAll("\n", " ");
 }
 
-/** The message: UTF-8 subject, HTML body in base64 lines of 76 characters (so no body line starts with a dot). */
+/** Base64 of a UTF-8 text in lines of 76 characters, so no body line starts with a dot. */
+function base64Lines(s: string): string[] {
+	const b64 = Buffer.from(s, "utf8").toString("base64");
+	const lines: string[] = [];
+	for (let i = 0; i < b64.length; i += 76) lines.push(b64.slice(i, i + 76));
+	return lines;
+}
+
+/** One MIME part: its type, then its body in base64 lines. */
+function mimePart(type: string, body: string): string[] {
+	return [`Content-Type: ${type}; charset=utf-8`, "Content-Transfer-Encoding: base64", "", ...base64Lines(body)];
+}
+
+/** The message: UTF-8 subject; the HTML body, or with a text copy a multipart/alternative message (text part first, HTML last). */
 export function mimeMessage(mail: Mail): string {
-	const b64 = Buffer.from(mail.html, "utf8").toString("base64");
-	const body: string[] = [];
-	for (let i = 0; i < b64.length; i += 76) body.push(b64.slice(i, i + 76));
+	const boundary = "nighttrace-alt";
+	const body = mail.text === undefined
+		? mimePart("text/html", mail.html)
+		: [`Content-Type: multipart/alternative; boundary="${boundary}"`, "", `--${boundary}`, ...mimePart("text/plain", mail.text), `--${boundary}`, ...mimePart("text/html", mail.html), `--${boundary}--`];
 	return [
 		`From: NightTrace <${oneLine(mail.user)}>`,
 		`To: ${oneLine(mail.to)}`,
 		`Subject: =?UTF-8?B?${Buffer.from(oneLine(mail.subject), "utf8").toString("base64")}?=`,
 		"MIME-Version: 1.0",
-		"Content-Type: text/html; charset=utf-8",
-		"Content-Transfer-Encoding: base64",
-		"",
 		...body,
 	].join("\r\n");
 }

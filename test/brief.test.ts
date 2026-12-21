@@ -15,7 +15,7 @@ process.env.TARGET_REPO = "owner/repo";
 process.env.SONAR_PROJECT_KEY = "owner_repo";
 
 const { buildBrief, formatDuration, actions } = await import("../dist/brief.js");
-const { briefHtml } = await import("../dist/brief-html.js");
+const { briefEmailHtml } = await import("../dist/brief-email.js");
 const { discordPayload, slackPayload } = await import("../dist/brief-chat.js");
 const { deliverBrief, webhookProblem, readEnvFile } = await import("../dist/deliver.js");
 const { mimeMessage, oneLine } = await import("../dist/smtp.js");
@@ -68,11 +68,10 @@ test("brief: facts come from job state, starts and the log of this night", () =>
 
 test("brief: email card, Discord embed and Slack message carry the same facts", () => {
 	const b = buildBrief(seedNight("n2"), LOG, [3], "https://github.com/owner/repo/issues/9", START + 3600000);
-	const html = briefHtml(b);
-	assert.ok(html.includes("3 / 4</span> fixes verified"));
-	assert.ok(html.includes(">75%<"));
-	assert.ok(html.includes("32→26"));
-	assert.ok(html.includes("ACTION REQUIRED"));
+	const html = briefEmailHtml(b);
+	assert.ok(html.includes("FIXES MERGED"));
+	assert.ok(html.includes("Sonar 32 → 26"));
+	assert.ok(html.includes("Needs you: 1 pull request to approve"));
 	assert.ok(html.includes('href="https://github.com/owner/repo/pull/2"'));
 	assert.ok(html.includes("Prefer") === false, "a merged job is not an action");
 	const d = discordPayload(b) as { embeds: { color: number; fields: { name: string; value: string }[] }[]; allowed_mentions: { parse: string[] } };
@@ -80,17 +79,17 @@ test("brief: email card, Discord embed and Slack message carry the same facts", 
 	assert.deepEqual(d.allowed_mentions.parse, []);
 	assert.ok(d.embeds[0].fields.some((f) => f.name === "Action required" && f.value.includes("(https://github.com/owner/repo/pull/2)")));
 	const s = slackPayload(b) as { text: string; blocks: { type: string }[] };
-	assert.ok(s.text.includes("3/4 fixes verified"));
-	assert.ok(JSON.stringify(s.blocks).includes("<https://github.com/owner/repo/pull/2|PR #2 waits for your review"));
+	assert.equal(s.text, "NightTrace: 2 fixes merged on repo, 1 PR needs you");
+	assert.ok(JSON.stringify(s.blocks).includes("<https://github.com/owner/repo/pull/2|PR #2>"));
 });
 
-test("brief: nothing waiting shows ALL CLEAR", () => {
+test("brief: nothing waiting says so, and the report link falls back to the runs folder", () => {
 	const night = join(runs, "n3");
 	mkdirSync(join(night, "jobs"), { recursive: true });
 	writeFileSync(join(night, "jobs", "a.job.json"), JSON.stringify({ id: "a", title: "x", status: "merged", prNumber: 1 }));
-	const html = briefHtml(buildBrief(night, [], [], undefined, START));
-	assert.ok(html.includes("ALL CLEAR") && html.includes("Nothing needs you this morning."));
-	assert.ok(!html.includes("Full Morning Brief"), "no issue link, no footer link for it");
+	const html = briefEmailHtml(buildBrief(night, [], [], undefined, START));
+	assert.ok(html.includes("Needs you: nothing this morning"));
+	assert.ok(html.includes("https://github.com/vitatAkhil/nighttrace/blob/main/runs/n3/morning-report.md"), "no issue link: the report in the runs folder");
 });
 
 test("deliver: off by default, writes only morning-brief.html", async () => {
@@ -107,17 +106,19 @@ test("deliver: sends to Slack, Discord and email once per night, settings from t
 	process.env.NIGHT_DELIVER = "on";
 	const night = seedNight("n5");
 	const env = join(runs, "test.env");
-	writeFileSync(env, ["SLACK_WEBHOOK_URL=https://hooks.slack.com/services/T/B/x", 'DISCORD_WEBHOOK_URL="https://discord.com/api/webhooks/1/abc"', "GMAIL_USER=me@example.com", "GMAIL_APP_PASSWORD=abcd efgh ijkl mnop", "MAIL_TO=me@example.com", "# a comment"].join("\n"));
+	writeFileSync(env, ["SLACK_WEBHOOK_URL=https://hooks.slack.com/services/T/B/x", 'DISCORD_WEBHOOK_URL="https://discord.com/api/webhooks/1/abc"', "GMAIL_USER=me@example.com", "GMAIL_APP_PASSWORD=abcd efgh ijkl mnop", "MAIL_TO=me@example.com", "MAIL_NAME=Akhil", "# a comment"].join("\n"));
 	const posts: { url: string; body: string }[] = [];
 	const fetchFn = (async (url: string, init: RequestInit) => { posts.push({ url, body: String(init.body) }); return new Response("ok"); }) as unknown as typeof fetch;
-	const mails: { appPassword: string; subject: string; html: string }[] = [];
-	const sendMail = async (m: { user: string; appPassword: string; to: string; subject: string; html: string }) => { mails.push(m); };
+	const mails: { appPassword: string; subject: string; html: string; text?: string }[] = [];
+	const sendMail = async (m: { user: string; appPassword: string; to: string; subject: string; html: string; text?: string }) => { mails.push(m); };
 	const first = await deliverBrief(night, LOG, [], undefined, { fetchFn, envFile: env, sendMail });
 	assert.deepEqual(first.map((x) => `${x.channel}:${x.sent}`), ["Slack:true", "Discord:true", "email:true"]);
 	assert.equal(posts[0].url, "https://hooks.slack.com/services/T/B/x");
 	assert.ok(JSON.parse(posts[1].body).embeds[0].title.includes("Morning Brief"));
 	assert.equal(mails[0].appPassword, "abcdefghijklmnop");
-	assert.ok(mails[0].html.includes("fixes verified"));
+	assert.ok(mails[0].html.includes("Hi Akhil, Good Morning"));
+	assert.ok(mails[0].text?.includes("Hi Akhil, Good Morning"));
+	assert.equal(mails[0].subject, "NightTrace: 1 fix merged on repo, 2 PRs need you");
 	const again = await deliverBrief(night, LOG, [], undefined, { fetchFn, envFile: env, sendMail });
 	assert.ok(again.every((x) => !x.sent && x.reason === "already sent this night"));
 	assert.equal(posts.length, 2);
