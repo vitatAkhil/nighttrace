@@ -114,6 +114,12 @@ export async function runTestsThreeTimes(
 	return flakyTests;
 }
 
+/** The plain version in a package.json range ("^3.2.6" gives "3.2.6"); empty for ranges like ">=1.0.0 <2.0.0", "latest" or a git link. */
+export function declaredVersion(range: string | undefined): string {
+	const version = (range ?? "").trim().replace(/^[~^=v]+/, "");
+	return /^[0-9]+[.][0-9]+[.][0-9]+$/.test(version) ? version : "";
+}
+
 /**
  * Run `npm outdated --json` and classify each package by risk.
  * Patch or minor → low risk.
@@ -144,6 +150,7 @@ export async function getOutdatedPackages(target: string): Promise<OutdatedPacka
 		// Also get package.json to distinguish dependencies vs devDependencies
 		const pkgResult = await runCommand("cat", ["package.json"], { cwd: target });
 		let depTypes: Record<string, string> = {};
+		const declared: Record<string, string> = {};
 		try {
 			const pkg = JSON.parse(pkgResult.stdout);
 			for (const name of Object.keys(pkg.dependencies || {})) {
@@ -152,12 +159,14 @@ export async function getOutdatedPackages(target: string): Promise<OutdatedPacka
 			for (const name of Object.keys(pkg.devDependencies || {})) {
 				depTypes[name] = "devDependencies";
 			}
+			Object.assign(declared, pkg.dependencies, pkg.devDependencies);
 		} catch {
 			// No package.json available
 		}
 
 		for (const [name, info] of Object.entries(data as Record<string, any>)) {
-			const current = info.current || "";
+			// A package that is not installed yet has no "current" in npm outdated: use the version package.json asks for
+			const current = info.current || declaredVersion(declared[name]);
 			const wanted = info.wanted || "";
 			const latest = info.latest || "";
 			const location = info.location || target;

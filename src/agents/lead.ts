@@ -264,11 +264,16 @@ function loadFinishedJobIds(runsBase: string, nightDir: string): Set<string> {
 /* Job card generation                                                 */
 /* ------------------------------------------------------------------ */
 
+/** The title of a package update job; without "from" when the version in use is not known. */
+export function packageTitle(pkg: { name: string; current: string; latest: string }): string {
+	return pkg.current ? `Update ${pkg.name} from ${pkg.current} to ${pkg.latest}` : `Update ${pkg.name} to ${pkg.latest}`;
+}
+
 function buildPackageCard(candidate: ScoutData["outdatedPackages"][0], reason: string): JobCard {
 	return {
 		id: jobIdForPackage(candidate.name),
 		kind: "package-update",
-		title: `Update ${candidate.name} from ${candidate.current} to ${candidate.latest}`,
+		title: packageTitle(candidate),
 		files: ["package.json", "package-lock.json"],
 		done: `${candidate.name} is updated to ${candidate.latest} and all tests pass`,
 		checks: ["npm test", "npm run build"],
@@ -392,7 +397,7 @@ export function createLeadTool(nightDir: string) {
 				candidates.push({
 					id,
 					kind: "package-update",
-					title: `Update ${pkg.name} ${pkg.current} → ${pkg.latest}`,
+					title: packageTitle(pkg),
 					riskScore: scorePackage(pkg, "."),
 					reason: `outdated package ${pkg.name}`,
 				});
