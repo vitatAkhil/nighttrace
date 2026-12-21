@@ -19,6 +19,8 @@ import { repoEnv, runCommand } from "../run.js";
 import { runGh, onlyCommentsChanged, nodeTooNew } from "./jobs.js";
 import { compareVersions } from "../version.js";
 import { fakeFixReason } from "../fake-assert.js";
+import { weakenedTestReason } from "../test-integrity.js";
+import { untrusted, UNTRUSTED_RULE } from "../untrusted.js";
 import { shaMismatch, sonarAnalysedSha, mergeArgs } from "../exact-sha.js";
 import { autoMergeMode } from "../auto-merge.js";
 import { mainGateHold } from "../main-gate.js";
@@ -126,6 +128,8 @@ export function ruleDecision(pr: { headRefName: string }, gate: string, diff: st
     if (onlyCommentsChanged(diff)) return { action: "close", reason: "the change only adds comments or changes nothing, so it does not fix the issue" };
     const fake = fakeFixReason(diff);
     if (fake) return { action: "close", reason: fake };
+    const weakened = weakenedTestReason(diff);
+    if (weakened) return { action: "keep", reason: weakened };
     const downgrade = packageDowngrade(diff);
     if (downgrade) return { action: "close", reason: downgrade };
     if (gate !== "SUCCESS") return { action: "wait", reason: "the SonarQube quality gate has not passed yet" };
@@ -146,14 +150,14 @@ export function parseReview(finalText: string): { merge: boolean; reason: string
 export function buildReviewPrompt(title: string, diff: string): string {
     return [
         "You are the Reviewer in NightTrace. This folder is a copy of the whole repository with the pull request's code. Read the changed files and the code that uses them. Do not change any file.",
-        `A night job opened this pull request: ${title}`,
+        UNTRUSTED_RULE,
+        "A night job opened this pull request. Its title:",
+        untrusted("pull request title", title, 300),
         "The tests and the SonarQube quality gate passed. Answer MERGE only if the change is safe: it keeps the same behaviour for users (or fixes a real bug), fits how the repository uses this code, and is more than comments. For a package update, check every place the package is used.",
         "If a test file changes, do this before you answer: for each changed test, find the library code it runs, and write one line: TEST: <test name> | BEFORE: <what the library had to do for the test to pass> | AFTER: <what the library has to do now>. If AFTER asks the library to do less than BEFORE, or less than the test name says, answer KEEP.",
         "Answer with exactly one line: MERGE: <short reason> or KEEP: <short reason>.",
         "",
-        "```diff",
-        diff.slice(0, 6000),
-        "```",
+        untrusted("pull request diff", diff, 6000),
     ].join("\n");
 }
 
