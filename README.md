@@ -3,7 +3,7 @@
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=vitatAkhil_nightcrew&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=vitatAkhil_nightcrew)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-NightTrace is a team of six agents that works on a real open-source repository while you sleep. It fixes SonarQube issues and outdated packages, tests every fix, opens a pull request, waits for the SonarQube quality gate on the exact commit, reviews its own pull requests with a second agent, and merges only what is safe. In the morning it writes a report of what it did, what it stopped, and what needs a person.
+NightTrace is a team of six agents that works on a real open-source repository while you sleep. It fixes SonarQube issues and outdated packages, tests every fix, opens a pull request, waits for the SonarQube quality gate on the exact commit, reviews its own pull requests with a second agent, and merges only what is safe. In the morning it writes a report of what it did, what it stopped, and what needs a person, and sends a short Morning Brief by email, Slack and Discord.
 
 It is built with the three Night Shift tools: **Tirion** fixes and reviews the code, **Omega** runs the agents and saves their progress, and **SonarQube Cloud** finds the issues and gates every merge. The model runs locally (qwen3-coder on Ollama), so a night costs $0.
 
@@ -15,10 +15,11 @@ Every time below comes from [`runs/night-shift.log`](runs/night-shift.log). The 
 |---|---|---|---|---|---|
 | Night 1 | [expressjs/express](https://github.com/vitatAkhil/express/pulls?q=is%3Apr+head%3Anighttrace) | 19 Dec 23:00 to 20 Dec 07:00 (last start 00:47) | 6 h 12 min | The Reviewer merged 13; we checked every one in the morning | [`runs/night1d/`](runs/night1d), [what it taught us](#what-the-nights-taught-us) |
 | Night 2 | [websockets/ws](https://github.com/vitatAkhil/ws/pulls?q=is%3Apr+head%3Anighttrace) | 20 Dec 11:33 to 20:05 | 8 h 32 min | 6 merged, 1 left for a person, 3 gave up | [`runs/night2/`](runs/night2), [pull-the-plug log](runs/night2-plug.log), [morning report](https://github.com/vitatAkhil/ws/issues/8) |
-| Night 3 | [winstonjs/winston](https://github.com/vitatAkhil/winston/pulls) | 20 Dec 23:00 to 21 Dec 07:00 | running | | pull-the-plug test set for the middle of a fix |
+| Night 3 | [winstonjs/winston](https://github.com/vitatAkhil/winston/pulls?q=is%3Apr+head%3Anighttrace) | 20 Dec 23:00 to 21 Dec 07:00 (last start 23:56) | 7 h 03 min | 12 merged, 0 left for a person, 11 gave up | [`runs/night3/`](runs/night3), [pull-the-plug log](runs/night3-plug.log), [Morning Brief](#the-morning-brief) |
 
 - **Night 2's pull-the-plug test.** At 14:03:29 a script sent SIGKILL to the night's whole process group, like a power cut. The runner started the night again at 14:04:01. It went on from its saved state, skipped the jobs it had already finished, and opened no pull request twice. See [Crash recovery](#crash-recovery-and-the-pull-the-plug-test).
-- **No person touched a night while it ran.** Night 2 was stopped by its owner at 20:05, after 8.5 hours, so the night 3 changes could be added.
+- **Night 3's pull-the-plug tests hit Tirion in the middle of a fix.** At 23:38:23 and at 23:56:17 we sent SIGKILL to the night process and every program under it, Tirion included. Both times the runner started the night again 31 seconds later. It skipped the finished jobs, went on at the `fix` step of the killed job on the same branch, and opened no pull request twice.
+- **No person touched a night after its last start.** Night 2 was stopped by its owner at 20:05, after 8.5 hours, so the night 3 changes could be added. Night 3's two kills were tests we ran by hand; after its last start at 23:56 it ran untouched until 07:00.
 - **Before night 1** we tried NightTrace on [node-schedule](https://github.com/vitatAkhil/node-schedule/pulls?q=is%3Apr): 5 merged, 2 closed.
 
 ## How it works
@@ -30,7 +31,7 @@ flowchart LR
     F --> C["Checker<br/>tests 3 times, guard,<br/>pull request, gate on the exact commit"]
     C --> R["Reviewer<br/>Tirion reads the whole repository,<br/>then merges, closes or leaves it for a person"]
     R -->|"every 30 minutes until the last-job time"| S
-    R --> P["Reporter<br/>morning report and GitHub issue"]
+    R --> P["Reporter<br/>morning report, GitHub issue<br/>and Morning Brief"]
 ```
 
 | Agent | What it does |
@@ -40,7 +41,7 @@ flowchart LR
 | **Fixer** | Runs Tirion headless in the fork, with a prompt for one job. If Tirion stops before it says `JOB DONE`, the Fixer resumes the same Tirion session. |
 | **Checker** | Runs the tests 3 times, then the guard (see [Safety](#safety-why-we-let-it-merge)). It pushes a branch, opens a pull request, waits until SonarCloud has analysed that exact commit, and reads the quality gate. If the gate fails, Tirion gets the SonarQube issues and one more try. |
 | **Reviewer** | After each round it looks at every open NightTrace pull request again. Tirion reads the whole repository at the pull request's commit, in a separate git worktree, and answers `MERGE` or `KEEP` with a reason. For each changed test it must write what the test checked before and after. The reason is written on the pull request. |
-| **Reporter** | Writes the morning report (Markdown and HTML) from the saved job state, not from a model, and opens it as an issue on the fork. |
+| **Reporter** | Writes the morning report (Markdown and HTML) from the saved job state, not from a model, and opens it as an issue on the fork. It also writes the [Morning Brief](#the-morning-brief) and sends it by email, Slack and Discord. |
 
 The six agents run as five Omega tools: the Fixer and the Checker are the two halves of the Jobs tool.
 
@@ -113,6 +114,12 @@ sequenceDiagram
 
 A night always goes on from its last finished step. If the kill hits Tirion in the middle of a fix, the fix step runs again on the same branch with a new Tirion session, because a session id is saved only when a Tirion run ends. The branch and the pull request are reused, so a job never gets a second branch or pull request, and the tests, the guard and the gate still run after the fix.
 
+**Stopping a night.** Tirion and the commands it runs are in their own process group, so stopping only the night process used to leave them running. [PR #26](https://github.com/vitatAkhil/nighttrace/pull/26) fixed this:
+
+- **Closing the terminal, Ctrl+C or `kill`:** the night stops Tirion and every program it started, writes a line such as `got SIGHUP (the terminal was closed): stopped npm test (136793), node (136805), ...` to the log, and exits. `scripts/run-night.sh` passes the stop on and does not start the night again.
+- **`kill -9` or a power cut:** nothing can catch it. Every program a night starts carries the mark `NIGHTTRACE_RUNS=<runs folder>`, so the next start finds what is still running from the stopped night, stops it before it does any work, and logs it ([`src/leftovers.ts`](src/leftovers.ts)).
+- **`scripts/pull-the-plug.sh`** waits until Tirion has been fixing a job for a minute, then sends SIGKILL to the night process and every program under it at once.
+
 **Night 2, 20 Dec** ([`runs/night2-plug.log`](runs/night2-plug.log), [`runs/night2-watch.log`](runs/night2-watch.log)):
 
 | Time (IST) | What happened |
@@ -122,17 +129,41 @@ A night always goes on from its last finished step. If the kill hits Tirion in t
 | 14:04:01 | The runner started the night again (start 2) |
 | 14:04:08 | `skip sonar-AaKRuWTffV6pZh3am3Wc (done: ready-for-review)` and 9 more lines like it: every finished job was skipped, and no pull request was opened twice |
 
-Honest limits: by 14:03 night 2 had already finished all its safe work, so the kill hit a night that was waiting. Night 3 is set to kill the night while Tirion is fixing a job. Night 2 also counted its rounds from 1 again after the restart; since [PR #19](https://github.com/vitatAkhil/nighttrace/pull/19) a restarted night keeps its round number too.
+By 14:03 night 2 had already finished all its safe work, so that kill hit a night that was waiting. Night 2 also counted its rounds from 1 again after the restart; since [PR #19](https://github.com/vitatAkhil/nighttrace/pull/19) a restarted night keeps its round number too.
+
+**Night 3, 20 Dec** ([`runs/night3-plug.log`](runs/night3-plug.log), [`runs/night3-watch.log`](runs/night3-watch.log)), killed twice while Tirion was fixing a job:
+
+| Time (IST) | What happened |
+|---|---|
+| 23:00:04 | Night started on the winston fork |
+| 23:38:23 | `PLUG PULLED: sent SIGKILL to the night process and all 3 processes under it, Tirion included`, while Tirion was fixing `sonar-AaKUA-pki3wRhyAg8sdx` |
+| 23:38:54 | Start 2: `skip ... (done: ...)` for every finished job, then `sonar-AaKUA-pki3wRhyAg8sdx: resume at fix` |
+| 23:56:17 | `PLUG PULLED (test 2)`: SIGKILL to the night process and all 9 processes under it, while Tirion was running the tests for `pkg--types-node` |
+| 23:56:48 | Start 3: the finished jobs were skipped again, then `pkg--types-node: resume at fix` |
+| 07:00:09 | `the night finished normally`: 12 pull requests merged, each opened once. Both killed jobs were merged ([#7](https://github.com/vitatAkhil/winston/pull/7), [#10](https://github.com/vitatAkhil/winston/pull/10)) |
+
+Our first kill script for night 3 did not find Tirion, because Tirion runs in its own process group, so we ran these two kills by hand. That is how we found the stop problem above. `scripts/pull-the-plug.sh` now finds Tirion.
 
 ### Try it yourself
 
 1. Start a short night: `NIGHT_NAME=plugtest npm run night -- --target <path to your fork> --until +40m`
 2. Wait until `runs/night-shift.log` shows a `Fixer:` line.
-3. Pull the plug: close the terminal, or run `pkill -9 -f dist/cli.js`.
+3. Pull the plug: run `pkill -9 -f dist/cli.js` (like a power cut), close the terminal, or press Ctrl+C.
 4. Run the same command again, with the same `NIGHT_NAME`.
-5. Read `runs/night-shift.log`: it says where it resumed (`resumed at round N, step <step>` or `start 2 of this night`) and skips the finished jobs (`skip <job-id> (done: ...)`). The morning report lists both starts.
+5. Read `runs/night-shift.log`: it says where it resumed (`resumed at round N, step <step>` or `start 2 of this night`) and skips the finished jobs (`skip <job-id> (done: ...)`). After `pkill -9` it first stops the Tirion that was still running (`still running from the night process that stopped`). The morning report lists both starts.
 
 `scripts/run-night.sh` can also do it for you during a real night: `PLUG_TEST_MINUTES=20 bash scripts/run-night.sh <path to your fork>` kills the night 20 minutes in, while Tirion is fixing a job, and starts it again.
+
+## The Morning Brief
+
+At the end of the night the Reporter writes a one-page Morning Brief and sends it by email, to Slack and to Discord ([`src/brief.ts`](src/brief.ts), [`src/deliver.ts`](src/deliver.ts)). Like the report, every number in it comes from the saved job state and the night log, not from a model.
+
+<img src="docs/morning-brief-night3.png" alt="Night 3 Morning Brief: 12 fixes merged, SonarQube issues 140 to 133, 39 of 40 test runs passed, two stops picked up again 31 seconds later, quality gate passed on all 12 pull requests" width="600">
+
+- **Email:** one email for each person in `MAIL_TO`, greeted by their own name from `MAIL_NAME`, sent through Gmail with an app password. The layout fits a laptop and a phone.
+- **Slack and Discord:** a short card through an incoming webhook.
+- It is sent once per night, even after a restart (`runs/<night>/delivered.json`). A copy is kept as `runs/<night>/morning-brief.html`.
+- A channel with no setting is skipped. A failed send is logged and never stops the night.
 
 ## Run it yourself
 
@@ -148,7 +179,7 @@ You need Linux or WSL2 (we used Ubuntu on WSL2), Node.js 22.18 or newer, git, th
    cp .env.example .env   # set TARGET_REPO, SONAR_PROJECT_KEY, and AUTO_MERGE=low-risk to let it merge
    ```
 5. Run a night: `NIGHT_NAME=night1 bash scripts/run-night.sh <path to your fork>`. It runs until 07:00 and at least 6 h 10 min, restarts the night if it stops (at most 6 starts), and logs every start to `runs/<night>-watch.log`.
-6. In the morning, read `runs/<night>/morning-report.md`, or the issue on your fork.
+6. In the morning, read the Morning Brief in your email (with `NIGHT_DELIVER=on`), `runs/<night>/morning-report.md`, or the issue on your fork.
 
 | Setting | Default | What it does |
 |---|---|---|
@@ -161,6 +192,11 @@ You need Linux or WSL2 (we used Ubuntu on WSL2), Node.js 22.18 or newer, git, th
 | `AUTO_MERGE` | `off` | `low-risk` lets the Checker and the Reviewer merge low-risk fixes. Our nights use `low-risk` |
 | `NIGHT_MAX_WAITING_PRS` | `20` | Stop opening pull requests when this many wait for a person |
 | `NIGHT_REPORT_ISSUE` | off | `on` opens the morning report as an issue on the fork |
+| `NIGHT_DELIVER` | `off` | `on` sends the [Morning Brief](#the-morning-brief) to every channel set below |
+| `GMAIL_USER`, `GMAIL_APP_PASSWORD` | empty | The Gmail account that sends the Morning Brief, and its [app password](https://myaccount.google.com/apppasswords) |
+| `MAIL_TO` | empty | Who gets the Morning Brief: one address, or several separated by commas. Each person gets their own email |
+| `MAIL_NAME` | empty | The names for the greeting (`Hi Sam, Good Morning`), in the same order as `MAIL_TO` |
+| `SLACK_WEBHOOK_URL`, `DISCORD_WEBHOOK_URL` | empty | Incoming webhooks for the Slack and Discord cards |
 | `PLUG_TEST_MINUTES` | | With `scripts/run-night.sh`: run the pull-the-plug test after this many minutes |
 
 ## What the nights taught us
@@ -175,12 +211,15 @@ Tirion fixed NightTrace before night 2 ([PR #15](https://github.com/vitatAkhil/n
 
 **Night 2** ran on the ws fork. The local model "fixed" an "add an assertion" issue with `assert.ok(true)`, and it was merged ([ws PR #7](https://github.com/vitatAkhil/ws/pull/7)). An assertion that can never fail hides the issue without testing anything. Now the guard and the Reviewer refuse assertions that are always true, and that SonarQube rule goes to a person ([PR #17](https://github.com/vitatAkhil/nighttrace/pull/17)). Night 2's report also said "Hours worked: 0.1", because after the restart it counted only from the last start. Now it counts from the first start and lists every start ([PR #19](https://github.com/vitatAkhil/nighttrace/pull/19)).
 
+**Night 3** ran on the winston fork. It merged 12 pull requests and gave up 11 package updates, 8 of them because the new version needs a newer Node than winston supports (Node 12). We killed it twice while Tirion was fixing a job, and both times it went on from the saved step. But our first kill script did not find Tirion, because Tirion runs in its own process group. Looking into it, we found that stopping only the night process, or closing its terminal, left Tirion and its commands running, so a restarted night could run two Tirions on one branch. Now a stopped night stops everything it started, and a new start stops what a `kill -9` left ([PR #26](https://github.com/vitatAkhil/nighttrace/pull/26)). Night 3 also titled a pull request `Update async from  to 3.2.6`: winston's packages were not installed when the Scout looked, so npm gave no version. Now the Scout uses the version `package.json` asks for ([PR #28](https://github.com/vitatAkhil/nighttrace/pull/28)).
+
 ## Honest limits
 
 - The local model makes mistakes. The guard, the tests, the gate and the Reviewer catch most of them, but night 1 shows they did not catch everything at first. Each mistake became a new check.
 - Mature projects have few issues that a bot should fix. Most open issues in them need a person: `http` URLs in tests, hard-coded IP addresses, or assertions that SonarQube cannot see (131 of winston's 140 issues). NightTrace lists them instead of faking fixes, so a night often runs out of safe work in one or two hours and then re-checks every 30 minutes.
 - NightTrace works on JavaScript and TypeScript repositories with `npm test`, and only changes `lib/` and `test/`.
-- Night 2's pull-the-plug kill hit a waiting night, not a fix in progress. Night 3 tests the harder case.
+- Night 2's pull-the-plug kill hit a waiting night. Night 3's two kills hit Tirion in the middle of a fix, but we ran them by hand, because the old kill script did not find Tirion ([PR #26](https://github.com/vitatAkhil/nighttrace/pull/26) fixed the script).
+- After a `kill -9`, Tirion keeps running until the night starts again and stops it. With `scripts/run-night.sh` that is 30 seconds; without it, until you start the night again.
 - After a kill in the middle of a fix, the fix starts again with a new Tirion session; the killed session is not continued.
 
 ## Project structure
@@ -197,10 +236,14 @@ nighttrace/
 │   ├── fake-assert.ts      finds assertions that are always true
 │   ├── lock.ts             one night at a time
 │   ├── morning.ts          safety-check lines, morning report issue
+│   ├── brief*.ts           the Morning Brief: facts from the saved state, email and chat cards
+│   ├── deliver.ts          sends the Morning Brief by email (smtp.ts), Slack and Discord
+│   ├── leftovers.ts        stops what a stopped night left running
 │   └── publish.ts          checks a night's files for secrets before they are committed
 ├── scripts/
 │   ├── run-night.sh        the runner our nights use
-│   └── pull-the-plug.sh    kills a running night with SIGKILL
+│   └── pull-the-plug.sh    kills a running night and every program under it with SIGKILL
+├── docs/                   the Morning Brief picture and its email icons
 ├── test/                   node:test tests
 └── runs/                   logs and saved state of every night
 ```
