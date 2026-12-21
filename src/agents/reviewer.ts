@@ -21,6 +21,7 @@ import { compareVersions } from "../version.js";
 import { fakeFixReason } from "../fake-assert.js";
 import { shaMismatch, sonarAnalysedSha, mergeArgs } from "../exact-sha.js";
 import { autoMergeMode } from "../auto-merge.js";
+import { mainGateHold } from "../main-gate.js";
 
 interface OpenPr {
     number: number;
@@ -226,7 +227,7 @@ function markJob(nightDir: string, headRefName: string, status: string, note: st
 }
 
 /** Carry out one decision on GitHub. Returns the final action. */
-async function act(target: string, repo: string, pr: OpenPr, decision: Decision): Promise<Decision["action"]> {
+async function act(target: string, repo: string, pr: OpenPr, decision: Decision, nightDir: string): Promise<Decision["action"]> {
     const n = String(pr.number);
     if (decision.action === "close") {
         await runGh(target, ["pr", "close", n, "--repo", repo, "--comment", `NightTrace Reviewer closed this: ${decision.reason}.`], 60_000);
@@ -239,6 +240,12 @@ async function act(target: string, repo: string, pr: OpenPr, decision: Decision)
     if (decision.action === "merge") {
         if (autoMergeMode() === "off") {
             await runGh(target, ["pr", "comment", n, "--repo", repo, "--body", `NightTrace Reviewer (Tirion) would merge commit ${(pr.headRefOid ?? "").slice(0, 7)}: ${decision.reason}. Auto-merge is off (AUTO_MERGE is not low-risk), so it waits for a person.`], 60_000);
+            return "keep";
+        }
+        // Merge only while main's quality gate is green on main's latest commit
+        const hold = await mainGateHold(nightDir);
+        if (hold) {
+            await runGh(target, ["pr", "comment", n, "--repo", repo, "--body", `NightTrace Reviewer left this for a person: ${hold}.`], 60_000);
             return "keep";
         }
         await runGh(target, ["pr", "comment", n, "--repo", repo, "--body", `NightTrace Reviewer (Tirion) approved commit ${(pr.headRefOid ?? "").slice(0, 7)}: ${decision.reason}.`], 60_000);
@@ -293,7 +300,7 @@ export async function reviewOpenPrs(nightDir: string, target: string): Promise<{
                 const review = await askTirion(nightDir, target, pr, diff);
                 decision = { action: review.merge ? "merge" : "keep", reason: review.reason };
             }
-            const action = await act(target, repo, pr, decision);
+            const action = await act(target, repo, pr, decision, nightDir);
             await appendLog("Reviewer", `PR #${pr.number} (${pr.headRefName}): ${action} - ${decision.reason}`);
             if (action === "wait") continue;
             done[String(pr.number)] = action;

@@ -35,6 +35,7 @@ import { appendLog, toIsoWithTz } from "./log.js";
 import { recordStart, hoursSinceFirstStart } from "./starts.js";
 import { shaMismatch, sonarAnalysedSha, mergeArgs } from "./exact-sha.js";
 import { autoMergeMode } from "./auto-merge.js";
+import { mainGateHold } from "./main-gate.js";
 import { resolve, basename } from "node:path";
 
 // ─── Time helpers ────────────────────────────────────────────────────
@@ -295,13 +296,15 @@ async function reCheckGates(nightDir: string, round: number, fetchFn?: typeof fe
 					const view = await rc(gh, ["pr", "view", String(job.prNumber), "--repo", targetRepo, "--json", "headRefOid", "-q", ".headRefOid"], { timeout: 30_000 });
 					const headSha = view.stdout.trim();
 					const mismatch = shaMismatch(headSha, await sonarAnalysedSha(sonarProjectKey, job.prNumber, fetchFn));
-					const merged = mismatch ? undefined : await rc(gh, mergeArgs(job.prNumber, targetRepo, headSha), { timeout: 30_000 });
+					// ...and only while main's quality gate is green on main's latest commit
+					const hold = mismatch ? undefined : await mainGateHold(nightDir, fetchFn);
+					const merged = mismatch || hold ? undefined : await rc(gh, mergeArgs(job.prNumber, targetRepo, headSha), { timeout: 30_000 });
 					if (merged?.exitCode === 0) {
 						job.status = "merged";
 						await appendLog("NightTrace", `round ${round}: merged ${job.id} (re-check, commit ${headSha.slice(0, 7)})`);
 					} else {
 						job.status = "ready-for-review";
-						await appendLog("NightTrace", `round ${round}: ${job.id} ready for review (re-check: ${mismatch ?? "the merge did not go through"})`);
+						await appendLog("NightTrace", `round ${round}: ${job.id} ready for review (re-check: ${mismatch ?? hold ?? "the merge did not go through"})`);
 					}
 				} else {
 					job.status = "ready-for-review";

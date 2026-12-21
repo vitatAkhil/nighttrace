@@ -15,6 +15,7 @@ import { findTirion, findGit, findNpm, findGh, isForkRemote } from "../tools.js"
 import { fakeFixReason } from "../fake-assert.js";
 import { mergeArgs } from "../exact-sha.js";
 import { autoMergeMode } from "../auto-merge.js";
+import { mainGateHold } from "../main-gate.js";
 
 /**
  * Count how many of the given job IDs have a status that is empty, "queued" or "in-progress".
@@ -1139,6 +1140,12 @@ async function stepGate(
 
     // low-risk mode with risk <= 40: merge only the commit that SonarCloud analysed (the branch head we pushed)
     await runGh(target, ["pr", "ready", String(job.prNumber), "--repo", targetRepo], TIMEOUT_GIT);
+    // ...and only while main's quality gate is green on main's latest commit
+    const mainHold = await mainGateHold(nightDir, fetchFn);
+    if (mainHold) {
+        await runGh(target, ["pr", "comment", String(job.prNumber), "--repo", targetRepo, "--body", `Quality gate passed. Waits for you: ${mainHold}.`], TIMEOUT_GIT);
+        return { ok: true, status: "ready-for-review" };
+    }
     const headSha = gitPath ? (await runCommand(gitPath, ["rev-parse", "HEAD"], { cwd: target, timeout: TIMEOUT_GIT })).stdout.trim() : "";
     const mergeResult = await runGh(target, mergeArgs(job.prNumber, targetRepo, headSha), TIMEOUT_GIT);
     if (mergeResult.code !== 0) {
