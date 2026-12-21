@@ -74,7 +74,15 @@ export function runCommand(
 
     child.stdout.on("data", (d: Buffer) => stdoutParts.push(d.toString()));
     child.stderr.on("data", (d: Buffer) => stderrParts.push(d.toString()));
-    child.on("exit", (code) => {
+    // A program that cannot be started (not found, not allowed) gives an error event and no exit code
+    child.on("error", (err) => {
+      if (resolved) return;
+      resolved = true;
+      clearTimeout(tid);
+      resolve({ exitCode: 127, stdout: stdoutParts.join(""), stderr: `${stderrParts.join("")}${prog} could not be started: ${err.message}` });
+    });
+    // "close" comes after all output is read; "exit" can come while output is still on its way
+    child.on("close", (code) => {
       if (resolved) return;
       resolved = true;
       clearTimeout(tid);
