@@ -10,7 +10,7 @@ import { writeFile } from "node:fs/promises";
 import { existsSync, readFileSync, mkdirSync } from "node:fs";
 import { appendLog } from "../log.js";
 import { readState, writeState } from "../state.js";
-import { runCommand } from "../run.js";
+import { repoEnv, runCommand } from "../run.js";
 import { findTirion, findGit, findNpm, findGh, isForkRemote } from "../tools.js";
 import { fakeFixReason } from "../fake-assert.js";
 import { mergeArgs } from "../exact-sha.js";
@@ -518,7 +518,7 @@ async function stepFix(
     const npmPath = findNpm();
     if (existsSync(`${target}/package.json`) && !hasNodeModules(target) && npmPath) {
         await appendLog("Fixer", `${job.id}: running npm install`);
-        const npmResult = await runCommand(npmPath, ["install"], { cwd: target, timeout: TIMEOUT_NPM });
+        const npmResult = await runCommand(npmPath, ["install"], { cwd: target, env: repoEnv(), timeout: TIMEOUT_NPM });
         if (npmResult.exitCode !== 0) {
             await appendLog("Fixer", `${job.id}: npm install failed, continuing`);
         }
@@ -533,7 +533,7 @@ async function stepFix(
             const version = cardContent.version as string | undefined;
             if (pkg && version) {
                 await appendLog("Fixer", `${job.id}: installing ${pkg}@${version}`);
-                const npmResult = await runCommand(npmPath, ["install", `${pkg}@${version}`], { cwd: target, timeout: TIMEOUT_NPM });
+                const npmResult = await runCommand(npmPath, ["install", `${pkg}@${version}`], { cwd: target, env: repoEnv(), timeout: TIMEOUT_NPM });
                 if (npmResult.exitCode !== 0) {
                     return { ok: false, error: "gave-up: npm install failed", rounds };
                 }
@@ -709,7 +709,7 @@ async function stepTest(
     }
 
     for (let run = 1; run <= 3; run++) {
-        const result = await runCommand(npmPath, ["test"], { cwd: target, timeout: TIMEOUT_NPM });
+        const result = await runCommand(npmPath, ["test"], { cwd: target, env: repoEnv(), timeout: TIMEOUT_NPM });
         const passed = result.exitCode === 0;
         testResults.push({
             run,
@@ -1412,7 +1412,7 @@ export function createJobsTool(nightDir: string, deps?: { fetch?: typeof fetch }
                         const npmPath = findNpm();
                         if (npmPath) {
                             const args = ["install", "--no-audit", "--no-fund"];
-                            const result = await runCommand(npmPath, args, { cwd: target, timeout: TIMEOUT_NPM });
+                            const result = await runCommand(npmPath, args, { cwd: target, env: repoEnv(), timeout: TIMEOUT_NPM });
                             if (result.exitCode !== 0) {
                                 await appendLog("Jobs", `${jobId}: could not put packages back: ${result.stderr.split("\n")[0]}`);
                             } else {

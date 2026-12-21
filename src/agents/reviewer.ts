@@ -15,7 +15,7 @@ import { resolve } from "node:path";
 import { appendLog } from "../log.js";
 import { readState } from "../state.js";
 import { findTirion, findGit, isForkRemote } from "../tools.js";
-import { runCommand } from "../run.js";
+import { repoEnv, runCommand } from "../run.js";
 import { runGh, onlyCommentsChanged, nodeTooNew } from "./jobs.js";
 import { compareVersions } from "../version.js";
 import { fakeFixReason } from "../fake-assert.js";
@@ -97,7 +97,7 @@ async function enginesProblem(target: string, diff: string): Promise<string | un
         return undefined;
     }
     for (const p of packageChanges(diff)) {
-        const view = await runCommand("npm", ["view", `${p.name}@${p.version}`, "engines.node"], { cwd: target, timeout: 60_000 });
+        const view = await runCommand("npm", ["view", `${p.name}@${p.version}`, "engines.node"], { cwd: target, env: repoEnv(), timeout: 60_000 });
         if (view.exitCode !== 0) continue;
         const tooNew = nodeTooNew(projectRange, view.stdout.trim().replace(/^['"]|['"]$/g, ""));
         if (tooNew) return `${p.name}@${p.version} ${tooNew}`;
