@@ -3,12 +3,11 @@ import { strict as assert } from 'node:assert';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-test('NightCrew dependencies are installed', () => {
+test('the only Omega package listed is omega-core, the one the code imports', () => {
   const pkgPath = join(import.meta.dirname, '..', 'package.json');
   const pkg = JSON.parse(readFileSync(pkgPath, 'utf8'));
-  assert.ok(pkg.dependencies['@future-agi/omega-core']);
-  assert.ok(pkg.dependencies['@future-agi/omega-sdk']);
-  assert.ok(pkg.dependencies['@future-agi/omega-memory']);
+  const omega = Object.keys(pkg.dependencies).filter((name) => name.startsWith('@future-agi/'));
+  assert.deepEqual(omega, ['@future-agi/omega-core']);
 });
 
 test('Omega core exports expected symbols', async () => {
