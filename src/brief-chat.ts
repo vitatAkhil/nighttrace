@@ -1,7 +1,9 @@
 /**
- * Morning Brief for chat: a Discord embed and a Slack Block Kit message, from the same facts as the email card.
+ * Morning Brief for chat: a Discord embed, and a Slack Block Kit message with the same short lines as the email.
  */
 import { actions, footerLinks, percent, sonarText, type Brief } from "./brief.js";
+import { nightLabel, shortDay } from "./brief-facts.js";
+import { briefLines, briefSubject, emailLinks, greeting, type BriefLine } from "./brief-lines.js";
 
 /** The Discord webhook message: one embed with a purple side bar, the numbers as fields and the links. */
 export function discordPayload(b: Brief): object {
@@ -33,21 +35,25 @@ function slackText(s: string): string {
 	return s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 }
 
-/** The Slack webhook message: Block Kit header, the numbers, the action and the links. */
+/** One short line for Slack: bold parts in *stars*, a green or orange square for the gate and "Needs you" lines, the link at the end. */
+function slackLine(l: BriefLine): string {
+	const mark = { plain: "•", good: ":large_green_square:", warn: ":large_orange_square:" }[l.tone];
+	const parts = l.parts.map((p) => (p.bold ? `*${slackText(p.text)}*` : slackText(p.text))).join("");
+	const note = l.note ? ` ${slackText(l.note)}` : "";
+	const link = l.link ? ` · <${l.link.url}|${slackText(l.link.text)}>` : "";
+	return `${mark} ${parts}${note}${link}`;
+}
+
+/** The Slack webhook message: a header, the day and repo, the greeting, the same short lines as the email, and the links. */
 export function slackPayload(b: Brief): object {
-	const a = actions(b);
-	const main = a.prUrl ? `<${a.prUrl}|${slackText(a.main)}>` : slackText(a.main);
-	const action = [main, slackText(a.detail), slackText(a.more)].filter(Boolean).join("\n");
-	const field = (name: string, value: string) => ({ type: "mrkdwn", text: `*${name}*\n${slackText(value)}` });
 	return {
-		text: `NightTrace Morning Brief: ${b.repo} (${b.night}): ${b.verified}/${b.jobs} fixes verified`,
+		text: briefSubject(b),
 		blocks: [
-			{ type: "header", text: { type: "plain_text", text: `NightTrace Morning Brief: ${b.night}` } },
-			{ type: "context", elements: [{ type: "mrkdwn", text: slackText(`${b.repo} · ${b.date} · ${b.duration} · ${b.starts} start(s)`) }] },
-			{ type: "section", text: { type: "mrkdwn", text: `*${b.verified} / ${b.jobs} fixes verified* (${percent(b)}%)` } },
-			{ type: "section", fields: [field("Sonar issues", sonarText(b)), field("Fixes merged", String(b.merged)), field("Test runs passed", `${b.testsPassed}/${b.testsRun}`), field("PRs opened", String(b.prs))] },
-			{ type: "section", text: { type: "mrkdwn", text: `:warning: *Action required*\n${action}` } },
-			{ type: "context", elements: [{ type: "mrkdwn", text: footerLinks(b).map((l) => `<${l.url}|${l.text}>`).join(" · ") }] },
+			{ type: "header", text: { type: "plain_text", text: "NightTrace · Morning Brief" } },
+			{ type: "context", elements: [{ type: "mrkdwn", text: slackText(`${shortDay(b.morning)} · ${nightLabel(b.night)} · ${b.repo} · ${b.duration}`) }] },
+			{ type: "section", text: { type: "mrkdwn", text: `*${slackText(greeting(b))}*\nHere is what happened while you were asleep:` } },
+			{ type: "section", text: { type: "mrkdwn", text: briefLines(b).map(slackLine).join("\n") } },
+			{ type: "context", elements: [{ type: "mrkdwn", text: emailLinks(b).map((l) => `<${l.url}|${slackText(l.text)}>`).join(" · ") }] },
 		],
 	};
 }

@@ -1,11 +1,13 @@
 /**
  * Morning Brief: the facts of one night for the person who takes over in the morning, read from saved job state (not written by a model).
- * The same facts become an HTML email card (brief-html.ts) and Discord and Slack messages (brief-chat.ts).
+ * The same facts become the HTML email (brief-email.ts, with the short lines of brief-lines.ts) and Discord and Slack messages (brief-chat.ts).
  * Verified means the tests passed 3 times and the SonarQube gate passed on the PR's exact commit: the job was merged or waits for review.
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename } from "node:path";
 import { readStarts } from "./starts.js";
+import { toIsoWithTz } from "./log.js";
+import { restarts, testRunsInLog, type Restart } from "./brief-facts.js";
 
 /** A job record as the Brief reads it. */
 interface BriefJob {
@@ -14,6 +16,7 @@ interface BriefJob {
 	status: string;
 	riskScore?: number;
 	prNumber?: number;
+	gaveUpReason?: string;
 	testResultsData?: { passed: boolean }[];
 	testResults?: { passed: boolean }[];
 }
@@ -36,6 +39,17 @@ export interface Brief {
 	gaveUp: number;
 	needsPerson: number;
 	waiting: { pr: number; risk: number; title: string }[];
+	/** The time of the brief, ISO with the night's time zone (the banner shows its day). */
+	morning: string;
+	mergedPackages: number;
+	mergedSonar: number;
+	/** PRs whose SonarQube gate passed: merged, or waiting for review. */
+	gatePassed: number;
+	/** Why each job that gave up did so. */
+	skipReasons: string[];
+	restarts: Restart[];
+	/** The name for the greeting (MAIL_NAME), or "". */
+	name: string;
 	links: { brief?: string; prs: string; sonar?: string; logs: string };
 }
 
@@ -105,7 +119,9 @@ export function buildBrief(nightDir: string, logLines: string[], reviewerMerged:
 	const jobs = readJobs(nightDir);
 	const starts = readStarts(nightDir);
 	const firstAt = starts[0]?.at ?? "";
-	const sonar = sonarCounts(logLines.filter((l) => l >= firstAt));
+	const nightLines = logLines.filter((l) => l >= firstAt);
+	const sonar = sonarCounts(nightLines);
+	const logRuns = testRunsInLog(nightLines);
 	const isMerged = (j: BriefJob) => j.status === "merged" || (j.prNumber !== undefined && reviewerMerged.includes(j.prNumber));
 	const runs = jobs.flatMap((j) => j.testResultsData ?? j.testResults ?? []);
 	const waiting = jobs
@@ -123,13 +139,20 @@ export function buildBrief(nightDir: string, logLines: string[], reviewerMerged:
 		verified: jobs.filter((j) => isMerged(j) || j.status === "ready-for-review").length,
 		merged: jobs.filter(isMerged).length,
 		prs: jobs.filter((j) => j.prNumber !== undefined).length,
-		testsPassed: runs.filter((r) => r.passed).length,
-		testsRun: runs.length,
+		testsPassed: logRuns.run > 0 ? logRuns.passed : runs.filter((r) => r.passed).length,
+		testsRun: logRuns.run > 0 ? logRuns.run : runs.length,
 		issuesStart: sonar.first,
 		issuesEnd: sonar.last,
 		gaveUp: jobs.filter((j) => j.status === "gave-up").length,
 		needsPerson: countNeedsPerson(nightDir),
 		waiting,
+		morning: toIsoWithTz(new Date(nowMs)),
+		mergedPackages: jobs.filter((j) => isMerged(j) && j.id.startsWith("pkg-")).length,
+		mergedSonar: jobs.filter((j) => isMerged(j) && j.id.startsWith("sonar-")).length,
+		gatePassed: jobs.filter((j) => j.prNumber !== undefined && (isMerged(j) || j.status === "ready-for-review")).length,
+		skipReasons: jobs.filter((j) => j.status === "gave-up").map((j) => j.gaveUpReason ?? ""),
+		restarts: restarts(nightDir, starts, nightLines),
+		name: process.env.MAIL_NAME ?? "",
 		links: {
 			brief: issueUrl,
 			prs: `https://github.com/${repo}/pulls`,

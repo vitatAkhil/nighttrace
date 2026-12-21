@@ -1,0 +1,135 @@
+/**
+ * The Morning Brief as short lines. The same lines go into the email, its plain-text part and Slack,
+ * so every channel says the same thing. Also the subject, the inbox preview text and the links.
+ */
+import { clockText, nightLabel, shortDay, skipSummary, stepText, type Restart } from "./brief-facts.js";
+import type { Brief } from "./brief.js";
+
+/** One part of a line: bold or plain text. */
+export interface LinePart {
+	text: string;
+	bold?: boolean;
+}
+
+/** One line: its parts, a grey note, a tone (plain, good in green, warn in orange) and a link. */
+export interface BriefLine {
+	parts: LinePart[];
+	note?: string;
+	tone: "plain" | "good" | "warn";
+	link?: { text: string; url: string };
+}
+
+/** "1 fix" or "12 fixes". */
+export function plural(n: number, one: string, many: string): string {
+	return `${n} ${n === 1 ? one : many}`;
+}
+
+/** "140 → 133", "140" when the count did not change, or "" when there is no count. */
+export function sonarArrow(b: Brief): string {
+	if (b.issuesStart === undefined) return "";
+	return b.issuesEnd === undefined || b.issuesEnd === b.issuesStart ? String(b.issuesStart) : `${b.issuesStart} → ${b.issuesEnd}`;
+}
+
+/** "Hi Akhil, Good Morning", or "Good Morning" without a name. */
+export function greeting(b: Brief): string {
+	return b.name ? `Hi ${b.name}, Good Morning` : "Good Morning";
+}
+
+/** The kinds of the merged fixes: "5 package updates, 7 SonarQube fixes". */
+function mergedKinds(b: Brief): string {
+	const other = b.merged - b.mergedPackages - b.mergedSonar;
+	const kinds = [
+		b.mergedPackages > 0 ? plural(b.mergedPackages, "package update", "package updates") : "",
+		b.mergedSonar > 0 ? plural(b.mergedSonar, "SonarQube fix", "SonarQube fixes") : "",
+		other > 0 ? plural(other, "other fix", "other fixes") : "",
+	];
+	return kinds.filter(Boolean).join(", ");
+}
+
+/** "11:38 PM: the process stopped. Picked up again 31 seconds later at step 2 of 6 (fix)". */
+function restartLine(r: Restart): BriefLine {
+	const head = `${clockText(r.stoppedAt)}: the process stopped. Picked up again ${plural(r.seconds, "second", "seconds")} later`;
+	const parts: LinePart[] = r.step ? [{ text: `${head} at ` }, { text: stepText(r.step), bold: true }] : [{ text: `${head}, with finished jobs skipped` }];
+	return { parts, tone: "plain" };
+}
+
+/** The gate line: green when the gate passed on every PR. */
+function gateLine(b: Brief): BriefLine {
+	const all = b.gatePassed === b.prs;
+	const where = all ? `all ${plural(b.prs, "PR", "PRs")}` : `${b.gatePassed} of ${plural(b.prs, "PR", "PRs")}`;
+	return { parts: [{ text: `SonarQube quality gate: Passed on ${where}` }], tone: all ? "good" : "warn" };
+}
+
+/** The "Needs you" line, with a link to the PR when one waits. */
+function needsLine(b: Brief): BriefLine {
+	const n = b.waiting.length;
+	if (n === 0) return { parts: [{ text: "Needs you: nothing this morning" }], tone: "warn" };
+	const first = b.waiting[0];
+	const link = n === 1 ? { text: `PR #${first.pr}`, url: `https://github.com/${b.repo}/pull/${first.pr}` } : { text: "Open PRs", url: b.links.prs };
+	return { parts: [{ text: `Needs you: ${plural(n, "pull request", "pull requests")} to approve` }], tone: "warn", link };
+}
+
+/** All lines of the brief, in order. */
+export function briefLines(b: Brief): BriefLine[] {
+	const lines: BriefLine[] = [];
+	const kinds = mergedKinds(b);
+	lines.push({ parts: [{ text: `${plural(b.merged, "pull request", "pull requests")} merged`, bold: true }], note: kinds ? `(${kinds})` : undefined, tone: "plain" });
+	const sonar = sonarArrow(b);
+	if (sonar) lines.push({ parts: [{ text: "SonarQube issues: " }, { text: sonar, bold: true }], tone: "plain" });
+	if (b.testsRun > 0) lines.push({ parts: [{ text: `${b.testsPassed} of ${b.testsRun}`, bold: true }, { text: " test runs passed" }], tone: "plain" });
+	if (b.gaveUp > 0) lines.push({ parts: [{ text: `${plural(b.gaveUp, "job", "jobs")} skipped safely`, bold: true }], note: `(${skipSummary(b.skipReasons)})`, tone: "plain" });
+	if (b.needsPerson > 0) lines.push({ parts: [{ text: plural(b.needsPerson, "SonarQube issue", "SonarQube issues"), bold: true }, { text: " left for a person to decide" }], tone: "plain" });
+	lines.push(...b.restarts.map(restartLine));
+	if (b.prs > 0) lines.push(gateLine(b));
+	lines.push(needsLine(b));
+	return lines;
+}
+
+/** The email subject: "NightTrace: 12 fixes merged on winston, nothing needs you". */
+export function briefSubject(b: Brief): string {
+	const repoName = b.repo.slice(b.repo.lastIndexOf("/") + 1) || b.repo;
+	const n = b.waiting.length;
+	const needs = n === 0 ? "nothing needs you" : `${plural(n, "PR needs", "PRs need")} you`;
+	return `NightTrace: ${plural(b.merged, "fix", "fixes")} merged on ${repoName}, ${needs}`;
+}
+
+/** The inbox preview text: "12 merged · Sonar 140 → 133 · gate passed · restarted 2× safely". */
+export function preheader(b: Brief): string {
+	const sonar = sonarArrow(b);
+	const parts = [`${b.merged} merged`, sonar ? `Sonar ${sonar}` : "", b.prs > 0 && b.gatePassed === b.prs ? "gate passed" : "", b.restarts.length > 0 ? `restarted ${b.restarts.length}× safely` : ""];
+	return parts.filter(Boolean).join(" · ");
+}
+
+/** The buttons of the email, in order, with their icon names. */
+export function emailLinks(b: Brief): { text: string; url: string; icon: string }[] {
+	const report = b.links.brief ?? `https://github.com/vitatAkhil/nighttrace/blob/main/runs/${b.night}/morning-report.md`;
+	const links = [
+		{ text: "View Full Report", url: report, icon: "report" },
+		{ text: "GitHub PRs", url: `${b.links.prs}?q=is%3Apr`, icon: "pr" },
+		{ text: "SonarQube", url: b.links.sonar ?? "", icon: "sonar" },
+		{ text: "Execution Logs", url: b.links.logs, icon: "logs" },
+	];
+	return links.filter((l) => l.url !== "");
+}
+
+/** The plain-text part of the email: the same lines, for mail apps that do not show HTML. */
+export function briefText(b: Brief): string {
+	const lines = briefLines(b).map((l) => {
+		const text = l.parts.map((p) => p.text).join("") + (l.note ? ` ${l.note}` : "");
+		return `- ${text}${l.link ? ` (${l.link.text}: ${l.link.url})` : ""}`;
+	});
+	return [
+		"NightTrace Morning Brief",
+		`${shortDay(b.morning)} · ${nightLabel(b.night)} · ${b.repo} · ${b.duration}`,
+		"",
+		greeting(b),
+		"Here is what happened while you were asleep:",
+		"",
+		...lines,
+		"",
+		...emailLinks(b).map((l) => `${l.text}: ${l.url}`),
+		"",
+		"Written by NightTrace from saved job state, not by a model.",
+		"",
+	].join("\n");
+}

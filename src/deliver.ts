@@ -2,7 +2,7 @@
  * Delivery: writes the Morning Brief card (morning-brief.html) and, with NIGHT_DELIVER=on, sends it to every channel that is set up:
  *   - Slack:   SLACK_WEBHOOK_URL   (an incoming webhook, https://hooks.slack.com/...)
  *   - Discord: DISCORD_WEBHOOK_URL (a channel webhook, https://discord.com/api/webhooks/...)
- *   - Email:   GMAIL_USER, GMAIL_APP_PASSWORD, MAIL_TO (Gmail with an app password)
+ *   - Email:   GMAIL_USER, GMAIL_APP_PASSWORD, MAIL_TO (Gmail with an app password); MAIL_NAME is the name in the greeting
  * Settings come from the environment, or from .env when they were added after the night started.
  * Each channel is sent once per night (delivered.json). A failure is logged and never stops the night.
  */
@@ -10,7 +10,8 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { appendLog, toIsoWithTz } from "./log.js";
 import { buildBrief } from "./brief.js";
 import { discordPayload, slackPayload } from "./brief-chat.js";
-import { briefHtml } from "./brief-html.js";
+import { briefEmailHtml } from "./brief-email.js";
+import { briefSubject, briefText } from "./brief-lines.js";
 import { sendGmail } from "./smtp.js";
 
 /** What happened on one channel. */
@@ -64,16 +65,15 @@ async function postJson(url: string, payload: object, fetchFn: typeof fetch): Pr
 export async function deliverBrief(nightDir: string, logLines: string[], reviewerMerged: number[], issueUrl?: string, opts: DeliverOptions = {}): Promise<Delivery[]> {
 	const results: Delivery[] = [];
 	try {
-		const brief = buildBrief(nightDir, logLines, reviewerMerged, issueUrl, opts.nowMs);
-		const html = briefHtml(brief);
-		writeFileSync(`${nightDir}/morning-brief.html`, html);
-		if (process.env.NIGHT_DELIVER !== "on") return results;
-
 		const fileValues = readEnvFile(opts.envFile ?? `${process.cwd()}/.env`);
 		const setting = (name: string): string => {
 			const value = process.env[name];
 			return value ? value : fileValues.get(name) ?? "";
 		};
+		const brief = { ...buildBrief(nightDir, logLines, reviewerMerged, issueUrl, opts.nowMs), name: setting("MAIL_NAME") };
+		const html = briefEmailHtml(brief);
+		writeFileSync(`${nightDir}/morning-brief.html`, html);
+		if (process.env.NIGHT_DELIVER !== "on") return results;
 		const fetchFn = opts.fetchFn ?? fetch;
 		const sendMail = opts.sendMail ?? sendGmail;
 		const donePath = `${nightDir}/delivered.json`;
@@ -113,7 +113,7 @@ export async function deliverBrief(nightDir: string, logLines: string[], reviewe
 		const appPassword = setting("GMAIL_APP_PASSWORD").replaceAll(" ", "");
 		const to = setting("MAIL_TO");
 		await attempt("email", user && appPassword && to ? undefined : "GMAIL_USER, GMAIL_APP_PASSWORD and MAIL_TO are not all set",
-			() => sendMail({ user, appPassword, to, subject: `NightTrace Morning Brief: ${brief.repo} (${brief.night})`, html }));
+			() => sendMail({ user, appPassword, to, subject: briefSubject(brief), html, text: briefText(brief) }));
 	} catch (e) {
 		results.push({ channel: "all", sent: false, reason: (e as Error).message.slice(0, 200) });
 	}
