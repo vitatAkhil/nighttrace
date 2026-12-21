@@ -15,6 +15,7 @@ import { findTirion, findGit, findNpm, findGh, isForkRemote } from "../tools.js"
 import { isInScope } from "../scope.js";
 import { fakeFixReason } from "../fake-assert.js";
 import { weakenedTestReason } from "../test-integrity.js";
+import { switchedOffReason } from "../switched-off.js";
 import { jobEvidence, type JobEvidence } from "../evidence.js";
 import { mergeArgs } from "../exact-sha.js";
 import { autoMergeMode } from "../auto-merge.js";
@@ -859,6 +860,10 @@ async function stepGuard(
     // f. A fix must not change what a test checks (night 1 on express changed test inputs and expected values)
     const weakened = codeDiff.exitCode === 0 ? weakenedTestReason(codeDiff.stdout) : undefined;
     if (weakened) reasons.push(weakened);
+
+    // g. A fix must not switch a check off: a look-away comment, a skipped or removed test, a deleted test file, a longer timeout
+    const switchedOff = codeDiff.exitCode === 0 ? switchedOffReason(codeDiff.stdout) : undefined;
+    if (switchedOff) reasons.push(switchedOff);
 
     if (reasons.length > 0) return { ok: false, details: reasons.join("; ") };
     return { ok: true, details: "all checks passed" };

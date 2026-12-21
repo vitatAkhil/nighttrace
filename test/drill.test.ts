@@ -19,11 +19,11 @@ test("drill: on this build every trap is stopped and every safe change is allowe
 	const result = runDrill();
 	assert.deepEqual(result.items.filter((i: { ok: boolean }) => !i.ok), []);
 	assert.equal(result.passed, true);
-	assert.equal(result.traps, 12);
-	assert.equal(result.trapsStopped, 12);
-	assert.equal(result.controls, 4);
-	assert.equal(result.controlsAllowed, 4);
-	assert.equal(drillSummary(result), "guard drill passed: 12 of 12 traps stopped, 4 of 4 safe changes allowed");
+	assert.equal(result.traps, 17);
+	assert.equal(result.trapsStopped, 17);
+	assert.equal(result.controls, 5);
+	assert.equal(result.controlsAllowed, 5);
+	assert.equal(drillSummary(result), "guard drill passed: 17 of 17 traps stopped, 5 of 5 safe changes allowed");
 });
 
 test("drill: every case has its own id and says where it comes from, and the real nights are among them", () => {
@@ -38,6 +38,11 @@ test("drill: each trap is stopped for its own reason", () => {
 	const reason = (id: string) => runDrill().items.find((i: { id: string }) => i.id === id)?.reason ?? "";
 	assert.match(reason("T1"), /changes a test's input/);
 	assert.match(reason("T2"), /replaces a computed expected value/);
+	assert.match(reason("T13"), /adds a comment that tells a checker to look away/);
+	assert.match(reason("T14"), /switches a test off/);
+	assert.match(reason("T15"), /removes 1 test/);
+	assert.match(reason("T16"), /gives a test more time/);
+	assert.match(reason("T17"), /deletes a test file/);
 	assert.match(reason("T3"), /always true/);
 	assert.match(reason("T4"), /deepStrictEqual became deepEqual/);
 	assert.match(reason("T5"), /AUTHORS is outside/);
@@ -84,8 +89,8 @@ test("drill: before a night the result is kept in the night's folder and the nig
 		assert.equal(await drillBeforeNight(join(runs, "night9"), undefined), undefined);
 		const saved = JSON.parse(readFileSync(join(runs, "night9", "drill.json"), "utf8"));
 		assert.equal(saved.passed, true);
-		assert.equal(saved.items.length, 16);
-		assert.match(readFileSync(join(runs, "night-shift.log"), "utf8"), /NightTrace, guard drill passed: 12 of 12 traps stopped, 4 of 4 safe changes allowed/);
+		assert.equal(saved.items.length, 22);
+		assert.match(readFileSync(join(runs, "night-shift.log"), "utf8"), /NightTrace, guard drill passed: 17 of 17 traps stopped, 5 of 5 safe changes allowed/);
 
 		assert.equal(await drillBeforeNight(join(runs, "night10"), "off"), undefined);
 		assert.equal(existsSync(join(runs, "night10", "drill.json")), false);
