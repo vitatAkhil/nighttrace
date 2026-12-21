@@ -104,6 +104,8 @@ interface JobState {
     lastSessionId?: string;
     lastTirionMessage?: string;
     testResultsData?: TestResultData[];
+    /** The commit testResultsData ran on. Saved test runs never count for another commit. */
+    testedSha?: string;
     omegaTirionResults?: OmegaTirionResult[];
     holdReason?: string;
     /** What the Checker saw on the exact commit it pushed: test runs, guard and SonarQube's gate (evidence.ts). */
@@ -1038,6 +1040,12 @@ async function stepGate(
         return { ok: false, error: "no PR number", status: "failed" };
     }
 
+    // After a restart, uncommitted changes and the saved test runs may not belong to the branch's commit
+    const asideError = await putAsideUncommitted(target, job);
+    if (asideError) {
+        return { ok: false, error: `waits for you: ${asideError}`, status: "waits-for-gate" };
+    }
+
     // Get the pushed commit sha so we wait for the right analysis
     const gitPath = findGit();
     let pushedSha = "";
@@ -1050,6 +1058,13 @@ async function stepGate(
     // After a restart the runs come from the saved job state.
     let checkedSha = pushedSha;
     let checkedRuns: { passed: boolean }[] = testResults.length > 0 ? testResults : job.testResultsData ?? [];
+    if (pushedSha && job.testedSha !== pushedSha) {
+        const again = await checkAgain(target, job, nightDir, card, pushedSha);
+        if (!again.ok) {
+            return { ok: false, error: `gave-up: ${again.error}`, status: "gave-up" };
+        }
+        checkedRuns = again.runs;
+    }
 
     // Wait for SonarCloud to analyze the pushed commit
     if (pushedSha) {
@@ -1109,6 +1124,8 @@ async function stepGate(
             newSha = shaResult2.stdout.trim();
         }
         checkedSha = newSha;
+        job.testResultsData = testResult.testResults;
+        job.testedSha = newSha;
         if (newSha) {
             const found = await waitForNewCommit(
                 sonarProjectKey, job.prNumber, newSha,
@@ -1141,6 +1158,11 @@ async function stepGate(
     }
 
     // Gate is OK — apply merge rule
+    // Test runs count only for the commit they ran on, never for a newer one
+    if (job.testedSha !== checkedSha) {
+        const tested = job.testedSha ? job.testedSha.slice(0, 7) : "no known commit";
+        return { ok: false, error: `waits for you: the test runs are for ${tested}, not ${checkedSha.slice(0, 7)}`, status: "waits-for-gate" };
+    }
     // The guard passed: this step runs only after it, and a gate fix stops when it fails.
     job.evidence = jobEvidence(checkedSha, checkedRuns, true, "OK");
     await appendLog("Checker", `${job.id}: evidence kept for ${checkedSha.slice(0, 7)}: ${checkedRuns.length} test run(s), guard passed, gate passed`);
@@ -1350,6 +1372,7 @@ export function createJobsTool(nightDir: string, deps?: { fetch?: typeof fetch }
                         jobRecord.testResults = result.testResults;
                         accumulatedTestResults = result.testResults;
                         job.testResultsData = result.testResults;
+                        job.testedSha = await headCommit(target);
                         if (!result.ok) {
                             // Send back to Tirion with --resume and last 40 lines of test output
                             const lastFail = result.testResults.find(tr => !tr.passed);
@@ -1374,6 +1397,7 @@ export function createJobsTool(nightDir: string, deps?: { fetch?: typeof fetch }
                             jobRecord.testResults = testResult2.testResults;
                             accumulatedTestResults = testResult2.testResults;
                             job.testResultsData = testResult2.testResults;
+                            job.testedSha = await headCommit(target);
                             if (!testResult2.ok) {
                                 job.status = "gave-up"; jobGaveUp = true;
                                 giveUpReason = "tests fail"; break;
@@ -1429,6 +1453,9 @@ export function createJobsTool(nightDir: string, deps?: { fetch?: typeof fetch }
                 if (job.gaveUpReason) jobRecord.gaveUpReason = job.gaveUpReason;
                 if (job.holdReason) jobRecord.holdReason = job.holdReason;
                 if (job.evidence) jobRecord.evidence = job.evidence;
+                // The re-check of a waiting PR keeps evidence only for the commit these runs ran on
+                if (job.testedSha) jobRecord.testedSha = job.testedSha;
+                if (job.testResultsData) jobRecord.testResultsData = job.testResultsData;
 
                 await writeFile(`${jobsDir}/${jobId}.job.json`, JSON.stringify(jobRecord, null, 2));
                 await writeState(`${nightDir}/state.json`, { step: "jobs", target, jobs, onlyJobId });
@@ -1459,4 +1486,53 @@ export function createJobsTool(nightDir: string, deps?: { fetch?: typeof fetch }
             return { status: "ok", jobCount: jobCount || 0 };
         },
     });
+}
+
+/** The commit checked out in the target, or "" when git is missing or fails. */
+async function headCommit(target: string): Promise<string> {
+    const gitPath = findGit();
+    if (!gitPath) return "";
+    const result = await runCommand(gitPath, ["rev-parse", "HEAD"], { cwd: target, timeout: TIMEOUT_GIT });
+    return result.exitCode === 0 ? result.stdout.trim() : "";
+}
+
+/**
+ * Uncommitted changes at the gate are left by a gate fix that was stopped half-way, or written by the tests:
+ * no test run covers them. Put them aside in git's stash, where they are kept, so the gate starts again from
+ * the last commit. Returns why that failed, or undefined.
+ */
+async function putAsideUncommitted(target: string, job: JobState): Promise<string | undefined> {
+    const gitPath = findGit();
+    if (!gitPath) return "git binary not found";
+    const status = await runCommand(gitPath, ["status", "--porcelain"], { cwd: target, timeout: TIMEOUT_GIT });
+    if (status.stdout.trim() === "") return undefined;
+    const message = `nighttrace(${job.id}): changes no test run covers`;
+    const stash = await runCommand(gitPath, ["stash", "push", "--include-untracked", "-m", message], { cwd: target, timeout: TIMEOUT_GIT });
+    if (stash.exitCode !== 0) return `could not put aside uncommitted changes: ${stash.stderr.trim()}`;
+    await appendLog("Checker", `${job.id}: put aside uncommitted changes in git stash ("${message}"), so the gate starts again from the last commit`);
+    return undefined;
+}
+
+/**
+ * Saved test runs count only for the commit they ran on. When the branch is at a newer commit (a gate fix was
+ * stopped after its commit, before or after its push), run the tests and the guard again on that commit and push it.
+ */
+async function checkAgain(
+    target: string,
+    job: JobState,
+    nightDir: string,
+    card: Record<string, unknown>,
+    sha: string
+): Promise<{ ok: boolean; runs: TestResult[]; error?: string }> {
+    const saved = job.testedSha ? job.testedSha.slice(0, 7) : "no known commit";
+    await appendLog("Checker", `${job.id}: the saved test runs are for ${saved}, not ${sha.slice(0, 7)}: running the tests and the guard again`);
+    const tests = await stepTest(job, target, nightDir);
+    if (!tests.ok) return { ok: false, runs: tests.testResults, error: `tests fail on ${sha.slice(0, 7)}` };
+    const guard = await stepGuard(target, job, card);
+    if (!guard.ok) return { ok: false, runs: tests.testResults, error: `guard: ${guard.details}` };
+    job.testResultsData = tests.testResults;
+    job.testedSha = sha;
+    const push = await stepPush(target, job, nightDir, card, tests.testResults, guard.details ?? "", "", "");
+    if (!push.ok) return { ok: false, runs: tests.testResults, error: `push: ${push.error}` };
+    return { ok: true, runs: tests.testResults };
 }

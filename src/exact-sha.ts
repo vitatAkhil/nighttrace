@@ -35,3 +35,12 @@ export async function sonarAnalysedSha(projectKey: string, prNumber: number, fet
 export function mergeArgs(prNumber: number, repo: string, headSha: string): string[] {
 	return ["pr", "merge", String(prNumber), "--squash", "--delete-branch", "--match-head-commit", headSha, "--repo", repo];
 }
+
+/** Why the saved test runs do not belong to the PR's latest commit; undefined when they do. */
+export function testedMismatch(headSha: string, testedSha: string | undefined): string | undefined {
+	if (!testedSha) return "NightTrace kept no test runs for this PR";
+	if (testedSha !== headSha) {
+		return `the test runs are for commit ${testedSha.slice(0, 7)}, but the PR's latest commit is ${headSha.slice(0, 7)}`;
+	}
+	return undefined;
+}
