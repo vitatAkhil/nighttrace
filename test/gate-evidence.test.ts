@@ -24,7 +24,7 @@ writeFileSync(fakeGh, `#!/bin/sh\necho ${MAIN}\n`);
 chmodSync(fakeGh, 0o755);
 process.env.GH_BIN = fakeGh;
 
-const { gateEvidenceLines, readGateResult, saveMainEvidence } = await import("../dist/main-gate.js");
+const { gateEvidenceLines, mainGateHold, readGateResult, saveMainEvidence } = await import("../dist/main-gate.js");
 const { buildBrief } = await import("../dist/brief.js");
 const { briefLines } = await import("../dist/brief-lines.js");
 
@@ -37,7 +37,7 @@ function fakeSonar(sha: string, reliability: string): typeof fetch {
 		} else if (url.includes("/api/qualitygates/project_status")) {
 			body = { projectStatus: { status: "OK", conditions: [{ status: "OK", metricKey: "new_reliability_rating", comparator: "GT", errorThreshold: "1", actualValue: "1" }] } };
 		} else {
-			body = { component: { key: "vitatAkhil_winston", measures: [{ metric: "reliability_rating", value: reliability }] } };
+			body = { measures: [{ metric: "reliability_rating", history: [{ date: "2026-12-21T06:00:00+0000", value: reliability }] }] };
 		}
 		return { ok: true, status: 200, json: async () => body };
 	};
@@ -65,7 +65,7 @@ test("the end of the night: SUCCESS only when both passed on main's latest commi
 	const late = await saveMainEvidence(night, "end", fakeSonar(OLDER, "1.0"), 30, 10);
 	assert.equal(late?.verdict, "BLOCKED");
 	assert.equal(late?.reason, "SonarQube analysed e8b2a3c, not the final commit c05fac9");
-	assert.equal(late?.newCode, "unknown");
+	assert.equal(late?.newCode, "UNKNOWN");
 	assert.equal(late?.analysisId, "");
 	assert.equal(readGateResult(night, "end")?.verdict, "BLOCKED", "the end result is the latest one");
 	assert.ok(readFileSync(join(runsDir, "night-shift.log"), "utf8").includes("quality gate on main at the end of the night: BLOCKED"));
@@ -106,4 +106,15 @@ test("the night keeps main's evidence at its start, before the rounds, and at it
 	assert.ok(start !== -1 && start < night.indexOf("while (nowInTz() < effectiveLastJob)"), "start evidence before the rounds");
 	assert.ok(end !== -1 && end < night.indexOf("Writing morning report at"), "end evidence before the morning report");
 	assert.ok(readFileSync("src/agents/report.ts", "utf8").includes("lines.push(...gateEvidenceLines(nightDir));"));
+});
+
+test("when SonarQube cannot be read, the evidence and the guard keep the reason", async () => {
+	const night = mkdtempSync(join(runsDir, "night-"));
+	const refused = (async () => ({ ok: false, status: 401, json: async () => ({}) })) as unknown as typeof fetch;
+	const result = await saveMainEvidence(night, "end", refused, 0, 0);
+	assert.equal(result?.verdict, "BLOCKED");
+	assert.equal(result?.reason, "SonarQube answered 401, so nothing is verified");
+	assert.equal(result?.overall, "UNKNOWN");
+	assert.ok(!existsSync(join(night, "gate-end.json")), "no snapshot is saved when none was read");
+	assert.equal(await mainGateHold(night, refused, 0, 0), "SonarQube has not analysed main's latest commit c05fac9 yet (SonarQube answered 401)");
 });

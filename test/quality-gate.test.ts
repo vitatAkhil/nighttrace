@@ -3,6 +3,8 @@
  *   - SonarQube's gate (new code) and NightTrace's overall check come from one analysis and one commit
  *   - a new analysis that arrives while NightTrace reads gives no snapshot, never a mixed one
  *   - SUCCESS only when both passed on the exact final commit; nothing is inferred
+ *   - the overall numbers come from SonarQube's measure history at the analysis's date, never from another analysis
+ *   - a missing measurement or a gate without a pass or fail is never a pass (UNKNOWN), and the reason is kept
  */
 import { test } from "node:test";
 import { strict as assert } from "node:assert";
@@ -10,12 +12,13 @@ import { mkdtempSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 
-const { conditionText, gateVerdict, judge, overallMetric, readGateSnapshot, saveSnapshot } = await import("../dist/quality-gate.js");
+const { conditionText, gateVerdict, judge, overallMetric, readGateEvidence, readGateSnapshot, resultStatus, saveSnapshot } = await import("../dist/quality-gate.js");
 
 const SHA = "c05fac91262750964948c95eb4db777b42c200b6";
+const DATE = "2026-12-20T19:07:07+0000";
 
-/** A fake SonarCloud that answers from plain objects; the latest analysis can change between calls. */
-function fakeSonar(opts: { analyses: string[]; gateStatus: string; conditions: object[]; measures: object[] }) {
+/** A fake SonarCloud that answers from plain objects; the latest analysis can change between calls; measuredAt is the date of the measure history. */
+function fakeSonar(opts: { analyses: string[]; gateStatus: string; conditions: object[]; measures: { metric: string; value: string }[]; measuredAt?: string }) {
 	const calls: string[] = [];
 	let analysisCalls = 0;
 	const fetchFn = async (url: string) => {
@@ -24,11 +27,11 @@ function fakeSonar(opts: { analyses: string[]; gateStatus: string; conditions: o
 		if (url.includes("/api/project_analyses/search")) {
 			const id = opts.analyses[Math.min(analysisCalls, opts.analyses.length - 1)];
 			analysisCalls++;
-			body = { analyses: id ? [{ key: id, date: "2026-12-20T19:07:07+0000", revision: SHA }] : [] };
+			body = { analyses: id ? [{ key: id, date: DATE, revision: SHA }] : [] };
 		} else if (url.includes("/api/qualitygates/project_status")) {
 			body = { projectStatus: { status: opts.gateStatus, conditions: opts.conditions } };
 		} else {
-			body = { component: { key: "fake", measures: opts.measures } };
+			body = { measures: opts.measures.map((m) => ({ metric: m.metric, history: [{ date: opts.measuredAt ?? DATE, value: m.value }] })) };
 		}
 		return { ok: true, status: 200, json: async () => body };
 	};
@@ -46,7 +49,7 @@ function sonarWay(duplicated: string): object[] {
 	];
 }
 
-function measures(reliability: string, security: string, duplicated: string): object[] {
+function measures(reliability: string, security: string, duplicated: string): { metric: string; value: string }[] {
 	return [
 		{ metric: "reliability_rating", value: reliability },
 		{ metric: "security_rating", value: security },
@@ -127,7 +130,8 @@ test("the branch is asked by name and the gate by the analysis id", async () => 
 	assert.equal(calls.length, 4);
 	assert.ok(calls[0].includes("project=vitatAkhil_ws&branch=master"), calls[0]);
 	assert.ok(calls[1].includes("project_status?analysisId=A1"), calls[1]);
-	assert.ok(calls[2].includes("metricKeys=reliability_rating,security_rating,sqale_rating,duplicated_lines_density,security_hotspots_reviewed"), calls[2]);
+	const at = encodeURIComponent(DATE);
+	assert.ok(calls[2].includes(`search_history?component=vitatAkhil_ws&branch=master&metrics=reliability_rating,security_rating,sqale_rating,duplicated_lines_density,security_hotspots_reviewed&from=${at}&to=${at}`), calls[2]);
 });
 
 test("saveSnapshot keeps the evidence as runs/<night>/gate-<name>.json", async () => {
@@ -141,4 +145,52 @@ test("saveSnapshot keeps the evidence as runs/<night>/gate-<name>.json", async (
 	assert.equal(saved.analysedSha, SHA);
 	assert.equal(saved.overall.conditions.length, 5);
 	assert.equal(saved.newCode.source, "SonarQube quality gate");
+});
+
+test("a missing overall measurement is never a pass", async () => {
+	assert.equal(resultStatus([]), "UNKNOWN");
+	const c = (status: string) => ({ metric: "m", scope: "overall", comparator: "GT", threshold: 1, status });
+	assert.equal(resultStatus([c("OK"), c("OK")]), "OK");
+	assert.equal(resultStatus([c("OK"), c("NO_VALUE")]), "UNKNOWN");
+	assert.equal(resultStatus([c("NO_VALUE"), c("ERROR")]), "ERROR");
+	const coverage = { status: "OK", metricKey: "new_coverage", comparator: "LT", errorThreshold: "80", actualValue: "85.0" };
+	const { fetchFn } = fakeSonar({ analyses: ["C1"], gateStatus: "OK", conditions: [...sonarWay("0.0"), coverage], measures: measures("1.0", "1.0", "0.3") });
+	const snap = await readGateSnapshot("vitatAkhil_winston", "", fetchFn);
+	assert.equal(snap?.overall.status, "UNKNOWN");
+	assert.equal(snap?.overall.conditions.find((x: { metric: string }) => x.metric === "coverage")?.status, "NO_VALUE");
+	assert.deepEqual(gateVerdict(snap, SHA), { verdict: "PARTIAL", reason: "not verified: overall coverage % is not measured (limit 80)" });
+});
+
+test("measures from another analysis are never used", async () => {
+	const { fetchFn } = fakeSonar({ analyses: ["C1"], gateStatus: "OK", conditions: sonarWay("0.0"), measures: measures("1.0", "1.0", "0.3"), measuredAt: "2026-12-19T08:00:00+0000" });
+	const snap = await readGateSnapshot("vitatAkhil_winston", "", fetchFn);
+	assert.equal(snap?.newCode.status, "OK");
+	assert.equal(snap?.overall.status, "UNKNOWN");
+	assert.ok(snap?.overall.conditions.every((x: { status: string }) => x.status === "NO_VALUE"));
+	assert.equal(gateVerdict(snap, SHA).verdict, "PARTIAL");
+});
+
+test("a gate without a pass or fail is UNKNOWN, never a pass", async () => {
+	const { fetchFn } = fakeSonar({ analyses: ["C1"], gateStatus: "NONE", conditions: sonarWay("0.0"), measures: measures("1.0", "1.0", "0.3") });
+	const snap = await readGateSnapshot("vitatAkhil_winston", "", fetchFn);
+	assert.equal(snap?.newCode.status, "UNKNOWN");
+	assert.equal(snap?.overall.status, "OK");
+	assert.deepEqual(gateVerdict(snap, SHA), { verdict: "PARTIAL", reason: "not verified: SonarQube's quality gate gave no pass or fail" });
+});
+
+test("when nothing can be verified, the reason is kept", async () => {
+	const none = fakeSonar({ analyses: [""], gateStatus: "OK", conditions: sonarWay("0.0"), measures: [] });
+	assert.deepEqual(await readGateEvidence("k", "", none.fetchFn), { reason: "SonarQube has no analysis of the main branch of k" });
+	assert.equal((await readGateEvidence("k", "dev", none.fetchFn)).reason, "SonarQube has no analysis of branch dev of k");
+	const empty = fakeSonar({ analyses: ["A1"], gateStatus: "NONE", conditions: [], measures: [] });
+	assert.equal((await readGateEvidence("k", "", empty.fetchFn)).reason, "SonarQube's quality gate has no conditions for analysis A1");
+	const moved = fakeSonar({ analyses: ["OLD", "NEW"], gateStatus: "OK", conditions: sonarWay("0.0"), measures: measures("1.0", "1.0", "0.3") });
+	assert.equal((await readGateEvidence("k", "", moved.fetchFn)).reason, "a new SonarQube analysis (NEW) arrived while NightTrace read analysis OLD");
+	const refused = (async () => ({ ok: false, status: 401, json: async () => ({}) })) as unknown as typeof fetch;
+	assert.deepEqual(await readGateEvidence("k", "", refused), { reason: "SonarQube answered 401" });
+	const down = (async () => { throw new Error("could not connect"); }) as unknown as typeof fetch;
+	assert.equal((await readGateEvidence("k", "", down)).reason, "could not reach SonarQube: could not connect");
+	assert.deepEqual(gateVerdict(undefined, SHA, "SonarQube answered 401"), { verdict: "BLOCKED", reason: "SonarQube answered 401, so nothing is verified" });
+	const ok = fakeSonar({ analyses: ["A1"], gateStatus: "OK", conditions: sonarWay("0.0"), measures: measures("1.0", "1.0", "0.3") });
+	assert.equal((await readGateEvidence("k", "", ok.fetchFn)).reason, "read analysis A1 of commit c05fac9");
 });

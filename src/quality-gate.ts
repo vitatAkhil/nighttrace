@@ -6,13 +6,17 @@
  *   applied to the whole code (new duplicated lines 3% becomes duplicated lines 3%).
  *   SonarQube does not run this check itself, so the report always names it as NightTrace's check.
  *
- * Both results come from one SonarQube analysis, so they belong to one commit (analysedSha).
- * Nothing here is inferred from a job's status: no snapshot means nothing is verified.
+ * Both results come from one SonarQube analysis, so they belong to one commit (analysedSha): the gate is read
+ * by the analysis id, and the overall numbers from SonarQube's measure history at that analysis's date.
+ * A condition without a measurement is never a pass: its result is UNKNOWN, and so is the scope's.
+ * Nothing here is inferred from a job's status: no snapshot means nothing is verified, and the reason is kept.
  */
 import { writeState } from "./state.js";
 
 export type Scope = "new" | "overall";
 export type ConditionStatus = "OK" | "ERROR" | "NO_VALUE";
+/** A scope's result: UNKNOWN when SonarQube gave no pass or fail, or a condition has no measurement. */
+export type GateStatus = "OK" | "ERROR" | "UNKNOWN";
 export type Verdict = "SUCCESS" | "PARTIAL" | "BLOCKED";
 
 export interface GateCondition {
@@ -29,7 +33,7 @@ export interface GateCondition {
 
 export interface GateResult {
 	scope: Scope;
-	status: "OK" | "ERROR";
+	status: GateStatus;
 	/** Who decided: "SonarQube quality gate" or "NightTrace overall check". */
 	source: string;
 	conditions: GateCondition[];
@@ -48,6 +52,12 @@ export interface QualityGateSnapshot {
 	collectedAt: string;
 	newCode: GateResult;
 	overall: GateResult;
+}
+
+/** What one read of SonarQube gave: a snapshot, or none and why not. */
+export interface GateReading {
+	snapshot?: QualityGateSnapshot;
+	reason: string;
 }
 
 const SPECIAL_METRICS: Record<string, string> = {
@@ -110,62 +120,107 @@ async function latestAnalysis(host: string, projectKey: string, branch: string, 
 	return { id: String(a.key), sha: String(a.revision), date: String(a.date ?? "") };
 }
 
+/** Overall values from SonarQube's measure history: only values recorded at exactly the analysis's date. */
+async function valuesAt(host: string, projectKey: string, branch: string, metrics: string[], date: string, fetchFn: typeof fetch) {
+	const where = branch ? `&branch=${encodeURIComponent(branch)}` : "";
+	const at = encodeURIComponent(date);
+	const url = `${host}/api/measures/search_history?component=${encodeURIComponent(projectKey)}${where}&metrics=${metrics.join(",")}&from=${at}&to=${at}&ps=10`;
+	const data = await getJson(url, fetchFn);
+	const values = new Map<string, number | undefined>();
+	for (const m of data.measures ?? []) {
+		const entry = (m.history ?? []).find((h: { date?: string }) => h.date === date);
+		if (entry) values.set(String(m.metric), toNumber(entry.value));
+	}
+	return values;
+}
+
+/** OK only when every condition passed; ERROR when one failed; otherwise UNKNOWN (a condition has no measurement). */
+export function resultStatus(conditions: GateCondition[]): GateStatus {
+	if (conditions.some((c) => c.status === "ERROR")) return "ERROR";
+	return conditions.length > 0 && conditions.every((c) => c.status === "OK") ? "OK" : "UNKNOWN";
+}
+
+/** SonarQube's own gate status: OK or ERROR; anything else (NONE, WARN, missing) is UNKNOWN. */
+function sonarStatus(status: unknown): GateStatus {
+	return status === "OK" || status === "ERROR" ? status : "UNKNOWN";
+}
+
+/** The reason for a failed read: SonarQube's answer, or why it could not be reached. */
+function readFailure(err: unknown): string {
+	const message = err instanceof Error ? err.message : String(err);
+	return message.startsWith("SonarQube answered") ? message : `could not reach SonarQube: ${message}`;
+}
+
 /**
  * Read SonarQube's gate and NightTrace's overall check for the latest analysis of a branch ("" is the main branch).
- * Returns undefined when SonarQube cannot be read, has no analysis or no gate conditions, or when a new analysis
- * arrived while NightTrace was reading (then the numbers might mix two commits).
+ * The gate is read by the analysis id and the overall numbers at the analysis's date, so all of it belongs to
+ * one analysis and one commit. Gives no snapshot, with the reason, when SonarQube cannot be read, has no analysis
+ * or no gate conditions, or when a new analysis arrived while NightTrace was reading (the numbers might mix two commits).
  */
-export async function readGateSnapshot(
+export async function readGateEvidence(
 	projectKey: string,
 	branch = "",
 	fetchFn: typeof fetch = fetch,
 	now: () => Date = () => new Date(),
-): Promise<QualityGateSnapshot | undefined> {
+): Promise<GateReading> {
 	const host = process.env.SONAR_HOST_URL ?? "https://sonarcloud.io";
 	try {
 		const first = await latestAnalysis(host, projectKey, branch, fetchFn);
-		if (!first) return undefined;
+		const which = branch ? `branch ${branch}` : "the main branch";
+		if (!first) return { reason: `SonarQube has no analysis of ${which} of ${projectKey}` };
 		const gate = await getJson(`${host}/api/qualitygates/project_status?analysisId=${encodeURIComponent(first.id)}`, fetchFn);
 		const raw: any[] = gate.projectStatus?.conditions ?? [];
-		if (raw.length === 0) return undefined;
+		if (raw.length === 0) return { reason: `SonarQube's quality gate has no conditions for analysis ${first.id}` };
 		const newConditions: GateCondition[] = raw.map((c) => {
 			const status: ConditionStatus = c.status === "ERROR" || c.status === "OK" ? c.status : "NO_VALUE";
 			return { metric: String(c.metricKey), scope: "new", comparator: c.comparator === "LT" ? "LT" : "GT", threshold: toNumber(c.errorThreshold) ?? 0, actual: toNumber(c.actualValue), status };
 		});
-		const where = branch ? `&branch=${encodeURIComponent(branch)}` : "";
-		const metrics = newConditions.map((c) => overallMetric(c.metric)).join(",");
-		const measures = await getJson(`${host}/api/measures/component?component=${encodeURIComponent(projectKey)}${where}&metricKeys=${metrics}`, fetchFn);
-		const values = new Map<string, number | undefined>();
-		for (const m of measures.component?.measures ?? []) values.set(String(m.metric), toNumber(m.value));
+		const values = await valuesAt(host, projectKey, branch, newConditions.map((c) => overallMetric(c.metric)), first.date, fetchFn);
 		const overallConditions: GateCondition[] = newConditions.map((c) => {
 			const metric = overallMetric(c.metric);
 			const actual = values.get(metric);
 			return { metric, scope: "overall", comparator: c.comparator, threshold: c.threshold, actual, status: judge(c.comparator, c.threshold, actual) };
 		});
 		const second = await latestAnalysis(host, projectKey, branch, fetchFn);
-		if (second?.id !== first.id) return undefined;
-		return {
+		if (second?.id !== first.id) return { reason: `a new SonarQube analysis (${second?.id ?? "none"}) arrived while NightTrace read analysis ${first.id}` };
+		const snapshot: QualityGateSnapshot = {
 			projectKey,
 			branch,
 			analysisId: first.id,
 			analysedSha: first.sha,
 			analysedAt: first.date,
 			collectedAt: now().toISOString(),
-			newCode: { scope: "new", status: gate.projectStatus?.status === "OK" ? "OK" : "ERROR", source: "SonarQube quality gate", conditions: newConditions },
-			overall: { scope: "overall", status: overallConditions.some((c) => c.status === "ERROR") ? "ERROR" : "OK", source: "NightTrace overall check", conditions: overallConditions },
+			newCode: { scope: "new", status: sonarStatus(gate.projectStatus?.status), source: "SonarQube quality gate", conditions: newConditions },
+			overall: { scope: "overall", status: resultStatus(overallConditions), source: "NightTrace overall check", conditions: overallConditions },
 		};
-	} catch {
-		return undefined;
+		return { snapshot, reason: `read analysis ${first.id} of commit ${first.sha.slice(0, 7)}` };
+	} catch (err) {
+		return { reason: readFailure(err) };
 	}
+}
+
+/** The snapshot readGateEvidence gives, or undefined. */
+export async function readGateSnapshot(
+	projectKey: string,
+	branch = "",
+	fetchFn: typeof fetch = fetch,
+	now: () => Date = () => new Date(),
+): Promise<QualityGateSnapshot | undefined> {
+	return (await readGateEvidence(projectKey, branch, fetchFn, now)).snapshot;
 }
 
 /**
  * The result for a commit. SUCCESS only when SonarQube's gate (new code) and NightTrace's overall check
  * both passed for exactly that commit. PARTIAL when one of them passed. BLOCKED when neither passed,
- * or when nothing could be verified for that commit.
+ * or when nothing could be verified for that commit (why: the reason no snapshot was read).
+ * A condition without a measurement is never a pass: it is listed as not verified.
  */
-export function gateVerdict(snapshot: QualityGateSnapshot | undefined, finalSha: string): { verdict: Verdict; reason: string } {
-	if (!snapshot) return { verdict: "BLOCKED", reason: "SonarQube has no readable analysis, so nothing is verified" };
+export function gateVerdict(
+	snapshot: QualityGateSnapshot | undefined,
+	finalSha: string,
+	why = "SonarQube has no readable analysis",
+): { verdict: Verdict; reason: string } {
+	if (!snapshot) return { verdict: "BLOCKED", reason: `${why}, so nothing is verified` };
 	if (!finalSha || snapshot.analysedSha !== finalSha) {
 		return { verdict: "BLOCKED", reason: `SonarQube analysed ${snapshot.analysedSha.slice(0, 7)}, not the final commit ${finalSha.slice(0, 7) || "(unknown)"}` };
 	}
@@ -173,7 +228,10 @@ export function gateVerdict(snapshot: QualityGateSnapshot | undefined, finalSha:
 	const overallOk = snapshot.overall.status === "OK";
 	if (newOk && overallOk) return { verdict: "SUCCESS", reason: "new code and overall code both passed on the final commit" };
 	const failed = [...snapshot.newCode.conditions, ...snapshot.overall.conditions].filter((c) => c.status === "ERROR").map(conditionText);
-	return { verdict: newOk || overallOk ? "PARTIAL" : "BLOCKED", reason: failed.length > 0 ? `failed: ${failed.join("; ")}` : "SonarQube's gate did not pass" };
+	const unverified = snapshot.overall.conditions.filter((c) => c.status === "NO_VALUE").map(conditionText);
+	if (snapshot.newCode.status === "UNKNOWN") unverified.unshift("SonarQube's quality gate gave no pass or fail");
+	const parts = [failed.length > 0 ? `failed: ${failed.join("; ")}` : "", unverified.length > 0 ? `not verified: ${unverified.join("; ")}` : ""].filter(Boolean);
+	return { verdict: newOk || overallOk ? "PARTIAL" : "BLOCKED", reason: parts.join("; ") || "SonarQube's gate did not pass" };
 }
 
 /** Save a snapshot as runs/<night>/gate-<name>.json (written whole, then renamed). */
