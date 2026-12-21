@@ -35,10 +35,11 @@ function seedNight(name: string): string {
 	const night = join(runs, name);
 	mkdirSync(join(night, "jobs"), { recursive: true });
 	const pass = [{ passed: true }, { passed: true }, { passed: true }];
+	const evidence = { sha: "c05fac91262750964948c95eb4db777b42c200b6", tests: { runs: 3, passed: 3 }, guard: "PASS", sonar: "PASS", checkedAt: "2026-12-21T01:00:00.000Z" };
 	const jobs = [
-		{ id: "pkg-a", title: "Update a", status: "merged", prNumber: 1, testResults: pass },
-		{ id: "sonar-b", title: "Fix SonarQube BUG (MAJOR): b", status: "ready-for-review", riskScore: 10, prNumber: 2, testResults: pass },
-		{ id: "sonar-c", title: "Fix SonarQube BUG (MAJOR): c", status: "ready-for-review", riskScore: 55, prNumber: 3, testResults: pass },
+		{ id: "pkg-a", title: "Update a", status: "merged", prNumber: 1, testResults: pass, evidence },
+		{ id: "sonar-b", title: "Fix SonarQube BUG (MAJOR): b", status: "ready-for-review", riskScore: 10, prNumber: 2, testResults: pass, evidence },
+		{ id: "sonar-c", title: "Fix SonarQube BUG (MAJOR): c", status: "ready-for-review", riskScore: 55, prNumber: 3, testResults: pass, evidence },
 		{ id: "pkg-d", title: "Update d", status: "gave-up", gaveUpReason: "gave-up: jest@30.5.2 needs Node 18+, but the project supports Node 12", testResults: [{ passed: false }] },
 		{ id: "pkg-e", title: "Update e", status: "gave-up", gaveUpReason: "gave-up: eslint@10.17.0 needs Node 20+, but the project supports Node 12" },
 		{ id: "pkg-f", title: "Update f", status: "gave-up", gaveUpReason: "gave-up: npm install failed" },

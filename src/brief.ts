@@ -1,7 +1,8 @@
 /**
  * Morning Brief: the facts of one night for the person who takes over in the morning, read from saved job state (not written by a model).
  * The same facts become the HTML email (brief-email.ts, with the short lines of brief-lines.ts) and Discord and Slack messages (brief-chat.ts).
- * Verified means the tests passed 3 times and the SonarQube gate passed on the PR's exact commit: the job was merged or waits for review.
+ * Verified comes only from each job's evidence (evidence.ts): 3 passing test runs, the guard and SonarQube's gate on the exact commit
+ * the Checker pushed. A job's status (merged, waiting for review) is never taken as proof.
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename } from "node:path";
@@ -9,6 +10,7 @@ import { readStarts } from "./starts.js";
 import { toIsoWithTz } from "./log.js";
 import { restarts, testRunsInLog, type Restart } from "./brief-facts.js";
 import { readGateResult, statusWord } from "./main-gate.js";
+import { verifiedByEvidence, type JobEvidence } from "./evidence.js";
 
 /** A job record as the Brief reads it. */
 interface BriefJob {
@@ -20,6 +22,7 @@ interface BriefJob {
 	gaveUpReason?: string;
 	testResultsData?: { passed: boolean }[];
 	testResults?: { passed: boolean }[];
+	evidence?: JobEvidence;
 }
 
 /** The facts of one night. */
@@ -30,6 +33,7 @@ export interface Brief {
 	duration: string;
 	starts: number;
 	jobs: number;
+	/** Jobs whose evidence shows 3 passing test runs, the guard and the gate on one commit. */
 	verified: number;
 	merged: number;
 	prs: number;
@@ -44,7 +48,7 @@ export interface Brief {
 	morning: string;
 	mergedPackages: number;
 	mergedSonar: number;
-	/** PRs whose SonarQube gate passed: merged, or waiting for review. */
+	/** PRs whose evidence shows SonarQube's gate passed on the exact commit the Checker pushed (new code: SonarQube's PR gate). */
 	gatePassed: number;
 	/** Why each job that gave up did so. */
 	skipReasons: string[];
@@ -145,7 +149,7 @@ export function buildBrief(nightDir: string, logLines: string[], reviewerMerged:
 		duration: formatDuration(nowMs - (starts[0]?.ms ?? nowMs)),
 		starts: Math.max(1, starts.length),
 		jobs: jobs.length,
-		verified: jobs.filter((j) => isMerged(j) || j.status === "ready-for-review").length,
+		verified: jobs.filter((j) => verifiedByEvidence(j.evidence)).length,
 		merged: jobs.filter(isMerged).length,
 		prs: jobs.filter((j) => j.prNumber !== undefined).length,
 		testsPassed: logRuns.run > 0 ? logRuns.passed : runs.filter((r) => r.passed).length,
@@ -158,7 +162,7 @@ export function buildBrief(nightDir: string, logLines: string[], reviewerMerged:
 		morning: toIsoWithTz(new Date(nowMs)),
 		mergedPackages: jobs.filter((j) => isMerged(j) && j.id.startsWith("pkg-")).length,
 		mergedSonar: jobs.filter((j) => isMerged(j) && j.id.startsWith("sonar-")).length,
-		gatePassed: jobs.filter((j) => j.prNumber !== undefined && (isMerged(j) || j.status === "ready-for-review")).length,
+		gatePassed: jobs.filter((j) => j.prNumber !== undefined && j.evidence?.sonar === "PASS").length,
 		skipReasons: jobs.filter((j) => j.status === "gave-up").map((j) => j.gaveUpReason ?? ""),
 		restarts: restarts(nightDir, starts, nightLines),
 		mainGate: mainGateFacts(nightDir),
