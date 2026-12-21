@@ -8,6 +8,7 @@
  *   - kill after the commit but before the push, and after the push but before SonarQube's new analysis:
  *     the tests and the guard run again on the new commit, which is pushed, before any evidence is kept
  *   - when those tests fail, the job gives up: no evidence, no merge
+ *   - a gate fix that cannot be pushed: the job gives up at once, with no evidence and no merge
  *   - the re-check of a waiting PR keeps evidence and merges only when the test runs are for the PR's latest commit
  * Hermetic: fake tirion, gh and npm, a local bare repo as the fork, and a fake SonarCloud.
  */
@@ -297,4 +298,21 @@ test("testedMismatch: test runs count only for the commit they ran on", () => {
 	assert.equal(testedMismatch(SHA_X, SHA_X), undefined);
 	assert.equal(testedMismatch(SHA_X, undefined), "NightTrace kept no test runs for this PR");
 	assert.equal(testedMismatch(SHA_X, SHA_Y), "the test runs are for commit bbbbbbb, but the PR's latest commit is aaaaaaa");
+});
+
+test("a gate fix that cannot be pushed: the job gives up at once, with no evidence and no merge", async () => {
+	const j = pushedJob("push-refused");
+	const hook = join(j.origin, "hooks", "pre-receive");
+	writeFileSync(hook, `#!/bin/sh
+echo "push refused by the test" >&2
+exit 1
+`);
+	spawnSync("chmod", ["+x", hook]);
+	const record = await runGate(j, fakeSonar(j, j.shaA));
+	assert.equal(record.status, "gave-up");
+	assert.match(String(record.gaveUpReason), /gate fix not pushed/);
+	assert.equal(record.evidence, undefined);
+	assert.equal(record.testedSha, j.shaA, "the new test runs are not kept for a commit the fork does not have");
+	assert.equal(forkHead(j), j.shaA);
+	assert.equal(merges(j).length, 0);
 });
