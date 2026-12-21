@@ -78,21 +78,46 @@ function needsLine(b: Brief): BriefLine {
 	return { parts: [{ text: `Needs you: ${plural(n, "pull request", "pull requests")} to approve` }], tone: "warn", link };
 }
 
-/** All lines of the brief, in order. */
+/** "Proof receipts: 14 receipts saved by Omega (12 passed, 1 warning, 1 failed)". */
+function receiptsLine(r: NonNullable<Brief["receipts"]>): BriefLine {
+	return { parts: [{ text: "Proof receipts: " }, { text: plural(r.total, "receipt", "receipts"), bold: true }, { text: " saved by Omega" }], note: `(${r.passed} passed, ${r.warning} warning, ${r.failed} failed)`, tone: "plain" };
+}
+
+/** "Approvals held by Omega: 2 waiting, 1 approved, 0 declined", and how many answers resumed the waiting run. */
+function approvalsLine(a: NonNullable<Brief["approvals"]>): BriefLine {
+	const note = a.resumed > 0 ? `(${plural(a.resumed, "answer", "answers")} resumed the waiting run from its checkpoint)` : undefined;
+	return { parts: [{ text: "Approvals held by Omega: " }, { text: `${a.waiting} waiting, ${a.approved} approved, ${a.declined} declined`, bold: true }], note, tone: "plain" };
+}
+
+/** "Ran 8h 00m in total (2 stops; longest stretch without a stop: 7h 03m)". */
+function timeLine(b: Brief): BriefLine {
+	const stops = b.restarts.length;
+	const longest = b.longest ? `; longest stretch without a stop: ${b.longest}` : "";
+	const note = stops === 0 ? "(without a stop)" : `(${plural(stops, "stop", "stops")}${longest})`;
+	return { parts: [{ text: "Ran " }, { text: b.duration, bold: true }, { text: " in total" }], note, tone: "plain" };
+}
+
+/**
+ * All lines of the brief, the most important first: what was merged, what waits for a person and what was refused,
+ * the proof receipts, how the night recovered, the SonarQube gate, and the run time.
+ */
 export function briefLines(b: Brief): BriefLine[] {
 	const lines: BriefLine[] = [];
 	const kinds = mergedKinds(b);
 	lines.push({ parts: [{ text: `${plural(b.merged, "pull request", "pull requests")} merged`, bold: true }], note: kinds ? `(${kinds})` : undefined, tone: "plain" });
-	const sonar = sonarArrow(b);
-	if (sonar) lines.push({ parts: [{ text: "SonarQube issues: " }, { text: sonar, bold: true }], tone: "plain" });
-	if (b.testsRun > 0) lines.push({ parts: [{ text: `${b.testsPassed} of ${b.testsRun}`, bold: true }, { text: " test runs passed" }], tone: "plain" });
+	lines.push(needsLine(b));
 	if (b.gaveUp > 0) lines.push({ parts: [{ text: `${plural(b.gaveUp, "job", "jobs")} skipped safely`, bold: true }], note: `(${skipSummary(b.skipReasons)})`, tone: "plain" });
 	if (b.needsPerson > 0) lines.push({ parts: [{ text: plural(b.needsPerson, "SonarQube issue", "SonarQube issues"), bold: true }, { text: " left for a person to decide" }], tone: "plain" });
+	if (b.receipts) lines.push(receiptsLine(b.receipts));
 	lines.push(...b.restarts.map(restartLine));
+	if (b.approvals) lines.push(approvalsLine(b.approvals));
 	if (b.omega && b.omega.workflows > 0) lines.push(omegaLine(b.omega));
 	if (b.prs > 0) lines.push(gateLine(b));
 	if (b.mainGate) lines.push(mainGateLine(b.mainGate));
-	lines.push(needsLine(b));
+	const sonar = sonarArrow(b);
+	if (sonar) lines.push({ parts: [{ text: "SonarQube issues: " }, { text: sonar, bold: true }], tone: "plain" });
+	if (b.testsRun > 0) lines.push({ parts: [{ text: `${b.testsPassed} of ${b.testsRun}`, bold: true }, { text: " test runs passed" }], tone: "plain" });
+	lines.push(timeLine(b));
 	return lines;
 }
 

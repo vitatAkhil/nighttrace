@@ -99,10 +99,13 @@ test("lines: the same short lines for the email, the text part and Slack", () =>
 		"- 11:56 PM: the process stopped. Picked up again 31 seconds later, with finished jobs skipped",
 		"- SonarQube quality gate: Passed on all 3 PRs",
 		"- Needs you: 1 pull request to approve (PR #3: https://github.com/owner/repo/pull/3)",
+		"- Ran 8h 00m in total (2 stops; longest stretch without a stop: 7h 03m)",
 		"View Full Report: https://github.com/vitatAkhil/nighttrace/blob/main/runs/night4/morning-report.md",
 		"GitHub PRs: https://github.com/owner/repo/pulls?q=is%3Apr",
 	]) assert.ok(text.includes(line), `text has: ${line}`);
-	assert.deepEqual(briefLines(b).map((l) => l.tone).slice(-2), ["good", "warn"]);
+	assert.deepEqual(briefLines(b).map((l) => l.tone).slice(0, 2), ["plain", "warn"], "merged work first, then what needs a person");
+	const places = ["pull requests merged", "Needs you", "skipped safely", "left for a person", "the process stopped", "SonarQube quality gate", "SonarQube issues", "test runs passed", "Ran 8h 00m"].map((part) => text.indexOf(`- ${part}`) >= 0 ? text.indexOf(`- ${part}`) : text.indexOf(part));
+	assert.deepEqual(places, [...places].sort((x, y) => x - y), "the most important lines come first");
 });
 
 test("email: banner, greeting, lines and buttons; Slack: the same lines", () => {
@@ -128,15 +131,15 @@ test("email: the lines are numbered 01, 02, ... with a small pill and a dotted l
 	const b = { ...buildBrief(seedNight("night6"), LOG, [2], undefined, MORNING), name: "Akhil" };
 	const html = briefEmailHtml(b);
 	const count = briefLines(b).length;
-	assert.equal(count, 9);
+	assert.equal(count, 10);
 	for (let i = 1; i <= count; i++) {
 		assert.ok(html.includes(`>${String(i).padStart(2, "0")}</span></td>`), `line ${i} is numbered`);
 	}
 	assert.ok(!html.includes("&#9632;"), "no squares any more");
 	assert.ok(html.includes('background:#d9d4ff;border-radius:8px;padding:0 5px;">01</span>'), "plain lines start with the violet pill");
-	assert.ok(html.includes('background:#c9e5ff;border-radius:8px;padding:0 5px;">02</span>'), "the next plain line takes the blue pill");
-	assert.ok(html.includes('background:#c2f0d2;border-radius:8px;padding:0 5px;">08</span>'), "the gate line has the green pill");
-	assert.ok(html.includes('background:#ffe1b8;border-radius:8px;padding:0 5px;">09</span>'), "Needs you has the amber pill");
+	assert.ok(html.includes('background:#c9e5ff;border-radius:8px;padding:0 5px;">03</span>'), "the next plain line takes the blue pill");
+	assert.ok(html.includes('background:#c2f0d2;border-radius:8px;padding:0 5px;">07</span>'), "the gate line has the green pill");
+	assert.ok(html.includes('background:#ffe1b8;border-radius:8px;padding:0 5px;">02</span>'), "Needs you has the amber pill");
 	assert.equal(html.split("border-bottom:1px dotted #66676e;").length - 1, count * 2, "a dotted line under each line");
 });
 
@@ -166,13 +169,13 @@ test("Omega line: Omega's own record of the night, counted from its trace and it
 	assert.deepEqual(omegaFacts(night), { workflows: 1, steps: 2, tools: 1, checkpoints: 3, journal: 2 });
 	const b = buildBrief(night, LOG, [2], undefined, MORNING);
 	assert.ok(briefText(b).includes("- Omega ran the night: 1 workflow, 2 steps, 3 checkpoints saved (1 tool run, 2 journal entries)"));
-	assert.equal(briefLines(b).length, 10, "one line more than a night without a trace");
+	assert.equal(briefLines(b).length, 11, "one line more than a night without a trace");
 	assert.ok(briefEmailHtml(b).includes("1 workflow, 2 steps"));
 	assert.ok(JSON.stringify(slackPayload(b)).includes("Omega ran the night"));
 	assert.equal(omegaFacts(join(runs, "no-such-night")), undefined);
 	writeFileSync(join(night, "trace.json"), "{ not json");
 	assert.equal(omegaFacts(night), undefined, "a half-written trace gives no line");
-	assert.equal(briefLines(buildBrief(night, LOG, [2], undefined, MORNING)).length, 9);
+	assert.equal(briefLines(buildBrief(night, LOG, [2], undefined, MORNING)).length, 10);
 });
 
 test("Omega line: night 3's real trace and journal", () => {
