@@ -8,6 +8,7 @@ import { basename } from "node:path";
 import { readStarts } from "./starts.js";
 import { toIsoWithTz } from "./log.js";
 import { restarts, testRunsInLog, type Restart } from "./brief-facts.js";
+import { readGateResult, statusWord } from "./main-gate.js";
 
 /** A job record as the Brief reads it. */
 interface BriefJob {
@@ -51,6 +52,8 @@ export interface Brief {
 	/** The name for the greeting (MAIL_NAME), or "". */
 	name: string;
 	links: { brief?: string; prs: string; sonar?: string; logs: string };
+	/** Main's quality gate at the end of the night, from the saved evidence (gate-end-result.json); undefined when none was kept. */
+	mainGate?: { verdict: string; newCode: string; overall: string; sha: string };
 }
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -113,6 +116,12 @@ function shortTitle(title: string): string {
 	return title.startsWith("Fix SonarQube ") && at !== -1 ? title.slice(at + 3) : title;
 }
 
+/** Main's quality gate at the end of the night, from the saved evidence only. */
+function mainGateFacts(nightDir: string): Brief["mainGate"] {
+	const r = readGateResult(nightDir, "end");
+	return r ? { verdict: r.verdict, newCode: statusWord(r.newCode), overall: statusWord(r.overall), sha: r.mainSha.slice(0, 7) } : undefined;
+}
+
 /** Build the Brief from the night folder, the night log lines, the PRs the Reviewer merged and the morning issue link. */
 export function buildBrief(nightDir: string, logLines: string[], reviewerMerged: number[], issueUrl?: string, nowMs = Date.now()): Brief {
 	const repo = process.env.TARGET_REPO ?? "";
@@ -152,6 +161,7 @@ export function buildBrief(nightDir: string, logLines: string[], reviewerMerged:
 		gatePassed: jobs.filter((j) => j.prNumber !== undefined && (isMerged(j) || j.status === "ready-for-review")).length,
 		skipReasons: jobs.filter((j) => j.status === "gave-up").map((j) => j.gaveUpReason ?? ""),
 		restarts: restarts(nightDir, starts, nightLines),
+		mainGate: mainGateFacts(nightDir),
 		name: process.env.MAIL_NAME ?? "",
 		links: {
 			brief: issueUrl,
