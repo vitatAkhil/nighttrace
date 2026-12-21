@@ -18,7 +18,7 @@ import { appendLog } from "../log.js";
 import { readState } from "../state.js";
 import { findTirion, findGit, isForkRemote } from "../tools.js";
 import { agentEnv, repoSandbox, runCommand, runRepoCommand } from "../run.js";
-import { runGh, onlyCommentsChanged, nodeTooNew } from "./jobs.js";
+import { runGh, onlyCommentsChanged, nodeTooNew, tirionLeadArgs } from "./jobs.js";
 import { compareVersions } from "../version.js";
 import { fakeFixReason } from "../fake-assert.js";
 import { weakenedTestReason } from "../test-integrity.js";
@@ -355,5 +355,6 @@ export function reviewTirionArgs(tree: string, env: NodeJS.ProcessEnv = process.
         "--format", "result-json",
         "--mode", "ask",
         ...REVIEW_TOOLS.flatMap((tool) => ["--allow-tool", tool]),
+        ...tirionLeadArgs(env),
     ];
 }

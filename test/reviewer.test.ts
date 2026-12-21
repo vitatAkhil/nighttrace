@@ -82,4 +82,5 @@ test("the Reviewer's Tirion only reads: Ask mode and read-only tools, no shell o
     assert.deepStrictEqual(allowed, REVIEW_TOOLS);
     for (const tool of ["shell", "apply_patch", "write_file", "webfetch", "delegate"]) assert.ok(!allowed.includes(tool), `${tool} must stay off`);
     assert.deepStrictEqual(args.slice(0, 2), ["--cd", "/tmp/pr-7-tree"]);
+    assert.deepStrictEqual(args.slice(-4), ["--max-model-requests", "150", "--no-subagents", "--no-memory-auto-save"]);
 });
