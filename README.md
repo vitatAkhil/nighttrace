@@ -16,7 +16,8 @@ It is built with the three Night Shift tools: **Tirion** fixes and reviews the c
 | Both together | No merge until SonarQube's gate passes on the exact commit that was pushed ([`src/exact-sha.ts`](src/exact-sha.ts)). A failed gate goes back to Tirion once, with the SonarQube issues. A pull request the Checker does not merge itself goes to a second Tirion, which reviews it with the Checker's evidence as fixed facts and must answer in JSON ([`src/review-answer.ts`](src/review-answer.ts)). |
 | Would a team leave it running? | [Safety](#safety-why-we-let-it-merge): only forks, only code and tests (never settings, CI files or build output), merging is opt-in, tests pass 3 times, no fix may weaken a test, nothing merges while `main`'s gate is red, the target's code and Tirion run with the logins hidden, and the Reviewer only reads. [What the nights taught us](#what-the-nights-taught-us): each mistake became a check. [Honest limits](#honest-limits). |
 | Morning report | [The Morning Brief](#the-morning-brief) by email, Slack and Discord, and the full report as an issue ([night 2](https://github.com/vitatAkhil/ws/issues/8)). Every number comes from saved state, not from a model. |
-| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 265 tests, 87.51% of lines covered ([Tests and coverage](#tests-and-coverage)). |
+| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 282 tests, 87.75% of lines covered ([Tests and coverage](#tests-and-coverage)). |
+| Check it yourself | `npm run verify` reads the published nights again with no keys: Omega's journal through Omega's own store, the 6-hour stretch, every kill and restart, and the evidence for every merge. `npm run plug-demo` kills a real night process in the middle of a fix and starts it again ([Check it yourself](#check-it-yourself)). |
 
 ## Results
 
@@ -32,6 +33,39 @@ Every time below comes from [`runs/night-shift.log`](runs/night-shift.log). The 
 - **Night 3's pull-the-plug tests hit Tirion in the middle of a fix.** At 23:38:23 and at 23:56:17 we sent SIGKILL to the night process and every program under it, Tirion included. Both times the runner started the night again 31 seconds later. It skipped the finished jobs, went on at the `fix` step of the killed job on the same branch, and opened no pull request twice.
 - **No person touched a night after its last start.** Night 2 was stopped by its owner at 20:05, after 8.5 hours, so the night 3 changes could be added. Night 3's two kills were tests we ran by hand; after its last start at 23:56 it ran untouched until 07:00.
 - **Before night 1** we tried NightTrace on [node-schedule](https://github.com/vitatAkhil/node-schedule/pulls?q=is%3Apr): 5 merged, 2 closed.
+
+## Check it yourself
+
+You do not have to trust this README. After `npm install && npm run build`, two commands check it again. They need no keys, no model and no network.
+
+```bash
+npm run verify       # reads every night in runs/ again; add "-- --online" to also read this repository's public SonarQube gate
+npm run plug-demo    # starts a real night process with a fake Tirion, sends SIGKILL in the middle of a fix, starts it again
+```
+
+`npm run verify` ([`src/verify.ts`](src/verify.ts)) prints one line per check and ends with exit code 1 when a check fails. For night 3 it prints:
+
+```
+PASS  night3   Omega journal              67 steps read back by Omega's store: 65 succeeded, 2 cut off by a kill, 0 failed
+PASS  night3   Omega checkpoint           last checkpoint: phase finished, 3 finished nodes
+PASS  night3   Omega trace                19 workflows, 99 of 101 steps finished, 116 checkpoints
+PASS  night3   6 hours without a restart  longest stretch 7 h 03 min; the night's trace covers 8 h 00 min (3 start(s) in the watch log)
+PASS  night3   pull the plug              2 kill(s) with exit code 137, started again after 30 s and 30 s
+PASS  night3   no repeated work           24 jobs, 12 pull requests, each opened once; no job card repeats a step
+PASS  night3   merge evidence             12 merged job(s), each with 3 passing test runs, the guard, a commit and the gate step
+```
+
+| Check | What it reads | It fails when |
+|---|---|---|
+| Omega journal | `runs/<night>/journal.jsonl`, read back with Omega's `FileOmegaDurableTaskJournalStore` from a copy | Omega's store cannot read it, or a record is not a valid journal record |
+| Omega checkpoint | `runs/<night>/checkpoint.json` | the last checkpoint has no phase or no finished node |
+| Omega trace | `runs/<night>/trace.json` | Omega recorded no workflow or no checkpoint |
+| 6 hours without a restart | `runs/<night>-watch.log` and the trace | the longest stretch between two starts is under 6 hours |
+| Pull the plug | `runs/<night>-watch.log` | a kill (exit code 137) is not followed by a new start within 2 minutes |
+| No repeated work | `runs/<night>/jobs/*.job.json` | two jobs have the same pull request number, or a job did a step twice |
+| Merge evidence | `runs/<night>/jobs/*.job.json` | a merged job lacks 3 passing test runs, the guard, a commit or the gate step |
+
+The two steps Omega's journal shows as cut off in night 3 are the two SIGKILLs: the kill came before Omega could record the step's end, and the next start went on from the checkpoint. A check is skipped, not passed, when the night has no file for it: night 1 has no watch log, so `verify` does not claim its 6 hours. [`test/verify.test.ts`](test/verify.test.ts) runs the same checks on the published nights in every test run, so this README cannot drift away from the evidence.
 
 ## How it works
 
@@ -69,6 +103,7 @@ When no safe work is left, the night waits and checks SonarQube again every 30 m
 | `FileOmegaDurableTaskJournalStore` | [`src/night.ts`](src/night.ts) | The durable journal of the night: `runs/<night>/journal.jsonl`. |
 | `FileTraceSink`, `InMemoryTraceSink` | [`src/night.ts`](src/night.ts), [`src/agents/reviewer.ts`](src/agents/reviewer.ts) | The trace of every step: `runs/<night>/trace.json`. |
 | `CommandSubagentRunner`, `createShellSubagentProfile`, `LocalSandbox` | [`src/agents/jobs.ts`](src/agents/jobs.ts), [`src/agents/reviewer.ts`](src/agents/reviewer.ts) | Tirion runs as an Omega sub-agent, inside a sandbox rooted at the fork or at the review worktree. |
+| `FileOmegaDurableTaskJournalStore.list`, `isOmegaDurableTaskJournalRecord` | [`src/verify.ts`](src/verify.ts) | `npm run verify` reads each night's journal back through Omega's own store and counts the steps that succeeded and the steps a kill cut off. |
 
 ### Tirion
 
@@ -230,7 +265,7 @@ Tirion fixed NightTrace before night 2 ([PR #15](https://github.com/vitatAkhil/n
 
 ## Tests and coverage
 
-NightTrace has 265 tests in 41 files in [`test/`](test), run with Node's built-in test runner. On `main` (measured at `b1e69be`) all of them pass, and they cover **87.51% of lines, 85.45% of branches and 94.67% of functions** of the built code. To measure it yourself:
+NightTrace has 282 tests in 45 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **87.75% of lines, 84.94% of branches and 94.80% of functions** of the built code. To measure it yourself:
 
 ```bash
 npm run build
@@ -278,7 +313,8 @@ nighttrace/
 │   ├── brief*.ts           the Morning Brief: facts from the saved state, email and chat cards
 │   ├── deliver.ts          sends the Morning Brief by email (smtp.ts), Slack and Discord
 │   ├── leftovers.ts        stops what a stopped night left running
-│   └── publish.ts          checks a night's files for secrets before they are committed
+│   ├── publish.ts          checks a night's files for secrets before they are committed
+│   └── verify.ts           npm run verify: checks the published nights again, with no keys
 ├── scripts/
 │   ├── run-night.sh        the runner our nights use
 │   └── pull-the-plug.sh    kills a running night and every program under it with SIGKILL
