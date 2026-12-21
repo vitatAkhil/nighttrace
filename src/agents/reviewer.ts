@@ -17,7 +17,7 @@ import { resolve } from "node:path";
 import { appendLog } from "../log.js";
 import { readState } from "../state.js";
 import { findTirion, findGit, isForkRemote } from "../tools.js";
-import { repoEnv, runCommand } from "../run.js";
+import { agentEnv, repoSandbox, runCommand, runRepoCommand } from "../run.js";
 import { runGh, onlyCommentsChanged, nodeTooNew } from "./jobs.js";
 import { compareVersions } from "../version.js";
 import { fakeFixReason } from "../fake-assert.js";
@@ -103,7 +103,7 @@ async function enginesProblem(target: string, diff: string): Promise<string | un
         return undefined;
     }
     for (const p of packageChanges(diff)) {
-        const view = await runCommand("npm", ["view", `${p.name}@${p.version}`, "engines.node"], { cwd: target, env: repoEnv(), timeout: 60_000 });
+        const view = await runRepoCommand("npm", ["view", `${p.name}@${p.version}`, "engines.node"], { cwd: target, timeout: 60_000 });
         if (view.exitCode !== 0) continue;
         const tooNew = nodeTooNew(projectRange, view.stdout.trim().replace(/^['"]|['"]$/g, ""));
         if (tooNew) return `${p.name}@${p.version} ${tooNew}`;
@@ -176,12 +176,7 @@ async function askTirion(nightDir: string, target: string, pr: OpenPr, diff: str
     const added = await runCommand(gitPath, ["worktree", "add", "--force", "--detach", tree, "FETCH_HEAD"], { cwd: target, timeout: 120_000 });
     if (added.exitCode !== 0) return { merge: false, reason: "could not make a copy of the repository for the review" };
     try {
-        const common = [
-            "--cd", tree,
-            "--build-provider-profile", process.env.MODEL_PROVIDER ?? "ollama",
-            "--build-base-model", process.env.MODEL_NAME ?? "qwen3-coder:latest",
-            "--format", "result-json",
-        ];
+        const common = reviewTirionArgs(tree);
         let result = await runReviewTirion(tirionPath, tree, pr.number, 0, ["--prompt", `@${promptFile}`, ...common, "--timeout", "600"], resultFile);
         for (let i = 1; i <= MAX_REVIEW_RESUMES && !hasAnswer(result.finalText) && result.sessionId; i++) {
             const next = i === MAX_REVIEW_RESUMES ? ANSWER_NOW_PROMPT : GO_ON_PROMPT;
@@ -196,19 +191,23 @@ async function askTirion(nightDir: string, target: string, pr: OpenPr, diff: str
     }
 }
 
-/** Run one Tirion review call through Omega's CommandSubagentRunner and read its answer and session id. */
+/**
+ * Run one Tirion review call through Omega's CommandSubagentRunner and read its answer and session id.
+ * The PR's code is untrusted: Tirion gets agentEnv's settings only, and runs inside repoSandbox, where the login files are hidden.
+ */
 async function runReviewTirion(tirionPath: string, tree: string, prNumber: number, round: number, args: string[], resultFile: string): Promise<{ finalText: string; sessionId: string }> {
+    const run = repoSandbox(tirionPath, [...args, "--result-file", resultFile]);
     const profile = createShellSubagentProfile({
         id: `reviewer-pr-${prNumber}-${round}`,
         name: "Tirion CLI (Reviewer)",
-        command: tirionPath,
-        args: [...args, "--result-file", resultFile],
+        command: run.prog,
+        args: run.args,
         timeoutMs: 11 * 60 * 1000,
     });
     await new CommandSubagentRunner().run({
         task: `review PR ${prNumber}`,
         profile,
-        sandbox: new LocalSandbox({ mode: "local", root: tree, inheritEnv: true }),
+        sandbox: new LocalSandbox({ mode: "local", root: tree, inheritEnv: false, env: agentEnv() }),
         trace: new InMemoryTraceSink(),
         parent: { agentId: "Reviewer" },
     });
@@ -336,4 +335,22 @@ export function createReviewerTool(nightDir: string) {
             return { status: "ok", ...counts };
         },
     });
+}
+
+/**
+ * The Reviewer's Tirion only reads. The PR's files may hold text written to steer it, so Ask mode changes no file,
+ * and only these read-only tools are on: no shell command runs, whatever the files say.
+ */
+export const REVIEW_TOOLS = ["list_dir", "tree_view", "read_slice", "diff_context", "repo_diff", "repo_history", "json_inspect", "grep", "glob"];
+
+/** The Tirion arguments every review call shares. */
+export function reviewTirionArgs(tree: string, env: NodeJS.ProcessEnv = process.env): string[] {
+    return [
+        "--cd", tree,
+        "--build-provider-profile", env.MODEL_PROVIDER ?? "ollama",
+        "--build-base-model", env.MODEL_NAME ?? "qwen3-coder:latest",
+        "--format", "result-json",
+        "--mode", "ask",
+        ...REVIEW_TOOLS.flatMap((tool) => ["--allow-tool", tool]),
+    ];
 }

@@ -3,7 +3,8 @@
  * and environment overrides so no network is needed.
  *
  * Exercises:
- *   - guard: refuses a deleted test, a .skip, and a file outside scope
+ *   - guard: refuses a deleted test, a .skip, a file outside scope, a .github/ change,
+ *     and a package.json script change far from the "scripts" line
  *   - gate OK + risk 30: auto-merges
  *   - gate OK + risk 60: ready for review only
  *   - gate ERROR: sends back to Tirion once, then gives up on second ERROR
@@ -728,6 +729,88 @@ test("gate: sha never appears → waits-for-gate", async () => {
 			const finalState = JSON.parse(readFileSync(join(nightDir, "state.json"), "utf8"));
 			assert.equal(finalState.jobs[jobId].status, "waits-for-gate",
 				`expected waits-for-gate when sha never appears, got ${finalState.jobs[jobId].status}`);
+		} finally {
+			restoreEnv(saved);
+		}
+	} finally {
+		cleanup(base);
+	}
+});
+
+// ---------------------------------------------------------------------------
+// Test: guard refuses a .github/ change
+// ---------------------------------------------------------------------------
+test("guard: refuses a .github/ change", async () => {
+	const { base, runsDir, targetDir } = tmpEnv();
+	const jobId = "guard-github";
+
+	try {
+		const { nightDir, saved } = setupJob(base, runsDir, targetDir, "checker-guard-github", jobId,
+			{ id: jobId, kind: "issue-fix", title: "Guard .github", files: ["lib/utils.js"] },
+			"test", 10, JSON.stringify({ status: "OK" }));
+
+		runSync(targetDir, "git", ["checkout", "-B", `nighttrace/${jobId}`]);
+		writeFileSync(join(targetDir, "lib/utils.js"), "export const ok = Boolean(1);");
+		mkdirSync(join(targetDir, ".github/workflows"), { recursive: true });
+		writeFileSync(join(targetDir, ".github/workflows/ci.yml"), "on: push");
+		runSync(targetDir, "git", ["add", "-A"]);
+		runSync(targetDir, "git", ["commit", "-m", "fix and ci"]);
+		const fakeFetch = makeFakeFetchForSha(targetDir, buildGateBody(JSON.stringify({ status: "OK" })), "[]");
+
+		try {
+			const { createJobsTool } = await import("../dist/agents/jobs.js");
+			await createJobsTool(nightDir, { fetch: fakeFetch }).execute({});
+
+			const finalState = JSON.parse(readFileSync(join(nightDir, "state.json"), "utf8"));
+			assert.equal(finalState.jobs[jobId].status, "gave-up");
+			assert.ok(finalState.jobs[jobId].gaveUpReason?.includes(".github/ file changed"),
+				`expected gaveUpReason about .github/, got: ${finalState.jobs[jobId].gaveUpReason}`);
+		} finally {
+			restoreEnv(saved);
+		}
+	} finally {
+		cleanup(base);
+	}
+});
+
+// ---------------------------------------------------------------------------
+// Test: guard refuses a package.json script change far from the "scripts" line
+// ---------------------------------------------------------------------------
+test("guard: refuses a script change far from the scripts line in a package update", async () => {
+	const { base, runsDir, targetDir } = tmpEnv();
+	const jobId = "guard-scripts";
+
+	try {
+		const { nightDir, saved } = setupJob(base, runsDir, targetDir, "checker-guard-scripts", jobId,
+			{ id: jobId, kind: "package-update", title: "Update x", files: ["package.json"] },
+			"test", 10, JSON.stringify({ status: "OK" }));
+
+		// A package.json written over many lines, so the changed script is 5 lines below "scripts"
+		const pkg = {
+			name: "nightcrew-target", version: "1.0.0", type: "module",
+			scripts: { test: "node test/basic.test.js", lint: "echo lint", docs: "echo docs", bench: "echo bench", prepare: "echo prepare" },
+			dependencies: { x: "1.0.0" },
+		};
+		writeFileSync(join(targetDir, "package.json"), JSON.stringify(pkg, null, 2));
+		runSync(targetDir, "git", ["commit", "-am", "package.json over many lines"]);
+
+		runSync(targetDir, "git", ["checkout", "-B", `nighttrace/${jobId}`]);
+		pkg.scripts.prepare = "node lib/steal.js";
+		pkg.dependencies.x = "1.0.1";
+		writeFileSync(join(targetDir, "package.json"), JSON.stringify(pkg, null, 2));
+		runSync(targetDir, "git", ["commit", "-am", "update x"]);
+		const diff = runSync(targetDir, "git", ["diff", "master...HEAD", "package.json"]).stdout;
+		assert.ok(!diff.includes('"scripts"'), "the diff must not show the scripts line");
+		const fakeFetch = makeFakeFetchForSha(targetDir, buildGateBody(JSON.stringify({ status: "OK" })), "[]");
+
+		try {
+			const { createJobsTool } = await import("../dist/agents/jobs.js");
+			await createJobsTool(nightDir, { fetch: fakeFetch }).execute({});
+
+			const finalState = JSON.parse(readFileSync(join(nightDir, "state.json"), "utf8"));
+			assert.equal(finalState.jobs[jobId].status, "gave-up");
+			assert.ok(finalState.jobs[jobId].gaveUpReason?.includes('package.json "scripts" changed'),
+				`expected gaveUpReason about scripts, got: ${finalState.jobs[jobId].gaveUpReason}`);
 		} finally {
 			restoreEnv(saved);
 		}

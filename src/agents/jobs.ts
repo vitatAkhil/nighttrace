@@ -10,7 +10,7 @@ import { writeFile } from "node:fs/promises";
 import { existsSync, readFileSync, mkdirSync } from "node:fs";
 import { appendLog } from "../log.js";
 import { readState, writeState } from "../state.js";
-import { repoEnv, runCommand } from "../run.js";
+import { agentEnv, repoSandbox, runCommand, runRepoCommand } from "../run.js";
 import { findTirion, findGit, findNpm, findGh, isForkRemote } from "../tools.js";
 import { fakeFixReason } from "../fake-assert.js";
 import { weakenedTestReason } from "../test-integrity.js";
@@ -527,7 +527,7 @@ async function stepFix(
     const npmPath = findNpm();
     if (existsSync(`${target}/package.json`) && !hasNodeModules(target) && npmPath) {
         await appendLog("Fixer", `${job.id}: running npm install`);
-        const npmResult = await runCommand(npmPath, ["install"], { cwd: target, env: repoEnv(), timeout: TIMEOUT_NPM });
+        const npmResult = await runRepoCommand(npmPath, ["install"], { cwd: target, timeout: TIMEOUT_NPM });
         if (npmResult.exitCode !== 0) {
             await appendLog("Fixer", `${job.id}: npm install failed, continuing`);
         }
@@ -542,7 +542,7 @@ async function stepFix(
             const version = cardContent.version as string | undefined;
             if (pkg && version) {
                 await appendLog("Fixer", `${job.id}: installing ${pkg}@${version}`);
-                const npmResult = await runCommand(npmPath, ["install", `${pkg}@${version}`], { cwd: target, env: repoEnv(), timeout: TIMEOUT_NPM });
+                const npmResult = await runRepoCommand(npmPath, ["install", `${pkg}@${version}`], { cwd: target, timeout: TIMEOUT_NPM });
                 if (npmResult.exitCode !== 0) {
                     return { ok: false, error: "gave-up: npm install failed", rounds };
                 }
@@ -566,8 +566,9 @@ async function stepFix(
     let currentSessionId: string | undefined = job.lastSessionId;
     const startTime = Date.now();
 
-    // Build Omega sandbox & profile once per round
-    const sandbox = new LocalSandbox({ mode: "local", root: target, inheritEnv: true });
+    // Build Omega sandbox & profile once per round. Tirion runs the target's code (npm test), so it gets
+    // agentEnv's settings only, and runs inside repoSandbox, where the login files are hidden.
+    const sandbox = new LocalSandbox({ mode: "local", root: target, inheritEnv: false, env: agentEnv() });
 
     for (let round = 1; round <= maxRounds; round++) {
         // Check total timeout
@@ -597,11 +598,12 @@ async function stepFix(
         await appendLog("Fixer", `${job.id}: round ${round}`);
 
         // Build Omega profile for this round
+        const tirionRun = repoSandbox(tirionPath, args);
         const tirionProfile = createShellSubagentProfile({
             id: `tirion-${job.id}-round-${round}`,
             name: "Tirion CLI",
-            command: tirionPath,
-            args,
+            command: tirionRun.prog,
+            args: tirionRun.args,
             timeoutMs: TIMEOUT_TIRION,
         });
 
@@ -718,7 +720,7 @@ async function stepTest(
     }
 
     for (let run = 1; run <= 3; run++) {
-        const result = await runCommand(npmPath, ["test"], { cwd: target, env: repoEnv(), timeout: TIMEOUT_NPM });
+        const result = await runRepoCommand(npmPath, ["test"], { cwd: target, timeout: TIMEOUT_NPM });
         const passed = result.exitCode === 0;
         testResults.push({
             run,
@@ -812,10 +814,11 @@ async function stepGuard(
         }
     }
 
-    // d. Check for package.json scripts or .github/ changed
+    // d. Check for package.json scripts or .github/ changed (the scripts themselves, wherever the change is in the file)
     if (entries.some(e => e.path === "package.json")) {
-        const pkgDiff = await runCommand(gitPath, ["diff", "master...HEAD", "package.json"], { cwd: target, timeout: TIMEOUT_GIT });
-        if (/"scripts"/.test(pkgDiff.stdout)) {
+        const before = await runCommand(gitPath, ["show", "master:package.json"], { cwd: target, timeout: TIMEOUT_GIT });
+        const after = await runCommand(gitPath, ["show", "HEAD:package.json"], { cwd: target, timeout: TIMEOUT_GIT });
+        if (scriptsChanged(before.stdout, after.stdout)) {
             reasons.push(`package.json "scripts" changed`);
         }
     }
@@ -1469,7 +1472,7 @@ export function createJobsTool(nightDir: string, deps?: { fetch?: typeof fetch }
                         const npmPath = findNpm();
                         if (npmPath) {
                             const args = ["install", "--no-audit", "--no-fund"];
-                            const result = await runCommand(npmPath, args, { cwd: target, env: repoEnv(), timeout: TIMEOUT_NPM });
+                            const result = await runRepoCommand(npmPath, args, { cwd: target, timeout: TIMEOUT_NPM });
                             if (result.exitCode !== 0) {
                                 await appendLog("Jobs", `${jobId}: could not put packages back: ${result.stderr.split("\n")[0]}`);
                             } else {
@@ -1535,4 +1538,15 @@ async function checkAgain(
     const push = await stepPush(target, job, nightDir, card, tests.testResults, guard.details ?? "", "", "");
     if (!push.ok) return { ok: false, runs: tests.testResults, error: `push: ${push.error}` };
     return { ok: true, runs: tests.testResults };
+}
+
+/** True when package.json's "scripts" differ between two versions of the file, or one of them is not valid JSON. */
+export function scriptsChanged(before: string, after: string): boolean {
+    try {
+        const was = (JSON.parse(before) as { scripts?: unknown }).scripts ?? {};
+        const now = (JSON.parse(after) as { scripts?: unknown }).scripts ?? {};
+        return JSON.stringify(was) !== JSON.stringify(now);
+    } catch {
+        return true;
+    }
 }

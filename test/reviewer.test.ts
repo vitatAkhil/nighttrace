@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert";
-import { changedLineCount, gateFromRollup, ruleDecision, parseReview, buildReviewPrompt, hasAnswer, packageChanges, MAX_REVIEW_RESUMES } from "../dist/agents/reviewer.js";
+import { changedLineCount, gateFromRollup, ruleDecision, parseReview, buildReviewPrompt, hasAnswer, packageChanges, MAX_REVIEW_RESUMES, REVIEW_TOOLS, reviewTirionArgs } from "../dist/agents/reviewer.js";
 import { REVIEW_JSON_RULE } from "../dist/review-answer.js";
 
 const codeDiff = ["--- a/test/a.js", "+++ b/test/a.js", "@@ -1 +1 @@", "-  x = parseInt(s, 10);", "+  x = Number.parseInt(s, 10);"].join("\n");
@@ -72,4 +72,14 @@ test("packageChanges reads new versions from the top package.json only", () => {
     ].join("\n");
     assert.deepStrictEqual(packageChanges(diff), [{ name: "nyc", version: "18.0.0" }]);
     assert.deepStrictEqual(packageChanges(codeDiff), []);
+});
+
+test("the Reviewer's Tirion only reads: Ask mode and read-only tools, no shell or edit tool", () => {
+    const args = reviewTirionArgs("/tmp/pr-7-tree", {});
+    const at = args.indexOf("--mode");
+    assert.equal(args[at + 1], "ask");
+    const allowed = args.flatMap((a, i) => (a === "--allow-tool" ? [args[i + 1]] : []));
+    assert.deepStrictEqual(allowed, REVIEW_TOOLS);
+    for (const tool of ["shell", "apply_patch", "write_file", "webfetch", "delegate"]) assert.ok(!allowed.includes(tool), `${tool} must stay off`);
+    assert.deepStrictEqual(args.slice(0, 2), ["--cd", "/tmp/pr-7-tree"]);
 });
