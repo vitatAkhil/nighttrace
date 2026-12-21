@@ -385,7 +385,7 @@ function buildMarkdown(
 			lines.push(count > 1 ? `- ${line} (${count} places)` : `- ${line}`);
 		}
 		lines.push(``);
-		lines.push(`NightTrace only changes lib/ and test/, so it skips these.`);
+		lines.push(`NightTrace changes only code and tests, never settings, CI files or build output, so it skips these.`);
 		lines.push(``);
 	}
 

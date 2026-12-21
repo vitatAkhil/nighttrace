@@ -17,6 +17,7 @@
 import { tool } from "@future-agi/omega-core";
 import { appendLog } from "../log.js";
 import { readState, writeState } from "../state.js";
+import { isInScope } from "../scope.js";
 import { readFileSync, readdirSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 
 /* ------------------------------------------------------------------ */
@@ -201,11 +202,10 @@ function jobIdForFlakyTest(name: string): string {
 }
 
 /**
- * Check if a SonarQube issue file is within scope (lib/ or test/).
+ * Check if a SonarQube issue file is within scope: code and tests NightTrace may change, in any repository (src/scope.ts).
  */
 export function isSonarIssueInScope(file?: string): boolean {
-	if (!file) return false;
-	return file.startsWith("lib/") || file.startsWith("test/");
+	return isInScope(file);
 }
 
 /**
@@ -449,7 +449,7 @@ export function createLeadTool(nightDir: string) {
 
 	// If there were issues outside scope, log and write them to needs-person.json
 			if (needsPerson.length > 0) {
-				await appendLog("Lead", `skipped ${needsPerson.length} SonarQube issue(s) that a person must fix or review (outside lib/ and test/, or review-only rules)`);
+				await appendLog("Lead", `skipped ${needsPerson.length} SonarQube issue(s) that a person must fix or review (outside the code and tests NightTrace may change, or review-only rules)`);
 				writeFileSync(`${nightDir}/needs-person.json`, JSON.stringify(needsPerson, null, 2));
 			}
 
