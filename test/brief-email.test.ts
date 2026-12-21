@@ -123,6 +123,22 @@ test("email: banner, greeting, lines and buttons; Slack: the same lines", () => 
 	assert.ok(briefEmailHtml(plain).includes(">Good Morning<") && briefEmailHtml(plain).includes("Your repo was checked while you slept."));
 });
 
+test("email: the lines are numbered 01, 02, ... with a small pill and a dotted line under each", () => {
+	const b = { ...buildBrief(seedNight("night6"), LOG, [2], undefined, MORNING), name: "Akhil" };
+	const html = briefEmailHtml(b);
+	const count = briefLines(b).length;
+	assert.equal(count, 9);
+	for (let i = 1; i <= count; i++) {
+		assert.ok(html.includes(`>${String(i).padStart(2, "0")}</span></td>`), `line ${i} is numbered`);
+	}
+	assert.ok(!html.includes("&#9632;"), "no squares any more");
+	assert.ok(html.includes('background:#d9d4ff;border-radius:8px;padding:0 5px;">01</span>'), "plain lines start with the violet pill");
+	assert.ok(html.includes('background:#c9e5ff;border-radius:8px;padding:0 5px;">02</span>'), "the next plain line takes the blue pill");
+	assert.ok(html.includes('background:#c2f0d2;border-radius:8px;padding:0 5px;">08</span>'), "the gate line has the green pill");
+	assert.ok(html.includes('background:#ffe1b8;border-radius:8px;padding:0 5px;">09</span>'), "Needs you has the amber pill");
+	assert.equal(html.split("border-bottom:1px dotted #66676e;").length - 1, count * 2, "a dotted line under each line");
+});
+
 test("smtp: with a text part the message is multipart/alternative, text first", () => {
 	const fakeKey = "p";
 	const m = mimeMessage({ user: "me@example.com", appPassword: fakeKey, to: "you@example.com", subject: "Brief", html: "<p>hi</p>".repeat(40), text: "hi ".repeat(60) });

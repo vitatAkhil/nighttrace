@@ -1,5 +1,5 @@
 /**
- * Morning Brief as an HTML email: a dark card with a purple banner, a greeting, the short lines and link buttons.
+ * Morning Brief as an HTML email: a dark card with a purple banner, a greeting, the numbered lines and link buttons.
  * Tables and inline styles, because mail apps drop most CSS. Icons are small PNGs from the NightTrace repo
  * (Gmail shows no SVG). On a narrow screen the banner's right side moves under the left side.
  */
@@ -60,22 +60,53 @@ function banner(b: Brief): string {
 </td></tr></table>`;
 }
 
-/** Colors of a line's tone: the square, the text and the weight. */
-const TONES: Record<BriefLine["tone"], { dot: string; text: string; weight: string }> = {
-	plain: { dot: "#8d8d95", text: "#e3e3e6", weight: "400" },
-	good: { dot: "#4ade80", text: "#86efac", weight: "600" },
-	warn: { dot: "#fb923c", text: "#fdba74", weight: "600" },
+/** A number pill's background and text colors. */
+interface Pill {
+	bg: string;
+	fg: string;
+}
+
+/** Plain lines take turns through these soft colors. */
+const PLAIN_PILLS: Pill[] = [
+	{ bg: "#d9d4ff", fg: "#2a2163" },
+	{ bg: "#c9e5ff", fg: "#0b2a4a" },
+	{ bg: "#ffd3e2", fg: "#5b1530" },
+	{ bg: "#c4efe9", fg: "#0d3b36" },
+];
+
+/** Colors of a line's tone: its own pill (a good line is green, a warning amber), the text and the weight. */
+const TONES: Record<BriefLine["tone"], { pill?: Pill; text: string; weight: string }> = {
+	plain: { text: "#e3e3e6", weight: "400" },
+	good: { pill: { bg: "#c2f0d2", fg: "#0f3d22" }, text: "#86efac", weight: "600" },
+	warn: { pill: { bg: "#ffe1b8", fg: "#4a2c00" }, text: "#fdba74", weight: "600" },
 };
 
-/** One line as a table row: a small square, then the text. */
-function lineRow(l: BriefLine): string {
+/** The dotted line under each line. */
+const ROW_LINE = "border-bottom:1px dotted #66676e;";
+
+/** One line as a table row: a small number pill, then the text, with a dotted line under both. */
+function lineRow(l: BriefLine, n: number, pill: Pill): string {
 	const t = TONES[l.tone];
 	const bold = l.tone === "plain" ? "#f2f2f4" : t.text;
 	const parts = l.parts.map((p) => (p.bold ? `<b style="color:${bold};">${esc(p.text)}</b>` : esc(p.text))).join("");
 	const note = l.note ? ` <span style="color:#9d9da5;">${esc(l.note)}</span>` : "";
 	const link = l.link ? ` &middot; <a href="${esc(l.link.url)}" style="color:${t.text};text-decoration:underline;">${esc(l.link.text)} &#8599;</a>` : "";
-	return `<tr><td valign="top" style="width:16px;color:${t.dot};font-size:8px;line-height:20px;padding:0 0 8px;">&#9632;</td>`
-		+ `<td style="line-height:20px;padding:0 0 8px;color:${t.text};font-weight:${t.weight};">${parts}${note}${link}</td></tr>`;
+	const num = String(n).padStart(2, "0");
+	return `<tr><td valign="top" style="width:36px;padding:8px 0 6px;${ROW_LINE}"><span style="display:inline-block;min-width:18px;text-align:center;font-size:10.5px;font-weight:600;line-height:16px;color:${pill.fg};background:${pill.bg};border-radius:8px;padding:0 5px;">${num}</span></td>`
+		+ `<td style="line-height:20px;padding:6px 0;${ROW_LINE}color:${t.text};font-weight:${t.weight};">${parts}${note}${link}</td></tr>`;
+}
+
+/** Every line as a row, numbered from 01. Plain lines take turns through the soft colors. */
+function lineRows(lines: BriefLine[]): string[] {
+	let plain = 0;
+	return lines.map((l, i) => {
+		let pill = TONES[l.tone].pill;
+		if (!pill) {
+			pill = PLAIN_PILLS[plain % PLAIN_PILLS.length];
+			plain += 1;
+		}
+		return lineRow(l, i + 1, pill);
+	});
 }
 
 /** The link buttons: the first one filled light blue, the others outlined; they wrap to a new row when the screen is narrow. */
@@ -104,7 +135,7 @@ ${banner(b)}
 <div style="font-size:16px;font-weight:600;color:#ececef;padding-bottom:3px;">${esc(greeting(b))}</div>
 <div style="color:#a3a3ab;padding-bottom:12px;">Here is what happened while you were asleep:</div>
 <table ${TABLE} width="100%">
-${briefLines(b).map(lineRow).join("\n")}
+${lineRows(briefLines(b)).join("\n")}
 </table>
 </td></tr></table>
 <table ${TABLE} width="100%"><tr><td style="padding:8px 8px 4px;font-size:13px;line-height:44px;">
