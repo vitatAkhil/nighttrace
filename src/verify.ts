@@ -16,7 +16,8 @@ import { copyFileSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSyn
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { FileOmegaDurableTaskJournalStore, isOmegaDurableTaskJournalRecord } from "@future-agi/omega-core";
+import { FileOmegaDurableTaskJournalStore, FileOmegaProofReceiptStore, isOmegaDurableTaskJournalRecord } from "@future-agi/omega-core";
+import { RECEIPTS_FILE } from "./receipts.js";
 
 export interface Check {
 	night: string;
@@ -209,7 +210,35 @@ export function checkMerges(night: string, nightDir: string): Check {
 	return { night, name, result: missing.length === 0 ? "PASS" : "FAIL", detail };
 }
 
-/** Every check for one night folder. */
+/** The job a receipt is about. */
+function receiptJobId(receipt: unknown): string {
+	return (receipt as { subject?: { id?: string } }).subject?.id ?? "";
+}
+
+/**
+ * Omega's proof receipts of the night, read back through Omega's own store from a copy.
+ * The store refuses a record that was changed after it was made, so a changed receipt fails this check.
+ */
+export async function checkReceipts(night: string, nightDir: string): Promise<Check> {
+	const name = "Omega proof receipts";
+	const tmp = mkdtempSync(join(tmpdir(), "nighttrace-verify-"));
+	try {
+		copyFileSync(join(nightDir, RECEIPTS_FILE), join(tmp, RECEIPTS_FILE));
+		const records = await new FileOmegaProofReceiptStore(join(tmp, RECEIPTS_FILE)).list();
+		const count = (status: string): number => records.filter((r) => r.status === status).length;
+		const withReceipt = new Set(records.filter((r) => r.tags.includes("merged")).map((r) => receiptJobId(r.receipt)));
+		const missing = readCards(nightDir).filter((c) => c.status === "merged" && !withReceipt.has(c.id ?? "")).map((c) => c.id);
+		if (missing.length > 0) return { night, name, result: "FAIL", detail: `merged without a receipt: ${missing.join(", ")}` };
+		const detail = `${records.length} receipt(s) read back by Omega's store, none changed since it was made: ${count("passed")} passed, ${count("warning")} warning, ${count("failed")} failed; every merged job has one`;
+		return { night, name, result: "PASS", detail };
+	} catch (error) {
+		return { night, name, result: "FAIL", detail: `Omega's store refuses the file: ${error instanceof Error ? error.message : String(error)}` };
+	} finally {
+		rmSync(tmp, { recursive: true, force: true });
+	}
+}
+
+/** Every check for one night folder. Nights from before the receipts have no receipts file and no receipts check. */
 export async function verifyNight(runsDir: string, night: string): Promise<Check[]> {
 	const nightDir = join(runsDir, night);
 	const watchFile = join(runsDir, `${night}-watch.log`);
@@ -222,6 +251,7 @@ export async function verifyNight(runsDir: string, night: string): Promise<Check
 		checkPlug(night, watch),
 		checkNoRepeats(night, nightDir),
 		checkMerges(night, nightDir),
+		...(existsSync(join(nightDir, RECEIPTS_FILE)) ? [await checkReceipts(night, nightDir)] : []),
 	];
 }
 

@@ -30,6 +30,7 @@ import { createLeadTool } from "./agents/lead.js";
 import { createJobsTool } from "./agents/jobs.js";
 import { createReportTool } from "./agents/report.js";
 import { createReviewerTool } from "./agents/reviewer.js";
+import { createReceiptsTool } from "./receipts.js";
 import { readState, writeState } from "./state.js";
 import { appendLog, toIsoWithTz } from "./log.js";
 import { recordStart, hoursSinceFirstStart } from "./starts.js";
@@ -187,6 +188,7 @@ function createRoundWorkflow(): any {
 			toolStep("lead", "lead"),
 			toolStep("jobs", "jobs"),
 				toolStep("review", "review"),
+			toolStep("receipts", "receipts"),
 			outputStep("final", { inputFrom: "nodes.jobs.content" })
 		]
 	}).workflow;
@@ -198,6 +200,7 @@ function createReportWorkflow(): any {
 		name: "Report",
 		steps: [
 			inputStep(),
+			toolStep("receipts", "receipts"),
 			toolStep("report", "report"),
 			outputStep("final", { inputFrom: "nodes.report.content" })
 		]
@@ -213,6 +216,7 @@ function createRunner(nightDir: string, runId: string, trace: FileTraceSink) {
 	tools.register(createJobsTool(nightDir));
 	tools.register(createReportTool(nightDir));
 	tools.register(createReviewerTool(nightDir));
+	tools.register(createReceiptsTool(nightDir));
 
 	const runtime = new OmegaRuntime({
 		tools,
