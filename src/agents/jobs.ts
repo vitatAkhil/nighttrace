@@ -1479,7 +1479,7 @@ export function createJobsTool(nightDir: string, deps?: { fetch?: typeof fetch }
                 return stepDone;
                 };
                 // The steps that are left run as the steps of an Omega workflow of this job (src/job-workflow.ts).
-                await runJobWorkflow({ nightDir, jobId, steps: JOB_STEPS.slice(Math.max(0, startIdx)), runStep: (step) => runStep(step as JobStep) });
+                await runJobWorkflow({ nightDir, jobId, steps: JOB_STEPS.slice(Math.max(0, startIdx)), runStep: (step) => runStep(step as JobStep), jobStatus: () => job.status });
 
                 // Bug D: Write final status into the job record
                 if (jobGaveUp && job.status !== "already-fixed") {
