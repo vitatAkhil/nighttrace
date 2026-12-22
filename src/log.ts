@@ -20,8 +20,9 @@ export function toIsoWithTz(d: Date): string {
 	const tz = process.env.NIGHT_TZ ?? "Asia/Kolkata";
 	// Get the offset in minutes for the target timezone
 	const tzStr = d.toLocaleString("en-US", { timeZone: tz });
-	const tzDate = new Date(tzStr);
-	const utcOffset = -(d.getTimezoneOffset() * 60000 - (tzDate.getTime() - d.getTime()));
+	// Read the zone's wall-clock time as UTC, so the result does not depend on the machine's own time zone
+	const tzDate = new Date(`${tzStr} UTC`);
+	const utcOffset = tzDate.getTime() - Math.floor(d.getTime() / 1000) * 1000;
 	const offsetHours = Math.trunc(utcOffset / 3600000);
 	const offsetMins = Math.abs(Math.round(utcOffset / 60000) % 60);
 	const sign = offsetHours >= 0 ? "+" : "-";
