@@ -11,6 +11,7 @@
  */
 import { resolve, basename, sep } from "node:path";
 import { pathToFileURL } from "node:url";
+import { breakTest } from "../break-test.js";
 import { loadLessons, type Lesson } from "../lessons.js";
 import { takeLock, releaseLock } from "../lock.js";
 import { appendLog } from "../log.js";
@@ -173,7 +174,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
 	await runCommand(git, ["fetch", "--quiet", "origin"], { cwd: target, timeout: 120_000 });
 	const merged = (await listMerged(repo)).filter((pr) => wanted.length === 0 || wanted.includes(pr.number));
 	const projectKey = argument("--project") ?? repo.replace("/", "_");
-	const audits = await auditMerges({ target, repo, projectKey, nightDir, lessons: loadLessons(), run: runCommand, git, fetchFn: fetch }, merged, merged.length);
+	const testsReach = (pr: MergedPr, diff: string) => breakTest(pr.jobId, pr.mergeSha, diff, { target, tree: `${nightDir}/audit-tree/pr-${pr.number}`, git });
+	const audits = await auditMerges({ target, repo, projectKey, nightDir, lessons: loadLessons(), run: runCommand, git, fetchFn: fetch, testsReach }, merged, merged.length);
 	for (const audit of audits) console.log(auditLine(audit));
 	const tally = (verdict: string) => audits.filter((audit) => audit.verdict === verdict).length;
 	console.log(`${audits.length} merge(s) audited on ${repo}: ${tally("SOUND")} sound, ${tally("SUSPECT")} suspect, ${tally("BAD")} bad, ${tally("UNKNOWN")} unknown. Saved in ${nightDir}/merge-audit.json`);
