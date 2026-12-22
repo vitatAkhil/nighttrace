@@ -70,7 +70,8 @@ while [ "$(date +%s)" -lt "$stop_at" ]; do
   say "the night process ended with code $code"
   if [ "$code" = 2 ]; then say "another night is running, so this runner stops"; break; fi
   if [ "$code" = 4 ]; then say "the guard drill failed, so this runner stops and the night does not start"; break; fi
-  if tail -3 "$runs/night-shift.log" 2>/dev/null | grep -q "Night finished"; then say "the night finished normally"; break; fi
+  # Exit code 0 and the night's own last line. All nights share the log, so an older "Night finished" alone proves nothing.
+  if [ "$code" = 0 ] && tail -3 "$runs/night-shift.log" 2>/dev/null | grep -q "Night finished"; then say "the night finished normally"; break; fi
   if [ "$tries" -ge 6 ]; then say "stopping after 6 starts"; break; fi
   sleep 30
 done
