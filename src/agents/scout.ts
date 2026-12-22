@@ -77,13 +77,23 @@ async function detectTestCommand(target: string): Promise<string[]> {
 	return ["npm", "test"];
 }
 
+/** How long one run of the target's tests may take: 10 minutes, the same limit the Fixer's test runs have. */
+export const TEST_TIMEOUT_MS = 10 * 60 * 1000;
+
+/** One test run in a word for the night log. Exit code 143 is a run that was stopped at the time limit. */
+export function runWord(exitCode: number): string {
+	if (exitCode === 0) return "passed";
+	return exitCode === 143 ? "stopped at the time limit" : "failed";
+}
+
 /**
  * Run the test command 3 times and identify flaky tests.
  * A test is flaky if it passed in one run and failed in another.
  */
 export async function runTestsThreeTimes(
 	target: string,
-	testCmd: string[]
+	testCmd: string[],
+	timeout: number = TEST_TIMEOUT_MS
 ): Promise<FlakyTest[]> {	const flakyTests: FlakyTest[] = [];
 	const runResults: boolean[][] = [];
 	const npmPath = findNpm();
@@ -93,11 +103,11 @@ export async function runTestsThreeTimes(
 		const args = testCmd.slice(1);
 		// For npm commands, resolve to absolute path
 		const resolvedProg = prog === "npm" ? (npmPath ?? "npm") : prog;
-		const result = await runRepoCommand(resolvedProg, args, { cwd: target });
+		const result = await runRepoCommand(resolvedProg, args, { cwd: target, timeout });
 		const passed = result.exitCode === 0;
 		runResults.push([passed]);
 		runResults.push([passed]);
-		await appendLog("Scout", `Test run ${run}/3: ${passed ? "passed" : "failed"}`);
+		await appendLog("Scout", `Test run ${run}/3: ${runWord(result.exitCode)}`);
 
 		// Try to parse tap-like or passing test names from output
 		// For now, record overall pass/fail per run
