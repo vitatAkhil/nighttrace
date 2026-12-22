@@ -5,7 +5,7 @@
  * Counts attempts per job, not per step.
  */
 import { tool } from "@future-agi/omega-core";
-import { CommandSubagentRunner, createShellSubagentProfile, InMemoryTraceSink, LocalSandbox, FileTraceSink } from "@future-agi/omega-core";
+import { createShellSubagentProfile, InMemoryTraceSink, LocalSandbox, FileTraceSink } from "@future-agi/omega-core";
 import { writeFile } from "node:fs/promises";
 import { existsSync, readFileSync, mkdirSync } from "node:fs";
 import { appendLog } from "../log.js";
@@ -26,6 +26,7 @@ import { once, recordEffect } from "../effects.js";
 import { secretFinding } from "../secret-scan.js";
 import { allowed } from "../access.js";
 import { chargeRound } from "../spend.js";
+import { carryOnPrompt, runSupervised, sessionName } from "../fix-sessions.js";
 
 /**
  * Count how many of the given job IDs have a status that is empty, "queued" or "in-progress".
@@ -483,6 +484,7 @@ export function tirionLeadArgs(env: NodeJS.ProcessEnv = process.env): string[] {
 export function buildTirionArgs(opts: {
     promptArg: string;
     session?: string;
+    name?: string;
     target: string;
     provider: string;
     model: string;
@@ -502,6 +504,7 @@ export function buildTirionArgs(opts: {
         "--result-file", opts.resultFile,
         "--timeout", String(opts.timeoutSeconds),
         ...tirionLeadArgs(),
+        ...(opts.name && !opts.session ? ["--session-id", opts.name, "--resume-existing"] : []),
     );
     return args;
 }
@@ -582,7 +585,7 @@ async function stepFix(
 
     // Write the prompt file (or use override)
     const promptPath = `${nightDir}/jobs/${job.id}.prompt.txt`;
-    const promptContent = promptOverride ?? buildTirionPrompt(job.id, nightDir, target);
+    const promptContent = await carryOnPrompt(nightDir, job.id, promptOverride ?? buildTirionPrompt(job.id, nightDir, target));
     await writeFile(promptPath, promptContent);
 
     let currentSessionId: string | undefined = job.lastSessionId;
@@ -610,6 +613,7 @@ async function stepFix(
         const args = buildTirionArgs({
             promptArg,
             session: currentSessionId,
+            name: sessionName(nightDir, job.id),
             target,
             provider: modelProvider,
             model: modelName,
@@ -638,7 +642,7 @@ async function stepFix(
         while (retryCount <= maxRetries) {
             const trace = new InMemoryTraceSink();
             const roundStart = Date.now();
-            const childResult = await new CommandSubagentRunner().run({
+            const childResult = await runSupervised(nightDir, job.id, round, {
                 task: promptContent,
                 profile: tirionProfile,
                 sandbox,

@@ -10,6 +10,7 @@ import { takeLock, releaseLock } from "./lock.js";
 import { constants } from "node:os";
 import { appendLog } from "./log.js";
 import { RUNS_MARK, STILL_RUNNING_TEXT, logNow, stopNightPrograms } from "./leftovers.js";
+import { sweepKilled } from "./fix-sessions.js";
 
 const nightName = process.env.NIGHT_NAME ?? new Date().toISOString().slice(0, 10);
 // Absolute, because Tirion runs inside the target folder and must still find the prompt and result files.
@@ -115,6 +116,7 @@ async function main(): Promise<void> {
     const programs = left.length === 1 ? "1 program" : `${left.length} programs`;
     await appendLog("NightTrace", `found ${programs} ${STILL_RUNNING_TEXT}: ${left.join(", ")}. Stopped them before going on.`);
   }
+  await sweepKilled(`${runsDir}/${nightName}`);
   process.env[RUNS_MARK] = runsDir;
   for (const signal of STOP_SIGNALS) process.once(signal, () => stopNight(signal));
 
