@@ -137,7 +137,8 @@ async function main(): Promise<void> {
   // The guard drill: the night starts only when every guard still stops the mistake it was written for (src/drill.ts).
   const { drillBeforeNight } = await import("./drill.js");
   const { evalBeforeNight } = await import("./drill-eval.js");
-  const drillProblem = (await drillBeforeNight(`${runsDir}/${nightName}`)) ?? (await evalBeforeNight(`${runsDir}/${nightName}`));
+  const { doctorBeforeNight } = await import("./tirion-doctor.js");
+  const drillProblem = (await drillBeforeNight(`${runsDir}/${nightName}`)) ?? (await evalBeforeNight(`${runsDir}/${nightName}`)) ?? (await doctorBeforeNight(`${runsDir}/${nightName}`, target));
   if (drillProblem) {
     console.error(`NightTrace did not start: ${drillProblem}`);
     process.exit(4);
