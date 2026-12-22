@@ -200,7 +200,7 @@ function createRoundWorkflow(): any {
 	}).workflow;
 }
 
-function createReportWorkflow(): any {
+export function createReportWorkflow(): any {
 	return defineWorkflow({
 		id: "nighttrace-report",
 		name: "Report",
@@ -208,7 +208,7 @@ function createReportWorkflow(): any {
 			inputStep(),
 			toolStep("receipts", "receipts"),
 			toolStep("approvals", "approvals"),
-			toolStep("audit", "audit-merges"), toolStep("report", "report"),
+			toolStep("audit", "audit-merges"), toolStep("report", "report", { inputFrom: "input" }),
 			outputStep("final", { inputFrom: "nodes.report.content" })
 		]
 	}).workflow;
