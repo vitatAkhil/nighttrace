@@ -16,7 +16,7 @@ It is built with the three Night Shift tools: **Tirion** fixes and reviews the c
 | Both together | No merge until SonarQube's gate passes on the exact commit that was pushed ([`src/exact-sha.ts`](src/exact-sha.ts)). A failed gate goes back to Tirion once, with the SonarQube issues. A pull request the Checker does not merge itself goes to a second Tirion, which reviews it with the Checker's evidence as fixed facts and must answer in JSON ([`src/review-answer.ts`](src/review-answer.ts)). |
 | Would a team leave it running? | [Safety](#safety-why-we-let-it-merge): only forks, only code and tests (never settings, CI files or build output), merging is opt-in, tests pass 3 times, no fix may weaken a test, nothing merges while `main`'s gate is red, the target's code and Tirion run with the logins hidden, and the Reviewer only reads. [What the nights taught us](#what-the-nights-taught-us): each mistake became a check. [Honest limits](#honest-limits). |
 | Morning report | [The Morning Brief](#the-morning-brief) by email, Slack and Discord, and the full report as an issue ([night 2](https://github.com/vitatAkhil/ws/issues/8)). Every number comes from saved state, not from a model. |
-| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 424 tests, 92.03% of lines covered ([Tests and coverage](#tests-and-coverage)). |
+| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 428 tests, 92.09% of lines covered ([Tests and coverage](#tests-and-coverage)). |
 | Check it yourself | `npm run verify` reads the published nights again with no keys: Omega's journal through Omega's own store, the 6-hour stretch, every kill and restart, and the evidence for every merge. `npm run plug-demo` kills a real night process in the middle of a fix and starts it again ([Check it yourself](#check-it-yourself)). |
 
 ## Results
@@ -73,6 +73,7 @@ PASS  night3   merge evidence             12 merged job(s), each with 3 passing 
 | Omega pauses | `runs/<night>/pauses.json` and `pause-checkpoints/` | An approval's last Omega answer does not fit its state, or its checkpoint is missing, is not a waiting run, or belongs to another run |
 | Omega evaluation | `runs/<night>/drill-eval.json`, the guard drill as an Omega evaluation suite ([`src/drill-eval.ts`](src/drill-eval.ts)) | The evaluation did not pass, it has another number of cases than the drill, or the file cannot be read |
 | No secrets in the run files | Every file of `runs/<night>/`, read again with Omega's secret redaction ([`src/redact.ts`](src/redact.ts)) | Redaction would change a file: something that looks like a secret is in it. The check names the file, never the value |
+| Run files unchanged since the seal | Every file of a sealed night, against its SHA-256 sum in `runs/<night>/SHA256SUMS` ([`src/seal.ts`](src/seal.ts)). `npm run seal -- <night>` writes the seal when a night is published | A run file was changed, removed or added after the night was sealed. The same check without NightTrace: `cd runs/<night> && sha256sum -c SHA256SUMS` |
 | Tirion policy | `runs/<night>/policy/`, what Tirion's permission policy said about the files each job changed ([`src/policy-opinion.ts`](src/policy-opinion.ts)) | A record cannot be read, or its hold is not the one its answers give |
 | Tirion audits | `runs/<night>/audits/`, Tirion's own audit of every fix session ([`src/session-audit.ts`](src/session-audit.ts)) | An audit cannot be read or names no session |
 | Tirion doctor | `runs/<night>/tirion-doctor.json`, what `tirion doctor` said before the night ([`src/tirion-doctor.ts`](src/tirion-doctor.ts)) | The report cannot be read, a check the night depends on failed, or the shell sandbox was not fully ok |
@@ -381,7 +382,7 @@ Tirion fixed NightTrace before night 2 ([PR #15](https://github.com/vitatAkhil/n
 
 ## Tests and coverage
 
-NightTrace has 424 tests in 75 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **92.03% of lines, 88.81% of branches and 97.27% of functions** of the built code. To measure it yourself:
+NightTrace has 428 tests in 76 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **92.09% of lines, 88.83% of branches and 97.31% of functions** of the built code. To measure it yourself:
 
 ```bash
 npm run build
@@ -462,6 +463,7 @@ nighttrace/
 │   ├── deliver.ts          sends the Morning Brief by email (smtp.ts), Slack and Discord
 │   ├── leftovers.ts        stops what a stopped night left running
 │   ├── publish.ts          checks a night's files for secrets before they are committed
+│   ├── seal.ts             npm run seal: the SHA-256 sum of every file of a published night, checked by npm run verify
 │   ├── verify.ts           npm run verify: checks the published nights again, with no keys
 │   ├── mutants.ts          npm run mutants: plants defects in a copy of the safety checks; the tests must catch them
 │   ├── drill.ts            npm run drill: the guard drill that runs before every night

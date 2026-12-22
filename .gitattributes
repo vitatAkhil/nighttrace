@@ -1,0 +1,3 @@
+# Run files are evidence. Git must not change their line ends, or the SHA-256 sums in runs/<night>/SHA256SUMS
+# would not match on a Windows checkout.
+runs/** -text
