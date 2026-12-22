@@ -22,6 +22,7 @@ import { jobEvidence, type JobEvidence } from "../evidence.js";
 import { mergeArgs } from "../exact-sha.js";
 import { autoMergeMode } from "../auto-merge.js";
 import { mainGateHold } from "../main-gate.js";
+import { once, recordEffect } from "../effects.js";
 
 /**
  * Count how many of the given job IDs have a status that is empty, "queued" or "in-progress".
@@ -997,6 +998,7 @@ async function stepPush(
         const prData = JSON.parse(prView2.stdout);
         job.prNumber = prData.number;
     } catch { /* ignore */ }
+    recordEffect(nightDir, job.id, "pr-create", { pr: job.prNumber ?? 0 });
 
     await appendLog("Checker", `${job.id}: PR #${job.prNumber} created: ${prUrl}`);
     return { ok: true, prNumber: job.prNumber, prUrl };
@@ -1124,7 +1126,7 @@ async function stepGate(
         const fixResult = await stepFix(job, nightDir, target, `${nightDir}/jobs`, fixPrompt);
         if (!fixResult.ok) {
             const commentBody = `NightTrace gave up. Quality gate failed: ${gateResult.details}.`;
-            await runGh(target, ["pr", "comment", String(job.prNumber), "--repo", targetRepo, "--body", commentBody], TIMEOUT_GIT);
+            await once(nightDir, job.id, "comment:gave-up", { pr: job.prNumber ?? 0 }, () => runGh(target, ["pr", "comment", String(job.prNumber), "--repo", targetRepo, "--body", commentBody], TIMEOUT_GIT));
             return { ok: false, error: "gave-up: quality gate", status: "gave-up" };
         }
 
@@ -1206,7 +1208,7 @@ async function stepGate(
             : job.holdReason
                 ? `Quality gate passed. Waits for you: ${job.holdReason}.`
                 : `Quality gate passed. Waits for review (AUTO_MERGE=off).`;
-        await runGh(target, ["pr", "comment", String(job.prNumber), "--repo", targetRepo, "--body", commentBody], TIMEOUT_GIT);
+        await once(nightDir, job.id, `comment:waits:${checkedSha.slice(0, 7)}`, { pr: job.prNumber ?? 0 }, () => runGh(target, ["pr", "comment", String(job.prNumber), "--repo", targetRepo, "--body", commentBody], TIMEOUT_GIT));
         return { ok: true, status: "ready-for-review" };
     }
 
@@ -1215,7 +1217,7 @@ async function stepGate(
     // ...and only while main's quality gate is green on main's latest commit
     const mainHold = await mainGateHold(nightDir, fetchFn);
     if (mainHold) {
-        await runGh(target, ["pr", "comment", String(job.prNumber), "--repo", targetRepo, "--body", `Quality gate passed. Waits for you: ${mainHold}.`], TIMEOUT_GIT);
+        await once(nightDir, job.id, `comment:waits:${checkedSha.slice(0, 7)}`, { pr: job.prNumber ?? 0 }, () => runGh(target, ["pr", "comment", String(job.prNumber), "--repo", targetRepo, "--body", `Quality gate passed. Waits for you: ${mainHold}.`], TIMEOUT_GIT));
         return { ok: true, status: "ready-for-review" };
     }
     const headSha = gitPath ? (await runCommand(gitPath, ["rev-parse", "HEAD"], { cwd: target, timeout: TIMEOUT_GIT })).stdout.trim() : "";
@@ -1223,6 +1225,7 @@ async function stepGate(
     if (mergeResult.code !== 0) {
         return { ok: false, error: `merge failed: ${mergeResult.stderr}`, status: "ready-for-review" };
     }
+    recordEffect(nightDir, job.id, "merge", { pr: job.prNumber ?? 0, commit: headSha });
     await appendLog("Checker", `${job.id}: merged! (commit ${headSha.slice(0, 7)})`);
     return { ok: true, status: "merged" };
 }

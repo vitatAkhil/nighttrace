@@ -37,6 +37,7 @@ import { readState, writeState } from "./state.js";
 import { appendLog, toIsoWithTz } from "./log.js";
 import { recordStart, hoursSinceFirstStart } from "./starts.js";
 import { shaMismatch, sonarAnalysedSha, mergeArgs, testedMismatch } from "./exact-sha.js";
+import { recordEffect } from "./effects.js";
 import { jobEvidence } from "./evidence.js";
 import { autoMergeMode } from "./auto-merge.js";
 import { mainGateHold, saveMainEvidence } from "./main-gate.js";
@@ -320,6 +321,7 @@ export async function reCheckGates(nightDir: string, round: number, fetchFn?: ty
 					const merged = mismatch || hold ? undefined : await rc(gh, mergeArgs(job.prNumber, targetRepo, headSha), { timeout: 30_000 });
 					if (merged?.exitCode === 0) {
 						job.status = "merged";
+						recordEffect(nightDir, job.id, "merge", { pr: job.prNumber ?? 0, commit: headSha });
 						await appendLog("NightTrace", `round ${round}: merged ${job.id} (re-check, commit ${headSha.slice(0, 7)})`);
 					} else {
 						job.status = "ready-for-review";
