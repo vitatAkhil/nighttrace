@@ -200,11 +200,11 @@ async function askTirion(nightDir: string, target: string, pr: OpenPr, diff: str
  * Run one Tirion review call through Omega's CommandSubagentRunner and read its answer and session id.
  * The PR's code is untrusted: Tirion gets agentEnv's settings only, and runs inside repoSandbox, where the login files are hidden.
  */
-async function runReviewTirion(tirionPath: string, tree: string, prNumber: number, round: number, args: string[], resultFile: string): Promise<{ finalText: string; sessionId: string }> {
+export async function runReviewTirion(tirionPath: string, tree: string, prNumber: number, round: number, args: string[], resultFile: string, who = "Reviewer"): Promise<{ finalText: string; sessionId: string }> {
     const run = repoSandbox(tirionPath, [...args, "--result-file", resultFile]);
     const profile = createShellSubagentProfile({
-        id: `reviewer-pr-${prNumber}-${round}`,
-        name: "Tirion CLI (Reviewer)",
+        id: `${who.toLowerCase()}-pr-${prNumber}-${round}`,
+        name: `Tirion CLI (${who})`,
         command: run.prog,
         args: run.args,
         timeoutMs: 11 * 60 * 1000,
@@ -214,7 +214,7 @@ async function runReviewTirion(tirionPath: string, tree: string, prNumber: numbe
         profile,
         sandbox: new LocalSandbox({ mode: "local", root: tree, inheritEnv: false, env: agentEnv() }),
         trace: new InMemoryTraceSink(),
-        parent: { agentId: "Reviewer" },
+        parent: { agentId: who },
     });
     const json = JSON.parse(readFileSync(resultFile, "utf8"));
     return { finalText: json.final_text ?? "", sessionId: json.session_id ?? "" };
