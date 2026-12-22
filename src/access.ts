@@ -6,6 +6,7 @@
  *   Fixer     may change a job branch, and nothing else
  *   Checker   may push a job branch, and open or merge a pull request
  *   Reviewer  may merge a pull request
+ *   Auditor   may push a revert branch and open a pull request for it, and may never merge
  *
  * Before one of these actions the night asks allowed(). Omega's authorizeOmegaOperation decides from the policy,
  * and the decision is written to runs/<night>/audit.json with Omega's FileOmegaAuditLogStore: each entry holds
@@ -22,7 +23,7 @@ import { appendLog } from "./log.js";
 export const AUDIT_FILE = "audit.json";
 
 /** The agents that act outside the night's own folder. */
-export type Actor = "Fixer" | "Checker" | "Reviewer";
+export type Actor = "Fixer" | "Checker" | "Reviewer" | "Auditor";
 
 /** Everything not granted here is denied. */
 export const ACCESS_POLICY: OmegaAccessPolicy = {
@@ -31,6 +32,7 @@ export const ACCESS_POLICY: OmegaAccessPolicy = {
 		{ role: "fixer", grants: [{ resource: "branch", actions: ["change"] }] },
 		{ role: "checker", grants: [{ resource: "branch", actions: ["push"] }, { resource: "pull-request", actions: ["open", "merge"] }] },
 		{ role: "reviewer", grants: [{ resource: "pull-request", actions: ["merge"] }] },
+		{ role: "auditor", grants: [{ resource: "branch", actions: ["push"] }, { resource: "pull-request", actions: ["open"] }] },
 	],
 };
 

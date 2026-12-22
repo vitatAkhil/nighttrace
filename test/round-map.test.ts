@@ -32,7 +32,7 @@ function roundRunner(nightDir: string, epochId: string, killAt?: string) {
 	const calls: string[] = [];
 	const note = (line: string) => { calls.push(line); appendFileSync(join(nightDir, "calls.log"), `${epochId} ${line} `); };
 	const tools = new ToolRegistry();
-	for (const name of ["scout", "lead", "review", "receipts", "approvals"]) {
+	for (const name of ["scout", "lead", "review", "audit-merges", "receipts", "approvals"]) {
 		tools.register(tool({ name, description: name, inputSchema: {}, execute: async () => { note(name); return { status: "ok" }; } }));
 	}
 	tools.register(createQueueTool(nightDir));
@@ -70,7 +70,7 @@ test("round map: the map step runs the Jobs tool once per job with work, in orde
 		const { runner, calls } = roundRunner(nightDir, "start-1");
 		const result = await runner.run(createMapRoundWorkflow(), { input: { target: "/tmp/t" } });
 		assert.equal(result.status, "succeeded");
-		assert.deepEqual(calls, ["scout", "lead", "job:a", "job:b", "job:c", "review", "receipts", "approvals"]);
+		assert.deepEqual(calls, ["scout", "lead", "job:a", "job:b", "job:c", "review", "audit-merges", "receipts", "approvals"]);
 		assert.equal((result.output as { jobCount: number }).jobCount, 3);
 		const saved = JSON.parse(readFileSync(join(nightDir, "checkpoint.json"), "utf8"));
 		assert.equal(saved.checkpoint.phase, "finished");
@@ -95,7 +95,7 @@ test("round map: after a kill in the middle of the second job, the resume runs o
 		const { runner, calls } = roundRunner(nightDir, "start-2");
 		const result = await runner.resume(createMapRoundWorkflow(), { input: { target: "/tmp/t" } }, { checkpoint: saved.checkpoint, runId: saved.workflowRunId });
 		assert.equal(result.status, "succeeded");
-		assert.deepEqual(calls, ["job:b", "job:c", "review", "receipts", "approvals"]);
+		assert.deepEqual(calls, ["job:b", "job:c", "review", "audit-merges", "receipts", "approvals"]);
 		assert.equal((result.output as { jobCount: number }).jobCount, 3);
 	} finally {
 		rmSync(runs, { recursive: true, force: true });

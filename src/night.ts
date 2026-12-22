@@ -32,6 +32,7 @@ import { createJobsTool } from "./agents/jobs.js";
 import { createReportTool } from "./agents/report.js";
 import { createReviewerTool } from "./agents/reviewer.js";
 import { createReceiptsTool } from "./receipts.js";
+import { createAuditTool } from "./audit-step.js";
 import { createApprovalsTool, idlePause, prStatesFromGitHub } from "./pauses.js";
 import { readState, writeState } from "./state.js";
 import { appendLog, toIsoWithTz } from "./log.js";
@@ -191,7 +192,7 @@ function createRoundWorkflow(): any {
 			toolStep("scout", "scout"),
 			toolStep("lead", "lead"),
 			toolStep("jobs", "jobs"),
-				toolStep("review", "review"),
+				toolStep("review", "review"), toolStep("audit", "audit-merges"),
 			toolStep("receipts", "receipts"),
 			toolStep("approvals", "approvals"),
 			outputStep("final", { inputFrom: "nodes.jobs.content" })
@@ -207,7 +208,7 @@ function createReportWorkflow(): any {
 			inputStep(),
 			toolStep("receipts", "receipts"),
 			toolStep("approvals", "approvals"),
-			toolStep("report", "report"),
+			toolStep("audit", "audit-merges"), toolStep("report", "report"),
 			outputStep("final", { inputFrom: "nodes.report.content" })
 		]
 	}).workflow;
@@ -223,6 +224,7 @@ function createRunner(nightDir: string, runId: string, trace: FileTraceSink) {
 	tools.register(createReportTool(nightDir));
 	tools.register(createReviewerTool(nightDir));
 	tools.register(createReceiptsTool(nightDir));
+	tools.register(createAuditTool(nightDir));
 	tools.register(createQueueTool(nightDir));
 	tools.register(createApprovalsTool(nightDir, { prStates: () => prStatesFromGitHub() }));
 
