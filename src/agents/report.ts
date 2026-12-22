@@ -7,6 +7,7 @@ import { tool } from "@future-agi/omega-core";
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { appendLog } from "../log.js";
+import { redact } from "../redact.js";
 import { safetyLines, postMorningIssue } from "../morning.js";
 import { readStarts, startLines } from "../starts.js";
 import { deliverBrief } from "../deliver.js";
@@ -517,11 +518,11 @@ export function createReportTool(nightDir: string) {
 
 			// Write Markdown
 			const md = buildMarkdown(nightDir, jobs, roundsCompleted, hoursWorked, modelName);
-			await writeFile(`${nightDir}/morning-report.md`, md);
+			await writeFile(`${nightDir}/morning-report.md`, redact(md));
 
 			// Write HTML
 			const html = buildHtml(nightDir, jobs, roundsCompleted, hoursWorked, modelName);
-			await writeFile(`${nightDir}/morning-report.html`, html);
+			await writeFile(`${nightDir}/morning-report.html`, redact(html));
 
 			await appendLog("Reporter", `Wrote morning report: ${jobs.length} jobs, ${roundsCompleted} rounds`);
 

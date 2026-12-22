@@ -38,7 +38,7 @@ const goodMerge = {
 
 test("verify: night 3 as published passes every check, with both kills and a 7-hour stretch", async () => {
 	const checks = await verifyNight(RUNS, "night3");
-	assert.equal(checks.length, 7);
+	assert.equal(checks.length, 8);
 	assert.deepEqual(checks.filter((c) => c.result !== "PASS"), []);
 	assert.match(checks.find((c) => c.name === "pull the plug")?.detail ?? "", /2 kill/);
 	assert.match(checks.find((c) => c.name === "6 hours without a restart")?.detail ?? "", /longest stretch 7 h 03 min/);

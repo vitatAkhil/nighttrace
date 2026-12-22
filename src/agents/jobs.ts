@@ -30,6 +30,7 @@ import { carryOnPrompt, runSupervised, sessionName } from "../fix-sessions.js";
 import { npmReason } from "../npm-reason.js";
 import { auditFix } from "../session-audit.js";
 import { policyHold } from "../policy-opinion.js";
+import { redact, redactArgs } from "../redact.js";
 
 /**
  * Count how many of the given job IDs have a status that is empty, "queued" or "in-progress".
@@ -336,7 +337,7 @@ export async function runGh(
     if (!ghPath) {
         return { code: 127, stdout: "", stderr: "gh binary not found" };
     }
-    const result = await runCommand(ghPath, args, { cwd, timeout: timeoutMs });
+    const result = await runCommand(ghPath, redactArgs(args), { cwd, timeout: timeoutMs });
     return { code: result.exitCode, stdout: result.stdout, stderr: result.stderr };
 }
 
@@ -996,7 +997,7 @@ async function stepPush(
 
     // Create draft PR
     const bodyFile = `${nightDir}/jobs/${job.id}.pr-body.txt`;
-    await writeFile(bodyFile, buildPrBody(job, card, testResults, guardDetails, diffStat, tirionFinalMessage));
+    await writeFile(bodyFile, redact(buildPrBody(job, card, testResults, guardDetails, diffStat, tirionFinalMessage)));
 
     if (!(await allowed(nightDir, "Checker", "open", "pull-request", `nighttrace/${job.id}`, job.id))) return { ok: false, error: "PR create: the access policy does not allow it" };
     const prCreateResult = await runGh(
