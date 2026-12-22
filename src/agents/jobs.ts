@@ -23,6 +23,7 @@ import { mergeArgs } from "../exact-sha.js";
 import { autoMergeMode } from "../auto-merge.js";
 import { mainGateHold } from "../main-gate.js";
 import { once, recordEffect } from "../effects.js";
+import { secretFinding } from "../secret-scan.js";
 
 /**
  * Count how many of the given job IDs have a status that is empty, "queued" or "in-progress".
@@ -780,6 +781,8 @@ async function stepGuard(
     }
     const fake = codeDiff.exitCode === 0 ? fakeFixReason(codeDiff.stdout) : undefined;
     if (fake) return { ok: false, details: fake };
+    const secret = await secretFinding(target, diffResult.stdout);
+    if (secret) return { ok: false, details: secret };
 
 
     const lines = diffResult.stdout.trim().split("\n").filter(Boolean);
