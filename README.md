@@ -16,7 +16,7 @@ It is built with the three Night Shift tools: **Tirion** fixes and reviews the c
 | Both together | No merge until SonarQube's gate passes on the exact commit that was pushed ([`src/exact-sha.ts`](src/exact-sha.ts)). A failed gate goes back to Tirion once, with the SonarQube issues. A pull request the Checker does not merge itself goes to a second Tirion, which reviews it with the Checker's evidence as fixed facts and must answer in JSON ([`src/review-answer.ts`](src/review-answer.ts)). |
 | Would a team leave it running? | [Safety](#safety-why-we-let-it-merge): only forks, only code and tests (never settings, CI files or build output), merging is opt-in, tests pass 3 times, no fix may weaken a test, nothing merges while `main`'s gate is red, the target's code and Tirion run with the logins hidden, and the Reviewer only reads. [What the nights taught us](#what-the-nights-taught-us): each mistake became a check. [Honest limits](#honest-limits). |
 | Morning report | [The Morning Brief](#the-morning-brief) by email, Slack and Discord, and the full report as an issue ([night 2](https://github.com/vitatAkhil/ws/issues/8)). Every number comes from saved state, not from a model. |
-| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 413 tests, 91.56% of lines covered ([Tests and coverage](#tests-and-coverage)). |
+| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 419 tests, 91.67% of lines covered ([Tests and coverage](#tests-and-coverage)). |
 | Check it yourself | `npm run verify` reads the published nights again with no keys: Omega's journal through Omega's own store, the 6-hour stretch, every kill and restart, and the evidence for every merge. `npm run plug-demo` kills a real night process in the middle of a fix and starts it again ([Check it yourself](#check-it-yourself)). |
 
 ## Results
@@ -181,6 +181,7 @@ A night only merges a pull request when all of these pass:
 12. **A job has a token budget.** Tirion reports the tokens of every round. NightTrace adds them up with Omega's spend budget (`accrueSpend`, `evaluateSpendBudget`), and a job that went over 1,000,000 tokens gets no further round. In nights 3 and 4 no merged job used more than 635,192 tokens, and the three largest jobs, with 1.4 to 2.1 million, all gave up in the end ([`src/spend.ts`](src/spend.ts)).
 13. **Two sets of rules must agree before a merge.** NightTrace has its own rules for what a fix may touch. Before a push it also asks the policy Tirion itself works under, `tirion permissions check`, about every changed file. Where Tirion would stop and ask a person (a file that runs code later or grants permissions), the fix still becomes a pull request and NightTrace does not merge it. In a package update, `package.json` and its lock file are the files the job was asked to change, so there the answer is kept and is not a hold ([`src/policy-opinion.ts`](src/policy-opinion.ts)).
 14. **No secret leaves in NightTrace's own words.** A program that fails likes to repeat its settings in the error. So every line of the night log, every pull request text and comment, the morning report and the Morning Brief pass through Omega's secret redaction first. Omega knows the shapes of tokens, and NightTrace also gives it the values of the night's own secrets, so a token that an error repeats becomes `[redacted]`. `npm run verify` reads every run file again and fails when redaction would still change one ([`src/redact.ts`](src/redact.ts)).
+15. **A package update takes the newest version that fits, and never a brand-new one.** The newest version of a package is often one the project cannot take. The Scout asks the registry about every version in between and takes the newest whose Node range and needed packages fit the project. It passes over a version released in the last 3 days, as Renovate's best-practices preset does: a release published by mistake or by a stolen login is usually pulled back within days. When no version fits there is no job, and the night log says why. Night 5 gave up 3 of its 4 jobs for these reasons, after installing each one ([`src/version-fit.ts`](src/version-fit.ts)).
 
 Each morning report has a **Safety checks** section that lists what these checks stopped that night.
 
@@ -345,6 +346,7 @@ You need Linux or WSL2 (we used Ubuntu on WSL2), Node.js 22.18 or newer, git, th
 | `NIGHT_STEP_RETRY_MS` | `5000` | How long Omega waits before it retries a push or gate step after an error |
 | `NIGHT_JOBS_MAP` | `on` | The jobs of a round run as children of an Omega map step, each with its own checkpoint. `off` keeps one jobs step |
 | `NIGHT_DOCTOR` | `on` | Ask `tirion doctor` before a night. A failed check the night depends on, or a shell sandbox that is not fully ok, stops the start. `off` leaves the doctor out |
+| `NIGHT_RELEASE_AGE_DAYS` | `3` | A package update does not take a version released in the last days. `0` turns the wait off |
 | `NIGHT_POLICY_OPINION` | `on` | Ask Tirion's permission policy about every changed file before a push. A file it would ask a person about leaves the merge to a person. `off` leaves the second opinion out |
 | `NIGHT_SESSION_AUDIT` | `on` | After every fix, ask Tirion for its own record of the session. A critical finding stops the job. `off` leaves the audit out |
 | `NIGHT_FIX_SESSIONS` | `on` | The Fixer's Tirion runs under Omega's subagent supervisor, and a fix that was killed carries on in the same Tirion session. `off` runs Tirion directly, with a new session after a kill |
@@ -379,7 +381,7 @@ Tirion fixed NightTrace before night 2 ([PR #15](https://github.com/vitatAkhil/n
 
 ## Tests and coverage
 
-NightTrace has 413 tests in 73 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **91.56% of lines, 88.46% of branches and 97.32% of functions** of the built code. To measure it yourself:
+NightTrace has 419 tests in 74 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **91.67% of lines, 88.52% of branches and 97.27% of functions** of the built code. To measure it yourself:
 
 ```bash
 npm run build
@@ -439,6 +441,7 @@ nighttrace/
 │   ├── verify-graph.ts     verify's check of the job graph: Omega's trace against its journal and the job cards
 │   ├── remembered.ts       give-ups of earlier nights that are not tried again
 │   ├── npm-reason.ts       why npm refused a package update, in one line, from npm's own output
+│   ├── version-fit.ts      which version a package update takes: the newest that fits the project and is old enough
 │   ├── memory.ts           the same give-ups in Omega's memory store, kept across nights
 │   ├── effects.ts          outside actions (a pull request, a comment, a merge) written once to Omega's side-effect ledger
 │   ├── verify-effects.ts   verify's check of that ledger against the job cards
