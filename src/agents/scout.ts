@@ -10,6 +10,7 @@ import { runCommand, runRepoCommand } from "../run.js";
 import { findNpm } from "../tools.js";
 import { appendLog } from "../log.js";
 import { readState, writeState } from "../state.js";
+import { fitVersion } from "../version-fit.js";
 
 interface ScoutState {
 	step: string;
@@ -168,7 +169,9 @@ export async function getOutdatedPackages(target: string): Promise<OutdatedPacka
 			// A package that is not installed yet has no "current" in npm outdated: use the version package.json asks for
 			const current = info.current || declaredVersion(declared[name]);
 			const wanted = info.wanted || "";
-			const latest = info.latest || "";
+			// Not always the newest version: the newest one that fits the project and is old enough (src/version-fit.ts)
+			const latest = (await fitVersion(target, name, current, info.latest || "")).version;
+			if (!latest) continue;
 			const location = info.location || target;
 
 			// Determine risk by comparing major versions
