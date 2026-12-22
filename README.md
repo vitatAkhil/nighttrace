@@ -16,7 +16,7 @@ It is built with the three Night Shift tools: **Tirion** fixes and reviews the c
 | Both together | No merge until SonarQube's gate passes on the exact commit that was pushed ([`src/exact-sha.ts`](src/exact-sha.ts)). A failed gate goes back to Tirion once, with the SonarQube issues. A pull request the Checker does not merge itself goes to a second Tirion, which reviews it with the Checker's evidence as fixed facts and must answer in JSON ([`src/review-answer.ts`](src/review-answer.ts)). |
 | Would a team leave it running? | [Safety](#safety-why-we-let-it-merge): only forks, only code and tests (never settings, CI files or build output), merging is opt-in, tests pass 3 times, no fix may weaken a test, nothing merges while `main`'s gate is red, the target's code and Tirion run with the logins hidden, and the Reviewer only reads. [What the nights taught us](#what-the-nights-taught-us): each mistake became a check. [Honest limits](#honest-limits). |
 | Morning report | [The Morning Brief](#the-morning-brief) by email, Slack and Discord, and the full report as an issue ([night 2](https://github.com/vitatAkhil/ws/issues/8)). Every number comes from saved state, not from a model. |
-| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 443 tests, 92.50% of lines covered ([Tests and coverage](#tests-and-coverage)). |
+| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 452 tests, 92.40% of lines covered ([Tests and coverage](#tests-and-coverage)). |
 | Check it yourself | `npm run verify` reads the published nights again with no keys: Omega's journal through Omega's own store, the 6-hour stretch, every kill and restart, and the evidence for every merge. `npm run plug-demo` kills a real night process in the middle of a fix and starts it again ([Check it yourself](#check-it-yourself)). |
 
 ## Results
@@ -382,7 +382,7 @@ Tirion fixed NightTrace before night 2 ([PR #15](https://github.com/vitatAkhil/n
 
 ## Tests and coverage
 
-NightTrace has 443 tests in 79 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **92.50% of lines, 89.38% of branches and 97.54% of functions** of the built code. To measure it yourself:
+NightTrace has 452 tests in 81 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **92.40% of lines, 89.51% of branches and 97.10% of functions** of the built code. To measure it yourself:
 
 ```bash
 npm run build
@@ -420,7 +420,7 @@ nighttrace/
 ├── src/
 │   ├── cli.ts              start, preflight checks, one-night lock
 │   ├── night.ts            Omega workflows, rounds, resume, idle re-checks
-│   ├── agents/             scout.ts, lead.ts, jobs.ts (Fixer and Checker), reviewer.ts, report.ts
+│   ├── agents/             scout.ts, lead.ts, jobs.ts (Fixer and Checker), reviewer.ts, report.ts, auditor.ts (npm run audit: rechecks what was merged)
 │   ├── checkpoint.ts       saves Omega checkpoints
 │   ├── starts.ts           every start of a night
 │   ├── exact-sha.ts        exact-commit checks before a merge
@@ -467,6 +467,7 @@ nighttrace/
 │   ├── seal.ts             npm run seal: the SHA-256 sum of every file of a published night, checked by npm run verify
 │   ├── site.ts             npm run site: static pages about the published nights, from the run files only
 │   ├── lessons.ts          Lessons: rules learned from bad merges, as data; they can only block, and a person accepts each one
+│   ├── merge-checks.ts     The Auditor's checks on a merged pull request, and the verdict by code; a check that did not run is never a pass
 │   ├── verify.ts           npm run verify: checks the published nights again, with no keys
 │   ├── mutants.ts          npm run mutants: plants defects in a copy of the safety checks; the tests must catch them
 │   ├── drill.ts            npm run drill: the guard drill that runs before every night
