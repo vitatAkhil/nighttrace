@@ -20,7 +20,7 @@
     "coverage": "rm -rf dist && tsc --sourceMap && node --enable-source-maps --test --test-force-exit --experimental-test-coverage --test-coverage-include='dist/**' --test-coverage-include='src/**' --test-reporter=lcov --test-reporter-destination=lcov.info --test-reporter=spec --test-reporter-destination=stdout test/*.test.ts"
   },
   "dependencies": {
-    "@future-agi/omega-core": "^1.5.0"
+    "@future-agi/omega-core": "^1.9.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
