@@ -27,6 +27,7 @@ import { secretFinding } from "../secret-scan.js";
 import { allowed } from "../access.js";
 import { chargeRound } from "../spend.js";
 import { carryOnPrompt, runSupervised, sessionName } from "../fix-sessions.js";
+import { npmReason } from "../npm-reason.js";
 
 /**
  * Count how many of the given job IDs have a status that is empty, "queued" or "in-progress".
@@ -569,7 +570,7 @@ async function stepFix(
                 await appendLog("Fixer", `${job.id}: installing ${pkg}@${version}`);
                 const npmResult = await runRepoCommand(npmPath, ["install", `${pkg}@${version}`], { cwd: target, timeout: TIMEOUT_NPM });
                 if (npmResult.exitCode !== 0) {
-                    return { ok: false, error: "gave-up: npm install failed", rounds };
+                    return { ok: false, error: `gave-up: ${npmReason(npmResult.stderr + npmResult.stdout, `${pkg}@${version}`)}`, rounds };
                 }
 
                 const tooNew = nodeTooNew(readEnginesNode(target), readEnginesNode(`${target}/node_modules/${pkg}`));
