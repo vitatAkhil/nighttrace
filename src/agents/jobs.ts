@@ -32,6 +32,7 @@ import { auditFix } from "../session-audit.js";
 import { policyHold } from "../policy-opinion.js";
 import { redact, redactArgs } from "../redact.js";
 import { fixerData } from "../untrusted.js";
+import { mapLines } from "../repo-map.js";
 
 /**
  * Count how many of the given job IDs have a status that is empty, "queued" or "in-progress".
@@ -310,7 +311,7 @@ export function buildTirionPrompt(jobId: string, nightDir: string, target: strin
         outside ? "Title: in the untrusted text below" : `Title: ${cardContent.title || jobId}`,
         `Kind: ${cardContent.kind || "unknown"}`,
         ``,
-        `Working directory: ${target}`,
+        `Working directory: ${target}`, ...mapLines(nightDir, filesArr.map(String)),
         ``,
         `Instructions:`,
         outside ? fixerData("job card", [cardContent.title, cardContent.instructions].join(String.fromCharCode(10)), 2000) : cardContent.instructions || "Make the needed changes for this job.",
