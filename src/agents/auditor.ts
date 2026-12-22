@@ -6,13 +6,14 @@
  *
  * An error in one audit never stops the others or the night: it is logged and the audit stays unfinished.
  *
- * Outside a night: npm run audit -- --target <path to the fork> [--pr 2,3,5] [--night <name>]
+ * Outside a night: npm run audit -- --target <path to the fork> [--pr 2,3,5] [--night <name>] [--fast]
  * It takes the night lock, so it never runs beside a night.
  */
 import { resolve, basename, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 import { breakTest } from "../break-test.js";
 import { loadLessons, type Lesson } from "../lessons.js";
+import { purposeCheck } from "../purpose-check.js";
 import { takeLock, releaseLock } from "../lock.js";
 import { appendLog } from "../log.js";
 import { auditLine, emptyChecks, findAudit, finished, guardsCheck, issueClosedCheck, mainGateCheck, needsRevert, notRun, saveAudit, verdictOf, type CheckName, type CheckResult, type MergeAudit } from "../merge-checks.js";
@@ -175,7 +176,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
 	const merged = (await listMerged(repo)).filter((pr) => wanted.length === 0 || wanted.includes(pr.number));
 	const projectKey = argument("--project") ?? repo.replace("/", "_");
 	const testsReach = (pr: MergedPr, diff: string) => breakTest(pr.jobId, pr.mergeSha, diff, { target, tree: `${nightDir}/audit-tree/pr-${pr.number}`, git });
-	const audits = await auditMerges({ target, repo, projectKey, nightDir, lessons: loadLessons(), run: runCommand, git, fetchFn: fetch, testsReach }, merged, merged.length);
+	// --fast leaves out the question to Tirion, which takes minutes per merge
+	const purpose = process.argv.includes("--fast") ? undefined : (pr: MergedPr, diff: string) => purposeCheck(pr, diff, { target, nightDir, git });
+	const audits = await auditMerges({ target, repo, projectKey, nightDir, lessons: loadLessons(), run: runCommand, git, fetchFn: fetch, testsReach, purpose }, merged, merged.length);
 	for (const audit of audits) console.log(auditLine(audit));
 	const tally = (verdict: string) => audits.filter((audit) => audit.verdict === verdict).length;
 	console.log(`${audits.length} merge(s) audited on ${repo}: ${tally("SOUND")} sound, ${tally("SUSPECT")} suspect, ${tally("BAD")} bad, ${tally("UNKNOWN")} unknown. Saved in ${nightDir}/merge-audit.json`);
