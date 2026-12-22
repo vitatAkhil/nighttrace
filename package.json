@@ -14,6 +14,7 @@
     "publish-night": "node dist/publish.js",
     "seal": "node dist/seal.js",
     "audit": "node dist/agents/auditor.js",
+    "lessons": "node dist/lesson-cli.js",
     "site": "node dist/site.js",
     "verify": "node dist/verify.js",
     "plug-demo": "node --test --test-force-exit test/crash-resume.test.ts",
