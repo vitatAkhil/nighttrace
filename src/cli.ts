@@ -141,7 +141,7 @@ async function main(): Promise<void> {
   // What NightTrace knows about the repository before the first job (src/repo-map.ts). It never stops a night.
   const { mapBeforeNight } = await import("./repo-map.js");
   await mapBeforeNight(`${runsDir}/${nightName}`, target);
-  const drillProblem = (await drillBeforeNight(`${runsDir}/${nightName}`)) ?? (await evalBeforeNight(`${runsDir}/${nightName}`)) ?? (await doctorBeforeNight(`${runsDir}/${nightName}`, target));
+  const drillProblem = (await drillBeforeNight(`${runsDir}/${nightName}`)) ?? (await (await import("./lesson-guard.js")).lessonDrillBeforeNight(`${runsDir}/${nightName}`)) ?? (await evalBeforeNight(`${runsDir}/${nightName}`)) ?? (await doctorBeforeNight(`${runsDir}/${nightName}`, target));
   if (drillProblem) {
     console.error(`NightTrace did not start: ${drillProblem}`);
     process.exit(4);
