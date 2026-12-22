@@ -25,6 +25,7 @@ import { mainGateHold } from "../main-gate.js";
 import { once, recordEffect } from "../effects.js";
 import { secretFinding } from "../secret-scan.js";
 import { allowed } from "../access.js";
+import { chargeRound } from "../spend.js";
 
 /**
  * Count how many of the given job IDs have a status that is empty, "queued" or "in-progress".
@@ -665,6 +666,7 @@ async function stepFix(
         }
 
         rounds.push({ round, exitCode: exitCode ?? -1, sessionId: currentSessionId });
+        const overBudget = await chargeRound(nightDir, job.id, resultFile, modelName);
 
         // Read the result file
         try {
@@ -683,6 +685,8 @@ async function stepFix(
             // Could not read result file — continue if more rounds available
             await appendLog("Fixer", `${job.id}: could not read result file for round ${round}`);
         }
+
+        if (overBudget) return { ok: false, error: overBudget, rounds };
 
         // Check for exit code errors
         if (exitCode === 143) {

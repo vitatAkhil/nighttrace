@@ -16,7 +16,7 @@ It is built with the three Night Shift tools: **Tirion** fixes and reviews the c
 | Both together | No merge until SonarQube's gate passes on the exact commit that was pushed ([`src/exact-sha.ts`](src/exact-sha.ts)). A failed gate goes back to Tirion once, with the SonarQube issues. A pull request the Checker does not merge itself goes to a second Tirion, which reviews it with the Checker's evidence as fixed facts and must answer in JSON ([`src/review-answer.ts`](src/review-answer.ts)). |
 | Would a team leave it running? | [Safety](#safety-why-we-let-it-merge): only forks, only code and tests (never settings, CI files or build output), merging is opt-in, tests pass 3 times, no fix may weaken a test, nothing merges while `main`'s gate is red, the target's code and Tirion run with the logins hidden, and the Reviewer only reads. [What the nights taught us](#what-the-nights-taught-us): each mistake became a check. [Honest limits](#honest-limits). |
 | Morning report | [The Morning Brief](#the-morning-brief) by email, Slack and Discord, and the full report as an issue ([night 2](https://github.com/vitatAkhil/ws/issues/8)). Every number comes from saved state, not from a model. |
-| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 371 tests, 90.69% of lines covered ([Tests and coverage](#tests-and-coverage)). |
+| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 377 tests, 90.81% of lines covered ([Tests and coverage](#tests-and-coverage)). |
 | Check it yourself | `npm run verify` reads the published nights again with no keys: Omega's journal through Omega's own store, the 6-hour stretch, every kill and restart, and the evidence for every merge. `npm run plug-demo` kills a real night process in the middle of a fix and starts it again ([Check it yourself](#check-it-yourself)). |
 
 ## Results
@@ -72,6 +72,7 @@ PASS  night3   merge evidence             12 merged job(s), each with 3 passing 
 | Omega job graph | `runs/<night>/job-trace.json` (Omega's trace of the job workflows) against `job-journal.jsonl` and the job cards ([`src/verify-graph.ts`](src/verify-graph.ts)) | The trace and the journal name a different number of runs or of started steps, a step is out of the job's order or left out, a retry in the trace is not on `push` or `gate` or is not in the journal, or a run ended at `merged` while the job card does not say merged |
 | Omega pauses | `runs/<night>/pauses.json` and `pause-checkpoints/` | An approval's last Omega answer does not fit its state, or its checkpoint is missing, is not a waiting run, or belongs to another run |
 | Omega evaluation | `runs/<night>/drill-eval.json`, the guard drill as an Omega evaluation suite ([`src/drill-eval.ts`](src/drill-eval.ts)) | The evaluation did not pass, it has another number of cases than the drill, or the file cannot be read |
+| Omega spend | `runs/<night>/spend.json`, the tokens every job used, counted with Omega's spend budget ([`src/spend.ts`](src/spend.ts)) | The numbers do not add up, a job over the budget is not marked as stopped, or the file cannot be read |
 | Omega audit | `runs/<night>/audit.json`, Omega's audit log of the access policy's decisions ([`src/verify-audit.ts`](src/verify-audit.ts)) | The hash chain is broken (an entry was changed or removed), an allowed action is not in the policy, or a job that is merged on its card has no allowed merge in the log |
 | Omega effects | `runs/<night>/effects.sqlite`, Omega's side-effect ledger, against the job cards ([`src/verify-effects.ts`](src/verify-effects.ts)) | The ledger cannot be read, an outside action is there twice, or a job that is merged on its card has no merge in the ledger |
 
@@ -159,6 +160,7 @@ A night only merges a pull request when all of these pass:
 9. **The target's code never gets NightTrace's keys or the logins.** `npm install`, `npm test` and the other npm commands of the target repository, and Tirion with every command it runs, get a clean environment without NightTrace's keys. They run inside bubblewrap, where `~/.config/gh` and `~/.ssh` are empty and `~/.npmrc`, `~/.git-credentials`, `~/.netrc` and NightTrace's `.env` are blank ([`src/run.ts`](src/run.ts)). Without a working bubblewrap they run with the clean environment only.
 10. **No secret leaves in a fix.** Before a fix is pushed, `tirion secrets scan` reads the files it changed. A file with something that looks like a key or a token stops the job in the guard step, and the report names the place, never the value ([`src/secret-scan.ts`](src/secret-scan.ts)).
 11. **Each agent may do only its own outside actions.** An Omega access policy denies everything it does not grant: the Fixer may change a job branch and nothing else, the Checker pushes, opens and merges, the Reviewer merges. Every decision goes into `runs/<night>/audit.json`, Omega's audit log with a hash chain, and `npm run verify` checks the chain ([`src/access.ts`](src/access.ts)).
+12. **A job has a token budget.** Tirion reports the tokens of every round. NightTrace adds them up with Omega's spend budget (`accrueSpend`, `evaluateSpendBudget`), and a job that went over 1,000,000 tokens gets no further round. In nights 3 and 4 no merged job used more than 635,192 tokens, and the three largest jobs, with 1.4 to 2.1 million, all gave up in the end ([`src/spend.ts`](src/spend.ts)).
 
 Each morning report has a **Safety checks** section that lists what these checks stopped that night.
 
@@ -215,6 +217,7 @@ NightTrace saves its place after every step, in `runs/<night>/`:
 | `pauses.json` | Every pause of the night as an Omega wait or approval step: the reason and what Omega answered |
 | `pause-checkpoints/` | The Omega checkpoint of every approval that waits. The person's answer resumes that run |
 | `remembered.json` | The jobs the Lead left out because an earlier night gave up on them, with the night and the reason |
+| `spend.json` | The tokens, rounds and model requests of every job, and which jobs the token budget stopped ([`src/spend.ts`](src/spend.ts)) |
 | `audit.json` | Omega's audit log: every decision of the access policy (who may change a branch, push, open or merge a pull request), allowed or denied. Each entry holds the hash of the entry before it ([`src/access.ts`](src/access.ts)) |
 | `effects.sqlite`, `effects.json` | Omega's side-effect ledger: every pull request opened, comment made and merge done by the night, one row each. A comment is claimed in the ledger before it is made, so a restart after a kill does not make it twice ([`src/effects.ts`](src/effects.ts)). `effects.json` is the same list as plain text |
 
@@ -317,6 +320,7 @@ You need Linux or WSL2 (we used Ubuntu on WSL2), Node.js 22.18 or newer, git, th
 | `NIGHT_JOB_WORKFLOW` | `on` | Each step of a job runs as a step of an Omega workflow of that job. `off` runs the steps directly |
 | `NIGHT_STEP_RETRY_MS` | `5000` | How long Omega waits before it retries a push or gate step after an error |
 | `NIGHT_JOBS_MAP` | `on` | The jobs of a round run as children of an Omega map step, each with its own checkpoint. `off` keeps one jobs step |
+| `NIGHT_JOB_TOKENS` | `1000000` | The token budget of one job. After a round that brings a job over it, the job gets no further round. `off` or `0` only counts |
 | `NIGHT_FIXER_STRICT` | `on` | Tirion holds the Fixer to its rules with four flags (rules as instructions, a hook, a required shell sandbox, denied tools). `off` leaves them out |
 | `NIGHT_REMEMBER` | `on` | Leave out a job an earlier night on the same repository gave up on for a lasting reason. `off` tries every job again |
 | `NIGHT_SECRET_SCAN` | `on` | Run `tirion secrets scan` on the files a fix changed, in the guard step. `off` leaves the scan out |
@@ -347,7 +351,7 @@ Tirion fixed NightTrace before night 2 ([PR #15](https://github.com/vitatAkhil/n
 
 ## Tests and coverage
 
-NightTrace has 371 tests in 65 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **90.69% of lines, 87.78% of branches and 96.89% of functions** of the built code. To measure it yourself:
+NightTrace has 377 tests in 66 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **90.81% of lines, 87.91% of branches and 96.94% of functions** of the built code. To measure it yourself:
 
 ```bash
 npm run build
@@ -408,6 +412,7 @@ nighttrace/
 │   ├── verify-effects.ts   verify's check of that ledger against the job cards
 │   ├── access.ts           who may do what: Omega's access policy and its audit log with a hash chain
 │   ├── verify-audit.ts     verify's check of that audit log
+│   ├── spend.ts            a token budget for each job, counted and judged with Omega's spend budget
 │   ├── review-answer.ts    the Reviewer's fixed input and JSON answer
 │   ├── fixer-flags.ts      the Tirion flags that hold the Fixer to its rules
 │   ├── untrusted.ts        marks repository text in prompts as data
