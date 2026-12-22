@@ -38,6 +38,7 @@ import { appendLog, toIsoWithTz } from "./log.js";
 import { recordStart, hoursSinceFirstStart } from "./starts.js";
 import { shaMismatch, sonarAnalysedSha, mergeArgs, testedMismatch } from "./exact-sha.js";
 import { recordEffect } from "./effects.js";
+import { allowed } from "./access.js";
 import { jobEvidence } from "./evidence.js";
 import { autoMergeMode } from "./auto-merge.js";
 import { mainGateHold, saveMainEvidence } from "./main-gate.js";
@@ -318,7 +319,8 @@ export async function reCheckGates(nightDir: string, round: number, fetchFn?: ty
 				if (autoMerge !== "off" && riskScore <= 40 && !job.holdReason) {
 					// ...and only while main's quality gate is green on main's latest commit
 					const hold = mismatch ? undefined : await mainGateHold(nightDir, fetchFn);
-					const merged = mismatch || hold ? undefined : await rc(gh, mergeArgs(job.prNumber, targetRepo, headSha), { timeout: 30_000 });
+					const may = !mismatch && !hold && (await allowed(nightDir, "Checker", "merge", "pull-request", String(job.prNumber), job.id));
+					const merged = may ? await rc(gh, mergeArgs(job.prNumber, targetRepo, headSha), { timeout: 30_000 }) : undefined;
 					if (merged?.exitCode === 0) {
 						job.status = "merged";
 						recordEffect(nightDir, job.id, "merge", { pr: job.prNumber ?? 0, commit: headSha });

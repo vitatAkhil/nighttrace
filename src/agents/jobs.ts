@@ -24,6 +24,7 @@ import { autoMergeMode } from "../auto-merge.js";
 import { mainGateHold } from "../main-gate.js";
 import { once, recordEffect } from "../effects.js";
 import { secretFinding } from "../secret-scan.js";
+import { allowed } from "../access.js";
 
 /**
  * Count how many of the given job IDs have a status that is empty, "queued" or "in-progress".
@@ -539,6 +540,7 @@ async function stepFix(
     if (!tirionPath) {
         return { ok: false, error: "tirion binary not found", rounds };
     }
+    if (!(await allowed(nightDir, "Fixer", "change", "branch", `nighttrace/${job.id}`, job.id))) return { ok: false, error: "the access policy does not allow it", rounds };
     const modelProvider = getModelProvider();
     const modelName = getModelName();
 
@@ -951,6 +953,7 @@ async function stepPush(
     const gitPath = findGit();
     if (!gitPath) return { ok: false, error: "git binary not found" };
 
+    if (!(await allowed(nightDir, "Checker", "push", "branch", `nighttrace/${job.id}`, job.id))) return { ok: false, error: "push: the access policy does not allow it" };
     const pushResult = await runCommand(
         gitPath, ["push", "--force-with-lease", "origin", `nighttrace/${job.id}`],
         { cwd: target, timeout: TIMEOUT_GIT }
@@ -979,6 +982,7 @@ async function stepPush(
     const bodyFile = `${nightDir}/jobs/${job.id}.pr-body.txt`;
     await writeFile(bodyFile, buildPrBody(job, card, testResults, guardDetails, diffStat, tirionFinalMessage));
 
+    if (!(await allowed(nightDir, "Checker", "open", "pull-request", `nighttrace/${job.id}`, job.id))) return { ok: false, error: "PR create: the access policy does not allow it" };
     const prCreateResult = await runGh(
         target, [
             "pr", "create", "--draft",
@@ -1224,6 +1228,7 @@ async function stepGate(
         return { ok: true, status: "ready-for-review" };
     }
     const headSha = gitPath ? (await runCommand(gitPath, ["rev-parse", "HEAD"], { cwd: target, timeout: TIMEOUT_GIT })).stdout.trim() : "";
+    if (!(await allowed(nightDir, "Checker", "merge", "pull-request", String(job.prNumber), job.id))) return { ok: true, status: "ready-for-review" };
     const mergeResult = await runGh(target, mergeArgs(job.prNumber, targetRepo, headSha), TIMEOUT_GIT);
     if (mergeResult.code !== 0) {
         return { ok: false, error: `merge failed: ${mergeResult.stderr}`, status: "ready-for-review" };

@@ -27,6 +27,7 @@ import { untrusted, UNTRUSTED_RULE } from "../untrusted.js";
 import { checkerRecord, findAnswer, readReview, REVIEW_JSON_FORMAT, REVIEW_JSON_RULE } from "../review-answer.js";
 import { shaMismatch, sonarAnalysedSha, mergeArgs } from "../exact-sha.js";
 import { recordEffect } from "../effects.js";
+import { allowed } from "../access.js";
 import { autoMergeMode } from "../auto-merge.js";
 import { mainGateHold } from "../main-gate.js";
 
@@ -257,6 +258,7 @@ async function act(target: string, repo: string, pr: OpenPr, decision: Decision,
         }
         await runGh(target, ["pr", "comment", n, "--repo", repo, "--body", `NightTrace Reviewer (Tirion) approved commit ${(pr.headRefOid ?? "").slice(0, 7)}: ${decision.reason}.`], 60_000);
         if (pr.isDraft) await runGh(target, ["pr", "ready", n, "--repo", repo], 60_000);
+        if (!(await allowed(nightDir, "Reviewer", "merge", "pull-request", n, pr.headRefName.slice("nighttrace/".length)))) return "keep";
         const merged = await runGh(target, mergeArgs(pr.number, repo, pr.headRefOid ?? ""), 120_000);
         if (merged.code === 0) recordEffect(nightDir, pr.headRefName.slice("nighttrace/".length), "merge", { pr: pr.number, commit: pr.headRefOid ?? "" });
         return merged.code === 0 ? "merge" : "keep";
