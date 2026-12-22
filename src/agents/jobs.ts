@@ -28,6 +28,7 @@ import { allowed } from "../access.js";
 import { chargeRound } from "../spend.js";
 import { carryOnPrompt, runSupervised, sessionName } from "../fix-sessions.js";
 import { npmReason } from "../npm-reason.js";
+import { auditFix } from "../session-audit.js";
 
 /**
  * Count how many of the given job IDs have a status that is empty, "queued" or "in-progress".
@@ -684,6 +685,8 @@ async function stepFix(
             const finalText = resultContent.final_text || "";
             if (finalText.includes("JOB DONE")) {
                 await appendLog("Fixer", `${job.id}: fix completed in round ${round}`);
+                const audit = await auditFix(nightDir, job.id, target, currentSessionId);
+                if (audit) return { ok: false, error: audit, rounds };
                 return { ok: true, rounds, finalMessage: finalText };
             }
         } catch {

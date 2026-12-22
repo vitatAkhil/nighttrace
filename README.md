@@ -16,7 +16,7 @@ It is built with the three Night Shift tools: **Tirion** fixes and reviews the c
 | Both together | No merge until SonarQube's gate passes on the exact commit that was pushed ([`src/exact-sha.ts`](src/exact-sha.ts)). A failed gate goes back to Tirion once, with the SonarQube issues. A pull request the Checker does not merge itself goes to a second Tirion, which reviews it with the Checker's evidence as fixed facts and must answer in JSON ([`src/review-answer.ts`](src/review-answer.ts)). |
 | Would a team leave it running? | [Safety](#safety-why-we-let-it-merge): only forks, only code and tests (never settings, CI files or build output), merging is opt-in, tests pass 3 times, no fix may weaken a test, nothing merges while `main`'s gate is red, the target's code and Tirion run with the logins hidden, and the Reviewer only reads. [What the nights taught us](#what-the-nights-taught-us): each mistake became a check. [Honest limits](#honest-limits). |
 | Morning report | [The Morning Brief](#the-morning-brief) by email, Slack and Discord, and the full report as an issue ([night 2](https://github.com/vitatAkhil/ws/issues/8)). Every number comes from saved state, not from a model. |
-| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 397 tests, 91.19% of lines covered ([Tests and coverage](#tests-and-coverage)). |
+| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 401 tests, 91.32% of lines covered ([Tests and coverage](#tests-and-coverage)). |
 | Check it yourself | `npm run verify` reads the published nights again with no keys: Omega's journal through Omega's own store, the 6-hour stretch, every kill and restart, and the evidence for every merge. `npm run plug-demo` kills a real night process in the middle of a fix and starts it again ([Check it yourself](#check-it-yourself)). |
 
 ## Results
@@ -72,6 +72,7 @@ PASS  night3   merge evidence             12 merged job(s), each with 3 passing 
 | Omega job graph | `runs/<night>/job-trace.json` (Omega's trace of the job workflows) against `job-journal.jsonl` and the job cards ([`src/verify-graph.ts`](src/verify-graph.ts)) | The trace and the journal name a different number of runs or of started steps, a step is out of the job's order or left out, a retry in the trace is not on `push` or `gate` or is not in the journal, or a run ended at `merged` while the job card does not say merged |
 | Omega pauses | `runs/<night>/pauses.json` and `pause-checkpoints/` | An approval's last Omega answer does not fit its state, or its checkpoint is missing, is not a waiting run, or belongs to another run |
 | Omega evaluation | `runs/<night>/drill-eval.json`, the guard drill as an Omega evaluation suite ([`src/drill-eval.ts`](src/drill-eval.ts)) | The evaluation did not pass, it has another number of cases than the drill, or the file cannot be read |
+| Tirion audits | `runs/<night>/audits/`, Tirion's own audit of every fix session ([`src/session-audit.ts`](src/session-audit.ts)) | An audit cannot be read or names no session |
 | Tirion doctor | `runs/<night>/tirion-doctor.json`, what `tirion doctor` said before the night ([`src/tirion-doctor.ts`](src/tirion-doctor.ts)) | The report cannot be read, a check the night depends on failed, or the shell sandbox was not fully ok |
 | Omega subagents | `runs/<night>/fix-sessions.json`, the Tirion rounds that ran under Omega's subagent supervisor ([`src/fix-sessions.ts`](src/fix-sessions.ts)) | The list cannot be read, or a round has no job, number or status |
 | Omega spend | `runs/<night>/spend.json`, the tokens every job used, counted with Omega's spend budget ([`src/spend.ts`](src/spend.ts)) | The numbers do not add up, a job over the budget is not marked as stopped, or the file cannot be read |
@@ -148,6 +149,7 @@ When no safe work is left, the night waits and checks SonarQube again every 30 m
 - **Tirion's secrets scan reads every fix** ([`src/secret-scan.ts`](src/secret-scan.ts)). Before a fix is pushed, `tirion secrets scan` runs on the files it changed. A finding stops the job in the guard step.
 - **Tirion's own numbers set the budget** ([`src/spend.ts`](src/spend.ts)). Every round's result file (`--format result-json`) says how many tokens and model requests it used. NightTrace counts them per job and stops a job that goes over its budget.
 - **Tirion's doctor decides whether a night may start** ([`src/tirion-doctor.ts`](src/tirion-doctor.ts)). Before a night, `tirion doctor --json` checks the machine in about two seconds, without a model call: the settings, whether the model's server answers, the session store, git and the shell sandbox. A night starts only when none of these failed and the sandbox is fully ok.
+- **Tirion audits its own fix sessions** ([`src/session-audit.ts`](src/session-audit.ts)). When a fix is done, `tirion sessions export --incident-analysis` gives Tirion's record of that session from its own ledger, with no model call: every tool call, how it ended, and Tirion's list of critical and high findings. A session with a critical finding does not become a pull request. NightTrace keeps the counts and the findings in `runs/<night>/audits/`, not the conversation.
 - **Builder:** Tirion also built NightTrace itself. It wrote the changes into this repository from detailed specs, and every change went through tests and the SonarQube gate.
 
 ### SonarQube Cloud
@@ -229,6 +231,7 @@ NightTrace saves its place after every step, in `runs/<night>/`:
 | `pauses.json` | Every pause of the night as an Omega wait or approval step: the reason and what Omega answered |
 | `pause-checkpoints/` | The Omega checkpoint of every approval that waits. The person's answer resumes that run |
 | `remembered.json` | The jobs the Lead left out because an earlier night gave up on them, with the night and the reason |
+| `audits/<job>.json` | Tirion's own audit of the session that made the job's fix: tool calls by kind, errors, denials, and Tirion's critical and high findings. The counts and findings only, not the conversation ([`src/session-audit.ts`](src/session-audit.ts)) |
 | `tirion-doctor.json` | What Tirion's own doctor said before the night: the version, the counts and the status of the checks a night depends on. Names and statuses only ([`src/tirion-doctor.ts`](src/tirion-doctor.ts)) |
 | `subagents.store`, `fix-sessions.json` | Omega's session store of the Fixer's Tirion rounds (Omega keeps it encrypted), and the same list in plain JSON: job, round, how it ended, and which round a stop of the night cut off ([`src/fix-sessions.ts`](src/fix-sessions.ts)) |
 | `spend.json` | The tokens, rounds and model requests of every job, and which jobs the token budget stopped ([`src/spend.ts`](src/spend.ts)) |
@@ -335,6 +338,7 @@ You need Linux or WSL2 (we used Ubuntu on WSL2), Node.js 22.18 or newer, git, th
 | `NIGHT_STEP_RETRY_MS` | `5000` | How long Omega waits before it retries a push or gate step after an error |
 | `NIGHT_JOBS_MAP` | `on` | The jobs of a round run as children of an Omega map step, each with its own checkpoint. `off` keeps one jobs step |
 | `NIGHT_DOCTOR` | `on` | Ask `tirion doctor` before a night. A failed check the night depends on, or a shell sandbox that is not fully ok, stops the start. `off` leaves the doctor out |
+| `NIGHT_SESSION_AUDIT` | `on` | After every fix, ask Tirion for its own record of the session. A critical finding stops the job. `off` leaves the audit out |
 | `NIGHT_FIX_SESSIONS` | `on` | The Fixer's Tirion runs under Omega's subagent supervisor, and a fix that was killed carries on in the same Tirion session. `off` runs Tirion directly, with a new session after a kill |
 | `NIGHT_JOB_TOKENS` | `1000000` | The token budget of one job. After a round that brings a job over it, the job gets no further round. `off` or `0` only counts |
 | `NIGHT_FIXER_STRICT` | `on` | Tirion holds the Fixer to its rules with four flags (rules as instructions, a hook, a required shell sandbox, denied tools). `off` leaves them out |
@@ -367,7 +371,7 @@ Tirion fixed NightTrace before night 2 ([PR #15](https://github.com/vitatAkhil/n
 
 ## Tests and coverage
 
-NightTrace has 397 tests in 70 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **91.19% of lines, 88.28% of branches and 97.17% of functions** of the built code. To measure it yourself:
+NightTrace has 401 tests in 71 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **91.32% of lines, 88.17% of branches and 97.24% of functions** of the built code. To measure it yourself:
 
 ```bash
 npm run build
@@ -414,6 +418,7 @@ nighttrace/
 │   ├── switched-off.ts     finds fixes that switch a check off
 │   ├── secret-scan.ts      Tirion's secrets scan over the files a fix changed
 │   ├── tirion-doctor.ts    Tirion's own doctor before a night: the model answers and the shell sandbox works
+│   ├── session-audit.ts    Tirion's own audit of every fix session; a critical finding stops the job
 │   ├── evidence.ts         what the Checker saw on each commit
 │   ├── receipts.ts         one Omega proof receipt for every ended job
 │   ├── job-workflow.ts     one Omega workflow per job, a step for each job step

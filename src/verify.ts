@@ -30,6 +30,7 @@ import { checkDrillEval, DRILL_EVAL_FILE } from "./drill-eval.js";
 import { checkSpend, SPEND_FILE } from "./spend.js";
 import { checkSessions, SESSIONS_FILE } from "./fix-sessions.js";
 import { checkDoctor, hasDoctor } from "./tirion-doctor.js";
+import { AUDITS_DIR, checkAudits } from "./session-audit.js";
 import { JOB_TRACE_FILE } from "./job-graph.js";
 
 export interface Check {
@@ -295,6 +296,7 @@ export async function verifyNight(runsDir: string, night: string): Promise<Check
 		...(existsSync(join(nightDir, SPEND_FILE)) ? [checkSpend(night, nightDir)] : []),
 		...(existsSync(join(nightDir, SESSIONS_FILE)) ? [checkSessions(night, nightDir)] : []),
 		...(hasDoctor(nightDir) ? [checkDoctor(night, nightDir)] : []),
+		...(existsSync(join(nightDir, AUDITS_DIR)) ? [checkAudits(night, nightDir)] : []),
 	];
 }
 
