@@ -267,6 +267,14 @@ async function act(target: string, repo: string, pr: OpenPr, decision: Decision,
     return "wait";
 }
 
+/**
+ * The diff the Reviewer may judge. A failed `gh pr diff` (a network drop, a rate limit) or an empty answer is not
+ * a diff: an empty one would look like "changes nothing" and close a good pull request. Undefined means wait.
+ */
+export function usableDiff(result: { code: number; stdout: string }): string | undefined {
+    return result.code === 0 && result.stdout.trim() !== "" ? result.stdout : undefined;
+}
+
 /** Review every open NightTrace PR on the fork once. */
 export async function reviewOpenPrs(nightDir: string, target: string): Promise<{ merged: number; closed: number; kept: number }> {
     const counts = { merged: 0, closed: 0, kept: 0 };
@@ -295,7 +303,12 @@ export async function reviewOpenPrs(nightDir: string, target: string): Promise<{
         if (done[String(pr.number)]) continue;
         try {
             const view = await runGh(target, ["pr", "view", String(pr.number), "--repo", repo, "--json", "statusCheckRollup"], 60_000);
-            const diff = (await runGh(target, ["pr", "diff", String(pr.number), "--repo", repo], 60_000)).stdout;
+            const diffResult = await runGh(target, ["pr", "diff", String(pr.number), "--repo", repo], 60_000);
+            const diff = usableDiff(diffResult);
+            if (diff === undefined) {
+                await appendLog("Reviewer", `PR #${pr.number}: could not read its diff (gh exit code ${diffResult.code}); it waits for the next round`);
+                continue;
+            }
             let decision = ruleDecision(pr, gateFromRollup(view.stdout), diff);
             if (!decision || decision.action === "wait") {
                 const tooNew = await enginesProblem(target, diff);
@@ -318,6 +331,8 @@ export async function reviewOpenPrs(nightDir: string, target: string): Promise<{
             await appendLog("Reviewer", `PR #${pr.number} (${pr.headRefName}): ${action} - ${decision.reason}`);
             if (action === "wait") continue;
             done[String(pr.number)] = action;
+            // Saved after each pull request: a night that is stopped half-way does not review and comment on it again
+            writeFileSync(doneFile, JSON.stringify(done, null, 2));
             if (action === "merge") { counts.merged++; markJob(nightDir, pr.headRefName, "merged", decision.reason); }
             if (action === "close") { counts.closed++; markJob(nightDir, pr.headRefName, "gave-up", `Reviewer closed it: ${decision.reason}`); }
             if (action === "keep") counts.kept++;
