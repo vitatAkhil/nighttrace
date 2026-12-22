@@ -5,6 +5,7 @@
  */
 import { appendFile } from "node:fs/promises";
 import { mkdirSync } from "node:fs";
+import { redact } from "./redact.js";
 
 function getRunsDir(): string {
 	return process.env.NIGHTTRACE_RUNS_DIR ?? "runs";
@@ -43,7 +44,7 @@ export async function appendLog(agent: string, message: string): Promise<void> {
 	const logPath = `${runsDir}/night-shift.log`;
 	mkdirSync(runsDir, { recursive: true });
 	const time = toIsoWithTz(new Date());
-	const line = `${time}, ${agent}, ${message}`;
+	const line = redact(`${time}, ${agent}, ${message}`);
 	await appendFile(logPath, line + "\n");
 }
 

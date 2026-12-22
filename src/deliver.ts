@@ -14,6 +14,7 @@ import { discordPayload, slackPayload } from "./brief-chat.js";
 import { briefEmailHtml } from "./brief-email.js";
 import { briefSubject, briefText } from "./brief-lines.js";
 import { sendGmail } from "./smtp.js";
+import { redactDeep } from "./redact.js";
 
 /** What happened on one channel. */
 export interface Delivery {
@@ -93,7 +94,7 @@ export async function deliverBrief(nightDir: string, logLines: string[], reviewe
 		};
 		const names = setting("MAIL_NAME");
 		// The saved copy and Slack greet the first name only, so the other names stay out of the runs folder.
-		const brief = { ...buildBrief(nightDir, logLines, reviewerMerged, issueUrl, opts.nowMs), name: names.split(",")[0].trim() };
+		const brief = redactDeep({ ...buildBrief(nightDir, logLines, reviewerMerged, issueUrl, opts.nowMs), name: names.split(",")[0].trim() });
 		const html = briefEmailHtml(brief);
 		writeFileSync(`${nightDir}/morning-brief.html`, html);
 		if (process.env.NIGHT_DELIVER !== "on") return results;
