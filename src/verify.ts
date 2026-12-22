@@ -26,6 +26,7 @@ import { checkEffects } from "./verify-effects.js";
 import { EFFECTS_FILE } from "./effects.js";
 import { checkAudit } from "./verify-audit.js";
 import { AUDIT_FILE } from "./access.js";
+import { checkDrillEval, DRILL_EVAL_FILE } from "./drill-eval.js";
 import { JOB_TRACE_FILE } from "./job-graph.js";
 
 export interface Check {
@@ -287,6 +288,7 @@ export async function verifyNight(runsDir: string, night: string): Promise<Check
 		...(existsSync(join(nightDir, PAUSES_FILE)) ? [checkPauses(night, nightDir)] : []),
 		...(existsSync(join(nightDir, EFFECTS_FILE)) ? [checkEffects(night, nightDir)] : []),
 		...(existsSync(join(nightDir, AUDIT_FILE)) ? [checkAudit(night, nightDir)] : []),
+		...(existsSync(join(nightDir, DRILL_EVAL_FILE)) ? [checkDrillEval(night, nightDir)] : []),
 	];
 }
 

@@ -15,6 +15,7 @@
     "verify": "node dist/verify.js",
     "plug-demo": "node --test --test-force-exit test/crash-resume.test.ts",
     "drill": "node dist/drill.js",
+    "drill:eval": "node dist/drill-eval.js",
     "mutants": "node dist/mutants.js",
     "coverage": "rm -rf dist && tsc --sourceMap && node --enable-source-maps --test --test-force-exit --experimental-test-coverage --test-coverage-include='dist/**' --test-coverage-include='src/**' --test-reporter=lcov --test-reporter-destination=lcov.info --test-reporter=spec --test-reporter-destination=stdout test/*.test.ts"
   },

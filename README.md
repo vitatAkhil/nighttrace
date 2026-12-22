@@ -16,7 +16,7 @@ It is built with the three Night Shift tools: **Tirion** fixes and reviews the c
 | Both together | No merge until SonarQube's gate passes on the exact commit that was pushed ([`src/exact-sha.ts`](src/exact-sha.ts)). A failed gate goes back to Tirion once, with the SonarQube issues. A pull request the Checker does not merge itself goes to a second Tirion, which reviews it with the Checker's evidence as fixed facts and must answer in JSON ([`src/review-answer.ts`](src/review-answer.ts)). |
 | Would a team leave it running? | [Safety](#safety-why-we-let-it-merge): only forks, only code and tests (never settings, CI files or build output), merging is opt-in, tests pass 3 times, no fix may weaken a test, nothing merges while `main`'s gate is red, the target's code and Tirion run with the logins hidden, and the Reviewer only reads. [What the nights taught us](#what-the-nights-taught-us): each mistake became a check. [Honest limits](#honest-limits). |
 | Morning report | [The Morning Brief](#the-morning-brief) by email, Slack and Discord, and the full report as an issue ([night 2](https://github.com/vitatAkhil/ws/issues/8)). Every number comes from saved state, not from a model. |
-| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 367 tests, 90.58% of lines covered ([Tests and coverage](#tests-and-coverage)). |
+| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 371 tests, 90.69% of lines covered ([Tests and coverage](#tests-and-coverage)). |
 | Check it yourself | `npm run verify` reads the published nights again with no keys: Omega's journal through Omega's own store, the 6-hour stretch, every kill and restart, and the evidence for every merge. `npm run plug-demo` kills a real night process in the middle of a fix and starts it again ([Check it yourself](#check-it-yourself)). |
 
 ## Results
@@ -42,6 +42,7 @@ You do not have to trust this README. After `npm install && npm run build`, thre
 npm run verify       # reads every night in runs/ again; add "-- --online" to also read this repository's public SonarQube gate
 npm run plug-demo    # starts a real night process with a fake Tirion, sends SIGKILL in the middle of a fix, starts it again
 npm run drill        # gives each guard the mistake it was written for: 17 traps, most from our nights, and 5 safe changes
+npm run drill:eval   # the same 22 cases as an Omega evaluation suite: Omega's evaluation runner must pass each one
 npm run mutants      # plants 10 defects in a copy of the safety checks: the tests must catch each one
 ```
 
@@ -70,6 +71,7 @@ PASS  night3   merge evidence             12 merged job(s), each with 3 passing 
 | Omega job workflows | `runs/<night>/job-journal.jsonl`, read back with Omega's `FileOmegaDurableTaskJournalStore` from a copy (nights from 22 Dec on) | Omega's store cannot read it, it is empty, a record is not a valid journal record, or a step that the night's saved state says is done has no record |
 | Omega job graph | `runs/<night>/job-trace.json` (Omega's trace of the job workflows) against `job-journal.jsonl` and the job cards ([`src/verify-graph.ts`](src/verify-graph.ts)) | The trace and the journal name a different number of runs or of started steps, a step is out of the job's order or left out, a retry in the trace is not on `push` or `gate` or is not in the journal, or a run ended at `merged` while the job card does not say merged |
 | Omega pauses | `runs/<night>/pauses.json` and `pause-checkpoints/` | An approval's last Omega answer does not fit its state, or its checkpoint is missing, is not a waiting run, or belongs to another run |
+| Omega evaluation | `runs/<night>/drill-eval.json`, the guard drill as an Omega evaluation suite ([`src/drill-eval.ts`](src/drill-eval.ts)) | The evaluation did not pass, it has another number of cases than the drill, or the file cannot be read |
 | Omega audit | `runs/<night>/audit.json`, Omega's audit log of the access policy's decisions ([`src/verify-audit.ts`](src/verify-audit.ts)) | The hash chain is broken (an entry was changed or removed), an allowed action is not in the policy, or a job that is merged on its card has no allowed merge in the log |
 | Omega effects | `runs/<night>/effects.sqlite`, Omega's side-effect ledger, against the job cards ([`src/verify-effects.ts`](src/verify-effects.ts)) | The ledger cannot be read, an outside action is there twice, or a job that is merged on its card has no merge in the ledger |
 
@@ -179,6 +181,8 @@ guard drill passed: 17 of 17 traps stopped, 5 of 5 safe changes allowed
 The drill checks the guards of this build. It does not ask Tirion to fix a trap and it does not scan anything with SonarQube, so it does not prove how the model behaves.
 
 ### The mutation demo
+
+The same 22 cases also run as an **Omega evaluation suite** ([`src/drill-eval.ts`](src/drill-eval.ts)). A small Omega workflow takes a case, runs the guards on it in an Omega tool and ends in the node `stopped` or `allowed`. Omega's `WorkflowEvalRunner` runs it once per case and judges each run: the workflow must succeed, a trap must end in `stopped` and a safe change in `allowed`. The result is saved as `runs/<night>/drill-eval.json`, and a failed evaluation stops the night like a failed drill.
 
 The drill asks whether the guards stop a bad change. `npm run mutants` asks the question one level up: would our tests notice if a guard itself were broken ([`src/mutants.ts`](src/mutants.ts))? It copies the built code to a temp folder and plants one small defect at a time in a safety check, for example "a job counts as verified although one of its test runs failed" or "a review that says MERGE but lists problems still merges". Then it runs the test file of that check. A test must fail. The same tests run on the untouched copy first and must pass, so a failure comes from the defect alone.
 
@@ -343,7 +347,7 @@ Tirion fixed NightTrace before night 2 ([PR #15](https://github.com/vitatAkhil/n
 
 ## Tests and coverage
 
-NightTrace has 367 tests in 64 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **90.58% of lines, 87.89% of branches and 96.84% of functions** of the built code. To measure it yourself:
+NightTrace has 371 tests in 65 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **90.69% of lines, 87.78% of branches and 96.89% of functions** of the built code. To measure it yourself:
 
 ```bash
 npm run build
@@ -418,7 +422,8 @@ nighttrace/
 │   ├── publish.ts          checks a night's files for secrets before they are committed
 │   ├── verify.ts           npm run verify: checks the published nights again, with no keys
 │   ├── mutants.ts          npm run mutants: plants defects in a copy of the safety checks; the tests must catch them
-│   └── drill.ts            npm run drill: the guard drill that runs before every night
+│   ├── drill.ts            npm run drill: the guard drill that runs before every night
+│   └── drill-eval.ts       npm run drill:eval: the same cases as an Omega evaluation suite
 ├── scripts/
 │   ├── run-night.sh        the runner our nights use
 │   └── pull-the-plug.sh    kills a running night and every program under it with SIGKILL
