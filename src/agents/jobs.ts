@@ -33,6 +33,7 @@ import { policyHold } from "../policy-opinion.js";
 import { redact, redactArgs } from "../redact.js";
 import { fixerData } from "../untrusted.js";
 import { mapLines } from "../repo-map.js";
+import { learnedReason } from "../lesson-guard.js";
 
 /**
  * Count how many of the given job IDs have a status that is empty, "queued" or "in-progress".
@@ -902,7 +903,7 @@ async function stepGuard(
     if (weakened) reasons.push(weakened);
 
     // g. A fix must not switch a check off: a look-away comment, a skipped or removed test, a deleted test file, a longer timeout
-    const switchedOff = codeDiff.exitCode === 0 ? switchedOffReason(codeDiff.stdout) : undefined;
+    const switchedOff = codeDiff.exitCode === 0 ? (switchedOffReason(codeDiff.stdout) ?? learnedReason(codeDiff.stdout)) : undefined;
     if (switchedOff) reasons.push(switchedOff);
 
     if (reasons.length > 0) return { ok: false, details: reasons.join("; ") };
