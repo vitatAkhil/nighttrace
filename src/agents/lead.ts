@@ -18,7 +18,8 @@ import { tool } from "@future-agi/omega-core";
 import { appendLog } from "../log.js";
 import { readState, writeState } from "../state.js";
 import { isInScope } from "../scope.js";
-import { dropRemembered, rememberOn, rememberedGiveUps } from "../remembered.js";
+import { dropRemembered, rememberOn } from "../remembered.js";
+import { recallGiveUps } from "../memory.js";
 import { readFileSync, readdirSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 
 /* ------------------------------------------------------------------ */
@@ -460,7 +461,9 @@ export function createLeadTool(nightDir: string) {
 
 			// Leave out the jobs an earlier night on this repository gave up on for a lasting reason (src/remembered.ts)
 			if (rememberOn()) {
-				const { kept, dropped } = dropRemembered(candidates, rememberedGiveUps(nightDir, existingState.target));
+				const memory = await recallGiveUps(nightDir, existingState.target);
+				if (memory.added > 0) await appendLog("Lead", `Omega memory: ${memory.added} new give-up(s) written, ${memory.held} held for this repository`);
+				const { kept, dropped } = dropRemembered(candidates, memory.giveUps);
 				if (dropped.length > 0) {
 					candidates.length = 0;
 					candidates.push(...kept);
