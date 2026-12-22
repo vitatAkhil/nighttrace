@@ -22,6 +22,8 @@ import { JOB_JOURNAL_FILE } from "./job-workflow.js";
 import { PAUSES_FILE } from "./pauses.js";
 import { checkPauses, missingJobSteps } from "./verify-omega.js";
 import { checkJobGraph } from "./verify-graph.js";
+import { checkEffects } from "./verify-effects.js";
+import { EFFECTS_FILE } from "./effects.js";
 import { JOB_TRACE_FILE } from "./job-graph.js";
 
 export interface Check {
@@ -281,6 +283,7 @@ export async function verifyNight(runsDir: string, night: string): Promise<Check
 		...(existsSync(join(nightDir, RECEIPTS_FILE)) ? [await checkReceipts(night, nightDir)] : []),
 		...(existsSync(join(nightDir, JOB_JOURNAL_FILE)) ? [await checkJobJournal(night, nightDir)] : []),
 		...(existsSync(join(nightDir, PAUSES_FILE)) ? [checkPauses(night, nightDir)] : []),
+		...(existsSync(join(nightDir, EFFECTS_FILE)) ? [checkEffects(night, nightDir)] : []),
 	];
 }
 
