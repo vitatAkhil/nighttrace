@@ -38,7 +38,9 @@ const goodMerge = {
 
 test("verify: night 3 as published passes every check, with both kills and a 7-hour stretch", async () => {
 	const checks = await verifyNight(RUNS, "night3");
-	assert.equal(checks.length, 8);
+	// Night 3 is sealed: the ninth check reads every run file against its SHA-256 sum
+	assert.equal(checks.length, 9);
+	assert.equal(checks.find((c) => c.name === "Run files unchanged since the seal")?.detail, "133 file(s) match their SHA-256 sums in SHA256SUMS");
 	assert.deepEqual(checks.filter((c) => c.result !== "PASS"), []);
 	assert.match(checks.find((c) => c.name === "pull the plug")?.detail ?? "", /2 kill/);
 	assert.match(checks.find((c) => c.name === "6 hours without a restart")?.detail ?? "", /longest stretch 7 h 03 min/);
