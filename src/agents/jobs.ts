@@ -29,6 +29,7 @@ import { chargeRound } from "../spend.js";
 import { carryOnPrompt, runSupervised, sessionName } from "../fix-sessions.js";
 import { npmReason } from "../npm-reason.js";
 import { auditFix } from "../session-audit.js";
+import { policyHold } from "../policy-opinion.js";
 
 /**
  * Count how many of the given job IDs have a status that is empty, "queued" or "in-progress".
@@ -965,6 +966,9 @@ async function stepPush(
     const gitPath = findGit();
     if (!gitPath) return { ok: false, error: "git binary not found" };
 
+    // A second opinion on the changed files, from Tirion's own permission policy: a hold leaves the merge to a person
+    const policy = await policyHold(nightDir, job.id, job.kind, target);
+    if (policy && !job.holdReason) job.holdReason = policy;
     if (!(await allowed(nightDir, "Checker", "push", "branch", `nighttrace/${job.id}`, job.id))) return { ok: false, error: "push: the access policy does not allow it" };
     const pushResult = await runCommand(
         gitPath, ["push", "--force-with-lease", "origin", `nighttrace/${job.id}`],
