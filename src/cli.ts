@@ -138,6 +138,9 @@ async function main(): Promise<void> {
   const { drillBeforeNight } = await import("./drill.js");
   const { evalBeforeNight } = await import("./drill-eval.js");
   const { doctorBeforeNight } = await import("./tirion-doctor.js");
+  // What NightTrace knows about the repository before the first job (src/repo-map.ts). It never stops a night.
+  const { mapBeforeNight } = await import("./repo-map.js");
+  await mapBeforeNight(`${runsDir}/${nightName}`, target);
   const drillProblem = (await drillBeforeNight(`${runsDir}/${nightName}`)) ?? (await evalBeforeNight(`${runsDir}/${nightName}`)) ?? (await doctorBeforeNight(`${runsDir}/${nightName}`, target));
   if (drillProblem) {
     console.error(`NightTrace did not start: ${drillProblem}`);
