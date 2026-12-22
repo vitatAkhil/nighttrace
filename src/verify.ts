@@ -32,6 +32,7 @@ import { checkSessions, SESSIONS_FILE } from "./fix-sessions.js";
 import { checkDoctor, hasDoctor } from "./tirion-doctor.js";
 import { AUDITS_DIR, checkAudits } from "./session-audit.js";
 import { POLICY_DIR, checkPolicy } from "./policy-opinion.js";
+import { checkMergeAudit, hasMergeAudit } from "./verify-merge-audit.js";
 import { checkNoSecrets } from "./redact.js";
 import { checkSeal, hasSeal } from "./seal.js";
 import { JOB_TRACE_FILE } from "./job-graph.js";
@@ -303,6 +304,7 @@ export async function verifyNight(runsDir: string, night: string): Promise<Check
 		...(hasDoctor(nightDir) ? [checkDoctor(night, nightDir)] : []),
 		...(existsSync(join(nightDir, AUDITS_DIR)) ? [checkAudits(night, nightDir)] : []),
 		...(existsSync(join(nightDir, POLICY_DIR)) ? [checkPolicy(night, nightDir)] : []),
+		...(hasMergeAudit(nightDir) ? [checkMergeAudit(night, nightDir)] : []),
 	];
 }
 

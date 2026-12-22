@@ -59,6 +59,7 @@ export const MUTANTS: Mutant[] = [
 	{ id: "self-comparing-assert", defect: "an assertion that compares a value with itself is not noticed", file: "fake-assert.js", find: 'return first !== "" && first === second;', replace: "return false;", test: "fake-assert.test.ts" },
 	{ id: "merge-on-by-default", defect: "merging without a person is on unless it is switched off", file: "auto-merge.js", find: '"low-risk" ? "low-risk" : "off"', replace: '"low-risk" ? "low-risk" : "low-risk"', test: "auto-merge.test.ts" },
 	{ id: "forbidden-folders", defect: "files in folders that NightTrace must never touch count as in scope", file: "scope.js", find: 'if (dirs.some((dir) => dir.startsWith(".") || NEVER_DIRS.includes(dir)))', replace: 'if (dirs.some((dir) => dir.startsWith(".")))', test: "scope.test.ts" },
+	{ id: "audit-unrun-check-passes", defect: "a merged pull request counts as sound although one of the Auditor's checks did not run", file: "merge-checks.js", find: ' || CHECK_NAMES.some((name) => checks[name].state === "NOT_RUN")', replace: "", test: "merge-checks.test.ts" },
 ];
 
 /** The repository this build belongs to (dist/mutants.js is one folder below it). */
@@ -102,7 +103,7 @@ export function runMutants(mutants: Mutant[] = MUTANTS, repo: string = REPO): Mu
 	}
 }
 
-/** One line for the result: "mutation demo passed: 10 of 10 planted defects caught by the tests". */
+/** One line for the result: "mutation demo passed: 11 of 11 planted defects caught by the tests". */
 export function mutantsSummary(run: MutantRun): string {
 	const caught = run.results.filter((r) => r.caught).length;
 	const control = run.control.length === 0 ? "" : `; ${run.control.join(", ")} failed on the untouched code`;

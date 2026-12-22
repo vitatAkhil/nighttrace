@@ -16,8 +16,8 @@ test("mutants: every planted defect in a safety check is caught by the tests, an
 	assert.deepEqual(run.control, []);
 	assert.deepEqual(run.results.filter((r: { caught: boolean }) => !r.caught), []);
 	assert.equal(run.passed, true);
-	assert.equal(run.results.length, 10);
-	assert.equal(mutantsSummary(run), "mutation demo passed: 10 of 10 planted defects caught by the tests");
+	assert.equal(run.results.length, 11);
+	assert.equal(mutantsSummary(run), "mutation demo passed: 11 of 11 planted defects caught by the tests");
 	assert.equal(formatMutants(run)[0], "CAUGHT  failed-test-run: a job counts as verified although one of its test runs failed (test/evidence.test.ts)");
 	assert.deepEqual(MUTANTS.map((m: { file: string }) => readFileSync(`dist/${m.file}`, "utf8")), before, "the repository's built code is untouched");
 });
