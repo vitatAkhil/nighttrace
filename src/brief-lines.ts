@@ -4,6 +4,7 @@
  */
 import { clockText, nightLabel, shortDay, skipSummary, stepText, type OmegaFacts, type Restart } from "./brief-facts.js";
 import type { Brief } from "./brief.js";
+import { safetyLines } from "./brief-safety.js";
 
 /** One part of a line: bold or plain text. */
 export interface LinePart {
@@ -112,6 +113,7 @@ export function briefLines(b: Brief): BriefLine[] {
 	lines.push(...b.restarts.map(restartLine));
 	if (b.approvals) lines.push(approvalsLine(b.approvals));
 	if (b.omega && b.omega.workflows > 0) lines.push(omegaLine(b.omega));
+	lines.push(...safetyLines(b.safety));
 	if (b.prs > 0) lines.push(gateLine(b));
 	if (b.mainGate) lines.push(mainGateLine(b.mainGate));
 	const sonar = sonarArrow(b);

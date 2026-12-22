@@ -11,6 +11,7 @@ import { toIsoWithTz } from "./log.js";
 import { omegaFacts, restarts, testRunsInLog, type OmegaFacts, type Restart } from "./brief-facts.js";
 import { approvalFacts, longestStretchMs, receiptFacts, type ApprovalFacts, type ReceiptFacts } from "./brief-proof.js";
 import { readGateResult, statusWord } from "./main-gate.js";
+import { safetyFacts, type SafetyFacts } from "./brief-safety.js";
 import { verifiedByEvidence, type JobEvidence } from "./evidence.js";
 
 /** A job record as the Brief reads it. */
@@ -65,6 +66,8 @@ export interface Brief {
 	receipts?: ReceiptFacts;
 	/** The approvals Omega holds for a person, by state; undefined when the night asked for none. */
 	approvals?: ApprovalFacts;
+	/** The night's safety records (brief-safety.ts): the guard evaluation, access decisions, outside actions, tokens and cut-off runs. */
+	safety?: SafetyFacts;
 	/** The longest stretch the night process ran without a stop, such as "7h 03m". */
 	longest?: string;
 }
@@ -180,6 +183,7 @@ export function buildBrief(nightDir: string, logLines: string[], reviewerMerged:
 		longest: starts.length > 0 ? formatDuration(longestStretchMs(starts, stops, nowMs)) : undefined,
 		mainGate: mainGateFacts(nightDir),
 		omega: omegaFacts(nightDir),
+		safety: safetyFacts(nightDir),
 		name: process.env.MAIL_NAME ?? "",
 		links: {
 			brief: issueUrl,
