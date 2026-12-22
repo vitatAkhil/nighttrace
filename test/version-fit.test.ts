@@ -113,6 +113,17 @@ test("version fit: pre-releases and versions above the newest release are never 
 	assert.deepEqual(readCandidates(JSON.stringify({ version: "1.0.0" }), "", "1.0.0").length, 1);
 });
 
+test("version fit: an update never goes down a version, even when npm's newest tag is below the one in use", async () => {
+	const calls: string[][] = [];
+	const any = { installed: () => undefined };
+	const fit = await fitVersion("/tmp/mathjs", "codecov", "3.8.3", "3.8.2", registry([{ version: "3.8.2" }], calls), any, NOW);
+	assert.deepEqual(fit, { passedOver: "3.8.2 is older than 3.8.3, the version in use" });
+	assert.equal(calls.length, 0);
+	assert.ok(log().includes("Scout, codecov: no newer version fits the project (3.8.2 is older than 3.8.3, the version in use), so there is no update job for it"));
+	// The same version is not a step down: a package that is named in package.json but not installed yet still gets its job
+	assert.deepEqual(await fitVersion("/tmp/mathjs2", "codecov", "3.8.3", "3.8.3", registry([], calls), any, NOW), { version: "3.8.3" });
+});
+
 test("version fit: a registry that does not answer keeps the newest version", async () => {
 	const any = { installed: () => undefined };
 	const broken = async () => "this is not JSON";

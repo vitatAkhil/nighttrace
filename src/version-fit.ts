@@ -165,6 +165,13 @@ export async function fitVersion(target: string, name: string, current: string, 
 	const key = [target, name, current, latest].join(" ");
 	const known = asked.get(key);
 	if (known) return known;
+	// npm's "latest" tag can sit below the version in use (codecov: 3.8.3 in use, 3.8.2 tagged): an update never goes down
+	if (versionNumbers(current) && versionNumbers(latest) && compareVersions(latest, current) < 0) {
+		const none: Fit = { passedOver: `${latest} is older than ${current}, the version in use` };
+		asked.set(key, none);
+		await appendLog("Scout", `${name}: no newer version fits the project (${none.passedOver}), so there is no update job for it`);
+		return none;
+	}
 	let fit: Fit;
 	try {
 		const range = current === "" ? `${name}@${latest}` : `${name}@>${current}`;
