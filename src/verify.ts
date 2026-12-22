@@ -33,6 +33,7 @@ import { checkDoctor, hasDoctor } from "./tirion-doctor.js";
 import { AUDITS_DIR, checkAudits } from "./session-audit.js";
 import { POLICY_DIR, checkPolicy } from "./policy-opinion.js";
 import { checkNoSecrets } from "./redact.js";
+import { checkSeal, hasSeal } from "./seal.js";
 import { JOB_TRACE_FILE } from "./job-graph.js";
 
 export interface Check {
@@ -286,6 +287,7 @@ export async function verifyNight(runsDir: string, night: string): Promise<Check
 		checkTrace(night, nightDir),
 		checkLength(night, nightDir, watch),
 		checkNoSecrets(night, nightDir),
+		...(hasSeal(nightDir) ? [checkSeal(night, nightDir)] : []),
 		checkPlug(night, watch),
 		checkNoRepeats(night, nightDir),
 		checkMerges(night, nightDir),

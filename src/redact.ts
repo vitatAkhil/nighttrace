@@ -86,7 +86,7 @@ export function redactArgs(args: string[], values: string[] = ownValues()): stri
 }
 
 /** Every file under a folder, as paths from that folder, sorted by name. */
-function filesUnder(dir: string, prefix = ""): string[] {
+export function filesUnder(dir: string, prefix = ""): string[] {
 	if (!existsSync(dir)) return [];
 	return readdirSync(dir)
 		.sort((a, b) => a.localeCompare(b))
