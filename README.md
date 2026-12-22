@@ -16,7 +16,7 @@ It is built with the three Night Shift tools: **Tirion** fixes and reviews the c
 | Both together | No merge until SonarQube's gate passes on the exact commit that was pushed ([`src/exact-sha.ts`](src/exact-sha.ts)). A failed gate goes back to Tirion once, with the SonarQube issues. A pull request the Checker does not merge itself goes to a second Tirion, which reviews it with the Checker's evidence as fixed facts and must answer in JSON ([`src/review-answer.ts`](src/review-answer.ts)). |
 | Would a team leave it running? | [Safety](#safety-why-we-let-it-merge): only forks, only code and tests (never settings, CI files or build output), merging is opt-in, tests pass 3 times, no fix may weaken a test, nothing merges while `main`'s gate is red, the target's code and Tirion run with the logins hidden, and the Reviewer only reads. [What the nights taught us](#what-the-nights-taught-us): each mistake became a check. [Honest limits](#honest-limits). |
 | Morning report | [The Morning Brief](#the-morning-brief) by email, Slack and Discord, and the full report as an issue ([night 2](https://github.com/vitatAkhil/ws/issues/8)). Every number comes from saved state, not from a model. |
-| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 479 tests, 92.79% of lines covered ([Tests and coverage](#tests-and-coverage)). |
+| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 486 tests, 92.89% of lines covered ([Tests and coverage](#tests-and-coverage)). |
 | Check it yourself | `npm run verify` reads the published nights again with no keys: Omega's journal through Omega's own store, the 6-hour stretch, every kill and restart, and the evidence for every merge. `npm run plug-demo` kills a real night process in the middle of a fix and starts it again ([Check it yourself](#check-it-yourself)). |
 
 ## Results
@@ -43,7 +43,7 @@ npm run verify       # reads every night in runs/ again; add "-- --online" to al
 npm run plug-demo    # starts a real night process with a fake Tirion, sends SIGKILL in the middle of a fix, starts it again
 npm run drill        # gives each guard the mistake it was written for: 17 traps, most from our nights, and 5 safe changes
 npm run drill:eval   # the same 22 cases as an Omega evaluation suite: Omega's evaluation runner must pass each one
-npm run mutants      # plants 10 defects in a copy of the safety checks: the tests must catch each one
+npm run mutants      # plants 11 defects in a copy of the safety checks: the tests must catch each one
 ```
 
 `npm run verify` ([`src/verify.ts`](src/verify.ts)) prints one line per check and ends with exit code 1 when a check fails. For night 3 it prints:
@@ -75,6 +75,7 @@ PASS  night3   merge evidence             12 merged job(s), each with 3 passing 
 | No secrets in the run files | Every file of `runs/<night>/`, read again with Omega's secret redaction ([`src/redact.ts`](src/redact.ts)) | Redaction would change a file: something that looks like a secret is in it. The check names the file, never the value |
 | Run files unchanged since the seal | Every file of a sealed night, against its SHA-256 sum in `runs/<night>/SHA256SUMS` ([`src/seal.ts`](src/seal.ts)). `npm run seal -- <night>` writes the seal when a night is published | A run file was changed, removed or added after the night was sealed. The same check without NightTrace: `cd runs/<night> && sha256sum -c SHA256SUMS` |
 | Tirion policy | `runs/<night>/policy/`, what Tirion's permission policy said about the files each job changed ([`src/policy-opinion.ts`](src/policy-opinion.ts)) | A record cannot be read, or its hold is not the one its answers give |
+| Merge audit | `runs/<night>/merge-audit.json` and `runs/<night>/lesson-proposals/`, the Auditor's records ([`src/verify-merge-audit.ts`](src/verify-merge-audit.ts)) | A verdict is not the one the code gives for the record's own checks, a lesson proposal has no proof or its proof no longer passes when it is run again, or a pull request that undoes a merge was opened and no audit asks for it |
 | Tirion audits | `runs/<night>/audits/`, Tirion's own audit of every fix session ([`src/session-audit.ts`](src/session-audit.ts)) | An audit cannot be read or names no session |
 | Tirion doctor | `runs/<night>/tirion-doctor.json`, what `tirion doctor` said before the night ([`src/tirion-doctor.ts`](src/tirion-doctor.ts)) | The report cannot be read, a check the night depends on failed, or the shell sandbox was not fully ok |
 | Omega subagents | `runs/<night>/fix-sessions.json`, the Tirion rounds that ran under Omega's subagent supervisor ([`src/fix-sessions.ts`](src/fix-sessions.ts)) | The list cannot be read, or a round has no job, number or status |
@@ -215,10 +216,34 @@ CAUGHT  failed-test-run: a job counts as verified although one of its test runs 
 CAUGHT  merge-with-findings: a review that says MERGE but lists problems still merges (test/review-answer.test.ts)
 CAUGHT  older-commit-analysed: a pull request may merge although SonarQube analysed an older commit (test/exact-sha.test.ts)
 ...
-mutation demo passed: 10 of 10 planted defects caught by the tests
+mutation demo passed: 11 of 11 planted defects caught by the tests
 ```
 
-The ten defects are chosen by hand in the checks that decide about a merge: the evidence, the Reviewer's answer, the exact commit, the gate, fake assertions, the merge switch and the scope. This is a small demonstration, not a mutation score of the whole code base. It also runs as a test, so a safety check that loses its test fails the build.
+The eleven defects are chosen by hand in the checks that decide about a merge: the evidence, the Reviewer's answer, the exact commit, the gate, fake assertions, the merge switch, the scope and the Auditor's verdict. This is a small demonstration, not a mutation score of the whole code base. It also runs as a test, so a safety check that loses its test fails the build.
+
+## The Auditor: checking what was already merged
+
+A green gate and passing tests do not prove that a merge was right. In night 3 NightTrace merged three small changes on the winston fork that passed everything and were still wrong: a test script that must fail with an unhandled rejection got a `.catch(() => {})`, so it no longer did its job. A person found it. The Auditor is the part that looks again after the merge, so the next night does not repeat the mistake.
+
+After the Reviewer, every round rechecks a few pull requests NightTrace already merged ([`src/audit-step.ts`](src/audit-step.ts), [`src/agents/auditor.ts`](src/agents/auditor.ts)). `npm run audit` does the same by hand and changes nothing on the fork. There are five checks ([`src/merge-checks.ts`](src/merge-checks.ts)):
+
+| Check | Question | Who answers |
+|---|---|---|
+| guards | Would today's guards and lessons still let this diff through? | code |
+| issueClosed | Did SonarQube close the issue after it analysed the merge? | SonarQube |
+| mainGate | Is the gate of the main branch still green? | SonarQube |
+| testsReach | If the changed file is broken on purpose, do the tests notice ([`src/break-test.ts`](src/break-test.ts))? | the fork's own tests |
+| purpose | Does the changed code still do what it is there for ([`src/purpose-check.ts`](src/purpose-check.ts))? | Tirion, read-only |
+
+The verdict is given by code, not by a model. BAD: the guards or the issue check fail. SUSPECT: the purpose or the tests check fails. UNKNOWN: the main gate fails or any check did not run. SOUND: everything passed. A check that did not run is never a pass, and Tirion's opinion alone never makes a merge BAD.
+
+The Auditor never merges. For a BAD merge, or when both weak checks fail, it writes the finding to Omega's memory and asks Tirion for a **lesson**: a small pattern, as data, that would have stopped the change ([`src/lesson-proposal.ts`](src/lesson-proposal.ts)). Code proves the lesson in a second process: it must stop the bad change, let safe changes through, not be too narrow, and not stop merges that were sound ([`src/lessons.ts`](src/lessons.ts)). A proved lesson is only a proposal. A person accepts it with `npm run lessons -- accept <name>`, and from then on it is one more guard for the Checker and the Reviewer ([`src/lesson-guard.ts`](src/lesson-guard.ts)). A lesson can only block; it can never allow something the guards refuse. Before every night each accepted lesson is run against its own mistake again, and the night does not start if one no longer stops it.
+
+A person can also mark a merge as wrong: `npm run lessons -- mark <repo> <pr> bad "<reason>"`. The Morning Brief and `npm run verify` then say **found by a person**, never found by the Auditor.
+
+With `NIGHT_AUDIT_REVERTS=on` the Auditor may open a pull request that undoes a merge, on the branch `nighttrace-revert/pr-<n>`. It never merges it, the Reviewer never looks at that branch, and Omega's access policy and side-effect ledger make sure it is opened once. The setting is off unless you turn it on.
+
+`npm run verify` checks these records again (the check **Merge audit**), and the Morning Brief has a block **What I learned last night**. An error in the Auditor never stops the night.
 
 ## Crash recovery and the pull-the-plug test
 
@@ -307,7 +332,7 @@ Our first kill script for night 3 did not find Tirion, because Tirion runs in it
 
 At the end of the night the Reporter writes a one-page Morning Brief and sends it by email, to Slack and to Discord ([`src/brief.ts`](src/brief.ts), [`src/deliver.ts`](src/deliver.ts)). Like the report, every number in it comes from the saved job state and the night log, not from a model.
 
-The lines come in the order a person needs them in the morning ([`src/brief-lines.ts`](src/brief-lines.ts)): what was merged; what waits for you and what was refused; the proof receipts Omega holds; how the night recovered (each stop of the process, and the approvals Omega holds and resumed); the night's safety records ([`src/brief-safety.ts`](src/brief-safety.ts): the guard evaluation, the outside actions asked and refused, the actions done, the tokens the local model used and any job stopped at its budget); the SonarQube gate; and the run time, in total and as the longest stretch without a stop. The picture below is from night 3, before this order.
+The lines come in the order a person needs them in the morning ([`src/brief-lines.ts`](src/brief-lines.ts)): what was merged; what waits for you and what was refused; the proof receipts Omega holds; how the night recovered (each stop of the process, and the approvals Omega holds and resumed); the night's safety records ([`src/brief-safety.ts`](src/brief-safety.ts): the guard evaluation, the outside actions asked and refused, the actions done, the tokens the local model used and any job stopped at its budget); what the Auditor learned ([`src/brief-learned.ts`](src/brief-learned.ts): the merges it rechecked, any merge that should be undone and who found it, and the lessons that wait for you); the SonarQube gate; and the run time, in total and as the longest stretch without a stop. The picture below is from night 3, before this order.
 
 <img src="docs/morning-brief-night3.png" alt="Night 3 Morning Brief: 12 fixes merged, SonarQube issues 140 to 133, 39 of 40 test runs passed, two stops picked up again 31 seconds later, quality gate passed on all 12 pull requests" width="600">
 
@@ -382,7 +407,7 @@ Tirion fixed NightTrace before night 2 ([PR #15](https://github.com/vitatAkhil/n
 
 ## Tests and coverage
 
-NightTrace has 479 tests in 87 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **92.79% of lines, 89.47% of branches and 95.78% of functions** of the built code. To measure it yourself:
+NightTrace has 486 tests in 89 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **92.89% of lines, 89.66% of branches and 95.81% of functions** of the built code. To measure it yourself:
 
 ```bash
 npm run build
@@ -410,7 +435,11 @@ SonarQube Cloud shows the coverage too. A GitHub workflow ([`.github/workflows/s
 - The hook that stops the Fixer's commits, pushes and installs reads the text of a shell command. A command that hides those words, for example inside a script file, is not seen. The hidden logins and the guard are the checks behind it.
 - No mutation testing: NightTrace does not prove that the tests would catch a wrong fix. It runs the tests three times and checks that the fix did not make them weaker.
 - The guard drill tests the guards with recorded mistakes. It is not a trial run of the model.
-- The mutation demo plants 10 defects chosen by hand in the safety checks. It is not a mutation score of the whole code base.
+- The mutation demo plants 11 defects chosen by hand in the safety checks. It is not a mutation score of the whole code base.
+- The Auditor's question to Tirion is weak with the local model. We asked it about three merges on the winston fork that a person had found wrong, and it called all three sound. The break test flagged all three. This is why Tirion's opinion alone never makes a merge bad, and why a person can mark a merge with `npm run lessons`.
+- The break test only says whether the tests notice a broken file. A file the tests never run is flagged even when the fix in it is right.
+- A lesson is a pattern over the text of a diff. The lesson Tirion proposed for the first winston mistake stops that change and would miss the same mistake written with `function` in place of an arrow.
+- No lesson is accepted yet, and the Auditor step has not run in a real night. Its numbers above come from tests and from read-only tries on the forks.
 - The map step's kill-and-resume is proven by a test that kills a real process. Nights 2 and 3, whose kills are shown above, ran before the map step.
 
 ## Project structure
@@ -471,6 +500,8 @@ nighttrace/
 │   ├── lesson-cli.ts       npm run lessons: a person marks a merge as wrong, and accepts or leaves a proposed lesson
 │   ├── lesson-guard.ts     Lessons as guards: in the Checker's step guard and the Reviewer's rules; the lesson drill before every night
 │   ├── audit-step.ts       The Auditor as a step of the night: memory, lesson proposals, and (only when switched on) a pull request that undoes a merge
+│   ├── verify-merge-audit.ts  npm run verify's check "Merge audit": every verdict given again by code, every lesson proposal proved again
+│   ├── brief-learned.ts    "What I learned last night" in the Morning Brief, read from the Auditor's records
 │   ├── merge-checks.ts     The Auditor's checks on a merged pull request, and the verdict by code; a check that did not run is never a pass
 │   ├── break-test.ts       The Auditor's break test: would the tests notice if the changed file were broken?
 │   ├── purpose-check.ts    The Auditor's question to Tirion, read-only: does the changed code still do what it is there for?
