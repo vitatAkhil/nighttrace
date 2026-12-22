@@ -81,7 +81,7 @@ export function createMapRoundWorkflow() {
 			toolStep("lead", "lead"),
 			toolStep("queue", "queue"),
 			mapStep("jobs", jobChildWorkflow(), { inputFrom: "nodes.queue.content.jobs", maxConcurrency: 1 }),
-			toolStep("review", "review"),
+			toolStep("review", "review"), toolStep("audit", "audit-merges"),
 			toolStep("receipts", "receipts"),
 			toolStep("approvals", "approvals"),
 			outputStep("final", { inputFrom: "nodes.queue.content" }),
