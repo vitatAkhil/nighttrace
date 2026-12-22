@@ -13,6 +13,7 @@
     "night": "npm run build && node --env-file-if-exists=.env dist/cli.js",
     "publish-night": "node dist/publish.js",
     "seal": "node dist/seal.js",
+    "site": "node dist/site.js",
     "verify": "node dist/verify.js",
     "plug-demo": "node --test --test-force-exit test/crash-resume.test.ts",
     "drill": "node dist/drill.js",
