@@ -31,6 +31,7 @@ import { npmReason } from "../npm-reason.js";
 import { auditFix } from "../session-audit.js";
 import { policyHold } from "../policy-opinion.js";
 import { redact, redactArgs } from "../redact.js";
+import { fixerData } from "../untrusted.js";
 
 /**
  * Count how many of the given job IDs have a status that is empty, "queued" or "in-progress".
@@ -289,7 +290,7 @@ function hasNodeModules(target: string): boolean {
 /**
  * Build the Tirion prompt content for a job.
  */
-function buildTirionPrompt(jobId: string, nightDir: string, target: string): string {
+export function buildTirionPrompt(jobId: string, nightDir: string, target: string): string {
     let cardContent: Record<string, unknown> = {};
     try {
         cardContent = JSON.parse(readFileSync(`${nightDir}/jobs/${jobId}.json`, "utf8"));
@@ -297,6 +298,8 @@ function buildTirionPrompt(jobId: string, nightDir: string, target: string): str
         cardContent = { id: jobId };
     }
 
+    // A SonarQube message or a test name is text from outside: it goes to Tirion marked as data (src/untrusted.ts)
+    const outside = cardContent.kind === "issue-fix" || cardContent.kind === "flaky-test";
     const filesArr = Array.isArray(cardContent.files) ? cardContent.files : [];
     const files = filesArr.map((f: unknown) => `- ${f}`).join("\n") || "(none)";
 
@@ -304,13 +307,13 @@ function buildTirionPrompt(jobId: string, nightDir: string, target: string): str
         `You are a coding assistant helping with a NightTrace job.`,
         ``,
         `Job: ${jobId}`,
-        `Title: ${cardContent.title || jobId}`,
+        outside ? "Title: in the untrusted text below" : `Title: ${cardContent.title || jobId}`,
         `Kind: ${cardContent.kind || "unknown"}`,
         ``,
         `Working directory: ${target}`,
         ``,
         `Instructions:`,
-        cardContent.instructions || "Make the needed changes for this job.",
+        outside ? fixerData("job card", [cardContent.title, cardContent.instructions].join(String.fromCharCode(10)), 2000) : cardContent.instructions || "Make the needed changes for this job.",
         ``,
         `Files to work with:`,
         files,
@@ -1053,7 +1056,7 @@ async function waitForNewCommit(
     const endTime = Date.now() + maxWaitMs;
     while (Date.now() < endTime) {
         try {
-            const resp = await fetchFn(url, { headers });
+            const resp = await fetchFn(url, { headers, signal: AbortSignal.timeout(15_000) });
             const body = await resp.json() as any;
             const prs = body.pullRequests || [];
             for (const pr of prs) {
@@ -1138,8 +1141,8 @@ async function stepGate(
     if (gateResult.status === "ERROR") {
         const issues = await fetchSonarIssues(sonarProjectKey, job.prNumber, fetchFn);
         const fixPrompt = [
-            `Fix the following SonarQube issues:`, ``,
-            ...issues.map(i => `- ${i}`), ``,
+            `Fix the SonarQube issues in the untrusted text below.`, ``,
+            fixerData("SonarQube findings", issues.map(i => `- ${i}`).join(String.fromCharCode(10))), ``,
             `When finished and npm test passes, answer JOB DONE.`,
         ].join("\n");
 
@@ -1440,9 +1443,9 @@ export function createJobsTool(nightDir: string, deps?: { fetch?: typeof fetch }
                         if (!result.ok) {
                             // Send back to Tirion with --resume and last 40 lines of test output
                             const lastFail = result.testResults.find(tr => !tr.passed);
-                            const testOutputLines = lastFail
+                            const testOutputLines = fixerData("test output", lastFail
                                 ? lastFail.output.split("\n").slice(-40).join("\n")
-                                : "Tests failed";
+                                : "Tests failed");
                             const sendBackPrompt = `Tests failed. Last output:\n${testOutputLines}\nFix the issue and run npm test. When it passes, answer JOB DONE.`;
                             const fixResult = await stepFix(job, nightDir, target, jobsDir, sendBackPrompt);
                             jobRecord.omegaResults = job.omegaTirionResults;

@@ -245,6 +245,7 @@ export async function getSonarQubeIssues(): Promise<SonarIssue[]> {
 		}
 		const response = await fetch(url, {
 			headers,
+			signal: AbortSignal.timeout(15_000),
 		});
 
 		if (!response.ok) {
@@ -290,6 +291,7 @@ export async function getSonarQubeIssues(): Promise<SonarIssue[]> {
 			}
 			const pageResponse = await fetch(paginatedUrl, {
 				headers: pageHeaders,
+				signal: AbortSignal.timeout(15_000),
 			});
 
 			if (!pageResponse.ok) break;
