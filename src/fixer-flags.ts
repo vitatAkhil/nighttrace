@@ -28,7 +28,7 @@ export const FIXER_RULES = [
 export const FIXER_DENIED_TOOLS = ["webfetch", "websearch", "browser_*", "computer_*", "mcp__*", "publish_pr_review"];
 
 /** The shell commands the hook stops, as a grep -E pattern over the tool call. */
-export const FIXER_STOPPED = "git +(push|commit)|npm +(install|ci|publish)";
+export const FIXER_STOPPED = "git +(-[^ ]+ +([^- ][^ ]* +)?)*(push|commit)[^a-z-]|(npm|pnpm|yarn) +(-[^ ]+ +([^- ][^ ]* +)?)*(install|ci|add|publish|i)[^a-z-]";
 
 /** What the model reads when the hook stops a command. */
 export const FIXER_STOP_MESSAGE = "NightTrace: the Fixer does not commit, push or install packages";
