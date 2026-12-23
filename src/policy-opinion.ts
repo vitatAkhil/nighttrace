@@ -139,6 +139,11 @@ export function readPolicy(nightDir: string): { job: string; record: PolicyRecor
 		});
 }
 
+/** The hold a night kept for one job, or undefined. The Reviewer leaves such a pull request for a person. */
+export function keptPolicyHold(nightDir: string, jobId: string): string | undefined {
+	return readPolicy(nightDir).find((entry) => entry.job === jobId)?.record?.hold;
+}
+
 /** The check "Tirion policy" of npm run verify: every record can be read, and its hold is the one its answers give. */
 export function checkPolicy(night: string, nightDir: string): Check {
 	const name = "Tirion policy";
