@@ -1,6 +1,6 @@
 /**
  * The top of a night's page: one big number, one sentence, and a bar that shows how the jobs ended. The site
- * (src/site-page.ts) uses it. A night with no merge is grey and says "No fix was merged", so it never looks like
+ * (src/site-page.ts) and the morning report (src/agents/report.ts) use it. A night with no merge is grey and says "No fix was merged", so it never looks like
  * a good night. Every status has an icon and a word, not only a colour.
  */
 import { headline, resultSentence } from "./headline.js";

@@ -12,6 +12,8 @@ import { safetyLines, postMorningIssue } from "../morning.js";
 import { readStarts, startLines } from "../starts.js";
 import { deliverBrief } from "../deliver.js";
 import { gateEvidenceLines } from "../main-gate.js";
+import { hero } from "../hero.js";
+import { REPORT_STYLE } from "../report-look.js";
 
 /** Escape &, <, >, " before any Markdown conversion. */
 function escapeHtml(s: string): string {
@@ -450,7 +452,7 @@ function buildMarkdown(
 	return lines.join("\n");
 }
 
-/** Build the HTML morning report (self-contained, phone-friendly). */
+/** Build the HTML morning report (self-contained, phone-friendly): the site's headline and look, then the whole Markdown report. */
 function buildHtml(
 	nightDir: string,
 	jobs: JobRecord[],
@@ -464,6 +466,8 @@ function buildHtml(
 	const merged = mergedCount(jobs, reviewerDecisions(readLog(nightDir)));
 	const waiting = jobs.filter((j) => j.status === "ready-for-review" || j.status === "waits-for-gate").length;
 	const gaveUp = jobs.filter((j) => j.status === "gave-up").length;
+	const noChange = jobs.filter((j) => j.status === "already-fixed").length;
+	const project = (process.env.TARGET_REPO ?? "").split("/")[1] ?? "";
 
 	// Convert markdown to HTML, escape HTML first
 	const lines = md.split('\n');
@@ -476,7 +480,8 @@ function buildHtml(
 			return "<h2>" + escaped.slice(3) + "</h2>";
 		}
 		if (escaped.startsWith("# ")) {
-			return "<h1>" + escaped.slice(2) + "</h1>";
+			// The bar at the top of the page has this title
+			return "";
 		}
 		if (escaped.startsWith('- ')) {
 			return '<li>' + convertLinks(convertBold(escaped.slice(2))) + '</li>';
@@ -495,18 +500,13 @@ function buildHtml(
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NightTrace Morning Report</title>
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
-  h1 { font-size: 1.4rem; }
-  h2 { font-size: 1.1rem; margin-top: 1.5rem; }
-  li { margin: 0.3em 0; }
-  .summary { background: #f5f5f5; padding: 0.5em 1em; border-radius: 4px; margin-bottom: 1rem; }
+${REPORT_STYLE.join("")}
 </style>
 </head>
 <body>
-<div class="summary">
-  <strong>${merged} merged</strong> · <strong>${waiting} wait</strong> · <strong>${gaveUp} gave up</strong> · ${hoursWorked}h
-</div>
-${htmlBody}
+<header class="bar"><span class="brand">Night<i>Trace</i></span> Morning Report</header>
+<main>${hero({ merged, waiting, gaveUp, noChange }, project, `Hours worked: ${hoursWorked}.`)}
+<section class="body">${htmlBody}</section></main>
 </body>
 </html>`;
 }
