@@ -3,16 +3,33 @@
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=vitatAkhil_nightcrew&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=vitatAkhil_nightcrew)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-NightTrace is a team of six agents that works on a real open-source repository while you sleep. It fixes SonarQube issues and outdated packages, tests every fix, opens a pull request, waits for the SonarQube quality gate on the exact commit, reviews its own pull requests with a second agent, and merges only what is safe. In the morning it writes a report of what it did, what it stopped, and what needs a person, and sends a short Morning Brief by email, Slack and Discord.
+**A crew of agents that fixes a real open-source repository while you sleep, and merges only what passes every check.**
 
-It is built with the three Night Shift tools: **Tirion** fixes and reviews the code, **Omega** runs the agents and saves their progress, and **SonarQube Cloud** finds the issues and gates every merge. The model runs locally (qwen3-coder on Ollama), so a night costs $0.
+| Night | Project | ✓ Merged | ! Waits | ✕ Given up | Longest run without a restart | Proof |
+|:--|:--|--:|--:|--:|--:|:--|
+| Night 3 | winston | **12** | 0 | 11 | 7 h 03 min | [run files](runs/night3) |
+| Night 2 | ws | **6** | 1 | 3 | 6 h 05 min | [run files](runs/night2) |
+| Night 1 | express | **13** ² | 3 | 13 | 6 h 12 min ¹ | [run files](runs/night1d) |
+
+All pull requests are on our own forks. The model runs on our own computer, so a night costs $0.
+**Not every merge was right.** Each mistake we found became a new check: [what the nights taught us](#what-the-nights-taught-us).
+
+Check it yourself. You need no keys and no model:
+
+```bash
+npm install && npm run build && npm run verify
+```
+
+<sub>¹ Night 1 has no watch log, so `verify` skips this check and does not call it passed. ² 8 of these 13 were opened by earlier runs on the same project.</sub>
+
+[Tour for judges](#a-2-minute-tour-for-judges) · [How it works](#how-it-works) · [Safety](#safety-why-we-let-it-merge) · [Honest limits](#honest-limits) · [Run it yourself](#run-it-yourself)
 
 ## A 2-minute tour for judges
 
 | Judged on | Where to see it |
 |---|---|
 | Tirion and SonarQube | Every fix in a night is made by Tirion on a fork of a real project: [express](https://github.com/vitatAkhil/express/pulls?q=is%3Apr+head%3Anighttrace), [ws](https://github.com/vitatAkhil/ws/pulls?q=is%3Apr+head%3Anighttrace), [winston](https://github.com/vitatAkhil/winston/pulls?q=is%3Apr+head%3Anighttrace). Tirion also built NightTrace itself: [all of its merged pull requests](https://github.com/vitatAkhil/nighttrace/pulls?q=is%3Apr+is%3Amerged). |
-| Omega | Six agents run as Omega tools, one workflow per round ([`src/night.ts`](src/night.ts)). A checkpoint, a journal and a job card are saved after every step ([`runs/night3/`](runs/night3)), and the Morning Brief counts Omega's record of the night: workflows, steps, checkpoints, tool runs and journal entries. Three SIGKILLs, three resumes at the saved step: finished jobs skipped, no pull request opened twice ([night 2](runs/night2-plug.log), [night 3](runs/night3-plug.log)). Nights ran 6 h 12 min to 8 h 32 min untouched ([Results](#results)). Beyond workflows, NightTrace uses Omega's memory store, side-effect ledger, access policy with an audit chain, evaluation runner, spend budget and subagent supervisor ([the table](#omega)). |
+| Omega | Six agents run as Omega tools, one workflow per round ([`src/night.ts`](src/night.ts)). A checkpoint, a journal and a job card are saved after every step ([`runs/night3/`](runs/night3)), and the Morning Brief counts Omega's record of the night: workflows, steps, checkpoints, tool runs and journal entries. Three SIGKILLs, three resumes at the saved step: finished jobs skipped, no pull request opened twice ([night 2](runs/night2-plug.log), [night 3](runs/night3-plug.log)). The longest stretch without a restart was 6 h 12 min in night 1, 6 h 05 min in night 2 and 7 h 03 min in night 3 ([Results](#results)). Beyond workflows, NightTrace uses Omega's memory store, side-effect ledger, access policy with an audit chain, evaluation runner, spend budget and subagent supervisor ([the table](#omega)). |
 | Both together | No merge until SonarQube's gate passes on the exact commit that was pushed ([`src/exact-sha.ts`](src/exact-sha.ts)). A failed gate goes back to Tirion once, with the SonarQube issues. A pull request the Checker does not merge itself goes to a second Tirion, which reviews it with the Checker's evidence as fixed facts and must answer in JSON ([`src/review-answer.ts`](src/review-answer.ts)). |
 | Would a team leave it running? | [Safety](#safety-why-we-let-it-merge): only forks, only code and tests (never settings, CI files or build output), merging is opt-in, tests pass 3 times, no fix may weaken a test, a pull request merges only on its own green gate (and with `NIGHT_MAIN_GATE=hold`, only while `main`'s gate is green too), the target's code and Tirion run with the logins hidden, and the Reviewer only reads. [What the nights taught us](#what-the-nights-taught-us): each mistake became a check. [Honest limits](#honest-limits). |
 | Morning report | [The Morning Brief](#the-morning-brief) by email, Slack and Discord, and the full report as an issue ([night 2](https://github.com/vitatAkhil/ws/issues/8)). Every number comes from saved state, not from a model. |
@@ -23,10 +40,10 @@ It is built with the three Night Shift tools: **Tirion** fixes and reviews the c
 
 Every time below comes from [`runs/night-shift.log`](runs/night-shift.log). The pull requests are on our forks of real projects, never on the upstream repositories.
 
-| Night | Target | Ran (IST) | Untouched | Pull requests | Proof |
+| Night | Target | Ran (IST) | Longest run without a restart | Pull requests | Proof |
 |---|---|---|---|---|---|
 | Night 1 | [expressjs/express](https://github.com/vitatAkhil/express/pulls?q=is%3Apr+head%3Anighttrace) | 19 Dec 23:00 to 20 Dec 07:00 (last start 00:47) | 6 h 12 min | The Reviewer merged 13; we checked every one in the morning | [`runs/night1d/`](runs/night1d), [what it taught us](#what-the-nights-taught-us) |
-| Night 2 | [websockets/ws](https://github.com/vitatAkhil/ws/pulls?q=is%3Apr+head%3Anighttrace) | 20 Dec 11:33 to 20:05 | 8 h 32 min | 6 merged, 1 left for a person, 3 gave up | [`runs/night2/`](runs/night2), [pull-the-plug log](runs/night2-plug.log), [morning report](https://github.com/vitatAkhil/ws/issues/8) |
+| Night 2 | [websockets/ws](https://github.com/vitatAkhil/ws/pulls?q=is%3Apr+head%3Anighttrace) | 20 Dec 11:33 to 20:05 (last start 14:04) | 6 h 05 min | 6 merged, 1 left for a person, 3 gave up | [`runs/night2/`](runs/night2), [pull-the-plug log](runs/night2-plug.log), [morning report](https://github.com/vitatAkhil/ws/issues/8) |
 | Night 3 | [winstonjs/winston](https://github.com/vitatAkhil/winston/pulls?q=is%3Apr+head%3Anighttrace) | 20 Dec 23:00 to 21 Dec 07:00 (last start 23:56) | 7 h 03 min | 12 merged, 0 left for a person, 11 gave up | [`runs/night3/`](runs/night3), [pull-the-plug log](runs/night3-plug.log), [Morning Brief](#the-morning-brief) |
 
 - **Night 2's pull-the-plug test.** At 14:03:29 a script sent SIGKILL to the night's whole process group, like a power cut. The runner started the night again at 14:04:01. It went on from its saved state, skipped the jobs it had already finished, and opened no pull request twice. See [Crash recovery](#crash-recovery-and-the-pull-the-plug-test).
@@ -36,7 +53,7 @@ Every time below comes from [`runs/night-shift.log`](runs/night-shift.log). The 
 
 ## Check it yourself
 
-You do not have to trust this README. After `npm install && npm run build`, three commands check it again. They need no keys, no model and no network.
+You do not have to trust this README. After `npm install && npm run build`, these five commands check it again. They need no keys, no model and no network.
 
 ```bash
 npm run verify       # reads every night in runs/ again; add "-- --online" to also read this repository's public SonarQube gate
@@ -87,14 +104,34 @@ The two steps Omega's journal shows as cut off in night 3 are the two SIGKILLs: 
 
 ## How it works
 
+NightTrace is built with the three Night Shift tools: **Tirion** fixes and reviews the code, **Omega** runs the agents and saves their progress, and **SonarQube Cloud** finds the issues and gates every merge. The model is a local one (qwen3-coder on Ollama).
+
+### The crew and its three tools
+
+Six agents work one after the other, and the Auditor rechecks old merges. The Auditor also asks Tirion and SonarQube. That is left out of the picture to keep it easy to read.
+
 ```mermaid
-flowchart LR
-    S["Scout<br/>reads SonarQube issues<br/>and outdated packages"] --> L["Lead<br/>picks up to 6 safe jobs"]
-    L --> F["Fixer<br/>Tirion fixes one job"]
-    F --> C["Checker<br/>tests 3 times, guard,<br/>pull request, gate on the exact commit"]
-    C --> R["Reviewer<br/>Tirion reads the whole repository,<br/>then merges, closes or leaves it for a person"]
-    R -->|"every 30 minutes until the last-job time"| S
-    R --> P["Reporter<br/>morning report, GitHub issue<br/>and Morning Brief"]
+flowchart TB
+    subgraph OMEGA["OMEGA runs the crew and saves every step"]
+        direction LR
+        S["Scout<br/>finds work"] --> L["Lead<br/>picks up to 6 jobs"]
+        L --> F["Fixer<br/>makes one fix"]
+        F --> C["Checker<br/>tests, guard,<br/>pull request, gate"]
+        C --> R["Reviewer<br/>merges, closes<br/>or leaves it"]
+        R --> A["Auditor<br/>rechecks old merges"]
+        A --> P["Reporter<br/>morning report"]
+    end
+    T["TIRION<br/>writes and reads code<br/>with a local model"]
+    Q["SONARQUBE CLOUD<br/>finds issues<br/>and gates each commit"]
+    G["Your fork on GitHub"]
+    H["You, in the morning"]
+    F <--> T
+    R <--> T
+    Q --> S
+    C <--> Q
+    C --> G
+    R --> G
+    P --> H
 ```
 
 | Agent | What it does |
@@ -105,6 +142,36 @@ flowchart LR
 | **Checker** | Runs the tests 3 times, then the guard (see [Safety](#safety-why-we-let-it-merge)). It pushes a branch, opens a pull request, waits until SonarCloud has analysed that exact commit, and reads the quality gate. If the gate fails, Tirion gets the SonarQube issues and one more try. |
 | **Reviewer** | After each round it looks at every open NightTrace pull request again. It needs the Checker's evidence for the pull request's latest commit (3 passing test runs, the guard and the gate); without it the pull request waits for a person. Then Tirion reads the whole repository at that commit, in a separate git worktree, with the Checker's record as fixed facts. For each changed test it must write what the test checked before and after. It answers with one JSON object: `MERGE` or `KEEP`, a reason, and the file and line of each problem. Anything but a valid `MERGE` leaves the pull request for a person. The reason is written on the pull request. |
 | **Reporter** | Writes the morning report (Markdown and HTML) from the saved job state, not from a model, and opens it as an issue on the fork. It also writes the [Morning Brief](#the-morning-brief) and sends it by email, Slack and Discord. |
+
+### How one job flows
+
+A job ends in one of three ways: merged, waits, or given up. (When Tirion changes nothing, the job is listed as "No change made".) The Reviewer looks at the open pull requests again after each round.
+
+```mermaid
+flowchart TB
+    J["One job"] --> FIX["Tirion makes the fix"]
+    FIX --> TEST{"Tests pass<br/>3 times?"}
+    TEST -->|"no, also after<br/>one more try"| X["Given up"]
+    TEST -->|"yes"| GUARD{"Guard: only allowed files,<br/>no weaker tests?"}
+    GUARD -->|"no"| X
+    GUARD -->|"yes"| PR["Open a pull request"]
+    PR --> GATE{"SonarQube gate<br/>on this exact commit?"}
+    GATE -->|"failed: one more try"| AGAIN["Tirion fixes it.<br/>Tests and guard run again"]
+    AGAIN -->|"tests or guard fail"| X
+    AGAIN --> GATE2{"Gate passed<br/>this time?"}
+    GATE2 -->|"no"| X
+    GATE2 -->|"no result yet"| W["Waits"]
+    GATE -->|"no result yet"| W
+    GATE -->|"passed"| RISK{"Merging is on<br/>and low risk?"}
+    GATE2 -->|"passed"| RISK
+    RISK -->|"yes"| M["Merged"]
+    RISK -->|"no"| REV["Reviewer reads it<br/>with a second Tirion"]
+    REV -->|"safe, and merging is on"| M
+    REV -->|"not sure"| W
+    REV -->|"a code check finds it bad"| X
+```
+
+With `NIGHT_MAIN_GATE=hold`, a merge also needs a green gate on `main`.
 
 The six agents run as five Omega tools: the Fixer and the Checker are the two halves of the Jobs tool.
 
@@ -448,7 +515,7 @@ SonarQube Cloud shows the coverage too. A GitHub workflow ([`.github/workflows/s
 - The Auditor's question to Tirion is weak with the local model. We asked it about three merges on the winston fork that a person had found wrong, and it called all three sound. The break test flagged all three. This is why Tirion's opinion alone never makes a merge bad, and why a person can mark a merge with `npm run lessons`.
 - The break test only says whether the tests notice a broken file. A file the tests never run is flagged even when the fix in it is right.
 - A lesson is a pattern over the text of a diff. The lesson Tirion proposed for the first winston mistake stops that change and would miss the same mistake written with `function` in place of an arrow.
-- No lesson is accepted yet, and the Auditor step has not run in a real night. Its numbers above come from tests and from read-only tries on the forks.
+- No lesson is accepted yet. The Auditor step has run in one real night so far, night 6 on the mathjs fork, and it could not judge a merge there: every verdict was UNKNOWN, because the gate on `main` was red. The run files of night 6 are not published yet. The Auditor's numbers above come from tests and from read-only tries on the forks. A run of an hour and a half on the winston fork was a trial, not a night.
 - The map step's kill-and-resume is proven by a test that kills a real process. Nights 2 and 3, whose kills are shown above, ran before the map step.
 
 ## Project structure
