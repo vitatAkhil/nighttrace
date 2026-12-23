@@ -1,12 +1,14 @@
 /**
- * The main-branch guard: NightTrace merges only while main's quality gate is green on main's latest commit.
+ * The main-branch guard. By default a pull request merges on its own SonarQube gate, whatever main's gate says.
+ * With NIGHT_MAIN_GATE=hold NightTrace merges only while main's quality gate is green on main's latest commit.
  *
  * Each PR passes its own gate, but several PRs together can still turn main red (night 1 on express:
- * three small fixes in one duplicated test file). So before every merge NightTrace reads main's gate for
+ * three small fixes in one duplicated test file). So with the hold on, before every merge NightTrace reads main's gate for
  * main's latest commit. When the gate is red, or SonarQube has not analysed that commit yet, the PR waits
  * for a person. Every snapshot it reads is kept as runs/<night>/gate-main-<commit>.json.
  *
- * The guard is on whenever SONAR_PROJECT_KEY is set; NIGHT_MAIN_GATE=off turns it off.
+ * The hold is off by default. On a fork whose main was red before the night (mathjs, night 6) it held all 22
+ * tested fixes, and a project with a red main got no help at all. A team that wants it sets NIGHT_MAIN_GATE=hold.
  *
  * It also keeps main's gate at the start and at the end of each night (gate-start.json, gate-end.json and
  * their -result.json files). The morning report and the Morning Brief show only this saved evidence.
@@ -26,6 +28,11 @@ export async function mainHeadSha(repo: string): Promise<string> {
 	const result = await runCommand(gh, ["api", `repos/${repo}/commits/HEAD`, "-q", ".sha"], { timeout: 30_000 });
 	const sha = result.stdout.trim();
 	return result.exitCode === 0 && /^[0-9a-f]{40}$/.test(sha) ? sha : "";
+}
+
+/** The guard's mode: "hold" (never merge while main's gate is red) only when the setting says so; otherwise "pr", the pull request's own gate decides. */
+export function mainGateMode(value: string | undefined = process.env.NIGHT_MAIN_GATE): "hold" | "pr" {
+	return (value ?? "").trim().toLowerCase() === "hold" ? "hold" : "pr";
 }
 
 /** Why NightTrace must not merge now, or undefined when main's gate is green on main's latest commit (why: the reason no snapshot was read). */
@@ -69,7 +76,7 @@ export async function mainGateHold(
 	pollMs = Number(process.env.NIGHTTRACE_GATE_POLL_MS ?? "30000"),
 ): Promise<string | undefined> {
 	const projectKey = process.env.SONAR_PROJECT_KEY ?? "";
-	if (!projectKey || process.env.NIGHT_MAIN_GATE === "off") return undefined;
+	if (!projectKey || mainGateMode() !== "hold") return undefined;
 	const { mainSha, snapshot, reason: why } = await readMainSnapshot(projectKey, fetchFn, waitMs, pollMs);
 	if (snapshot) saveSnapshot(nightDir, `main-${snapshot.analysedSha.slice(0, 7)}`, snapshot);
 	const reason = holdReason(snapshot, mainSha, why);
