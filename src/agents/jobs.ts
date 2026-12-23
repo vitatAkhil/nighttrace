@@ -1185,12 +1185,15 @@ async function stepGate(
         }
         checkedRuns = testResult.testResults;
 
+        // Commit first: the guard reads the branch's commits, so it must see the gate fix and not only the commit before it
+        const gateFixCommit = await commitChanges(target, job, `nighttrace(${job.id}): gate fix for ${job.title || job.id}`);
+        if (!gateFixCommit.ok && gateFixCommit.error === "no change") {
+            return { ok: false, error: "gave-up: the gate fix changed nothing", status: "gave-up" };
+        }
         const guardResult = await stepGuard(target, job, card);
         if (!guardResult.ok) {
             return { ok: false, error: `gave-up: guard: ${guardResult.details}`, status: "gave-up" };
         }
-
-        await commitChanges(target, job, `nighttrace(${job.id}): gate fix for ${job.title || job.id}`);
         const pushResult = await stepPush(target, job, nightDir, card, testResult.testResults, guardResult.details ?? "", diffStat, fixResult.finalMessage ?? "");
         if (!pushResult.ok) {
             // The gate fix's commit is not on the fork, so SonarQube can never analyse it: stop here, with no evidence
@@ -1305,13 +1308,21 @@ async function commitChanges(
     return { ok: true, hash: hashResult.stdout.trim() };
 }
 
-/** Give up: commit whatever changed and mark the job as gave-up. */
+/** True when the checked-out branch is this job's own branch. Giving up commits only there, never on master or on another job's branch. */
+export function onJobBranch(branch: string, jobId: string): boolean {
+    return branch.trim() === `nighttrace/${jobId}`;
+}
+
+/** Give up: commit whatever changed on the job's own branch and mark the job as gave-up. */
 async function giveUp(
     target: string,
     job: JobState,
     reason: string
 ): Promise<void> {
-    await commitChanges(target, job, `nighttrace(${job.id}): gave up: ${reason}`);
+    const gitPath = findGit();
+    const branch = gitPath ? (await runCommand(gitPath, ["rev-parse", "--abbrev-ref", "HEAD"], { cwd: target, timeout: TIMEOUT_GIT })).stdout : "";
+    if (onJobBranch(branch, job.id)) await commitChanges(target, job, `nighttrace(${job.id}): gave up: ${reason}`);
+    else await appendLog("Fixer", `${job.id}: the repository is on ${branch.trim() || "an unknown branch"}, not on the job's own branch, so nothing is committed`);
     job.gaveUpReason = reason;
     await appendLog("Fixer", `${job.id}: gave up: ${reason}`);
 }
