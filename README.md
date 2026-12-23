@@ -33,7 +33,7 @@ npm install && npm run build && npm run verify
 | Both together | No merge until SonarQube's gate passes on the exact commit that was pushed ([`src/exact-sha.ts`](src/exact-sha.ts)). A failed gate goes back to Tirion once, with the SonarQube issues. A pull request the Checker does not merge itself goes to a second Tirion, which reviews it with the Checker's evidence as fixed facts and must answer in JSON ([`src/review-answer.ts`](src/review-answer.ts)). |
 | Would a team leave it running? | [Safety](#safety-why-we-let-it-merge): only forks, only code and tests (never settings, CI files or build output), merging is opt-in, tests pass 3 times, no fix may weaken a test, a pull request merges only on its own green gate (and with `NIGHT_MAIN_GATE=hold`, only while `main`'s gate is green too), the target's code and Tirion run with the logins hidden, and the Reviewer only reads. [What the nights taught us](#what-the-nights-taught-us): each mistake became a check. [Honest limits](#honest-limits). |
 | Morning report | [The Morning Brief](#the-morning-brief) by email, Slack and Discord, and the full report as an issue ([night 2](https://github.com/vitatAkhil/ws/issues/8)). Every number comes from saved state, not from a model. |
-| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 531 tests, 93.15% of lines covered ([Tests and coverage](#tests-and-coverage)). |
+| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 533 tests, 93.22% of lines covered ([Tests and coverage](#tests-and-coverage)). |
 | Check it yourself | `npm run verify` reads the published nights again with no keys: Omega's journal through Omega's own store, the 6-hour stretch, every kill and restart, and the evidence for every merge. `npm run plug-demo` kills a real night process in the middle of a fix and starts it again ([Check it yourself](#check-it-yourself)). |
 
 ## Results
@@ -141,7 +141,7 @@ flowchart TB
 | **Fixer** | Runs Tirion headless in the fork, with a prompt for one job. If Tirion stops before it says `JOB DONE`, the Fixer resumes the same Tirion session. |
 | **Checker** | Runs the tests 3 times, then the guard (see [Safety](#safety-why-we-let-it-merge)). It pushes a branch, opens a pull request, waits until SonarCloud has analysed that exact commit, and reads the quality gate. If the gate fails, Tirion gets the SonarQube issues and one more try. |
 | **Reviewer** | After each round it looks at every open NightTrace pull request again. It needs the Checker's evidence for the pull request's latest commit (3 passing test runs, the guard and the gate); without it the pull request waits for a person. Then Tirion reads the whole repository at that commit, in a separate git worktree, with the Checker's record as fixed facts. For each changed test it must write what the test checked before and after. It answers with one JSON object: `MERGE` or `KEEP`, a reason, and the file and line of each problem. Anything but a valid `MERGE` leaves the pull request for a person. The reason is written on the pull request. |
-| **Reporter** | Writes the morning report (Markdown and HTML) from the saved job state, not from a model, and opens it as an issue on the fork. It also writes the [Morning Brief](#the-morning-brief) and sends it by email, Slack and Discord. |
+| **Reporter** | Writes the morning report (Markdown and HTML) from the saved job state, not from a model, and opens it as an issue on the fork. The HTML page has the look and the headline of [the site](#the-site-a-night-on-one-screen). It also writes the [Morning Brief](#the-morning-brief) and sends it by email, Slack and Discord. |
 
 ### How one job flows
 
@@ -483,7 +483,7 @@ Tirion fixed NightTrace before night 2 ([PR #15](https://github.com/vitatAkhil/n
 
 ## Tests and coverage
 
-NightTrace has 531 tests in 105 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **93.15% of lines, 90.20% of branches and 95.97% of functions** of the built code. To measure it yourself:
+NightTrace has 533 tests in 106 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **93.22% of lines, 90.24% of branches and 95.97% of functions** of the built code. To measure it yourself:
 
 ```bash
 npm run build
@@ -575,7 +575,8 @@ nighttrace/
 │   ├── site-data.ts        The facts of a night for its page: jobs, their path and log lines, people's issues, timeline, totals
 │   ├── site-page.ts        The page of a night: totals, jobs, timeline, proof checks and the table of all nights
 │   ├── site-assets.ts      The style sheet and the small script of the page, as text
-│   ├── hero.ts             The top of a night's page: the big number, the sentence and the result bar
+│   ├── hero.ts             The top of a night's page and of the morning report: the big number, the sentence and the result bar
+│   ├── report-look.ts      The style sheet of the morning report page
 │   ├── lessons.ts          Lessons: rules learned from bad merges, as data; they can only block, and a person accepts each one
 │   ├── lesson-proposal.ts  From a bad merge to a proposed lesson: Tirion proposes the patterns, code proves them in a second process
 │   ├── lesson-cli.ts       npm run lessons: a person marks a merge as wrong, and accepts or leaves a proposed lesson

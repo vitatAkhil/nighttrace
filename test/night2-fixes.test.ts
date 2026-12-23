@@ -144,7 +144,7 @@ test("morning report counts the Reviewer's merges and groups the same needs-a-pe
         const md = readFileSync(join(night, "morning-report.md"), "utf8");
         const html = readFileSync(join(night, "morning-report.html"), "utf8");
         assert.ok(md.includes("While you slept: 2 merged"), md);
-        assert.ok(html.includes("<strong>2 merged</strong>"));
+        assert.ok(html.includes("<span>✓ 2 merged</span>"));
         assert.ok(md.includes("## Reviewer"));
         assert.ok(md.includes("): closed — it moves accepts down from 2.0.0 to 1.3.9"));
         assert.ok(md.includes("): closed — nyc@18.0.0 needs Node 20+"));
