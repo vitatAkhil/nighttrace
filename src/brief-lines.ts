@@ -71,13 +71,24 @@ function mainGateLine(g: NonNullable<Brief["mainGate"]>): BriefLine {
 	};
 }
 
+/** What the open pull requests wait for: "1 pull request to approve, 2 pull requests wait for SonarQube's gate". */
+function waitsFor(b: Brief): string {
+	const gate = b.waiting.filter((w) => w.reason === "gate").length;
+	const person = b.waiting.length - gate;
+	const parts = [
+		person > 0 ? `${plural(person, "pull request", "pull requests")} to approve` : "",
+		gate > 0 ? `${plural(gate, "pull request waits", "pull requests wait")} for SonarQube's gate` : "",
+	];
+	return parts.filter(Boolean).join(", ");
+}
+
 /** The "Needs you" line, with a link to the PR when one waits. */
 function needsLine(b: Brief): BriefLine {
 	const n = b.waiting.length;
-	if (n === 0) return { parts: [{ text: "Needs you: nothing this morning" }], tone: "warn" };
+	if (n === 0) return { parts: [{ text: "Needs you: nothing this morning" }], tone: "plain" };
 	const first = b.waiting[0];
 	const link = n === 1 ? { text: `PR #${first.pr}`, url: `https://github.com/${b.repo}/pull/${first.pr}` } : { text: "Open PRs", url: b.links.prs };
-	return { parts: [{ text: `Needs you: ${plural(n, "pull request", "pull requests")} to approve` }], tone: "warn", link };
+	return { parts: [{ text: `Needs you: ${waitsFor(b)}` }], tone: "warn", link };
 }
 
 /** "Proof receipts: 14 receipts saved by Omega (12 passed, 1 warning, 1 failed)". */

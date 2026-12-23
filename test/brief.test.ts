@@ -60,7 +60,7 @@ test("brief: facts come from job state, starts and the log of this night", () =>
 	assert.equal(b.issuesEnd, 26);
 	assert.equal(b.gaveUp, 1);
 	assert.equal(b.needsPerson, 2);
-	assert.deepEqual(b.waiting, [{ pr: 2, risk: 50, title: "Add an assertion." }]);
+	assert.deepEqual(b.waiting, [{ pr: 2, risk: 50, title: "Add an assertion.", reason: "person" }]);
 	assert.equal(b.links.sonar, "https://sonarcloud.io/summary/overall?id=owner_repo");
 	assert.equal(formatDuration(65 * 60000), "1h 05m");
 	assert.equal(actions(b).main, "PR #2 waits for your review: risk 50 is over the auto-merge limit of 40.");
