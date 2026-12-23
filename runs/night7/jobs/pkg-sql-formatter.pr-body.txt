@@ -1,0 +1,42 @@
+## NightTrace Job: pkg-sql-formatter
+
+**Title:** Update sql-formatter from 15.10.0 to 15.10.1
+**Kind:** package-update
+**Risk Score:** 20
+
+### What was picked
+NightTrace has already installed sql-formatter@15.10.1. Fix the code and tests that break because of the new version. Do not run npm install.
+
+### Changes
+```
+package-lock.json | 8 ++++----
+ package.json      | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+...t there were no breaking changes between versions 15.10.0 and 15.10.1 that affect CyberChef's usage of the library.
+
+Let me also confirm by checking if there were any changes in the sql-formatter package that might have affected our code. Based on my investigation, I found:
+
+1. The SQLBeautify operation imports and uses sql-formatter in `src/core/operations/SQLBeautify.mjs`
+2. The operation is using the format function with options like language: "mysql", useTabs, tabWidth, indentStyle
+3. Tests for SQLBeautify exist in `tests/operations/tests/SQLBeautify.mjs` 
+4. All tests are passing after updating to 15.10.1
+
+Since the task was to update sql-formatter from 15.10.0 to 15.10.1 and fix any breaking changes, and since all tests pass with no code changes needed, the job is complete.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

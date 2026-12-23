@@ -1,0 +1,19 @@
+{
+  "id": "pkg-jsonata",
+  "kind": "package-update",
+  "title": "Update jsonata from 2.3.2 to 2.3.3",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "jsonata is updated to 2.3.3 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "jsonata",
+  "version": "2.3.3",
+  "instructions": "NightTrace has already installed jsonata@2.3.3. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 20,
+  "reason": "outdated package jsonata"
+}

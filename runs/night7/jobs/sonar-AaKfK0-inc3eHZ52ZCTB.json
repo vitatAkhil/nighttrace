@@ -1,0 +1,16 @@
+{
+  "id": "sonar-AaKfK0-inc3eHZ52ZCTB",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseFloat` over `parseFloat`.",
+  "files": [
+    "src/core/operations/OpticalCharacterRecognition.mjs"
+  ],
+  "done": "SonarQube issue AaKfK0-inc3eHZ52ZCTB is resolved",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "instructions": "Fix the SonarQube CODE_SMELL issue \"Prefer `Number.parseFloat` over `parseFloat`.\" in src/core/operations/OpticalCharacterRecognition.mjs. Make the minimal change needed. Run all tests to ensure no regressions.",
+  "riskScore": 25,
+  "reason": "SonarQube issue AaKfK0-inc3eHZ52ZCTB"
+}

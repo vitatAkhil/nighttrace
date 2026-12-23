@@ -1,0 +1,35 @@
+## NightTrace Job: pkg-chromedriver
+
+**Title:** Update chromedriver from 152.0.3 to 159.0.2
+**Kind:** package-update
+**Risk Score:** 50
+
+### What was picked
+NightTrace has already installed chromedriver@159.0.2. Fix the code and tests that break because of the new version. Do not run npm install.
+
+### Changes
+```
+package-lock.json | 8 ++++----
+ package.json      | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+The tests are passing, which means that the update to chromedriver 159.0.2 has already been properly applied and there are no issues with the current setup. The package.json already shows chromedriver as "^159.0.2" in devDependencies, and the package-lock.json confirms it's using version 159.0.2.
+
+Since NightTrace has already installed chromedriver@159.0.2 and all tests are passing, there's nothing to fix - the update is complete and working properly.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

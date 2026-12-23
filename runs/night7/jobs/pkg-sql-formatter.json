@@ -1,0 +1,19 @@
+{
+  "id": "pkg-sql-formatter",
+  "kind": "package-update",
+  "title": "Update sql-formatter from 15.10.0 to 15.10.1",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "sql-formatter is updated to 15.10.1 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "sql-formatter",
+  "version": "15.10.1",
+  "instructions": "NightTrace has already installed sql-formatter@15.10.1. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 20,
+  "reason": "outdated package sql-formatter"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "pkg-geodesy",
+  "kind": "package-update",
+  "title": "Update geodesy from 1.1.3 to 2.4.0",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "geodesy is updated to 2.4.0 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "geodesy",
+  "version": "2.4.0",
+  "instructions": "NightTrace has already installed geodesy@2.4.0. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 80,
+  "reason": "outdated package geodesy"
+}

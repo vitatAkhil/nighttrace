@@ -1,0 +1,45 @@
+## NightTrace Job: pkg-js-yaml
+
+**Title:** Update js-yaml from 5.5.0 to 5.6.1
+**Kind:** package-update
+**Risk Score:** 20
+
+### What was picked
+NightTrace has already installed js-yaml@5.6.1. Fix the code and tests that break because of the new version. Do not run npm install.
+
+### Changes
+```
+package-lock.json | 8 ++++----
+ package.json      | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+...make sure everything works correctly:
+
+Based on my investigation, I can see that:
+
+1. The js-yaml dependency has already been updated from 5.5.0 to 5.6.1 in both package.json and package-lock.json
+2. The CyberChef codebase uses js-yaml in two operations:
+   - `JSONtoYAML.mjs` using the `dump` function
+   - `YAMLToJSON.mjs` using the `load` function
+3. All tests are passing, including both Node API tests (290/290) and operation tests (2329/2329)
+
+The update from js-yaml 5.5.0 to 5.6.1 appears to be backward compatible with the current CyberChef codebase, as there are no breaking changes that affect the usage patterns in the existing operations.
+
+Since all tests are passing and there are no issues with the current implementation, no code changes were needed for this package update.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

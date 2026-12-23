@@ -1,0 +1,40 @@
+## NightTrace Job: pkg-glob
+
+**Title:** Update glob from 14.0.9 to 15.0.9
+**Kind:** package-update
+**Risk Score:** 50
+
+### What was picked
+NightTrace has already installed glob@15.0.9. Fix the code and tests that break because of the new version. Do not run npm install.
+
+### Changes
+```
+package-lock.json | 43 +++++++++++++++++++------------------------
+ package.json      |  2 +-
+ 2 files changed, 20 insertions(+), 25 deletions(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+Looking at the task and my investigation, I can see that:
+
+1. The glob package has already been updated to version 15.0.9 in package.json
+2. All tests are passing with this version
+3. The usage of glob.sync in Gruntfile.js is straightforward - it's just finding .mjs files in the modules directory
+4. There don't appear to be any breaking changes that need fixing
+
+The task was to update glob from 14.0.9 to 15.0.9 and fix any code/tests that break because of the new version. Since the update is already done (as mentioned by NightTrace in the instructions) and all tests pass, there's no actual breaking change to address.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

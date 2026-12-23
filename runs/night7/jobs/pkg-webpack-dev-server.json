@@ -1,0 +1,19 @@
+{
+  "id": "pkg-webpack-dev-server",
+  "kind": "package-update",
+  "title": "Update webpack-dev-server from 6.2.1 to 6.4.1",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "webpack-dev-server is updated to 6.4.1 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "webpack-dev-server",
+  "version": "6.4.1",
+  "instructions": "NightTrace has already installed webpack-dev-server@6.4.1. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 20,
+  "reason": "outdated package webpack-dev-server"
+}

@@ -1,0 +1,39 @@
+## NightTrace Job: pkg-webpack
+
+**Title:** Update webpack from 5.110.3 to 5.114.1
+**Kind:** package-update
+**Risk Score:** 20
+
+### What was picked
+NightTrace has already installed webpack@5.114.1. Fix the code and tests that break because of the new version. Do not run npm install.
+
+### Changes
+```
+package-lock.json | 69 +++++++++++++++++++++++--------------------------------
+ package.json      |  2 +-
+ 2 files changed, 30 insertions(+), 41 deletions(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+Perfect! I've verified that:
+
+1. The webpack version has been updated to 5.114.1 in package.json
+2. All tests pass successfully with this new version
+3. There are no breaking changes or issues with the update
+
+The job is complete and working correctly.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

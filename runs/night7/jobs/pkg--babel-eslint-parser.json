@@ -1,0 +1,19 @@
+{
+  "id": "pkg--babel-eslint-parser",
+  "kind": "package-update",
+  "title": "Update @babel/eslint-parser from 8.1.5 to 8.1.8",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "@babel/eslint-parser is updated to 8.1.8 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "@babel/eslint-parser",
+  "version": "8.1.8",
+  "instructions": "NightTrace has already installed @babel/eslint-parser@8.1.8. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 20,
+  "reason": "outdated package @babel/eslint-parser"
+}

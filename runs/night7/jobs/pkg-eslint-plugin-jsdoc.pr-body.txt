@@ -1,0 +1,44 @@
+## NightTrace Job: pkg-eslint-plugin-jsdoc
+
+**Title:** Update eslint-plugin-jsdoc from 64.5.4 to 65.8.8
+**Kind:** package-update
+**Risk Score:** 50
+
+### What was picked
+NightTrace has already installed eslint-plugin-jsdoc@65.8.8. Fix the code and tests that break because of the new version. Do not run npm install.
+
+### Changes
+```
+package-lock.json | 200 +++++++++++++++++++++++++++++++++++-------------------
+ package.json      |   2 +-
+ 2 files changed, 133 insertions(+), 69 deletions(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+Based on my investigation, I can see that the eslint-plugin-jsdoc has already been successfully updated from 64.5.4 to 65.8.8 in the CyberChef project, and all tests are passing. Let me summarize what was done:
+
+1. The update was completed successfully - eslint-plugin-jsdoc is now at version 65.8.8
+2. All existing tests pass with this new version
+3. The configuration in `eslint.config.mjs` properly includes the jsdoc plugin and its rules
+
+No code changes were needed because:
+- The update from 64.5.4 to 65.8.8 was backward compatible
+- No breaking changes affected the existing JSDoc configurations in this project
+- All tests continue to pass without any modifications
+
+The job is complete and ready.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

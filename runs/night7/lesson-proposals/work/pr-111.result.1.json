@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "session_id": "sess_7af4970c0dc9e04c",
+  "outcome": {
+    "status": "completed"
+  },
+  "exit_code": 0,
+  "exit_classification": "success",
+  "turn_ids": [
+    "turn-1"
+  ],
+  "final_text": "This change modifies regular expressions for validating IP addresses. The issue is that the new regex for IPv4 addresses is less strict and may accept invalid IP address formats.\n\nA rule to prevent such changes would be:\n\n```json\n{\n  \"title\": \"An IP address regex is made less strict\",\n  \"why\": \"it accepts invalid IP address formats that were previously rejected\",\n  \"match\": {\n    \"files\": \"DefangIPAddresses\\\\.mjs$\",\n    \"removed\": \"IPV4_REGEX = new RegExp\\\\(\\\"(?:(?:\\\\d|[01]?\\\\d\\\\d|2[0-4]\\\\d|25[0-5])\\\\\\\\.){3}(?:25[0-5]|2[0-4]\\\\d|[01]?\\\\d\\\\d|\\\\d)(?:\\\\/\\\\d{1,2})?\\\", \\\"g\\\"\\\\)\",\n    \"added\": \"IPV4_REGEX = new RegExp\\\\(\\\"^(?:\\\\d{1,3}\\\\\\\\.){3}\\\\d{1,3}(?:\\\\/\\\\d{1,2})?$\\\", \\\"g\\\"\\\\)\"\n  },\n  \"controls\": [\n    \"diff --git a/src/core/operations/DefangIPAddresses.mjs b/src/core/operations/DefangIPAddresses.mjs\\nindex a869f114..21ba24e5 100644\\n--- a/src/core/operations/DefangIPAddresses.mjs\\n+++ b/src/core/operations/DefangIPAddresses.mjs\\n@@ -65 +65 @@ export default DefangIPAddresses;\\n-const IPV4_REGEX = new RegExp(\\\"^(?:\\\\d{1,3}\\\\\\\\.){3}\\\\d{1,3}(?:\\\\/\\\\d{1,2})?$\\\", \\\"g\\\");\\n+const IPV4_REGEX = new RegExp(\\\"(?:(?:\\\\d|[01]?\\\\d\\\\d|2[0-4]\\\\d|25[0-5])\\\\\\\\.){3}(?:25[0-5]|2[0-4]\\\\d|[01]?\\\\d\\\\d|\\\\d)(?:\\\\/\\\\d{1,2})?\\\", \\\"g\\\");\",\n    \"diff --git a/src/core/operations/DefangIPAddresses.mjs b/src/core/operations/DefangIPAddresses.mjs\\nindex a869f114..21ba24e5 100644\\n--- a/src/core/operations/DefangIPAddresses.mjs\\n+++ b/src/core/operations/DefangIPAddresses.mjs\\n@@ -71 +71 @@ const IPV4_REGEX = new RegExp(\\\"(?:(?:\\\\d|[01]?\\\\d\\\\d|2[0-4]\\\\d|25[0-5])\\\\\\\\.){3}(?:25[0-5]|2[0-4]\\\\d|[01]?\\\\d\\\\d|\\\\d)(?:\\\\/\\\\d{1,2})?\\\", \\\"g\\\");\\n-const IPV6_REGEX = new RegExp(\\\"((?=.*::)(?!.*::.+::)(::)?([\\\\\\\\dA-Fa-f]{1,4}:(:|\\\\\\\\b)|){5}|([\\\\\\\\dA-Fa-f]{1,4}:){6})((([\\\\\\\\dA-Fa-f]{1,4}((?!\\\\\\\\3)::|:\\\\\\\\b|(?![\\\\\\\\dA-Fa-f])))|(?!\\\\\\\\2\\\\\\\\3)){2}|(((2[0-4]|1\\\\\\\\d|[1-9])?\\\\\\\\d|25[0-5])\\\\\\\\.?\\\\\\\\b){4})\\\", \\\"g\\\");\\n+const IPV6_REGEX = new RegExp(\\\"((?=.*::)(?!.*::.+::)(::)?([\\\\\\\\dA-Fa-f]{1,4}:(:|\\\\\\\\b)|){5}|([\\\\\\\\dA-Fa-f]{1,4}:){6})((([\\\\\\\\dA-Fa-f]{1,4}((?!\\\\\\\\3)::|:\\\\\\\\b|(?![\\\\\\\\dA-Fa-f])))|(?!\\\\\\\\2\\\\\\\\3)){2}|(((2[0-4]|1\\\\\\\\d|[1-9])?\\\\\\\\d|25[0-5])\\\\\\\\.?\\\\\\\\b){4})\\\", \\\"g\\\");\"\n  ]\n}\n```",
+  "stop_reason": "end_turn",
+  "tools": {
+    "calls": 0,
+    "successes": 0,
+    "errors": 0,
+    "denials": 0
+  },
+  "permissions": {
+    "mode": "allow-and-record",
+    "auto_approved": 0,
+    "denied": 0
+  },
+  "usage": {
+    "pricing_status": [
+      {
+        "provider": "ollama",
+        "provider_profile": "ollama",
+        "model": "qwen3-coder:latest",
+        "pricing": {
+          "origin": "unattributed",
+          "estimate_only": false,
+          "accounting_unavailable": false
+        },
+        "usd_origin": "local_estimate",
+        "accounting_available": true,
+        "pin_rate_config_path": [
+          "base_model_facts",
+          "ollama:qwen3-coder:latest"
+        ]
+      }
+    ],
+    "turn": {
+      "input_tokens": 14411,
+      "output_tokens": 930,
+      "reasoning_output_tokens": null,
+      "cached_input_tokens": 11984,
+      "cache_write_input_tokens": null,
+      "estimated_usd_micros": 0,
+      "usd_origin": "local_estimate",
+      "pricing": [
+        {
+          "origin": "unattributed",
+          "estimate_only": false,
+          "accounting_unavailable": false
+        }
+      ],
+      "priced_provider_calls": 1,
+      "no_rate_provider_calls": 1,
+      "provider_request_attempts": 2,
+      "provider_requests": [
+        {
+          "process_scope_id": "510207c7706827c5e891d47c2d27e647",
+          "sequence": 1,
+          "logical_request_sequence": 1,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "ollama",
+          "provider_profile": "ollama",
+          "requested_model": "qwen3-coder:latest",
+          "wire_protocol": "ollama_chat",
+          "requested_service_tier": "standard",
+          "served_model": "qwen3-coder:latest",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "locally_estimated",
+          "input_tokens": 14411,
+          "cached_input_tokens": 11984,
+          "output_tokens": 930,
+          "estimated_input_tokens": 12716,
+          "gate_input_tokens": 12720,
+          "raw_context_window_tokens": 65536,
+          "effective_input_window_tokens": 50259,
+          "context_limit_source": "provider live",
+          "context_limit_confidence": "exact",
+          "requested_output_tokens": 32000,
+          "estimated_context_utilization_millionths": 682312,
+          "actual_context_utilization_millionths": 234085,
+          "estimated_usd_micros": 0,
+          "usd_origin": "local_estimate",
+          "pricing": [
+            {
+              "origin": "unattributed",
+              "estimate_only": false,
+              "accounting_unavailable": false
+            }
+          ],
+          "service_tier": "standard",
+          "service_tier_source": "requested"
+        }
+      ]
+    },
+    "session": {
+      "input_tokens": 14411,
+      "output_tokens": 930,
+      "reasoning_output_tokens": null,
+      "cached_input_tokens": 11984,
+      "cache_write_input_tokens": null,
+      "estimated_usd_micros": 0,
+      "usd_origin": "local_estimate",
+      "pricing": [
+        {
+          "origin": "unattributed",
+          "estimate_only": false,
+          "accounting_unavailable": false
+        }
+      ],
+      "priced_provider_calls": 1,
+      "no_rate_provider_calls": 1,
+      "provider_request_attempts": 2,
+      "provider_requests": [
+        {
+          "process_scope_id": "510207c7706827c5e891d47c2d27e647",
+          "sequence": 1,
+          "logical_request_sequence": 1,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "ollama",
+          "provider_profile": "ollama",
+          "requested_model": "qwen3-coder:latest",
+          "wire_protocol": "ollama_chat",
+          "requested_service_tier": "standard",
+          "served_model": "qwen3-coder:latest",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "locally_estimated",
+          "input_tokens": 14411,
+          "cached_input_tokens": 11984,
+          "output_tokens": 930,
+          "estimated_input_tokens": 12716,
+          "gate_input_tokens": 12720,
+          "raw_context_window_tokens": 65536,
+          "effective_input_window_tokens": 50259,
+          "context_limit_source": "provider live",
+          "context_limit_confidence": "exact",
+          "requested_output_tokens": 32000,
+          "estimated_context_utilization_millionths": 682312,
+          "actual_context_utilization_millionths": 234085,
+          "estimated_usd_micros": 0,
+          "usd_origin": "local_estimate",
+          "pricing": [
+            {
+              "origin": "unattributed",
+              "estimate_only": false,
+              "accounting_unavailable": false
+            }
+          ],
+          "service_tier": "standard",
+          "service_tier_source": "requested"
+        }
+      ]
+    }
+  },
+  "provider": "ollama",
+  "configured_model": "qwen3-coder:latest",
+  "effective_model": "qwen3-coder:latest",
+  "model_steps": 1,
+  "sandbox_degraded": false,
+  "approval_bypass": false,
+  "effective_restrictions": {
+    "allow_patterns": [
+      "list_dir",
+      "tree_view",
+      "read_slice",
+      "diff_context",
+      "repo_diff",
+      "repo_history",
+      "json_inspect",
+      "grep",
+      "glob"
+    ],
+    "max_model_requests": 150,
+    "no_subagents": true,
+    "no_memory_auto_save": true
+  }
+}

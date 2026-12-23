@@ -1,0 +1,23 @@
+{
+  "session": "sess_ae70d200ec64a161",
+  "events": 131,
+  "toolCalls": 12,
+  "toolErrors": 0,
+  "toolDenials": 0,
+  "buckets": [
+    {
+      "key": "shell",
+      "calls": 7,
+      "seconds": 22
+    },
+    {
+      "key": "file",
+      "calls": 5,
+      "seconds": 0
+    }
+  ],
+  "critical": 0,
+  "high": 0,
+  "findings": [],
+  "redaction": "complete"
+}

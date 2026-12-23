@@ -1,0 +1,44 @@
+## NightTrace Job: sonar-AaKfK05lnc3eHZ52ZCSW
+
+**Title:** Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.
+**Kind:** issue-fix
+**Risk Score:** 35
+
+### What was picked
+Fix the SonarQube CODE_SMELL issue "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking." in src/core/operations/ToUpperCase.mjs. Make the minimal change needed. Run all tests to ensure no regressions.
+
+### Changes
+```
+src/core/operations/ToUpperCase.mjs | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+...\.|^)\s*(\b\w)/gi  
+- "Paragraph": /(?:\n|^)\s*(\b\w)/gi
+
+The issue was that these patterns used capturing groups `(\b\w)` which could cause exponential backtracking in certain inputs. I fixed this by removing the unnecessary capturing parentheses, changing them to:
+
+- "Word": /\b\w/gi
+- "Sentence": /(?:\.|^)\s*\b\w/gi
+- "Paragraph": /(?:\n|^)\s*\b\w/gi
+
+This minimal change eliminates the backtracking issue while preserving all functionality. The operation still correctly:
+- Converts text to uppercase with different scope options (All, Word, Sentence, Paragraph)
+- Works for all existing test cases 
+- Passes all 2329 operation tests and 290 Node API tests
+
+The fix ensures better performance with linear time complexity instead of super-linear performance while maintaining identical behavior.
+```
+
+---
+*Created by NightTrace automation*

@@ -1,0 +1,30 @@
+## NightTrace Job: sonar-AaKfK1Dgnc3eHZ52ZCUQ
+
+**Title:** Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.
+**Kind:** issue-fix
+**Risk Score:** 25
+
+### What was picked
+Fix the SonarQube CODE_SMELL issue "Prefer `Number.parseInt` over `parseInt`." in src/core/operations/ToBase92.mjs. Make the minimal change needed. Run all tests to ensure no regressions.
+
+### Changes
+```
+src/core/operations/ToBase92.mjs | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

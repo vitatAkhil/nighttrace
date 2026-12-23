@@ -1,0 +1,19 @@
+{
+  "id": "pkg-bootstrap",
+  "kind": "package-update",
+  "title": "Update bootstrap from 4.6.2 to 5.3.9",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "bootstrap is updated to 5.3.9 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "bootstrap",
+  "version": "5.3.9",
+  "instructions": "NightTrace has already installed bootstrap@5.3.9. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 80,
+  "reason": "outdated package bootstrap"
+}

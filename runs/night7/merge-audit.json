@@ -1,0 +1,2180 @@
+[
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 4,
+    "jobId": "pkg--codemirror-view",
+    "mergeSha": "7e4bb732d8d10c0088f89475eedd73065c60cd1b",
+    "title": "nighttrace(pkg--codemirror-view): Update @codemirror/view from 6.44.2 to 6.44.4",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "NOT_APPLICABLE",
+        "detail": "the job was not for a SonarQube issue"
+      },
+      "mainGate": {
+        "state": "PASS",
+        "detail": "main's gate is green on 279cd4e"
+      },
+      "testsReach": {
+        "state": "NOT_APPLICABLE",
+        "detail": "the merge changed no code file"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: This is a routine dependency update for @codemirror/view from 6.44.2 to 6.44.4, which is a patch release with no breaking changes."
+      }
+    },
+    "verdict": "SOUND",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T20:09:38.042Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 5,
+    "jobId": "pkg--noble-hashes",
+    "mergeSha": "279cd4e2a6801e8c62993b2541d27af1fd7f7026",
+    "title": "nighttrace(pkg--noble-hashes): Update @noble/hashes from 2.5.0 to 2.5.1",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "NOT_APPLICABLE",
+        "detail": "the job was not for a SonarQube issue"
+      },
+      "mainGate": {
+        "state": "PASS",
+        "detail": "main's gate is green on 279cd4e"
+      },
+      "testsReach": {
+        "state": "NOT_APPLICABLE",
+        "detail": "the merge changed no code file"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The update changes the dependency version from 2.5.0 to 2.5.1, which is a minor version bump that should maintain compatibility."
+      }
+    },
+    "verdict": "SOUND",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T20:09:15.246Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 6,
+    "jobId": "pkg--puppeteer-browsers",
+    "mergeSha": "d0dd455f4f0919705259fca863023fe90f70f809",
+    "title": "nighttrace(pkg--puppeteer-browsers): Update @puppeteer/browsers from 3.3.2 to 3.3.3",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "NOT_APPLICABLE",
+        "detail": "the job was not for a SonarQube issue"
+      },
+      "mainGate": {
+        "state": "PASS",
+        "detail": "main's gate is green on 279cd4e"
+      },
+      "testsReach": {
+        "state": "NOT_APPLICABLE",
+        "detail": "the merge changed no code file"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: This is a routine dependency update that maintains backward compatibility and follows semantic versioning practices."
+      }
+    },
+    "verdict": "SOUND",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T20:08:52.135Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 9,
+    "jobId": "pkg-core-js",
+    "mergeSha": "672974763e64982138e3ef231c2fbec5731f0d0c",
+    "title": "nighttrace(pkg-core-js): Update core-js from 3.51.0 to 3.52.0",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "NOT_APPLICABLE",
+        "detail": "the job was not for a SonarQube issue"
+      },
+      "mainGate": {
+        "state": "PASS",
+        "detail": "main's gate is green on 8575638"
+      },
+      "testsReach": {
+        "state": "NOT_APPLICABLE",
+        "detail": "the merge changed no code file"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: This is a routine dependency update that maintains compatibility and follows standard practices for managing project dependencies."
+      }
+    },
+    "verdict": "SOUND",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T20:22:52.687Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 10,
+    "jobId": "pkg-dompurify",
+    "mergeSha": "8575638a0d96bc8ecee500f70595287d9e8f28e5",
+    "title": "nighttrace(pkg-dompurify): Update dompurify from 3.5.1 to 3.5.2",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "NOT_APPLICABLE",
+        "detail": "the job was not for a SonarQube issue"
+      },
+      "mainGate": {
+        "state": "PASS",
+        "detail": "main's gate is green on 8575638"
+      },
+      "testsReach": {
+        "state": "NOT_APPLICABLE",
+        "detail": "the merge changed no code file"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The update from dompurify 3.5.1 to 3.5.2 is a patch version bump that likely includes bug fixes and security patches without introducing breaking changes."
+      }
+    },
+    "verdict": "SOUND",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T20:22:37.962Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 11,
+    "jobId": "pkg-eslint",
+    "mergeSha": "ea3d138157b109471a2b79e6a7747796e34a8346",
+    "title": "nighttrace(pkg-eslint): Update eslint from 10.16.0 to 10.17.0",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "NOT_APPLICABLE",
+        "detail": "the job was not for a SonarQube issue"
+      },
+      "mainGate": {
+        "state": "PASS",
+        "detail": "main's gate is green on 8575638"
+      },
+      "testsReach": {
+        "state": "NOT_APPLICABLE",
+        "detail": "the merge changed no code file"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: This is a routine dependency update that follows standard semantic versioning practices, moving from 10.16.0 to 10.17.0 which is a minor version bump that should not introduce breaking changes."
+      }
+    },
+    "verdict": "SOUND",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T20:22:27.437Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 14,
+    "jobId": "pkg-jq-web",
+    "mergeSha": "0d395b36613e5add7b7a0fb4dd0e509366b7f26d",
+    "title": "nighttrace(pkg-jq-web): Update jq-web from 0.5.1 to 0.6.2",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "NOT_APPLICABLE",
+        "detail": "the job was not for a SonarQube issue"
+      },
+      "mainGate": {
+        "state": "PASS",
+        "detail": "main's gate is green on f9d4ab2"
+      },
+      "testsReach": {
+        "state": "NOT_APPLICABLE",
+        "detail": "the merge changed no code file"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The changes update the jq-web dependency from 0.5.1 to 0.6.2 and adjust the import and usage accordingly in Jq.mjs, which is a valid dependency upgrade."
+      }
+    },
+    "verdict": "SOUND",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T20:38:39.429Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 15,
+    "jobId": "pkg-js-yaml",
+    "mergeSha": "9ffead25e99f6f2e32e2a5cb081522b0eec259de",
+    "title": "nighttrace(pkg-js-yaml): Update js-yaml from 5.5.0 to 5.6.1",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "NOT_APPLICABLE",
+        "detail": "the job was not for a SonarQube issue"
+      },
+      "mainGate": {
+        "state": "PASS",
+        "detail": "main's gate is green on f9d4ab2"
+      },
+      "testsReach": {
+        "state": "NOT_APPLICABLE",
+        "detail": "the merge changed no code file"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: This is a straightforward minor version update of the js-yaml dependency that should not introduce breaking changes."
+      }
+    },
+    "verdict": "SOUND",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T20:38:27.376Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 16,
+    "jobId": "pkg-jsonata",
+    "mergeSha": "f9d4ab2fb310360384f7591745e4389264cd0d17",
+    "title": "nighttrace(pkg-jsonata): Update jsonata from 2.3.2 to 2.3.3",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "NOT_APPLICABLE",
+        "detail": "the job was not for a SonarQube issue"
+      },
+      "mainGate": {
+        "state": "PASS",
+        "detail": "main's gate is green on f9d4ab2"
+      },
+      "testsReach": {
+        "state": "NOT_APPLICABLE",
+        "detail": "the merge changed no code file"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: This is a straightforward minor version update of the jsonata dependency that should not introduce any breaking changes."
+      }
+    },
+    "verdict": "SOUND",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T20:38:13.252Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 20,
+    "jobId": "pkg-webpack",
+    "mergeSha": "dd356cfdcde10783fa2256afbecd018ab0af1101",
+    "title": "nighttrace(pkg-webpack): Update webpack from 5.110.3 to 5.114.1",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "NOT_APPLICABLE",
+        "detail": "the job was not for a SonarQube issue"
+      },
+      "mainGate": {
+        "state": "PASS",
+        "detail": "main's gate is green on 25b944b"
+      },
+      "testsReach": {
+        "state": "NOT_APPLICABLE",
+        "detail": "the merge changed no code file"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The changes update webpack and its dependencies to newer versions, which is a routine maintenance task that does not introduce any apparent issues."
+      }
+    },
+    "verdict": "SOUND",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T20:52:17.023Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 21,
+    "jobId": "pkg-webpack-dev-server",
+    "mergeSha": "25b944b164d51a30ba4bdfe6f4a4b2b9bf6e988d",
+    "title": "nighttrace(pkg-webpack-dev-server): Update webpack-dev-server from 6.2.1 to 6.4.1",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "NOT_APPLICABLE",
+        "detail": "the job was not for a SonarQube issue"
+      },
+      "mainGate": {
+        "state": "PASS",
+        "detail": "main's gate is green on 25b944b"
+      },
+      "testsReach": {
+        "state": "NOT_APPLICABLE",
+        "detail": "the merge changed no code file"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The update of webpack-dev-server from 6.2.1 to 6.4.1 is a minor version bump that primarily updates dependencies and does not introduce breaking changes or security vulnerabilities."
+      }
+    },
+    "verdict": "SOUND",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T20:52:11.859Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 22,
+    "jobId": "sonar-AaKfK07Mnc3eHZ52ZCSr",
+    "mergeSha": "7a53be7c8af60b739fbb25dad8820c15360180f0",
+    "title": "nighttrace(sonar-AaKfK07Mnc3eHZ52ZCSr): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "NOT_RUN",
+        "detail": "SonarQube has not analysed the merge commit yet"
+      },
+      "mainGate": {
+        "state": "PASS",
+        "detail": "main's gate is green on 25b944b"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/LuhnChecksum.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change replaces parseInt with Number.parseInt, which is a minor stylistic improvement that does not alter functionality."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T20:52:03.391Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 26,
+    "jobId": "sonar-AaKfK09znc3eHZ52ZCS9",
+    "mergeSha": "f71649f414398de34820b2ddd3e832572a7d135b",
+    "title": "nighttrace(sonar-AaKfK09znc3eHZ52ZCS9): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "PASS",
+        "detail": "main's gate is green on 87c5bcd"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/GOSTHash.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change replaces parseInt with Number.parseInt in GOSTHash.mjs, which is a SonarQube code smell fix that does not introduce any functional issues."
+      }
+    },
+    "verdict": "SOUND",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T21:07:25.472Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 27,
+    "jobId": "sonar-AaKfK0-nnc3eHZ52ZCTE",
+    "mergeSha": "87c5bcd9b842f4a3cefb4745f38ed2c87b653e8e",
+    "title": "nighttrace(sonar-AaKfK0-nnc3eHZ52ZCTE): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "PASS",
+        "detail": "main's gate is green on 87c5bcd"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/Streebog.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change replaces `parseInt` with `Number.parseInt` in a single line, which is a minor stylistic improvement that does not affect functionality."
+      }
+    },
+    "verdict": "SOUND",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T21:07:04.437Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 28,
+    "jobId": "sonar-AaKfK1Canc3eHZ52ZCT8",
+    "mergeSha": "6cf75bc3bc6e05f5bd28d5c99f56da491ae229b4",
+    "title": "nighttrace(sonar-AaKfK1Canc3eHZ52ZCT8): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "NOT_RUN",
+        "detail": "SonarQube has not analysed the merge commit yet"
+      },
+      "mainGate": {
+        "state": "PASS",
+        "detail": "main's gate is green on 87c5bcd"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/FromBase92.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change correctly addresses the SonarQube CODE_SMELL by explicitly using Number.parseInt instead of parseInt, improving code clarity and consistency."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T21:06:45.872Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 32,
+    "jobId": "sonar-AaKfK1Iknc3eHZ52ZCWC",
+    "mergeSha": "8d8247e46bcaf1988fedfd469c489367b4a66799",
+    "title": "nighttrace(sonar-AaKfK1Iknc3eHZ52ZCWC): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseFloat` over `parseFloat`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on 8389978"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/dishTypes/DishNumber.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change is a valid refactoring that uses the more explicit Number.parseFloat instead of the global parseFloat, maintaining identical functionality."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T21:22:29.470Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 33,
+    "jobId": "sonar-AaKfK1Honc3eHZ52ZCVX",
+    "mergeSha": "8389978ceb847801f9f243fd6693dd7c05c5fca1",
+    "title": "nighttrace(sonar-AaKfK1Honc3eHZ52ZCVX): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on 8389978"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/lib/Hex.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change replaces parseInt with Number.parseInt, which is a minor improvement for clarity and consistency, and does not introduce any functional issues."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T21:22:06.175Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 34,
+    "jobId": "sonar-AaKfK05Nnc3eHZ52ZCSD",
+    "mergeSha": "9108a307f25b48281f6067065d92e0e18a68555b",
+    "title": "nighttrace(sonar-AaKfK05Nnc3eHZ52ZCSD): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "NOT_RUN",
+        "detail": "SonarQube has not analysed the merge commit yet"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on 8389978"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/GenerateAllHashes.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change replaces parseInt with Number.parseInt, which is a minor improvement for clarity and consistency, and does not introduce any functional issues."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T21:21:46.787Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 37,
+    "jobId": "sonar-AaKfK093nc3eHZ52ZCS-",
+    "mergeSha": "b8205b0dfb4ec773d1912d93e6008f17f8bd4613",
+    "title": "nighttrace(sonar-AaKfK093nc3eHZ52ZCS-): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on ba39cbc"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/ROT8000.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The changes replace `parseInt` with `Number.parseInt` in two places within the ROT8000 operation, which is a SonarQube code smell fix for preferring the static method over the global function."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T21:35:54.258Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 38,
+    "jobId": "sonar-AaKfK0-unc3eHZ52ZCTG",
+    "mergeSha": "ba39cbcb79d230c0d075c3d574f5791d7f019f0a",
+    "title": "nighttrace(sonar-AaKfK0-unc3eHZ52ZCTG): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on ba39cbc"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/GeneratePGPKeyPair.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change correctly implements SonarQube's recommendation to prefer Number.parseInt over parseInt, maintaining identical functionality while improving code clarity."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T21:35:34.665Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 39,
+    "jobId": "sonar-AaKfK09Pnc3eHZ52ZCS6",
+    "mergeSha": "b3424b5cffec77e08ba813c5a4263ccb6842a617",
+    "title": "nighttrace(sonar-AaKfK09Pnc3eHZ52ZCS6): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseFloat` over `parseFloat`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "NOT_RUN",
+        "detail": "SonarQube has not analysed the merge commit yet"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on ba39cbc"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/HaversineDistance.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change replaces parseFloat with Number.parseFloat, which is a minor stylistic improvement that does not affect functionality."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T21:35:08.070Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 42,
+    "jobId": "sonar-AaKfK1D2nc3eHZ52ZCUV",
+    "mergeSha": "d891014545a14082cef07d5ac94b24697c6f9194",
+    "title": "nighttrace(sonar-AaKfK1D2nc3eHZ52ZCUV): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on ed456be"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/LS47Encrypt.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change correctly replaces global parseInt with Number.parseInt as per SonarQube recommendation, maintaining identical functionality."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T21:51:35.198Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 43,
+    "jobId": "sonar-AaKfK1Atnc3eHZ52ZCTp",
+    "mergeSha": "ed456be8fa92d50bcd4cd0f2492be93852c46481",
+    "title": "nighttrace(sonar-AaKfK1Atnc3eHZ52ZCTp): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on ed456be"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/DropNthBytes.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change replaces parseInt with Number.parseInt, which is a SonarQube CODE_SMELL fix that improves code clarity and consistency."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T21:51:14.246Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 44,
+    "jobId": "sonar-AaKfK0-4nc3eHZ52ZCTN",
+    "mergeSha": "4dedfbb6186649728d331ffcaa849e031427a845",
+    "title": "nighttrace(sonar-AaKfK0-4nc3eHZ52ZCTN): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "NOT_RUN",
+        "detail": "SonarQube has not analysed the merge commit yet"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on ed456be"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/TakeNthBytes.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change correctly replaces global parseInt with Number.parseInt as recommended by SonarQube for better code clarity and consistency."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T21:50:55.339Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 48,
+    "jobId": "sonar-AaKfK0_Snc3eHZ52ZCTY",
+    "mergeSha": "9c521608de73951694bafbfec06329ae030f2068",
+    "title": "nighttrace(sonar-AaKfK0_Snc3eHZ52ZCTY): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on f75ed82"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/ChangeIPFormat.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The changes replace parseInt with Number.parseInt, which is a more explicit and preferred way to call the function, without changing the functionality."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T22:06:37.483Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 49,
+    "jobId": "sonar-AaKfK0-Jnc3eHZ52ZCTA",
+    "mergeSha": "f75ed82ee2773b3b4e29d4e251dbab29c78b22e4",
+    "title": "nighttrace(sonar-AaKfK0-Jnc3eHZ52ZCTA): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on f75ed82"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/BaconCipherDecode.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change replaces parseInt with Number.parseInt, which is a minor improvement for clarity and consistency, and does not introduce any functional issues."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T22:06:18.667Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 50,
+    "jobId": "sonar-AaKfK1Ijnc3eHZ52ZCWB",
+    "mergeSha": "24ce0c8767ff8e5fda2080cac3537528395c0918",
+    "title": "nighttrace(sonar-AaKfK1Ijnc3eHZ52ZCWB): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "NOT_RUN",
+        "detail": "SonarQube has not analysed the merge commit yet"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on f75ed82"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/dishTypes/DishBigNumber.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change replaces NaN with Number.NaN, which is a minor stylistic improvement without functional impact."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T22:05:57.971Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 54,
+    "jobId": "sonar-AaKfK1BOnc3eHZ52ZCTt",
+    "mergeSha": "c8c51ef1fdc69f4636d9365f04dd775ba77a02b7",
+    "title": "nighttrace(sonar-AaKfK1BOnc3eHZ52ZCTt): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on aeccfc2"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/Median.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change replaces NaN with Number.NaN in the Median operation, which is a minor stylistic improvement aligning with SonarQube's CODE_SMELL recommendation."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T22:22:21.899Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 55,
+    "jobId": "sonar-AaKfK0-knc3eHZ52ZCTD",
+    "mergeSha": "aeccfc2be8e2e42e56a8906fc4d40d3c6198a154",
+    "title": "nighttrace(sonar-AaKfK0-knc3eHZ52ZCTD): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on aeccfc2"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/Multiply.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change improves code consistency by making the Multiply operation use Number.NaN like other arithmetic operations, which is a minor but beneficial refactor."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T22:22:01.455Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 56,
+    "jobId": "sonar-AaKfK059nc3eHZ52ZCSa",
+    "mergeSha": "b851430b71680f103b9a614998580040bdd83592",
+    "title": "nighttrace(sonar-AaKfK059nc3eHZ52ZCSa): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "NOT_RUN",
+        "detail": "SonarQube has not analysed the merge commit yet"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on aeccfc2"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/StandardDeviation.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change replaces NaN with Number.NaN, which is a minor stylistic improvement without functional impact."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T22:21:32.948Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 59,
+    "jobId": "sonar-AaKfK1C8nc3eHZ52ZCT_",
+    "mergeSha": "6820d399cbf03e56cf9dbb7774b399aba230780e",
+    "title": "nighttrace(sonar-AaKfK1C8nc3eHZ52ZCT_): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on 2af5454"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/Untar.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change correctly implements the SonarQube recommendation to prefer Number.parseInt over parseInt, which is a stylistic improvement that doesn't affect functionality."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T22:35:56.535Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 60,
+    "jobId": "sonar-AaKfK1ERnc3eHZ52ZCUg",
+    "mergeSha": "2af54542208648dac72d04cc1511d091b49855ce",
+    "title": "nighttrace(sonar-AaKfK1ERnc3eHZ52ZCUg): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on 2af5454"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/A1Z26CipherDecode.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change replaces parseInt with Number.parseInt for stylistic consistency, which has no functional impact."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T22:35:36.160Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 61,
+    "jobId": "sonar-AaKfK1Hmnc3eHZ52ZCVW",
+    "mergeSha": "d8b9bb0e156a917ee8430465fb7490a0202681b7",
+    "title": "nighttrace(sonar-AaKfK1Hmnc3eHZ52ZCVW): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "NOT_RUN",
+        "detail": "SonarQube has not analysed the merge commit yet"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on 2af5454"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/lib/Binary.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change replaces parseInt with Number.parseInt in the fromBinary function, which is a SonarQube code smell fix that improves code clarity and consistency without changing functionality."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T22:35:10.646Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 65,
+    "jobId": "sonar-AaKfK1BRnc3eHZ52ZCTv",
+    "mergeSha": "881a5147bd49c7a109bec435937fe5c713b4c22b",
+    "title": "nighttrace(sonar-AaKfK1BRnc3eHZ52ZCTv): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on 259d2d4"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/DechunkHTTPResponse.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change correctly replaces parseInt with Number.parseInt for better clarity and to avoid potential prototype pollution issues."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T22:50:45.562Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 66,
+    "jobId": "sonar-AaKfK1Dfnc3eHZ52ZCUO",
+    "mergeSha": "259d2d450a60ccd7d60d5501aec87285181087a2",
+    "title": "nighttrace(sonar-AaKfK1Dfnc3eHZ52ZCUO): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on 259d2d4"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/PHPDeserialize.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The changes replace parseInt with Number.parseInt, which is a more explicit and safer way to parse integers, and the functionality remains the same."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T22:50:26.185Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 67,
+    "jobId": "sonar-AaKfK030nc3eHZ52ZCSC",
+    "mergeSha": "f906d47cebf8eb6f333ccf06c21e7dc9b1b50bde",
+    "title": "nighttrace(sonar-AaKfK030nc3eHZ52ZCSC): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "NOT_RUN",
+        "detail": "SonarQube has not analysed the merge commit yet"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on 259d2d4"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/Register.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change replaces parseInt with Number.parseInt in Register.mjs, which is a minor stylistic improvement that does not affect functionality."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T22:50:04.949Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 70,
+    "jobId": "sonar-AaKfK1Epnc3eHZ52ZCUh",
+    "mergeSha": "4d3103da7bed0703e97ccc847a7f92d74fff749a",
+    "title": "nighttrace(sonar-AaKfK1Epnc3eHZ52ZCUh): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on 33d4ed8"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/Shake.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change replaces parseInt with Number.parseInt in the Shake operation, which is a SonarQube code smell fix that improves code clarity and consistency."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T23:08:55.098Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 71,
+    "jobId": "sonar-AaKfK1DXnc3eHZ52ZCUJ",
+    "mergeSha": "33d4ed81dc79acbca035cd6378ebdc1099d5f822",
+    "title": "nighttrace(sonar-AaKfK1DXnc3eHZ52ZCUJ): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on 33d4ed8"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/FromHTMLEntity.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The changes replace parseInt with Number.parseInt in FromHTMLEntity.mjs, which is a minor stylistic improvement that aligns with SonarQube's recommendation."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T23:08:33.710Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 72,
+    "jobId": "sonar-AaKfK0-jnc3eHZ52ZCTC",
+    "mergeSha": "06c71f8f9ca86b233aea34e8760a6c94429a5abd",
+    "title": "nighttrace(sonar-AaKfK0-jnc3eHZ52ZCTC): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "NOT_RUN",
+        "detail": "SonarQube has not analysed the merge commit yet"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on 33d4ed8"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/FromQuotedPrintable.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change replaces parseInt with Number.parseInt, which is a minor improvement for clarity and consistency, and does not introduce any functional issues."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T23:08:13.624Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 75,
+    "jobId": "sonar-AaKfK1CWnc3eHZ52ZCT3",
+    "mergeSha": "c7f87153481006b5a46686a98a1063d02c6c734b",
+    "title": "nighttrace(sonar-AaKfK1CWnc3eHZ52ZCT3): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on 17c1303"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/FromBCD.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change correctly replaces parseInt with Number.parseInt for consistency and clarity."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T23:26:16.351Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 76,
+    "jobId": "sonar-AaKfK055nc3eHZ52ZCSX",
+    "mergeSha": "17c13034ed789282d9acd9dd161dd009bbc4d4f0",
+    "title": "nighttrace(sonar-AaKfK055nc3eHZ52ZCSX): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on 17c1303"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/ToBCD.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change replaces parseInt with Number.parseInt, which is a minor improvement for clarity and consistency, and does not introduce any functional issues."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T23:25:55.447Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 77,
+    "jobId": "sonar-AaKfK07Inc3eHZ52ZCSq",
+    "mergeSha": "b59f9055edea54ae7039262f3eebff046479ba04",
+    "title": "nighttrace(sonar-AaKfK07Inc3eHZ52ZCSq): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseFloat` over `parseFloat`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "NOT_RUN",
+        "detail": "SonarQube has not analysed the merge commit yet"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on 17c1303"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/FromUNIXTimestamp.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change is functionally equivalent and aligns with SonarQube's CODE_SMELL recommendation."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T23:25:34.920Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 80,
+    "jobId": "sonar-AaKfK1C-nc3eHZ52ZCUA",
+    "mergeSha": "ec9db9dd115e924087988500615f766d171d2f0f",
+    "title": "nighttrace(sonar-AaKfK1C-nc3eHZ52ZCUA): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on 9c79be7"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/FormatMACAddresses.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change correctly implements SonarQube's CODE_SMELL recommendation by using Number.parseInt instead of parseInt, which is a stylistic improvement without functional impact."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T23:39:03.008Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 81,
+    "jobId": "sonar-AaKfK09xnc3eHZ52ZCS8",
+    "mergeSha": "9c79be7aaa1cb8e3809524b592fc2d0b40be1a1e",
+    "title": "nighttrace(sonar-AaKfK09xnc3eHZ52ZCS8): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on 9c79be7"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/FromCharcode.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change replaces parseInt with Number.parseInt, which is a minor improvement for clarity and consistency, and does not introduce any functional issues."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T23:38:42.215Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 82,
+    "jobId": "sonar-AaKfK1D4nc3eHZ52ZCUW",
+    "mergeSha": "1961ba4b31ed5c0a2bf8b45e91af4a8196741eb4",
+    "title": "nighttrace(sonar-AaKfK1D4nc3eHZ52ZCUW): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "NOT_RUN",
+        "detail": "SonarQube has not analysed the merge commit yet"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on 9c79be7"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/FromOctal.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change replaces parseInt with Number.parseInt in FromOctal.mjs, which is a minor stylistic improvement that does not affect functionality."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T23:38:20.451Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 86,
+    "jobId": "sonar-AaKfK072nc3eHZ52ZCSy",
+    "mergeSha": "c8909334fec2b600c691d5a9d2437a4914e6da88",
+    "title": "nighttrace(sonar-AaKfK072nc3eHZ52ZCSy): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on 0a28886"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/ParseCSR.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change replaces parseInt with Number.parseInt, which is a minor stylistic improvement that does not affect functionality."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T23:57:02.683Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 87,
+    "jobId": "sonar-AaKfK083nc3eHZ52ZCS0",
+    "mergeSha": "0a28886f7494f88767338e5f6158dade31d307a6",
+    "title": "nighttrace(sonar-AaKfK083nc3eHZ52ZCS0): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on 0a28886"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/IPv6TransitionAddresses.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change replaces parseInt with Number.parseInt, which is a minor stylistic improvement and does not affect functionality."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T23:56:40.247Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 88,
+    "jobId": "sonar-AaKfK1Esnc3eHZ52ZCUj",
+    "mergeSha": "7fd60baf392b7417a28e2bc4dd82f0235e604aff",
+    "title": "nighttrace(sonar-AaKfK1Esnc3eHZ52ZCUj): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "NOT_RUN",
+        "detail": "SonarQube has not analysed the merge commit yet"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on 0a28886"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/ChaCha.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change from parseInt to Number.parseInt is a minor stylistic improvement recommended by SonarQube, and does not affect functionality."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T23:56:16.447Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 91,
+    "jobId": "sonar-AaKfK1KZnc3eHZ52ZCW-",
+    "mergeSha": "b19a9a185b661dcbbcfe94cddaa169dc4933a1c9",
+    "title": "nighttrace(sonar-AaKfK1KZnc3eHZ52ZCW-): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on 3cf39d9"
+      },
+      "testsReach": {
+        "state": "FAIL",
+        "detail": "the tests still pass with src/web/waiters/TabWaiter.mjs broken: no test reaches it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The changes replace parseInt with Number.parseInt, which is a SonarQube code smell fix that improves code clarity and consistency."
+      }
+    },
+    "verdict": "SUSPECT",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-23T00:11:48.252Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 92,
+    "jobId": "sonar-AaKfK1IBnc3eHZ52ZCVb",
+    "mergeSha": "3cf39d9ddb8519630c90dc73bf3e02a2a740b4d4",
+    "title": "nighttrace(sonar-AaKfK1IBnc3eHZ52ZCVb): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on 3cf39d9"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/lib/FileType.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The changes correctly implement a SonarQube CODE_SMELL fix by standardizing parseInt usage to Number.parseInt for better code clarity and consistency."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-23T00:11:21.048Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 93,
+    "jobId": "sonar-AaKfK1DAnc3eHZ52ZCUC",
+    "mergeSha": "ded28ebb71d842d11842e08e72adf1e3208aa64a",
+    "title": "nighttrace(sonar-AaKfK1DAnc3eHZ52ZCUC): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "NOT_RUN",
+        "detail": "SonarQube has not analysed the merge commit yet"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on 3cf39d9"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/ToQuotedPrintable.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change replaces parseInt with Number.parseInt, which is a minor stylistic improvement that does not affect functionality."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-23T00:10:51.536Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 94,
+    "jobId": "sonar-AaKfK1AOnc3eHZ52ZCTd",
+    "mergeSha": "7e45349ff1dcde5d2d0ee4b8c720ebf64f47cf70",
+    "title": "nighttrace(sonar-AaKfK1AOnc3eHZ52ZCTd): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on 692eda6"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/ParseUNIXFilePermissions.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change is a valid SonarQube CODE_SMELL fix that improves code explicitness by using Number.parseInt instead of parseInt, without changing any functionality."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-23T00:25:48.703Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 95,
+    "jobId": "sonar-AaKfK1Kbnc3eHZ52ZCXD",
+    "mergeSha": "692eda63c68431132aea88921443a63eb6f438a8",
+    "title": "nighttrace(sonar-AaKfK1Kbnc3eHZ52ZCXD): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on 692eda6"
+      },
+      "testsReach": {
+        "state": "FAIL",
+        "detail": "the tests still pass with src/web/waiters/OptionsWaiter.mjs broken: no test reaches it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change replaces global parseInt with Number.parseInt which is a minor refactor and does not introduce any functional issues."
+      }
+    },
+    "verdict": "SUSPECT",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-23T00:25:24.961Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 96,
+    "jobId": "sonar-AaKfK1Hknc3eHZ52ZCVS",
+    "mergeSha": "3c8b0b79c6c5b58cd4272f6f7e209e4d63d666c4",
+    "title": "nighttrace(sonar-AaKfK1Hknc3eHZ52ZCVS): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "NOT_RUN",
+        "detail": "SonarQube has not analysed the merge commit yet"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on 692eda6"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/lib/AudioParsers.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change replaces parseInt with Number.parseInt, which is a minor stylistic improvement that does not affect functionality."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-23T00:24:56.715Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 99,
+    "jobId": "sonar-AaKfK1Junc3eHZ52ZCWg",
+    "mergeSha": "4f2fc06ac0021370f16646131a126747dbb072a2",
+    "title": "nighttrace(sonar-AaKfK1Junc3eHZ52ZCWg): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on 9876b54"
+      },
+      "testsReach": {
+        "state": "FAIL",
+        "detail": "the tests still pass with src/web/workers/InputWorker.mjs broken: no test reaches it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: All instances of `parseInt` have been consistently replaced with `Number.parseInt` in the InputWorker.mjs file, which aligns with the SonarQube CODE_SMELL fix."
+      }
+    },
+    "verdict": "SUSPECT",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-23T00:41:50.045Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 100,
+    "jobId": "sonar-AaKfK1J1nc3eHZ52ZCWs",
+    "mergeSha": "9876b542a214c0c362765115c5b3cb3fab3aff12",
+    "title": "nighttrace(sonar-AaKfK1J1nc3eHZ52ZCWs): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on 9876b54"
+      },
+      "testsReach": {
+        "state": "FAIL",
+        "detail": "the tests still pass with src/web/utils/statusBar.mjs broken: no test reaches it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change correctly updates parseInt to Number.parseInt for consistency with SonarQube's CODE_SMELL (MINOR) recommendation."
+      }
+    },
+    "verdict": "SUSPECT",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-23T00:41:21.254Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 101,
+    "jobId": "sonar-AaKfK1Kknc3eHZ52ZCXL",
+    "mergeSha": "a2236fa210d264098d4cdc2659e8ef19a29f142f",
+    "title": "nighttrace(sonar-AaKfK1Kknc3eHZ52ZCXL): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "NOT_RUN",
+        "detail": "SonarQube has not analysed the merge commit yet"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on 9876b54"
+      },
+      "testsReach": {
+        "state": "FAIL",
+        "detail": "the tests still pass with src/web/waiters/OutputWaiter.mjs broken: no test reaches it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The changes consistently replace parseInt with Number.parseInt across all instances in the file, which aligns with the SonarQube issue's recommendation to prefer Number.parseInt over parseInt."
+      }
+    },
+    "verdict": "SUSPECT",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-23T00:40:50.333Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 105,
+    "jobId": "sonar-AaKfK1B7nc3eHZ52ZCT0",
+    "mergeSha": "903a91add2ba0d3359ae320275bc8e145ed7362e",
+    "title": "nighttrace(sonar-AaKfK1B7nc3eHZ52ZCT0): Fix SonarQube CODE_SMELL (MAJOR): Use `Math.trunc` instead of `| 0`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on 5d52a1d"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/ToHex.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The changes replace | 0 with Math.trunc for consistent behavior in integer conversion, which is a SonarQube CODE_SMELL fix."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-23T00:57:36.632Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 106,
+    "jobId": "sonar-AaKfK08Snc3eHZ52ZCSz",
+    "mergeSha": "5d52a1d4be4236b0117bff25e5929841c78ac867",
+    "title": "nighttrace(sonar-AaKfK08Snc3eHZ52ZCSz): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on 5d52a1d"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/Colossus.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change correctly replaces `parseInt` with `Number.parseInt` to address the SonarQube CODE_SMELL, and the code still functions as expected."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-23T00:57:14.893Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 107,
+    "jobId": "sonar-AaKfK1EQnc3eHZ52ZCUb",
+    "mergeSha": "a50e69939fe82b63b68affa7ebc85e95c10893b1",
+    "title": "nighttrace(sonar-AaKfK1EQnc3eHZ52ZCUb): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "NOT_RUN",
+        "detail": "SonarQube has not analysed the merge commit yet"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on 5d52a1d"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/Lorenz.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The changes are stylistic improvements that maintain identical functionality while improving code clarity and consistency with SonarQube recommendations."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-23T00:56:56.448Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 111,
+    "jobId": "sonar-AaKfK1DBnc3eHZ52ZCUD",
+    "mergeSha": "3d7179ee634e6a928fa1544d5c95d7636fddefe8",
+    "title": "nighttrace(sonar-AaKfK1DBnc3eHZ52ZCUD): Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "FAIL",
+        "detail": "the issue is still OPEN after the merge was analysed"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on d8deefe"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/DefangIPAddresses.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The regex simplification improves performance without changing functional behavior, addressing the SonarQube CODE_SMELL issue."
+      }
+    },
+    "verdict": "BAD",
+    "needsRevert": true,
+    "tries": 1,
+    "auditedAt": "2026-12-23T01:14:28.615Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 112,
+    "jobId": "sonar-AaKfK1KOnc3eHZ52ZCW2",
+    "mergeSha": "d8deefe7ee1097a531b1b4aedc55e884de3daf78",
+    "title": "nighttrace(sonar-AaKfK1KOnc3eHZ52ZCW2): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on d8deefe"
+      },
+      "testsReach": {
+        "state": "FAIL",
+        "detail": "the tests still pass with src/web/waiters/WorkerWaiter.mjs broken: no test reaches it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change replaces `parseInt` with `Number.parseInt`, which is a minor stylistic improvement that does not affect functionality."
+      }
+    },
+    "verdict": "SUSPECT",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-23T01:14:02.741Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 113,
+    "jobId": "sonar-AaKfK1IOnc3eHZ52ZCV6",
+    "mergeSha": "00cc618fa3af57ec0e8cd49a4ee60d478b84d458",
+    "title": "nighttrace(sonar-AaKfK1IOnc3eHZ52ZCV6): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseFloat` over `parseFloat`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on d8deefe"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/lib/ConvertCoordinates.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The changes replace parseFloat with Number.parseFloat, which is a minor stylistic improvement that does not alter functionality."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 2,
+    "auditedAt": "2026-12-23T02:30:07.760Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 114,
+    "jobId": "sonar-AaKfK1Fonc3eHZ52ZCUr",
+    "mergeSha": "54c42754c30846deb173224b0582fbd480c74051",
+    "title": "nighttrace(sonar-AaKfK1Fonc3eHZ52ZCUr): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on d65bda9"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/lib/IP.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The changes consistently replace parseInt with Number.parseInt for clarity and to avoid potential issues with global scope pollution."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 2,
+    "auditedAt": "2026-12-23T02:30:07.568Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 115,
+    "jobId": "sonar-AaKfK0_Onc3eHZ52ZCTP",
+    "mergeSha": "d65bda912d257f56afe57dbd423c03e1e82f4fe4",
+    "title": "nighttrace(sonar-AaKfK0_Onc3eHZ52ZCTP): Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "FAIL",
+        "detail": "the issue is still OPEN after the merge was analysed"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on d65bda9"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/GenericCodeBeautify.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The regex change improves performance by eliminating backtracking issues that caused super-linear runtime, which is exactly what the SonarQube issue reported."
+      }
+    },
+    "verdict": "BAD",
+    "needsRevert": true,
+    "tries": 1,
+    "auditedAt": "2026-12-23T01:31:55.841Z"
+  },
+  {
+    "repo": "vitatAkhil/CyberChef",
+    "pr": 116,
+    "jobId": "sonar-AaKfK07bnc3eHZ52ZCSt",
+    "mergeSha": "39b8a6ce4c354970a97627556157f7d472dbf492",
+    "title": "nighttrace(sonar-AaKfK07bnc3eHZ52ZCSt): Fix SonarQube CODE_SMELL (MAJOR): Use `Math.trunc` instead of `| 0`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on d65bda9"
+      },
+      "testsReach": {
+        "state": "PASS",
+        "detail": "the tests fail when src/core/operations/ToBase58.mjs is broken, so they load it"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The changes replace the bitwise OR operator with `Math.trunc` for integer conversion, which is more explicit and readable without changing the functional behavior."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 2,
+    "auditedAt": "2026-12-23T02:30:07.132Z"
+  }
+]

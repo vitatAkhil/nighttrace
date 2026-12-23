@@ -1,0 +1,40 @@
+## NightTrace Job: sonar-AaKfK1Junc3eHZ52ZCWg
+
+**Title:** Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.
+**Kind:** issue-fix
+**Risk Score:** 35
+
+### What was picked
+Fix the SonarQube CODE_SMELL issue "Prefer `Number.parseInt` over `parseInt`." in src/web/workers/InputWorker.mjs. Make the minimal change needed. Run all tests to ensure no regressions.
+
+### Changes
+```
+src/web/workers/InputWorker.mjs | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+Perfect! I can see that there are no more instances of the old `parseInt(` pattern in the file, which confirms all our changes were applied correctly.
+
+To summarize what was done:
+1. Identified 7 instances of `parseInt` in `/home/viratakhil/CyberChef/src/web/workers/InputWorker.mjs`
+2. Replaced each with `Number.parseInt` to address the SonarQube CODE_SMELL issue
+3. Ran all tests to ensure no regressions were introduced
+4. Confirmed all tests pass (290 Node API tests + 2329 operation tests)
+
+The changes were minimal and targeted, addressing exactly what was requested in the SonarQube issue without affecting any other functionality.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

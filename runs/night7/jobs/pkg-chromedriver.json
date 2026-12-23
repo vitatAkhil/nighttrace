@@ -1,0 +1,19 @@
+{
+  "id": "pkg-chromedriver",
+  "kind": "package-update",
+  "title": "Update chromedriver from 152.0.3 to 159.0.2",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "chromedriver is updated to 159.0.2 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "chromedriver",
+  "version": "159.0.2",
+  "instructions": "NightTrace has already installed chromedriver@159.0.2. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 50,
+  "reason": "outdated package chromedriver"
+}

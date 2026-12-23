@@ -1,0 +1,42 @@
+## NightTrace Job: pkg--babel-eslint-parser
+
+**Title:** Update @babel/eslint-parser from 8.1.5 to 8.1.8
+**Kind:** package-update
+**Risk Score:** 20
+
+### What was picked
+NightTrace has already installed @babel/eslint-parser@8.1.8. Fix the code and tests that break because of the new version. Do not run npm install.
+
+### Changes
+```
+package-lock.json | 8 ++++----
+ package.json      | 4 ++--
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+Let me also check if there are any specific tests that might be using the eslint parser or related functionality:
+
+Based on my investigation, I've found that:
+
+1. The @babel/eslint-parser is currently at version 8.1.8 in package.json (line 42)
+2. All tests are passing when run with `npm test` 
+3. Linting with `npx grunt lint` also passes
+4. The ESLint configuration in eslint.config.mjs properly uses @babel/eslint-parser as the parser
+
+Since the tests pass and there are no linting errors, it appears that the update from 8.1.5 to 8.1.8 of @babel/eslint-parser is working correctly without requiring any code changes.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

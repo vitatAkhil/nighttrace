@@ -1,0 +1,19 @@
+{
+  "id": "pkg--codemirror-view",
+  "kind": "package-update",
+  "title": "Update @codemirror/view from 6.44.2 to 6.44.4",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "@codemirror/view is updated to 6.44.4 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "@codemirror/view",
+  "version": "6.44.4",
+  "instructions": "NightTrace has already installed @codemirror/view@6.44.4. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 20,
+  "reason": "outdated package @codemirror/view"
+}

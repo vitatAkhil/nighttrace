@@ -1,0 +1,82 @@
+{
+  "workflowRunId": "workflow_run_9e59bc5b-b1ac-4420-a4c2-c3d30319bd7d",
+  "checkpoint": {
+    "id": "workflow_checkpoint_a224215e-639a-41b5-8ba5-6a8104d81808",
+    "phase": "waiting",
+    "superstep": 1,
+    "createdAt": "2026-12-22T22:50:46.795Z",
+    "completedNodeIds": [
+      "input"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "pause"
+    ],
+    "matchedEdgeIds": [
+      "input-pause"
+    ],
+    "nextNodeIds": [
+      "pause"
+    ],
+    "state": {
+      "input": {
+        "reason": "major version update: bootstrap 4 to 5"
+      },
+      "nodes": {
+        "input": {
+          "reason": "major version update: bootstrap 4 to 5"
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-22T22:50:46.795Z",
+          "endedAt": "2026-12-22T22:50:46.795Z",
+          "input": {
+            "reason": "major version update: bootstrap 4 to 5"
+          },
+          "output": {
+            "reason": "major version update: bootstrap 4 to 5"
+          }
+        },
+        {
+          "nodeId": "pause",
+          "kind": "approval",
+          "status": "waiting",
+          "superstep": 1,
+          "startedAt": "2026-12-22T22:50:46.795Z",
+          "endedAt": "2026-12-22T22:50:46.795Z",
+          "input": {
+            "reason": "major version update: bootstrap 4 to 5"
+          },
+          "output": {
+            "waiting": {
+              "kind": "approval",
+              "nodeId": "pause",
+              "reason": "major version update: bootstrap 4 to 5",
+              "approvalId": "pause",
+              "expiresAt": "2026-12-25T22:50:46.795Z",
+              "input": {
+                "reason": "major version update: bootstrap 4 to 5"
+              }
+            }
+          },
+          "waiting": {
+            "kind": "approval",
+            "nodeId": "pause",
+            "reason": "major version update: bootstrap 4 to 5",
+            "approvalId": "pause",
+            "expiresAt": "2026-12-25T22:50:46.795Z",
+            "input": {
+              "reason": "major version update: bootstrap 4 to 5"
+            }
+          }
+        }
+      ]
+    },
+    "graphFingerprint": "e3a426c4809c87c5732f3df5bbb1044cbe3f160337104d4864e11b862e2c5841"
+  }
+}

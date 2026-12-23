@@ -1,0 +1,16 @@
+{
+  "id": "sonar-AaKfK1Junc3eHZ52ZCWm",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube CODE_SMELL (MINOR): Do not use an object literal as default for parameter `fileData`.",
+  "files": [
+    "src/web/workers/InputWorker.mjs"
+  ],
+  "done": "SonarQube issue AaKfK1Junc3eHZ52ZCWm is resolved",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "instructions": "Fix the SonarQube CODE_SMELL issue \"Do not use an object literal as default for parameter `fileData`.\" in src/web/workers/InputWorker.mjs. Make the minimal change needed. Run all tests to ensure no regressions.",
+  "riskScore": 35,
+  "reason": "SonarQube issue AaKfK1Junc3eHZ52ZCWm"
+}

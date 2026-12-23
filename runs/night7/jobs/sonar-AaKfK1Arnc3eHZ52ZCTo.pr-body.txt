@@ -1,0 +1,30 @@
+## NightTrace Job: sonar-AaKfK1Arnc3eHZ52ZCTo
+
+**Title:** Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.
+**Kind:** issue-fix
+**Risk Score:** 25
+
+### What was picked
+Fix the SonarQube CODE_SMELL issue "Prefer `Number.NaN` over `NaN`." in src/core/operations/Subtract.mjs. Make the minimal change needed. Run all tests to ensure no regressions.
+
+### Changes
+```
+src/core/operations/Subtract.mjs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

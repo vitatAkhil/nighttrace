@@ -1,0 +1,37 @@
+## NightTrace Job: sonar-AaKfK07bnc3eHZ52ZCSt
+
+**Title:** Fix SonarQube CODE_SMELL (MAJOR): Use `Math.trunc` instead of `| 0`.
+**Kind:** issue-fix
+**Risk Score:** 35
+
+### What was picked
+Fix the SonarQube CODE_SMELL issue "Use `Math.trunc` instead of `| 0`." in src/core/operations/ToBase58.mjs. Make the minimal change needed. Run all tests to ensure no regressions.
+
+### Changes
+```
+src/core/operations/ToBase58.mjs | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+Perfect! All tests are passing. I have successfully resolved the SonarQube CODE_SMELL issue by replacing `| 0` with `Math.trunc` in the ToBase58.mjs file. The changes were made to both instances where `| 0` was used:
+
+1. Line 68: `carry = (carry / 58) | 0;` → `carry = Math.trunc(carry / 58);`
+2. Line 70: `carry = (carry / 58) | 0;` → `carry = Math.trunc(carry / 58);`
+
+The fix is minimal and addresses exactly what was requested in the task. All tests continue to pass, confirming that no regressions were introduced.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

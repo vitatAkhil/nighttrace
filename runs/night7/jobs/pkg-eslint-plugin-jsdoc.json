@@ -1,0 +1,19 @@
+{
+  "id": "pkg-eslint-plugin-jsdoc",
+  "kind": "package-update",
+  "title": "Update eslint-plugin-jsdoc from 64.5.4 to 65.8.8",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "eslint-plugin-jsdoc is updated to 65.8.8 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "eslint-plugin-jsdoc",
+  "version": "65.8.8",
+  "instructions": "NightTrace has already installed eslint-plugin-jsdoc@65.8.8. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 50,
+  "reason": "outdated package eslint-plugin-jsdoc"
+}

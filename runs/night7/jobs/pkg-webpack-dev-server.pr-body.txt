@@ -1,0 +1,41 @@
+## NightTrace Job: pkg-webpack-dev-server
+
+**Title:** Update webpack-dev-server from 6.2.1 to 6.4.1
+**Kind:** package-update
+**Risk Score:** 20
+
+### What was picked
+NightTrace has already installed webpack-dev-server@6.4.1. Fix the code and tests that break because of the new version. Do not run npm install.
+
+### Changes
+```
+package-lock.json | 343 ++----------------------------------------------------
+ package.json      |   2 +-
+ 2 files changed, 11 insertions(+), 334 deletions(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+Based on my investigation, I can see that:
+
+1. The webpack-dev-server is already at version 6.4.1 in the package.json file (line 92)
+2. All tests are passing successfully with this version
+3. There are no breaking changes or issues to fix
+
+The job asks to update webpack-dev-server from 6.2.1 to 6.4.1, but it's already at 6.4.1. The NightTrace environment has already installed the correct version and all tests pass.
+
+Since there are no actual code changes needed and all tests are passing, I can conclude that this job is complete.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

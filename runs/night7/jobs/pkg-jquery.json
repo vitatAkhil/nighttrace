@@ -1,0 +1,19 @@
+{
+  "id": "pkg-jquery",
+  "kind": "package-update",
+  "title": "Update jquery from 3.8.0 to 4.1.0",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "jquery is updated to 4.1.0 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "jquery",
+  "version": "4.1.0",
+  "instructions": "NightTrace has already installed jquery@4.1.0. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 80,
+  "reason": "outdated package jquery"
+}

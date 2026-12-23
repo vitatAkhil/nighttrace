@@ -1,0 +1,76 @@
+{
+  "id": "pkg-chromedriver",
+  "kind": "package-update",
+  "title": "Update chromedriver from 152.0.3 to 159.0.2",
+  "riskScore": 50,
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "status": "merged",
+  "steps": [
+    "branch",
+    "fix",
+    "test",
+    "guard",
+    "push",
+    "gate"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "exitCode": 0
+    }
+  ],
+  "testResults": [
+    {
+      "run": 1,
+      "passed": true,
+      "output": "\n> cyberchef@11.7.0 test\n> npx grunt configTests && node --no-warnings --no-deprecation --openssl-legacy-provider tests/node/index.mjs && node --no-warnings --no-deprecation --openssl-legacy-provider --trace-uncaught tests/operations/index.mjs\n\nRunning \"clean:config\" (clean) task\n>> 26 paths cleaned.\n\nRunning \"clean:nodeConfig\" (clean) task\n>> 1 path cleaned.\n\nRunning \"exec:generateConfig\" (exec) task\n\n--- Regenerating config files. ---\ngenerateHTMLEntities: 1446 encode names, 2032 decode names, 586 aliases, 59 overrides applied.\nWritten operation index.\nWritten operation tests index.\nWritten OperationConfig.json\nWritten Ciphers module\nWritten Default module\nWritten Encodings module\nWritten Image module\nWritten Crypto module\nWritten Serialise module\nWritten Hashing module\nWritten Bletchley module\nWritten Compression module\nWritten Code module\nWritten Diff module\nWritten Shellcode module\nWritten Charts module\nWritten Regex module\nWritten PGP module\nWritten PublicKey module\nWritten Jq module\nWritten OCR module\nWritten URL module\nWritten UserAgent module\nWritten Protobuf module\nWritten File module\nWritten Handlebars module\nWritten Yara module\nWritten OpModules.mjs\n--- Config scripts finished. ---\n\n\nRunning \"exec:generateNodeIndex\" (exec) task\n\n--- Regenerating node index ---\n--- Node index generated. ---\n\n\nDone.\nRunning Node API tests...\n\nTOTAL\t290\nPASSING\t290\n\n\nRunning operation tests...\n\nTOTAL\t2329\nPASSING\t2329\n\n\n\n"
+    },
+    {
+      "run": 2,
+      "passed": true,
+      "output": "\n> cyberchef@11.7.0 test\n> npx grunt configTests && node --no-warnings --no-deprecation --openssl-legacy-provider tests/node/index.mjs && node --no-warnings --no-deprecation --openssl-legacy-provider --trace-uncaught tests/operations/index.mjs\n\nRunning \"clean:config\" (clean) task\n>> 26 paths cleaned.\n\nRunning \"clean:nodeConfig\" (clean) task\n>> 1 path cleaned.\n\nRunning \"exec:generateConfig\" (exec) task\n\n--- Regenerating config files. ---\ngenerateHTMLEntities: 1446 encode names, 2032 decode names, 586 aliases, 59 overrides applied.\nWritten operation index.\nWritten operation tests index.\nWritten OperationConfig.json\nWritten Ciphers module\nWritten Default module\nWritten Encodings module\nWritten Image module\nWritten Crypto module\nWritten Serialise module\nWritten Hashing module\nWritten Bletchley module\nWritten Compression module\nWritten Code module\nWritten Diff module\nWritten Shellcode module\nWritten Charts module\nWritten Regex module\nWritten PGP module\nWritten PublicKey module\nWritten Jq module\nWritten OCR module\nWritten URL module\nWritten UserAgent module\nWritten Protobuf module\nWritten File module\nWritten Handlebars module\nWritten Yara module\nWritten OpModules.mjs\n--- Config scripts finished. ---\n\n\nRunning \"exec:generateNodeIndex\" (exec) task\n\n--- Regenerating node index ---\n--- Node index generated. ---\n\n\nDone.\nRunning Node API tests...\n\nTOTAL\t290\nPASSING\t290\n\n\nRunning operation tests...\n\nTOTAL\t2329\nPASSING\t2329\n\n\n\n"
+    },
+    {
+      "run": 3,
+      "passed": true,
+      "output": "\n> cyberchef@11.7.0 test\n> npx grunt configTests && node --no-warnings --no-deprecation --openssl-legacy-provider tests/node/index.mjs && node --no-warnings --no-deprecation --openssl-legacy-provider --trace-uncaught tests/operations/index.mjs\n\nRunning \"clean:config\" (clean) task\n>> 26 paths cleaned.\n\nRunning \"clean:nodeConfig\" (clean) task\n>> 1 path cleaned.\n\nRunning \"exec:generateConfig\" (exec) task\n\n--- Regenerating config files. ---\ngenerateHTMLEntities: 1446 encode names, 2032 decode names, 586 aliases, 59 overrides applied.\nWritten operation index.\nWritten operation tests index.\nWritten OperationConfig.json\nWritten Ciphers module\nWritten Default module\nWritten Encodings module\nWritten Image module\nWritten Crypto module\nWritten Serialise module\nWritten Hashing module\nWritten Bletchley module\nWritten Compression module\nWritten Code module\nWritten Diff module\nWritten Shellcode module\nWritten Charts module\nWritten Regex module\nWritten PGP module\nWritten PublicKey module\nWritten Jq module\nWritten OCR module\nWritten URL module\nWritten UserAgent module\nWritten Protobuf module\nWritten File module\nWritten Handlebars module\nWritten Yara module\nWritten OpModules.mjs\n--- Config scripts finished. ---\n\n\nRunning \"exec:generateNodeIndex\" (exec) task\n\n--- Regenerating node index ---\n--- Node index generated. ---\n\n\nDone.\nRunning Node API tests...\n\nTOTAL\t290\nPASSING\t290\n\n\nRunning operation tests...\n\nTOTAL\t2329\nPASSING\t2329\n\n\n\n"
+    }
+  ],
+  "commitHash": "9df39d5cf8a3d8cd37ce32f17038b8c017ec7ec6",
+  "guardDetails": "all checks passed",
+  "prNumber": 23,
+  "prUrl": "https://github.com/vitatAkhil/CyberChef/pull/23",
+  "holdReason": "major version update: chromedriver 152 to 159",
+  "evidence": {
+    "sha": "9df39d5cf8a3d8cd37ce32f17038b8c017ec7ec6",
+    "tests": {
+      "runs": 3,
+      "passed": 3
+    },
+    "guard": "PASS",
+    "sonar": "PASS",
+    "checkedAt": "2026-12-22T20:54:57.154Z"
+  },
+  "testedSha": "9df39d5cf8a3d8cd37ce32f17038b8c017ec7ec6",
+  "testResultsData": [
+    {
+      "run": 1,
+      "passed": true,
+      "output": "\n> cyberchef@11.7.0 test\n> npx grunt configTests && node --no-warnings --no-deprecation --openssl-legacy-provider tests/node/index.mjs && node --no-warnings --no-deprecation --openssl-legacy-provider --trace-uncaught tests/operations/index.mjs\n\nRunning \"clean:config\" (clean) task\n>> 26 paths cleaned.\n\nRunning \"clean:nodeConfig\" (clean) task\n>> 1 path cleaned.\n\nRunning \"exec:generateConfig\" (exec) task\n\n--- Regenerating config files. ---\ngenerateHTMLEntities: 1446 encode names, 2032 decode names, 586 aliases, 59 overrides applied.\nWritten operation index.\nWritten operation tests index.\nWritten OperationConfig.json\nWritten Ciphers module\nWritten Default module\nWritten Encodings module\nWritten Image module\nWritten Crypto module\nWritten Serialise module\nWritten Hashing module\nWritten Bletchley module\nWritten Compression module\nWritten Code module\nWritten Diff module\nWritten Shellcode module\nWritten Charts module\nWritten Regex module\nWritten PGP module\nWritten PublicKey module\nWritten Jq module\nWritten OCR module\nWritten URL module\nWritten UserAgent module\nWritten Protobuf module\nWritten File module\nWritten Handlebars module\nWritten Yara module\nWritten OpModules.mjs\n--- Config scripts finished. ---\n\n\nRunning \"exec:generateNodeIndex\" (exec) task\n\n--- Regenerating node index ---\n--- Node index generated. ---\n\n\nDone.\nRunning Node API tests...\n\nTOTAL\t290\nPASSING\t290\n\n\nRunning operation tests...\n\nTOTAL\t2329\nPASSING\t2329\n\n\n\n"
+    },
+    {
+      "run": 2,
+      "passed": true,
+      "output": "\n> cyberchef@11.7.0 test\n> npx grunt configTests && node --no-warnings --no-deprecation --openssl-legacy-provider tests/node/index.mjs && node --no-warnings --no-deprecation --openssl-legacy-provider --trace-uncaught tests/operations/index.mjs\n\nRunning \"clean:config\" (clean) task\n>> 26 paths cleaned.\n\nRunning \"clean:nodeConfig\" (clean) task\n>> 1 path cleaned.\n\nRunning \"exec:generateConfig\" (exec) task\n\n--- Regenerating config files. ---\ngenerateHTMLEntities: 1446 encode names, 2032 decode names, 586 aliases, 59 overrides applied.\nWritten operation index.\nWritten operation tests index.\nWritten OperationConfig.json\nWritten Ciphers module\nWritten Default module\nWritten Encodings module\nWritten Image module\nWritten Crypto module\nWritten Serialise module\nWritten Hashing module\nWritten Bletchley module\nWritten Compression module\nWritten Code module\nWritten Diff module\nWritten Shellcode module\nWritten Charts module\nWritten Regex module\nWritten PGP module\nWritten PublicKey module\nWritten Jq module\nWritten OCR module\nWritten URL module\nWritten UserAgent module\nWritten Protobuf module\nWritten File module\nWritten Handlebars module\nWritten Yara module\nWritten OpModules.mjs\n--- Config scripts finished. ---\n\n\nRunning \"exec:generateNodeIndex\" (exec) task\n\n--- Regenerating node index ---\n--- Node index generated. ---\n\n\nDone.\nRunning Node API tests...\n\nTOTAL\t290\nPASSING\t290\n\n\nRunning operation tests...\n\nTOTAL\t2329\nPASSING\t2329\n\n\n\n"
+    },
+    {
+      "run": 3,
+      "passed": true,
+      "output": "\n> cyberchef@11.7.0 test\n> npx grunt configTests && node --no-warnings --no-deprecation --openssl-legacy-provider tests/node/index.mjs && node --no-warnings --no-deprecation --openssl-legacy-provider --trace-uncaught tests/operations/index.mjs\n\nRunning \"clean:config\" (clean) task\n>> 26 paths cleaned.\n\nRunning \"clean:nodeConfig\" (clean) task\n>> 1 path cleaned.\n\nRunning \"exec:generateConfig\" (exec) task\n\n--- Regenerating config files. ---\ngenerateHTMLEntities: 1446 encode names, 2032 decode names, 586 aliases, 59 overrides applied.\nWritten operation index.\nWritten operation tests index.\nWritten OperationConfig.json\nWritten Ciphers module\nWritten Default module\nWritten Encodings module\nWritten Image module\nWritten Crypto module\nWritten Serialise module\nWritten Hashing module\nWritten Bletchley module\nWritten Compression module\nWritten Code module\nWritten Diff module\nWritten Shellcode module\nWritten Charts module\nWritten Regex module\nWritten PGP module\nWritten PublicKey module\nWritten Jq module\nWritten OCR module\nWritten URL module\nWritten UserAgent module\nWritten Protobuf module\nWritten File module\nWritten Handlebars module\nWritten Yara module\nWritten OpModules.mjs\n--- Config scripts finished. ---\n\n\nRunning \"exec:generateNodeIndex\" (exec) task\n\n--- Regenerating node index ---\n--- Node index generated. ---\n\n\nDone.\nRunning Node API tests...\n\nTOTAL\t290\nPASSING\t290\n\n\nRunning operation tests...\n\nTOTAL\t2329\nPASSING\t2329\n\n\n\n"
+    }
+  ],
+  "reviewNote": "This is a routine dependency update for chromedriver from 152.0.3 to 159.0.2. The update is minimal, using semantic versioning (^159.0.2) which allows patch updates within the 159.x.x range. The project uses chromedriver only for UI testing via Nightwatch.js, and this update should not affect functi"
+}

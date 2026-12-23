@@ -1,0 +1,16 @@
+{
+  "id": "sonar-AaKfK1Ewnc3eHZ52ZCUk",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseFloat` over `parseFloat`.",
+  "files": [
+    "src/core/operations/FromFloat.mjs"
+  ],
+  "done": "SonarQube issue AaKfK1Ewnc3eHZ52ZCUk is resolved",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "instructions": "Fix the SonarQube CODE_SMELL issue \"Prefer `Number.parseFloat` over `parseFloat`.\" in src/core/operations/FromFloat.mjs. Make the minimal change needed. Run all tests to ensure no regressions.",
+  "riskScore": 25,
+  "reason": "SonarQube issue AaKfK1Ewnc3eHZ52ZCUk"
+}

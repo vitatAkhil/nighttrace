@@ -1,0 +1,34 @@
+## NightTrace Job: sonar-AaKfK083nc3eHZ52ZCS0
+
+**Title:** Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.
+**Kind:** issue-fix
+**Risk Score:** 30
+
+### What was picked
+Fix the SonarQube CODE_SMELL issue "Prefer `Number.parseInt` over `parseInt`." in src/core/operations/IPv6TransitionAddresses.mjs. Make the minimal change needed. Run all tests to ensure no regressions.
+
+### Changes
+```
+src/core/operations/IPv6TransitionAddresses.mjs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+Perfect! The tests are all passing. Let me also double-check that there are no other instances of `parseInt` that should be changed in this file by doing a broader search:
+
+I've verified that my fix is in place and all tests are passing. The SonarQube CODE_SMELL issue "Prefer `Number.parseInt` over `parseInt`" has been resolved by changing `parseInt(hex, 16)` to `Number.parseInt(hex, 16)` in the IPv6TransitionAddresses.mjs file. This was a minimal, targeted change that maintains all existing functionality while addressing the SonarQube recommendation.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

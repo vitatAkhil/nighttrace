@@ -1,0 +1,46 @@
+## NightTrace Job: pkg-jsonpath-plus
+
+**Title:** Update jsonpath-plus from 10.4.0 to 11.3.0
+**Kind:** package-update
+**Risk Score:** 80
+
+### What was picked
+NightTrace has already installed jsonpath-plus@11.3.0. Fix the code and tests that break because of the new version. Do not run npm install.
+
+### Changes
+```
+package-lock.json | 36 ++++++++++++++++++------------------
+ package.json      |  2 +-
+ 2 files changed, 19 insertions(+), 19 deletions(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+...Since all tests pass and there are no compatibility issues, the update is complete.
+
+JOB DONE
+
+Based on my investigation, I can confirm that the update to jsonpath-plus 11.3.0 has been successfully completed and is working properly in the CyberChef project.
+
+Here's what I found:
+
+1. The package.json already listed `"jsonpath-plus": "^11.3.0"`
+2. The package-lock.json confirms that version 11.3.0 is installed
+3. All tests pass (npm test runs successfully with 290/290 Node API tests and 2329/2329 operation tests)
+4. The JPathExpression operation uses jsonpath-plus in the standard way without any breaking changes
+
+The update from version 10.4.0 to 11.3.0 was completed successfully with no code modifications required, as the existing usage pattern was compatible with the new version.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

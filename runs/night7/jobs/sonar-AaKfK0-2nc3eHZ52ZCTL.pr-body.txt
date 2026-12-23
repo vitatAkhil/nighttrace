@@ -1,0 +1,38 @@
+## NightTrace Job: sonar-AaKfK0-2nc3eHZ52ZCTL
+
+**Title:** Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.
+**Kind:** issue-fix
+**Risk Score:** 25
+
+### What was picked
+Fix the SonarQube CODE_SMELL issue "Prefer `Number.parseInt` over `parseInt`." in src/core/operations/Salsa20.mjs. Make the minimal change needed. Run all tests to ensure no regressions.
+
+### Changes
+```
+src/core/operations/Salsa20.mjs | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+I've successfully fixed the SonarQube CODE_SMELL issue by replacing `parseInt` with `Number.parseInt` in the Salsa20 operation file. 
+
+The changes I made:
+1. Line 73: Changed `rounds = parseInt(args[3], 10),` to `rounds = Number.parseInt(args[3], 10),`
+2. Line 84: Changed `nonce = Utils.intToByteArray(parseInt(args[1].string, 10), 8, "little");` to `nonce = Utils.intToByteArray(Number.parseInt(args[1].string, 10), 8, "little");`
+
+These are minimal, targeted changes that address exactly what SonarQube requested. I've verified that all tests still pass, ensuring no regressions were introduced.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

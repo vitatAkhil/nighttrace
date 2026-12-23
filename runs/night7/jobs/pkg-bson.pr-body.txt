@@ -1,0 +1,40 @@
+## NightTrace Job: pkg-bson
+
+**Title:** Update bson from 7.3.4 to 7.4.0
+**Kind:** package-update
+**Risk Score:** 20
+
+### What was picked
+NightTrace has already installed bson@7.4.0. Fix the code and tests that break because of the new version. Do not run npm install.
+
+### Changes
+```
+package-lock.json | 8 ++++----
+ package.json      | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+Based on my investigation, I can see that:
+
+1. The bson package has already been updated to version 7.4.0 in both package.json and package-lock.json
+2. All tests are passing (290 Node API tests and 2329 operation tests)
+3. The code that uses bson in the CyberChef operations (BSONDeserialise, BSONSerialise, ParseObjectIDTimestamp) is compatible with version 7.4.0
+4. No changes were needed to fix breakages because the update didn't introduce any compatibility issues
+
+The job is complete. All tests pass and the bson package has been successfully updated from 7.3.4 to 7.4.0.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

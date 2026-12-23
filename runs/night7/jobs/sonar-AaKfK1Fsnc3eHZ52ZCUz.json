@@ -1,0 +1,16 @@
+{
+  "id": "sonar-AaKfK1Fsnc3eHZ52ZCUz",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+  "files": [
+    "src/core/lib/Colossus.mjs"
+  ],
+  "done": "SonarQube issue AaKfK1Fsnc3eHZ52ZCUz is resolved",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "instructions": "Fix the SonarQube CODE_SMELL issue \"Prefer `Number.parseInt` over `parseInt`.\" in src/core/lib/Colossus.mjs. Make the minimal change needed. Run all tests to ensure no regressions.",
+  "riskScore": 30,
+  "reason": "SonarQube issue AaKfK1Fsnc3eHZ52ZCUz"
+}

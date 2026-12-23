@@ -1,0 +1,19 @@
+{
+  "id": "pkg-webpack",
+  "kind": "package-update",
+  "title": "Update webpack from 5.110.3 to 5.114.1",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "webpack is updated to 5.114.1 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "webpack",
+  "version": "5.114.1",
+  "instructions": "NightTrace has already installed webpack@5.114.1. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 20,
+  "reason": "outdated package webpack"
+}

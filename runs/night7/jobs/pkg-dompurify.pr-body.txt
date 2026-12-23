@@ -1,0 +1,31 @@
+## NightTrace Job: pkg-dompurify
+
+**Title:** Update dompurify from 3.5.1 to 3.5.2
+**Kind:** package-update
+**Risk Score:** 20
+
+### What was picked
+NightTrace has already installed dompurify@3.5.2. Fix the code and tests that break because of the new version. Do not run npm install.
+
+### Changes
+```
+package-lock.json | 8 ++++----
+ package.json      | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

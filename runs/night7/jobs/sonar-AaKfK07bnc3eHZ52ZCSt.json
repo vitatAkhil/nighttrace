@@ -1,0 +1,16 @@
+{
+  "id": "sonar-AaKfK07bnc3eHZ52ZCSt",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube CODE_SMELL (MAJOR): Use `Math.trunc` instead of `| 0`.",
+  "files": [
+    "src/core/operations/ToBase58.mjs"
+  ],
+  "done": "SonarQube issue AaKfK07bnc3eHZ52ZCSt is resolved",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "instructions": "Fix the SonarQube CODE_SMELL issue \"Use `Math.trunc` instead of `| 0`.\" in src/core/operations/ToBase58.mjs. Make the minimal change needed. Run all tests to ensure no regressions.",
+  "riskScore": 35,
+  "reason": "SonarQube issue AaKfK07bnc3eHZ52ZCSt"
+}
