@@ -200,6 +200,19 @@ function createRoundWorkflow(): any {
 	}).workflow;
 }
 
+/** The night-log line for a round with no new jobs. A round that Omega did not finish is not called an empty round. */
+export function noJobsLine(round: number, status: string | undefined): string {
+	if (status === undefined || status === "succeeded") return `round ${round}: no new jobs`;
+	return `round ${round}: Omega ended the round as ${status}, so no jobs were read from it`;
+}
+
+/** The last line of the night. It says so when the report run did not succeed. */
+export function finishedLine(time: string, rounds: number, reportStatus: string | undefined): string {
+	const line = `Night finished: ${time} after ${rounds} rounds`;
+	if (reportStatus === undefined || reportStatus === "succeeded") return line;
+	return `${line}; the morning report was not written (Omega ended the report run as ${reportStatus})`;
+}
+
 export function createReportWorkflow(): any {
 	return defineWorkflow({
 		id: "nighttrace-report",
@@ -474,7 +487,7 @@ export async function runNight(nightDir: string, target: string, until?: string)
 		const leadOutput = result?.output as { jobCount?: number } | undefined;
 		const newCount = leadOutput?.jobCount ?? 0;
 		if (newCount === 0) {
-			await appendLog("NightTrace", `round ${roundState.round}: no new jobs`);
+			await appendLog("NightTrace", noJobsLine(roundState.round, result?.status));
 			break;
 		}
 
@@ -563,7 +576,7 @@ export async function runNight(nightDir: string, target: string, until?: string)
 
 	const runner = createRunner(nightDir, `${nightName}-report`, trace);
 	const reportWorkflow = createReportWorkflow();
-	await runner.run(reportWorkflow, {
+	const reportRun = await runner.run(reportWorkflow, {
 		input: {
 target: resolvedTarget,
 			roundsCompleted: roundState.roundsCompleted,
@@ -574,5 +587,5 @@ target: resolvedTarget,
 		}
 	});
 
-	await appendLog("NightTrace", `Night finished: ${toIsoWithTz(new Date())} after ${roundState.roundsCompleted} rounds`);
+	await appendLog("NightTrace", finishedLine(toIsoWithTz(new Date()), roundState.roundsCompleted, reportRun?.status));
 }
