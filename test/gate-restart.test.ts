@@ -178,6 +178,17 @@ function assertMergedWithOwnRuns(j: PushedJob, record: { status: string; evidenc
 	assert.equal(merges(j)[0][merges(j)[0].indexOf("--match-head-commit") + 1], sha);
 }
 
+/** Another stand-in for Tirion, for one test: it runs `change` in the target and answers JOB DONE. */
+function tirionThat(j: PushedJob, change: string): void {
+	process.env.TIRION_BIN = program(j.base, "other-tirion", [
+		'import { rmSync, writeFileSync } from "node:fs";',
+		"const argv = process.argv.slice(2);",
+		"const at = (flag) => argv[argv.indexOf(flag) + 1];",
+		change,
+		'if (argv.includes("--result-file")) writeFileSync(at("--result-file"), JSON.stringify({ session_id: "fake", exit_code: 0, final_text: "JOB DONE", tools: { calls: [] } }));',
+	].join(String.fromCharCode(10)));
+}
+
 test("kill during the gate fix: the half-done changes go to git's stash and the gate fix starts again", async () => {
 	const j = pushedJob("kill-in-fix");
 	writeFileSync(join(j.target, "lib/utils.js"), "export const ok = 'half';\n");
@@ -294,10 +305,29 @@ test("re-check of a waiting PR: a PR the Checker held is not merged", async () =
 	assert.equal(pr.merges().length, 0);
 });
 
+test("a gate fix that changes nothing: the job gives up, and nothing is merged", async () => {
+	const j = pushedJob("fix-nothing");
+	tirionThat(j, "");
+	const record = await runGate(j, fakeSonar(j, j.shaA));
+	assert.equal(record.status, "gave-up");
+	assert.match(String(record.gaveUpReason), /the gate fix changed nothing/);
+	assert.equal(merges(j).length, 0);
+});
+
 test("testedMismatch: test runs count only for the commit they ran on", () => {
 	assert.equal(testedMismatch(SHA_X, SHA_X), undefined);
 	assert.equal(testedMismatch(SHA_X, undefined), "NightTrace kept no test runs for this PR");
 	assert.equal(testedMismatch(SHA_X, SHA_Y), "the test runs are for commit bbbbbbb, but the PR's latest commit is aaaaaaa");
+});
+
+test("a gate fix that deletes a test: the guard sees the gate fix itself, and it is not pushed", async () => {
+	const j = pushedJob("fix-deletes-test");
+	tirionThat(j, 'if (argv.includes("--cd")) rmSync(at("--cd") + "/test/basic.test.js");');
+	const record = await runGate(j, fakeSonar(j, j.shaA));
+	assert.equal(record.status, "gave-up");
+	assert.match(String(record.gaveUpReason), /guard: .*test file deleted/);
+	assert.equal(forkHead(j), j.shaA);
+	assert.equal(merges(j).length, 0);
 });
 
 test("a gate fix that cannot be pushed: the job gives up at once, with no evidence and no merge", async () => {
