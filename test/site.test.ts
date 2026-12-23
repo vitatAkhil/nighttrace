@@ -12,7 +12,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const { readNights, writeSite } = await import("../dist/site.js");
-const { dataBlock, emptyPage, esc, page, shifts } = await import("../dist/site-page.js");
+const { dataBlock, emptyPage, page, shifts } = await import("../dist/site-page.js");
+const { esc } = await import("../dist/hero.js");
 const { CLIENT, STYLE } = await import("../dist/site-assets.js");
 
 const root = mkdtempSync(join(tmpdir(), "nighttrace-site-"));
@@ -51,6 +52,7 @@ test("site: a night's page shows its totals, the list of nights and the table of
 	const [data] = await readNights(runs);
 	const html = page(data);
 	assert.ok(html.includes("<title>NightTrace, night-a</title>"));
+	assert.ok(html.includes('<div class="big">1</div><div><h1>fix merged on winston in one night</h1><p>1 pull request waits. 1 job was given up.</p>'));
 	assert.ok(html.includes('<div class="acc"><b>3</b>jobs</div><div class="merged"><b>1</b>merged</div><div class="wait"><b>1</b>needs a person</div><div class="quit"><b>1</b>given up</div>'));
 	assert.ok(html.includes('<option value="night-a" selected>night-a: winston</option>'));
 	assert.ok(html.includes('<tr class="now"><td><a href="night-a.html">night-a</a></td><td>3</td><td class="merged">1</td><td class="wait">1</td><td class="quit">1</td></tr>'));

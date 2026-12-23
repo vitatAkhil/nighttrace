@@ -86,6 +86,8 @@ export interface NightData {
 	proof: [string, string, string][];
 	map: string[];
 	sealed: boolean;
+	/** An honest word about the night, from docs/site-notes.json. A person wrote it; it is the one text that is not from the run files. */
+	note?: string;
 	totals: Totals;
 }
 
