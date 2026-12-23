@@ -16,6 +16,7 @@ import { isInScope } from "../scope.js";
 import { fakeFixReason } from "../fake-assert.js";
 import { weakenedTestReason } from "../test-integrity.js";
 import { switchedOffReason } from "../switched-off.js";
+import { riskyRewriteReason } from "../risky-rewrite.js";
 import { runJobWorkflow } from "../job-workflow.js";
 import { FIXER_RULES, fixerFlags } from "../fixer-flags.js";
 import { jobEvidence, type JobEvidence } from "../evidence.js";
@@ -917,6 +918,8 @@ async function stepGuard(
 
     const holdReason = mergeHoldReason(numstatResult.stdout, pkgJsonDiff.stdout);
     if (holdReason) job.holdReason = holdReason;
+    const risky = codeDiff.exitCode === 0 ? riskyRewriteReason(codeDiff.stdout) : undefined;
+    if (risky) job.holdReason = risky;
 
     // f. A fix must not change what a test checks (night 1 on express changed test inputs and expected values)
     const weakened = codeDiff.exitCode === 0 ? weakenedTestReason(codeDiff.stdout) : undefined;
