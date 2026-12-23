@@ -7,12 +7,13 @@
 
 | Night | Project | ✓ Merged | ! Waits | ✕ Given up | Longest run without a restart | Proof |
 |:--|:--|--:|--:|--:|--:|:--|
+| Night 7 | CyberChef | **115** ³ | 1 | 12 | 6 h 34 min | [run files](runs/night7) |
 | Night 3 | winston | **12** | 0 | 11 | 7 h 03 min | [run files](runs/night3) |
 | Night 2 | ws | **6** | 1 | 3 | 6 h 05 min | [run files](runs/night2) |
 | Night 1 | express | **13** ² | 3 | 13 | 6 h 12 min ¹ | [run files](runs/night1d) |
 
 All pull requests are on our own forks. The model runs on our own computer, so a night costs $0.
-**Not every merge was right.** Each mistake we found became a new check: [what the nights taught us](#what-the-nights-taught-us).
+**Not every merge was right.** After night 7 all 115 merges were checked, and 6 were wrong. Most mistakes we found became a new check: [what the nights taught us](#what-the-nights-taught-us).
 
 Check it yourself. You need no keys and no model:
 
@@ -20,7 +21,7 @@ Check it yourself. You need no keys and no model:
 npm install && npm run build && npm run verify
 ```
 
-<sub>¹ Night 1 has no watch log, so `verify` skips this check and does not call it passed. ² 8 of these 13 were opened by earlier runs on the same project.</sub>
+<sub>¹ Night 1 has no watch log, so `verify` skips this check and does not call it passed. ² 8 of these 13 were opened by earlier runs on the same project. ³ 85 of these 115 are small renames of one kind, such as `parseInt` to `Number.parseInt`; 23 are package updates.</sub>
 
 [Tour for judges](#a-2-minute-tour-for-judges) · [How it works](#how-it-works) · [Safety](#safety-why-we-let-it-merge) · [Honest limits](#honest-limits) · [Run it yourself](#run-it-yourself)
 
@@ -28,12 +29,12 @@ npm install && npm run build && npm run verify
 
 | Judged on | Where to see it |
 |---|---|
-| Tirion and SonarQube | Every fix in a night is made by Tirion on a fork of a real project: [express](https://github.com/vitatAkhil/express/pulls?q=is%3Apr+head%3Anighttrace), [ws](https://github.com/vitatAkhil/ws/pulls?q=is%3Apr+head%3Anighttrace), [winston](https://github.com/vitatAkhil/winston/pulls?q=is%3Apr+head%3Anighttrace). Tirion also built NightTrace itself: [all of its merged pull requests](https://github.com/vitatAkhil/nighttrace/pulls?q=is%3Apr+is%3Amerged). |
-| Omega | Six agents run as Omega tools, one workflow per round ([`src/night.ts`](src/night.ts)). A checkpoint, a journal and a job card are saved after every step ([`runs/night3/`](runs/night3)), and the Morning Brief counts Omega's record of the night: workflows, steps, checkpoints, tool runs and journal entries. Three SIGKILLs, three resumes at the saved step: finished jobs skipped, no pull request opened twice ([night 2](runs/night2-plug.log), [night 3](runs/night3-plug.log)). The longest stretch without a restart was 6 h 12 min in night 1, 6 h 05 min in night 2 and 7 h 03 min in night 3 ([Results](#results)). Beyond workflows, NightTrace uses Omega's memory store, side-effect ledger, access policy with an audit chain, evaluation runner, spend budget and subagent supervisor ([the table](#omega)). |
+| Tirion and SonarQube | Every fix in a night is made by Tirion on a fork of a real project: [express](https://github.com/vitatAkhil/express/pulls?q=is%3Apr+head%3Anighttrace), [ws](https://github.com/vitatAkhil/ws/pulls?q=is%3Apr+head%3Anighttrace), [winston](https://github.com/vitatAkhil/winston/pulls?q=is%3Apr+head%3Anighttrace), [CyberChef](https://github.com/vitatAkhil/CyberChef/pulls?q=is%3Apr+head%3Anighttrace). Tirion also built NightTrace itself: [all of its merged pull requests](https://github.com/vitatAkhil/nighttrace/pulls?q=is%3Apr+is%3Amerged). |
+| Omega | Six agents run as Omega tools, one workflow per round ([`src/night.ts`](src/night.ts)). A checkpoint, a journal and a job card are saved after every step ([`runs/night3/`](runs/night3)), and the Morning Brief counts Omega's record of the night: workflows, steps, checkpoints, tool runs and journal entries. Three SIGKILLs, three resumes at the saved step: finished jobs skipped, no pull request opened twice ([night 2](runs/night2-plug.log), [night 3](runs/night3-plug.log)). The longest stretch without a restart was 6 h 12 min in night 1, 6 h 05 min in night 2, 7 h 03 min in night 3 and 6 h 34 min in night 7 ([Results](#results)). Beyond workflows, NightTrace uses Omega's memory store, side-effect ledger, access policy with an audit chain, evaluation runner, spend budget and subagent supervisor ([the table](#omega)). |
 | Both together | No merge until SonarQube's gate passes on the exact commit that was pushed ([`src/exact-sha.ts`](src/exact-sha.ts)). A failed gate goes back to Tirion once, with the SonarQube issues. A pull request the Checker does not merge itself goes to a second Tirion, which reviews it with the Checker's evidence as fixed facts and must answer in JSON ([`src/review-answer.ts`](src/review-answer.ts)). |
 | Would a team leave it running? | [Safety](#safety-why-we-let-it-merge): only forks, only code and tests (never settings, CI files or build output), merging is opt-in, tests pass 3 times, no fix may weaken a test, a pull request merges only on its own green gate (and with `NIGHT_MAIN_GATE=hold`, only while `main`'s gate is green too), the target's code and Tirion run with the logins hidden, and the Reviewer only reads. [What the nights taught us](#what-the-nights-taught-us): each mistake became a check. [Honest limits](#honest-limits). |
 | Morning report | [The Morning Brief](#the-morning-brief) by email, Slack and Discord, and the full report as an issue ([night 2](https://github.com/vitatAkhil/ws/issues/8)). Every number comes from saved state, not from a model. |
-| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 533 tests, 93.22% of lines covered ([Tests and coverage](#tests-and-coverage)). |
+| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 541 tests, 93.99% of lines covered ([Tests and coverage](#tests-and-coverage)). |
 | Check it yourself | `npm run verify` reads the published nights again with no keys: Omega's journal through Omega's own store, the 6-hour stretch, every kill and restart, and the evidence for every merge. `npm run plug-demo` kills a real night process in the middle of a fix and starts it again ([Check it yourself](#check-it-yourself)). |
 
 ## Results
@@ -45,10 +46,13 @@ Every time below comes from [`runs/night-shift.log`](runs/night-shift.log). The 
 | Night 1 | [expressjs/express](https://github.com/vitatAkhil/express/pulls?q=is%3Apr+head%3Anighttrace) | 19 Dec 23:00 to 20 Dec 07:00 (last start 00:47) | 6 h 12 min | The Reviewer merged 13; we checked every one in the morning | [`runs/night1d/`](runs/night1d), [what it taught us](#what-the-nights-taught-us) |
 | Night 2 | [websockets/ws](https://github.com/vitatAkhil/ws/pulls?q=is%3Apr+head%3Anighttrace) | 20 Dec 11:33 to 20:05 (last start 14:04) | 6 h 05 min | 6 merged, 1 left for a person, 3 gave up | [`runs/night2/`](runs/night2), [pull-the-plug log](runs/night2-plug.log), [morning report](https://github.com/vitatAkhil/ws/issues/8) |
 | Night 3 | [winstonjs/winston](https://github.com/vitatAkhil/winston/pulls?q=is%3Apr+head%3Anighttrace) | 20 Dec 23:00 to 21 Dec 07:00 (last start 23:56) | 7 h 03 min | 12 merged, 0 left for a person, 11 gave up | [`runs/night3/`](runs/night3), [pull-the-plug log](runs/night3-plug.log), [Morning Brief](#the-morning-brief) |
+| Night 7 | [gchq/CyberChef](https://github.com/vitatAkhil/CyberChef/pulls?q=is%3Apr+head%3Anighttrace) | 23 Dec 01:21 to 08:00 (last start 01:26) | 6 h 34 min | 115 merged, 1 left for a person, 12 gave up; 6 of the 115 were wrong | [`runs/night7/`](runs/night7), [what it taught us](#what-the-nights-taught-us) |
 
 - **Night 2's pull-the-plug test.** At 14:03:29 a script sent SIGKILL to the night's whole process group, like a power cut. The runner started the night again at 14:04:01. It went on from its saved state, skipped the jobs it had already finished, and opened no pull request twice. See [Crash recovery](#crash-recovery-and-the-pull-the-plug-test).
 - **Night 3's pull-the-plug tests hit Tirion in the middle of a fix.** At 23:38:23 and at 23:56:17 we sent SIGKILL to the night process and every program under it, Tirion included. Both times the runner started the night again 31 seconds later. It skipped the finished jobs, went on at the `fix` step of the killed job on the same branch, and opened no pull request twice.
 - **No person touched a night after its last start.** Night 2 was stopped by its owner at 20:05, after 8.5 hours, so the night 3 changes could be added. Night 3's two kills were tests we ran by hand; after its last start at 23:56 it ran untouched until 07:00.
+- **Night 7 had no pull-the-plug test, and we restarted it once by hand.** A first try before 01:21 had a wrong setup and made no change on the fork; we threw its files away. At 01:26 we stopped the night to repair the setup, because Tirion's audit of its fix sessions could not run. It went on at the saved step, and nobody touched it until 08:00.
+- **Nights 4 to 6 ran on our mathjs fork, and their run files are not published.** Night 6 opened 22 pull requests and merged none, because NightTrace then merged nothing while `main`'s gate was red. That rule is now a setting (`NIGHT_MAIN_GATE`), off by default.
 - **Before night 1** we tried NightTrace on [node-schedule](https://github.com/vitatAkhil/node-schedule/pulls?q=is%3Apr): 5 merged, 2 closed.
 
 ## Check it yourself
@@ -238,7 +242,7 @@ A night only merges a pull request when all of these pass:
 
 1. **Only our forks.** NightTrace works only on repositories in `ALLOWED_FORKS` ([`src/tools.ts`](src/tools.ts)), never on the upstream repository.
 2. **Only code and tests.** NightTrace changes JavaScript and TypeScript code inside folders (`lib/`, `src/`, `test/`, ...) and any file in `lib/` and `test/` ([`src/scope.ts`](src/scope.ts)). It never changes files at the top of the repository such as `package.json` (except in a package update) or config files, folders that start with a dot such as `.github/`, dependencies, build output or type declarations. Anything else goes to the "Needs a person" list.
-3. **The guard and the Reviewer refuse cheating fixes:** deleted test files, fewer test cases, changes that only add comments, assertions that are always true (such as `assert.ok(true)`), package "updates" that move to a lower version, and packages that need a newer Node than the project supports. They also refuse fixes that weaken a test: a changed test input or expected value, or fewer assertions ([`src/test-integrity.ts`](src/test-integrity.ts)). And they refuse fixes that switch a check off instead of fixing the code ([`src/switched-off.ts`](src/switched-off.ts)): a comment that tells SonarQube, ESLint, TypeScript or a coverage tool to look away, a test that is skipped or made the only one that runs, a removed test, a deleted test file in any folder, and a longer test timeout. The guard runs before the push.
+3. **The guard and the Reviewer refuse cheating fixes:** deleted test files, fewer test cases, changes that only add comments, assertions that are always true (such as `assert.ok(true)`), package "updates" that move to a lower version, and packages that need a newer Node than the project supports. They also refuse fixes that weaken a test: a changed test input or expected value, or fewer assertions ([`src/test-integrity.ts`](src/test-integrity.ts)). And they refuse fixes that switch a check off instead of fixing the code ([`src/switched-off.ts`](src/switched-off.ts)): a comment that tells SonarQube, ESLint, TypeScript or a coverage tool to look away, a test that is skipped or made the only one that runs, a removed test, a deleted test file in any folder, and a longer test timeout. The guard runs before the push. A rewrite that may change what the code does waits for a person: a changed regular expression, a 32-bit cut such as `| 0` that becomes a `Math` call, or a dropped line break at the end of a file ([`src/risky-rewrite.ts`](src/risky-rewrite.ts)).
 4. **Tests pass 3 times in a row.**
 5. **The SonarQube gate passes on the pull request's latest commit**, and only that commit is merged. With `NIGHT_MAIN_GATE=hold`, nothing is merged while the gate on `main`'s latest commit is red or unknown; by default the pull request's own gate decides, and `main`'s gate at the start and the end of the night is shown in the Morning Brief ([`src/main-gate.ts`](src/main-gate.ts)).
 6. **Merging is opt-in.** NightTrace merges only with `AUTO_MERGE=low-risk`; without it, the Checker and the Reviewer leave every pull request for a person. Our nights use `low-risk`. Even then, the Checker merges only a small fix itself: a risk score of 40 or less, at most 15 changed lines, no test file changed and no major version update. Every other pull request goes to the Reviewer.
@@ -481,9 +485,18 @@ Tirion fixed NightTrace before night 2 ([PR #15](https://github.com/vitatAkhil/n
 
 **Night 3** ran on the winston fork. It merged 12 pull requests and gave up 11 package updates, 8 of them because the new version needs a newer Node than winston supports (Node 12). We killed it twice while Tirion was fixing a job, and both times it went on from the saved step. But our first kill script did not find Tirion, because Tirion runs in its own process group. Looking into it, we found that stopping only the night process, or closing its terminal, left Tirion and its commands running, so a restarted night could run two Tirions on one branch. Now a stopped night stops everything it started, and a new start stops what a `kill -9` left ([PR #26](https://github.com/vitatAkhil/nighttrace/pull/26)). Night 3 also titled a pull request `Update async from  to 3.2.6`: winston's packages were not installed when the Scout looked, so npm gave no version. Now the Scout uses the version `package.json` asks for ([PR #28](https://github.com/vitatAkhil/nighttrace/pull/28)).
 
+**Night 7** ran on our CyberChef fork and merged 115 pull requests; SonarQube's open issues went from 461 to 309. Every merge passed CyberChef's 2,619 tests three times and its own gate. Afterwards every merge was read, and old and new code were compared. Six were wrong:
+
+- [#111](https://github.com/vitatAkhil/CyberChef/pull/111) made a regular expression "simpler", so **Defang IP Addresses** no longer found an address inside a sentence. [#115](https://github.com/vitatAkhil/CyberChef/pull/115) did the same to **Generic Code Beautify**, which then broke code.
+- [#105](https://github.com/vitatAkhil/CyberChef/pull/105) turned `| 0` into `Math.trunc`. With the default setting the code divides by zero, and highlighting in **To Hex** broke.
+- [#102](https://github.com/vitatAkhil/CyberChef/pull/102) also dropped the last line break of its file, which fails the project's own lint.
+- [#14](https://github.com/vitatAkhil/CyberChef/pull/14) (jq-web) and [#20](https://github.com/vitatAkhil/CyberChef/pull/20) (webpack) updated a package. The tests pass, but tools in the built web app stopped working.
+
+The Auditor called #111 and #115 BAD in the same night, but it called #14 and #20 SOUND. Now a rewrite like the first four waits for a person ([PR #116](https://github.com/vitatAkhil/nighttrace/pull/116)). Nothing catches the last two yet: see [Honest limits](#honest-limits).
+
 ## Tests and coverage
 
-NightTrace has 533 tests in 106 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **93.22% of lines, 90.24% of branches and 95.97% of functions** of the built code. To measure it yourself:
+NightTrace has 541 tests in 109 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **93.99% of lines, 90.21% of branches and 96.30% of functions** of the built code. To measure it yourself:
 
 ```bash
 npm run build
@@ -495,6 +508,7 @@ SonarQube Cloud shows the coverage too. A GitHub workflow ([`.github/workflows/s
 ## Honest limits
 
 - The local model makes mistakes. The guard, the tests, the gate and the Reviewer catch most of them, but night 1 shows they did not catch everything at first. Each mistake became a new check.
+- NightTrace runs the project's tests, not its production build or its browser tests. In night 7 two package updates passed everything and broke tools in the built web app.
 - Mature projects have few issues that a bot should fix. Most open issues in them need a person: `http` URLs in tests, hard-coded IP addresses, or assertions that SonarQube cannot see (131 of winston's 140 issues). NightTrace lists them instead of faking fixes, so a night often runs out of safe work in one or two hours and then re-checks every 30 minutes.
 - NightTrace works on JavaScript and TypeScript repositories with `npm test` and a `master` branch, and only changes code and tests ([`src/scope.ts`](src/scope.ts)).
 - Night 2's pull-the-plug kill hit a waiting night. Night 3's two kills hit Tirion in the middle of a fix, but we ran them by hand, because the old kill script did not find Tirion ([PR #26](https://github.com/vitatAkhil/nighttrace/pull/26) fixed the script).
@@ -515,7 +529,7 @@ SonarQube Cloud shows the coverage too. A GitHub workflow ([`.github/workflows/s
 - The Auditor's question to Tirion is weak with the local model. We asked it about three merges on the winston fork that a person had found wrong, and it called all three sound. The break test flagged all three. This is why Tirion's opinion alone never makes a merge bad, and why a person can mark a merge with `npm run lessons`.
 - The break test only says whether the tests notice a broken file. A file the tests never run is flagged even when the fix in it is right.
 - A lesson is a pattern over the text of a diff. The lesson Tirion proposed for the first winston mistake stops that change and would miss the same mistake written with `function` in place of an arrow.
-- No lesson is accepted yet. The Auditor step has run in one real night so far, night 6 on the mathjs fork, and it could not judge a merge there: every verdict was UNKNOWN, because the gate on `main` was red. The run files of night 6 are not published yet. The Auditor's numbers above come from tests and from read-only tries on the forks. A run of an hour and a half on the winston fork was a trial, not a night.
+- No lesson is accepted yet. In night 7 the Auditor rechecked 66 of the 115 merges: 13 SOUND, 6 SUSPECT, 2 BAD, and 45 UNKNOWN, mostly because the gate on `main` was red. Both BAD verdicts were right, but two of the 13 SOUND merges were wrong (package updates that only break the built web app). It found no lesson that passed its proof. In night 6 every verdict was UNKNOWN. A run of an hour and a half on the winston fork was a trial, not a night.
 - The map step's kill-and-resume is proven by a test that kills a real process. Nights 2 and 3, whose kills are shown above, ran before the map step.
 
 ## Project structure
