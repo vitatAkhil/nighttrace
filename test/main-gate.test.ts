@@ -72,6 +72,8 @@ test("the guard is off without SONAR_PROJECT_KEY or with NIGHT_MAIN_GATE=off", a
 	process.env.NIGHT_MAIN_GATE = "off";
 	assert.equal(await mainGateHold(night, fakeSonar([MAIN], "ERROR", "25.0"), 0, 0), undefined);
 	delete process.env.NIGHT_MAIN_GATE;
+	assert.equal(await mainGateHold(night, fakeSonar([MAIN], "ERROR", "25.0"), 0, 0), undefined, "no hold unless the setting asks for it");
+	process.env.NIGHT_MAIN_GATE = "hold";
 	assert.ok(!existsSync(join(night, "gate-main-996971d.json")));
 });
 

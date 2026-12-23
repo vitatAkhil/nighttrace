@@ -116,5 +116,7 @@ test("when SonarQube cannot be read, the evidence and the guard keep the reason"
 	assert.equal(result?.reason, "SonarQube answered 401, so nothing is verified");
 	assert.equal(result?.overall, "UNKNOWN");
 	assert.ok(!existsSync(join(night, "gate-end.json")), "no snapshot is saved when none was read");
+	process.env.NIGHT_MAIN_GATE = "hold";
 	assert.equal(await mainGateHold(night, refused, 0, 0), "SonarQube has not analysed main's latest commit c05fac9 yet (SonarQube answered 401)");
+	delete process.env.NIGHT_MAIN_GATE;
 });
