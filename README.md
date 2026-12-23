@@ -16,7 +16,7 @@ It is built with the three Night Shift tools: **Tirion** fixes and reviews the c
 | Both together | No merge until SonarQube's gate passes on the exact commit that was pushed ([`src/exact-sha.ts`](src/exact-sha.ts)). A failed gate goes back to Tirion once, with the SonarQube issues. A pull request the Checker does not merge itself goes to a second Tirion, which reviews it with the Checker's evidence as fixed facts and must answer in JSON ([`src/review-answer.ts`](src/review-answer.ts)). |
 | Would a team leave it running? | [Safety](#safety-why-we-let-it-merge): only forks, only code and tests (never settings, CI files or build output), merging is opt-in, tests pass 3 times, no fix may weaken a test, a pull request merges only on its own green gate (and with `NIGHT_MAIN_GATE=hold`, only while `main`'s gate is green too), the target's code and Tirion run with the logins hidden, and the Reviewer only reads. [What the nights taught us](#what-the-nights-taught-us): each mistake became a check. [Honest limits](#honest-limits). |
 | Morning report | [The Morning Brief](#the-morning-brief) by email, Slack and Discord, and the full report as an issue ([night 2](https://github.com/vitatAkhil/ws/issues/8)). Every number comes from saved state, not from a model. |
-| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 521 tests, 93.06% of lines covered ([Tests and coverage](#tests-and-coverage)). |
+| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 526 tests, 93.09% of lines covered ([Tests and coverage](#tests-and-coverage)). |
 | Check it yourself | `npm run verify` reads the published nights again with no keys: Omega's journal through Omega's own store, the 6-hour stretch, every kill and restart, and the evidence for every merge. `npm run plug-demo` kills a real night process in the middle of a fix and starts it again ([Check it yourself](#check-it-yourself)). |
 
 ## Results
@@ -99,7 +99,7 @@ flowchart LR
 
 | Agent | What it does |
 |---|---|
-| **Scout** | Runs the fork's tests three times (10 minutes a run at most), reads its open SonarQube issues and runs `npm outdated`. |
+| **Scout** | Runs the fork's tests three times (10 minutes a run at most), reads its open SonarQube issues and runs `npm outdated`. When `main`'s quality gate fails on new duplicated lines, the files that have them (at most 3) become jobs too ([`src/gate-jobs.ts`](src/gate-jobs.ts)). |
 | **Lead** | Picks at most 6 jobs per round: one job per rule per file, only in code and tests it may change ([`src/scope.ts`](src/scope.ts)). It skips jobs that are finished, that already have a pull request, or that only a person can judge (hard-coded IPs, `http` URLs in tests, weak hashes, "add an assertion" issues, and `isNaN` to `Number.isNaN` changes, which can change results for values that are not numbers). Those go to the "Needs a person" list. |
 | **Fixer** | Runs Tirion headless in the fork, with a prompt for one job. If Tirion stops before it says `JOB DONE`, the Fixer resumes the same Tirion session. |
 | **Checker** | Runs the tests 3 times, then the guard (see [Safety](#safety-why-we-let-it-merge)). It pushes a branch, opens a pull request, waits until SonarCloud has analysed that exact commit, and reads the quality gate. If the gate fails, Tirion gets the SonarQube issues and one more try. |
@@ -415,7 +415,7 @@ Tirion fixed NightTrace before night 2 ([PR #15](https://github.com/vitatAkhil/n
 
 ## Tests and coverage
 
-NightTrace has 521 tests in 102 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **93.06% of lines, 90.03% of branches and 95.96% of functions** of the built code. To measure it yourself:
+NightTrace has 526 tests in 103 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **93.09% of lines, 90.01% of branches and 95.92% of functions** of the built code. To measure it yourself:
 
 ```bash
 npm run build
