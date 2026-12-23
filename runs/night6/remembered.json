@@ -1,0 +1,26 @@
+[
+  {
+    "id": "pkg-complex-js",
+    "kind": "package-update",
+    "title": "Update complex.js from 2.4.2 to 2.4.3",
+    "riskScore": 20,
+    "reason": "tests fail",
+    "night": "trial-mathjs"
+  },
+  {
+    "id": "pkg-typed-function",
+    "kind": "package-update",
+    "title": "Update typed-function from 4.2.1 to 4.2.2",
+    "riskScore": 20,
+    "reason": "no change",
+    "night": "trial-mathjs"
+  },
+  {
+    "id": "pkg-typescript",
+    "kind": "package-update",
+    "title": "Update typescript from 5.9.3 to 7.1.2",
+    "riskScore": 40,
+    "reason": "tests fail",
+    "night": "night4"
+  }
+]

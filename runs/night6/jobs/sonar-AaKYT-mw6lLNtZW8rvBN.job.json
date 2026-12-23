@@ -1,0 +1,24 @@
+{
+  "id": "sonar-AaKYT-mw6lLNtZW8rvBN",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube BUG (MAJOR): Remove this \"!==\" check; it will always be true. Did you mean to use \"!=\"?",
+  "riskScore": 40,
+  "files": [
+    "src/function/arithmetic/mod.js"
+  ],
+  "status": "already-fixed",
+  "steps": [],
+  "rounds": [
+    {
+      "round": 1,
+      "exitCode": 0
+    },
+    {
+      "round": 2,
+      "exitCode": 0,
+      "sessionId": "sess_49683d51e8a6bb6b"
+    }
+  ],
+  "testResults": [],
+  "gaveUpReason": "Tirion made no change"
+}

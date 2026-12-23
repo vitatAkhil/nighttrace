@@ -1,0 +1,19 @@
+{
+  "id": "pkg--babel-plugin-transform-optional-catch-binding",
+  "kind": "package-update",
+  "title": "Update @babel/plugin-transform-optional-catch-binding from 7.28.6 to 7.29.17",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "@babel/plugin-transform-optional-catch-binding is updated to 7.29.17 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "@babel/plugin-transform-optional-catch-binding",
+  "version": "7.29.17",
+  "instructions": "NightTrace has already installed @babel/plugin-transform-optional-catch-binding@7.29.17. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 20,
+  "reason": "outdated package @babel/plugin-transform-optional-catch-binding"
+}

@@ -1,0 +1,10 @@
+{
+  "suite": "nighttrace-guard-drill",
+  "workflow": "nighttrace-guards",
+  "passed": true,
+  "score": 1,
+  "cases": 22,
+  "passedCases": 22,
+  "failedCases": 0,
+  "wrong": []
+}

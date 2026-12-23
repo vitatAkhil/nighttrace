@@ -1,0 +1,16 @@
+{
+  "id": "sonar-AaKYT-oU6lLNtZW8rvBW",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube BUG (CRITICAL): This function expects 1 argument, but 2 were provided.",
+  "files": [
+    "src/function/matrix/range.js"
+  ],
+  "done": "SonarQube issue AaKYT-oU6lLNtZW8rvBW is resolved",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "instructions": "Fix the SonarQube BUG issue \"This function expects 1 argument, but 2 were provided.\" in src/function/matrix/range.js. Make the minimal change needed. Run all tests to ensure no regressions.",
+  "riskScore": 50,
+  "reason": "SonarQube issue AaKYT-oU6lLNtZW8rvBW"
+}

@@ -1,0 +1,623 @@
+[
+  {
+    "job": "pkg--babel-core",
+    "round": 1,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:05:46.584Z",
+    "endedAt": "2026-12-22T16:06:17.992Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-nn6lLNtZW8rvBS",
+    "round": 1,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:07:59.588Z",
+    "endedAt": "2026-12-22T16:08:19.387Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-nn6lLNtZW8rvBS",
+    "round": 2,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:08:19.394Z",
+    "endedAt": "2026-12-22T16:08:23.643Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "pkg-glob",
+    "round": 1,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:10:06.794Z",
+    "endedAt": "2026-12-22T16:10:27.571Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "pkg-glob",
+    "round": 2,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:10:27.579Z",
+    "endedAt": "2026-12-22T16:10:34.655Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "pkg--babel-plugin-transform-optional-catch-binding",
+    "round": 1,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:12:18.826Z",
+    "endedAt": "2026-12-22T16:12:50.546Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "pkg--babel-plugin-transform-runtime",
+    "round": 1,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:14:33.964Z",
+    "endedAt": "2026-12-22T16:15:03.101Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "pkg--babel-preset-env",
+    "round": 1,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:16:16.259Z",
+    "endedAt": "2026-12-22T16:16:52.149Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "pkg--babel-preset-env",
+    "round": 2,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:16:52.160Z",
+    "endedAt": "2026-12-22T16:17:27.915Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "pkg--babel-register",
+    "round": 1,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:22:42.541Z",
+    "endedAt": "2026-12-22T16:23:12.811Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-2d6lLNtZW8rvJU",
+    "round": 1,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:24:22.337Z",
+    "endedAt": "2026-12-22T16:24:49.698Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-2d6lLNtZW8rvJU",
+    "round": 2,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:24:49.719Z",
+    "endedAt": "2026-12-22T16:24:58.014Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-2d6lLNtZW8rvJU",
+    "round": 3,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:24:58.032Z",
+    "endedAt": "2026-12-22T16:25:02.488Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-2d6lLNtZW8rvJU",
+    "round": 4,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:25:02.506Z",
+    "endedAt": "2026-12-22T16:25:04.388Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-sg6lLNtZW8rvCW",
+    "round": 1,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:25:05.981Z",
+    "endedAt": "2026-12-22T16:25:31.297Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-2Z6lLNtZW8rvJS",
+    "round": 1,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:27:09.864Z",
+    "endedAt": "2026-12-22T16:27:32.533Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-2Z6lLNtZW8rvJS",
+    "round": 2,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:27:32.556Z",
+    "endedAt": "2026-12-22T16:27:54.978Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-2Z6lLNtZW8rvJS",
+    "round": 3,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:27:54.999Z",
+    "endedAt": "2026-12-22T16:28:12.836Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-2v6lLNtZW8rvJa",
+    "round": 1,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:29:53.081Z",
+    "endedAt": "2026-12-22T16:29:58.515Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-2v6lLNtZW8rvJa",
+    "round": 2,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:29:58.537Z",
+    "endedAt": "2026-12-22T16:30:31.719Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-sZ6lLNtZW8rvCL",
+    "round": 1,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:32:11.666Z",
+    "endedAt": "2026-12-22T16:32:35.670Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-sZ6lLNtZW8rvCL",
+    "round": 2,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:32:35.693Z",
+    "endedAt": "2026-12-22T16:32:39.937Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-sZ6lLNtZW8rvCL",
+    "round": 3,
+    "status": "failed",
+    "startedAt": "2026-12-22T16:32:39.961Z",
+    "endedAt": "2026-12-22T16:32:52.240Z",
+    "exitCode": 1,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-sZ6lLNtZW8rvCL",
+    "round": 4,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:32:52.269Z",
+    "endedAt": "2026-12-22T16:33:03.206Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "pkg-eslint",
+    "round": 1,
+    "status": "failed",
+    "startedAt": "2026-12-22T16:35:59.709Z",
+    "endedAt": "2026-12-22T16:36:28.679Z",
+    "exitCode": 1,
+    "message": ""
+  },
+  {
+    "job": "pkg-eslint",
+    "round": 2,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:36:28.711Z",
+    "endedAt": "2026-12-22T16:36:36.520Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "pkg-eslint",
+    "round": 3,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:36:36.555Z",
+    "endedAt": "2026-12-22T16:36:56.310Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "pkg-eslint",
+    "round": 4,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:36:56.348Z",
+    "endedAt": "2026-12-22T16:37:14.195Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-mw6lLNtZW8rvBN",
+    "round": 1,
+    "status": "failed",
+    "startedAt": "2026-12-22T16:37:16.372Z",
+    "endedAt": "2026-12-22T16:38:49.747Z",
+    "exitCode": null,
+    "message": "the night process was stopped while this Tirion run was going"
+  },
+  {
+    "job": "sonar-AaKYT-mw6lLNtZW8rvBN",
+    "round": 1,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:38:51.448Z",
+    "endedAt": "2026-12-22T16:39:06.353Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-mw6lLNtZW8rvBN",
+    "round": 2,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:39:06.393Z",
+    "endedAt": "2026-12-22T16:40:10.858Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-q66lLNtZW8rvB2",
+    "round": 1,
+    "status": "failed",
+    "startedAt": "2026-12-22T16:40:12.911Z",
+    "endedAt": "2026-12-22T16:41:15.330Z",
+    "exitCode": 1,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-q66lLNtZW8rvB2",
+    "round": 2,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:41:15.374Z",
+    "endedAt": "2026-12-22T16:41:22.915Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-q66lLNtZW8rvB2",
+    "round": 3,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:41:22.956Z",
+    "endedAt": "2026-12-22T16:41:49.022Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-q66lLNtZW8rvB2",
+    "round": 4,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:41:49.065Z",
+    "endedAt": "2026-12-22T16:41:56.076Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-0O6lLNtZW8rvIg",
+    "round": 1,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:41:57.381Z",
+    "endedAt": "2026-12-22T16:42:10.008Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-0O6lLNtZW8rvIg",
+    "round": 2,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:42:10.054Z",
+    "endedAt": "2026-12-22T16:42:25.047Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-0O6lLNtZW8rvIg",
+    "round": 3,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:42:25.093Z",
+    "endedAt": "2026-12-22T16:42:32.499Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-0O6lLNtZW8rvIg",
+    "round": 4,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:42:32.551Z",
+    "endedAt": "2026-12-22T16:42:35.714Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-q_6lLNtZW8rvB4",
+    "round": 1,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:42:37.130Z",
+    "endedAt": "2026-12-22T16:43:00.636Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-q_6lLNtZW8rvB4",
+    "round": 2,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:43:00.693Z",
+    "endedAt": "2026-12-22T16:43:05.333Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-q96lLNtZW8rvB3",
+    "round": 1,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:45:14.595Z",
+    "endedAt": "2026-12-22T16:46:00.116Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-sk6lLNtZW8rvCi",
+    "round": 1,
+    "status": "failed",
+    "startedAt": "2026-12-22T16:47:57.900Z",
+    "endedAt": "2026-12-22T16:48:16.149Z",
+    "exitCode": 1,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-sk6lLNtZW8rvCi",
+    "round": 2,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:48:16.203Z",
+    "endedAt": "2026-12-22T16:48:18.188Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-sk6lLNtZW8rvCi",
+    "round": 3,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:48:18.239Z",
+    "endedAt": "2026-12-22T16:48:26.518Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-sk6lLNtZW8rvCi",
+    "round": 4,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:48:26.578Z",
+    "endedAt": "2026-12-22T16:48:30.722Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-zi6lLNtZW8rvIZ",
+    "round": 1,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:48:32.100Z",
+    "endedAt": "2026-12-22T16:48:56.970Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-1l6lLNtZW8rvJE",
+    "round": 1,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:49:29.439Z",
+    "endedAt": "2026-12-22T16:50:28.198Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "pkg-eslint-plugin-n",
+    "round": 1,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:52:12.204Z",
+    "endedAt": "2026-12-22T16:52:46.283Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "pkg-eslint-plugin-promise",
+    "round": 1,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:56:27.951Z",
+    "endedAt": "2026-12-22T16:57:25.303Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-2d6lLNtZW8rvJZ",
+    "round": 1,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T16:59:05.212Z",
+    "endedAt": "2026-12-22T16:59:56.775Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-216lLNtZW8rvJq",
+    "round": 1,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T17:01:34.958Z",
+    "endedAt": "2026-12-22T17:02:19.042Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-216lLNtZW8rvJq",
+    "round": 2,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T17:02:19.111Z",
+    "endedAt": "2026-12-22T17:02:29.011Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-216lLNtZW8rvJq",
+    "round": 3,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T17:02:29.079Z",
+    "endedAt": "2026-12-22T17:02:44.592Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-pr6lLNtZW8rvBl",
+    "round": 1,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T17:03:10.230Z",
+    "endedAt": "2026-12-22T17:04:57.380Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-oU6lLNtZW8rvBW",
+    "round": 1,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T17:06:34.556Z",
+    "endedAt": "2026-12-22T17:07:41.423Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-oU6lLNtZW8rvBW",
+    "round": 2,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T17:07:41.497Z",
+    "endedAt": "2026-12-22T17:08:05.159Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-os6lLNtZW8rvBZ",
+    "round": 1,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T17:08:31.422Z",
+    "endedAt": "2026-12-22T17:09:17.782Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "pkg--babel-runtime",
+    "round": 1,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T17:13:39.808Z",
+    "endedAt": "2026-12-22T17:14:03.733Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-0P6lLNtZW8rvIp",
+    "round": 1,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T17:15:41.297Z",
+    "endedAt": "2026-12-22T17:16:01.097Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-0P6lLNtZW8rvIp",
+    "round": 2,
+    "status": "failed",
+    "startedAt": "2026-12-22T17:16:01.176Z",
+    "endedAt": "2026-12-22T17:16:34.635Z",
+    "exitCode": 1,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-0P6lLNtZW8rvIp",
+    "round": 3,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T17:16:34.716Z",
+    "endedAt": "2026-12-22T17:16:38.412Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-0P6lLNtZW8rvIp",
+    "round": 1,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T17:16:47.096Z",
+    "endedAt": "2026-12-22T17:16:50.574Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-0P6lLNtZW8rvIp",
+    "round": 2,
+    "status": "failed",
+    "startedAt": "2026-12-22T17:16:50.652Z",
+    "endedAt": "2026-12-22T17:17:13.049Z",
+    "exitCode": 1,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-0P6lLNtZW8rvIp",
+    "round": 3,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T17:17:13.135Z",
+    "endedAt": "2026-12-22T17:17:22.713Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-sd6lLNtZW8rvCU",
+    "round": 1,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T17:17:40.212Z",
+    "endedAt": "2026-12-22T17:18:07.829Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-2x6lLNtZW8rvJm",
+    "round": 1,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T17:19:45.191Z",
+    "endedAt": "2026-12-22T17:20:17.200Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-zh6lLNtZW8rvIY",
+    "round": 1,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T17:21:54.565Z",
+    "endedAt": "2026-12-22T17:22:39.768Z",
+    "exitCode": 0,
+    "message": ""
+  },
+  {
+    "job": "sonar-AaKYT-0V6lLNtZW8rvIz",
+    "round": 1,
+    "status": "succeeded",
+    "startedAt": "2026-12-22T17:25:37.699Z",
+    "endedAt": "2026-12-22T17:26:16.209Z",
+    "exitCode": 0,
+    "message": ""
+  }
+]

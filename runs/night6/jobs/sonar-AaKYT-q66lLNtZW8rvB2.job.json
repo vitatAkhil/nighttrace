@@ -1,0 +1,62 @@
+{
+  "id": "sonar-AaKYT-q66lLNtZW8rvB2",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube BUG (MAJOR): Do not pass function `toSymbol` directly to `.map(…)`.",
+  "riskScore": 40,
+  "files": [
+    "src/expression/node/FunctionAssignmentNode.js"
+  ],
+  "status": "gave-up",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "exitCode": 1
+    },
+    {
+      "round": 2,
+      "exitCode": 0,
+      "sessionId": "sess_9c028ec79aca5883"
+    },
+    {
+      "round": 3,
+      "exitCode": 0,
+      "sessionId": "sess_9c028ec79aca5883"
+    },
+    {
+      "round": 4,
+      "exitCode": 0,
+      "sessionId": "sess_9c028ec79aca5883"
+    }
+  ],
+  "testResults": [],
+  "omegaResults": [
+    {
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 62461,
+      "summary": "{\"schema_version\":1,\"session_id\":\"sess_9c028ec79aca5883\",\"outcome\":{\"status\":\"incomplete\",\"reason\":\"recovery_exhausted\"},\"exit_code\":1,\"exit_classification\":\"incomplete\",\"turn_ids\":[\"turn-1\"],\"final_t"
+    },
+    {
+      "status": "succeeded",
+      "exitCode": 0,
+      "durationMs": 7581,
+      "summary": "{\"schema_version\":1,\"session_id\":\"sess_9c028ec79aca5883\",\"outcome\":{\"status\":\"completed\"},\"exit_code\":0,\"exit_classification\":\"success\",\"turn_ids\":[\"turn-2\"],\"final_text\":\"Now I'll make the minimal ch"
+    },
+    {
+      "status": "succeeded",
+      "exitCode": 0,
+      "durationMs": 26107,
+      "summary": "{\"schema_version\":1,\"session_id\":\"sess_9c028ec79aca5883\",\"outcome\":{\"status\":\"completed\"},\"exit_code\":0,\"exit_classification\":\"success\",\"turn_ids\":[\"turn-3\"],\"final_text\":\"Now I'll make the minimal ch"
+    },
+    {
+      "status": "succeeded",
+      "exitCode": 0,
+      "durationMs": 7058,
+      "summary": "{\"schema_version\":1,\"session_id\":\"sess_9c028ec79aca5883\",\"outcome\":{\"status\":\"completed\"},\"exit_code\":0,\"exit_classification\":\"success\",\"turn_ids\":[\"turn-4\"],\"final_text\":\"Let me directly fix the issu"
+    }
+  ],
+  "gaveUpReason": "max rounds reached"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "sonar-AaKYT-2x6lLNtZW8rvJm",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube BUG (CRITICAL): Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+  "files": [
+    "tools/whitelistgenerator.js"
+  ],
+  "done": "SonarQube issue AaKYT-2x6lLNtZW8rvJm is resolved",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "instructions": "Fix the SonarQube BUG issue \"Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.\" in tools/whitelistgenerator.js. Make the minimal change needed. Run all tests to ensure no regressions.",
+  "riskScore": 50,
+  "reason": "SonarQube issue AaKYT-2x6lLNtZW8rvJm"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "sonar-AaKYT-pr6lLNtZW8rvBl",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube BUG (CRITICAL): This function expects 1 argument, but 2 were provided.",
+  "files": [
+    "src/function/statistics/cumsum.js"
+  ],
+  "done": "SonarQube issue AaKYT-pr6lLNtZW8rvBl is resolved",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "instructions": "Fix the SonarQube BUG issue \"This function expects 1 argument, but 2 were provided.\" in src/function/statistics/cumsum.js. Make the minimal change needed. Run all tests to ensure no regressions.",
+  "riskScore": 50,
+  "reason": "SonarQube issue AaKYT-pr6lLNtZW8rvBl"
+}

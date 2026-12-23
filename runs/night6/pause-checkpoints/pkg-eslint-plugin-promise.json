@@ -1,0 +1,82 @@
+{
+  "workflowRunId": "workflow_run_a02a963a-3847-44f0-9cb7-3acacfc9fc01",
+  "checkpoint": {
+    "id": "workflow_checkpoint_c2259e64-4c37-425b-90d1-39e6c0bcab6a",
+    "phase": "waiting",
+    "superstep": 1,
+    "createdAt": "2026-12-22T17:13:08.630Z",
+    "completedNodeIds": [
+      "input"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "pause"
+    ],
+    "matchedEdgeIds": [
+      "input-pause"
+    ],
+    "nextNodeIds": [
+      "pause"
+    ],
+    "state": {
+      "input": {
+        "reason": "major version update: eslint-plugin-promise 6 to 7"
+      },
+      "nodes": {
+        "input": {
+          "reason": "major version update: eslint-plugin-promise 6 to 7"
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-22T17:13:08.630Z",
+          "endedAt": "2026-12-22T17:13:08.630Z",
+          "input": {
+            "reason": "major version update: eslint-plugin-promise 6 to 7"
+          },
+          "output": {
+            "reason": "major version update: eslint-plugin-promise 6 to 7"
+          }
+        },
+        {
+          "nodeId": "pause",
+          "kind": "approval",
+          "status": "waiting",
+          "superstep": 1,
+          "startedAt": "2026-12-22T17:13:08.630Z",
+          "endedAt": "2026-12-22T17:13:08.630Z",
+          "input": {
+            "reason": "major version update: eslint-plugin-promise 6 to 7"
+          },
+          "output": {
+            "waiting": {
+              "kind": "approval",
+              "nodeId": "pause",
+              "reason": "major version update: eslint-plugin-promise 6 to 7",
+              "approvalId": "pause",
+              "expiresAt": "2026-12-25T17:13:08.630Z",
+              "input": {
+                "reason": "major version update: eslint-plugin-promise 6 to 7"
+              }
+            }
+          },
+          "waiting": {
+            "kind": "approval",
+            "nodeId": "pause",
+            "reason": "major version update: eslint-plugin-promise 6 to 7",
+            "approvalId": "pause",
+            "expiresAt": "2026-12-25T17:13:08.630Z",
+            "input": {
+              "reason": "major version update: eslint-plugin-promise 6 to 7"
+            }
+          }
+        }
+      ]
+    },
+    "graphFingerprint": "8cd8be04801271ab26552dc04a982268d14d3e40149141e6a68612cc2e7a0a7c"
+  }
+}

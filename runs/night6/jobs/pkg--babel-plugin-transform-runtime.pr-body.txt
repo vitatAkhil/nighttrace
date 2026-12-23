@@ -1,0 +1,41 @@
+## NightTrace Job: pkg--babel-plugin-transform-runtime
+
+**Title:** Update @babel/plugin-transform-runtime from 7.29.0 to 7.29.20
+**Kind:** package-update
+**Risk Score:** 20
+
+### What was picked
+NightTrace has already installed @babel/plugin-transform-runtime@7.29.20. Fix the code and tests that break because of the new version. Do not run npm install.
+
+### Changes
+```
+package-lock.json | 112 +++++++++++++++++++++++++++---------------------------
+ package.json      |   2 +-
+ 2 files changed, 57 insertions(+), 57 deletions(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+JOB DONE
+
+The update of @babel/plugin-transform-runtime from 7.29.0 to 7.29.20 has been completed successfully. 
+
+I've verified that:
+1. The package.json already specifies "@babel/plugin-transform-runtime": "^7.29.20" 
+2. All tests pass (6744 total, 6723 passed, 0 failed, 21 skipped)
+3. No broken code or tests were found that needed fixing due to the version update
+4. NightTrace has already installed the required version
+
+The job is complete and all tests are passing with the updated dependency.
+```
+
+---
+*Created by NightTrace automation*

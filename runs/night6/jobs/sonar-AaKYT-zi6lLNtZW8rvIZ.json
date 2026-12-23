@@ -1,0 +1,16 @@
+{
+  "id": "sonar-AaKYT-zi6lLNtZW8rvIZ",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube BUG (MAJOR): Add \"lang\" and/or \"xml:lang\" attributes to the \"<html>\" or \"<body>\" element",
+  "files": [
+    "test/unit-tests/test.html"
+  ],
+  "done": "SonarQube issue AaKYT-zi6lLNtZW8rvIZ is resolved",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "instructions": "Fix the SonarQube BUG issue \"Add \"lang\" and/or \"xml:lang\" attributes to the \"<html>\" or \"<body>\" element\" in test/unit-tests/test.html. Make the minimal change needed. Run all tests to ensure no regressions.",
+  "riskScore": 40,
+  "reason": "SonarQube issue AaKYT-zi6lLNtZW8rvIZ"
+}

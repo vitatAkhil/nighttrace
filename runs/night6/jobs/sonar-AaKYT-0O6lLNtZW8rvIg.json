@@ -1,0 +1,16 @@
+{
+  "id": "sonar-AaKYT-0O6lLNtZW8rvIg",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube BUG (MAJOR): Do not check floating point equality or inequality with exact values, use a range instead.",
+  "files": [
+    "test/typescript-tests/testTypes.ts"
+  ],
+  "done": "SonarQube issue AaKYT-0O6lLNtZW8rvIg is resolved",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "instructions": "Fix the SonarQube BUG issue \"Do not check floating point equality or inequality with exact values, use a range instead.\" in test/typescript-tests/testTypes.ts. Make the minimal change needed. Run all tests to ensure no regressions.",
+  "riskScore": 40,
+  "reason": "SonarQube issue AaKYT-0O6lLNtZW8rvIg"
+}

@@ -1,0 +1,40 @@
+## NightTrace Job: sonar-AaKYT-2d6lLNtZW8rvJZ
+
+**Title:** Fix SonarQube BUG (CRITICAL): Provide a compare function that depends on "String.localeCompare", to reliably sort elements alphabetically.
+**Kind:** issue-fix
+**Risk Score:** 50
+
+### What was picked
+Fix the SonarQube BUG issue "Provide a compare function that depends on "String.localeCompare", to reliably sort elements alphabetically." in tools/docgenerator.js. Make the minimal change needed. Run all tests to ensure no regressions.
+
+### Changes
+```
+tools/docgenerator.js | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+...nputPath).sort().map(normalizeWindowsPath)` 
+   to: `const files = glob.sync(linuxInputPath).sort((a, b) => a.localeCompare(b)).map(normalizeWindowsPath)`
+
+2. **Line 746**: Changed `Object.keys(functions).sort().map(name => functionEntry(name, category)).join('\n') + '\n'`
+   to: `Object.keys(functions).sort((a, b) => a.localeCompare(b)).map(name => functionEntry(name, category)).join('\n') + '\n'`
+
+These changes ensure that all sorting operations now use locale-aware string comparison which provides reliable alphabetical sorting for international characters. The fix is minimal and targeted, addressing exactly what SonarQube requested without changing any other functionality.
+
+All tests are passing, confirming that the change works correctly and doesn't introduce any regressions.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

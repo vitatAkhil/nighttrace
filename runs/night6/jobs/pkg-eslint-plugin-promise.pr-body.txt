@@ -1,0 +1,43 @@
+## NightTrace Job: pkg-eslint-plugin-promise
+
+**Title:** Update eslint-plugin-promise from 6.6.0 to 7.3.0
+**Kind:** package-update
+**Risk Score:** 50
+
+### What was picked
+NightTrace has already installed eslint-plugin-promise@7.3.0. Fix the code and tests that break because of the new version. Do not run npm install.
+
+### Changes
+```
+package-lock.json | 15 +++++++++------
+ package.json      |  2 +-
+ 2 files changed, 10 insertions(+), 7 deletions(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+...ed that:
+
+1. The eslint-plugin-promise is at version 7.3.0 (as confirmed by `node -e "const pkg = require('./node_modules/eslint-plugin-promise/package.json'); console.log('eslint-plugin-promise version:', pkg.version)"`)
+2. All tests are passing (6723 passed, 0 failed, 21 skipped) 
+3. The linting process completes successfully without any issues
+4. The package.json and package-lock.json both show eslint-plugin-promise as "^7.3.0"
+
+The task was to update eslint-plugin-promise from 6.6.0 to 7.3.0, and it appears this update has already been applied in the repository. No code changes were needed because:
+- The version is already at 7.3.0 
+- All existing tests pass with this version
+- There are no linting errors or breaking changes introduced by the new version
+
+The task is complete. JOB DONE
+```
+
+---
+*Created by NightTrace automation*

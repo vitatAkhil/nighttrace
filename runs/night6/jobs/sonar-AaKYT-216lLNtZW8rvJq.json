@@ -1,0 +1,16 @@
+{
+  "id": "sonar-AaKYT-216lLNtZW8rvJq",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube VULNERABILITY (MAJOR): Path Traversal via faulty LLM-supplied CLI arguments",
+  "files": [
+    "bin/cli.js"
+  ],
+  "done": "SonarQube issue AaKYT-216lLNtZW8rvJq is resolved",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "instructions": "Fix the SonarQube VULNERABILITY issue \"Path Traversal via faulty LLM-supplied CLI arguments\" in bin/cli.js. Make the minimal change needed. Run all tests to ensure no regressions.",
+  "riskScore": 50,
+  "reason": "SonarQube issue AaKYT-216lLNtZW8rvJq"
+}

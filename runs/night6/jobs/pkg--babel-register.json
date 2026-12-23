@@ -1,0 +1,19 @@
+{
+  "id": "pkg--babel-register",
+  "kind": "package-update",
+  "title": "Update @babel/register from 7.28.6 to 7.29.17",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "@babel/register is updated to 7.29.17 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "@babel/register",
+  "version": "7.29.17",
+  "instructions": "NightTrace has already installed @babel/register@7.29.17. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 20,
+  "reason": "outdated package @babel/register"
+}

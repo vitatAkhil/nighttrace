@@ -1,0 +1,16 @@
+{
+  "id": "sonar-AaKYT-1l6lLNtZW8rvJE",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube VULNERABILITY (MINOR): This framework implicitly discloses version information by default. Make sure it is safe here.",
+  "files": [
+    "examples/advanced/web_server/server.js"
+  ],
+  "done": "SonarQube issue AaKYT-1l6lLNtZW8rvJE is resolved",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "instructions": "Fix the SonarQube VULNERABILITY issue \"This framework implicitly discloses version information by default. Make sure it is safe here.\" in examples/advanced/web_server/server.js. Make the minimal change needed. Run all tests to ensure no regressions.",
+  "riskScore": 45,
+  "reason": "SonarQube issue AaKYT-1l6lLNtZW8rvJE"
+}

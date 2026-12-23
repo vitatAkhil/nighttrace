@@ -1,0 +1,16 @@
+{
+  "id": "sonar-AaKYT-q_6lLNtZW8rvB4",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube BUG (MAJOR): Correct one of the identical sub-expressions on both sides of operator \"&&\"",
+  "files": [
+    "src/expression/node/FunctionNode.js"
+  ],
+  "done": "SonarQube issue AaKYT-q_6lLNtZW8rvB4 is resolved",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "instructions": "Fix the SonarQube BUG issue \"Correct one of the identical sub-expressions on both sides of operator \"&&\"\" in src/expression/node/FunctionNode.js. Make the minimal change needed. Run all tests to ensure no regressions.",
+  "riskScore": 40,
+  "reason": "SonarQube issue AaKYT-q_6lLNtZW8rvB4"
+}

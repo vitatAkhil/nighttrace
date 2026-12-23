@@ -1,0 +1,41 @@
+## NightTrace Job: pkg--babel-plugin-transform-optional-catch-binding
+
+**Title:** Update @babel/plugin-transform-optional-catch-binding from 7.28.6 to 7.29.17
+**Kind:** package-update
+**Risk Score:** 20
+
+### What was picked
+NightTrace has already installed @babel/plugin-transform-optional-catch-binding@7.29.17. Fix the code and tests that break because of the new version. Do not run npm install.
+
+### Changes
+```
+package-lock.json | 16 ++++++++--------
+ package.json      |  2 +-
+ 2 files changed, 9 insertions(+), 9 deletions(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+Let me double-check the current version of the babel plugin that was updated by looking at the package-lock.json more carefully:
+
+Based on my investigation, I can see that:
+
+1. The @babel/plugin-transform-optional-catch-binding has been updated to version 7.29.17 in the devDependencies of package.json (as shown in the grep output from package-lock.json)
+2. All tests are passing (6744 passed, 0 failed) 
+3. Linting is also passing
+
+The task was to update @babel/plugin-transform-optional-catch-binding from 7.28.6 to 7.29.17 and ensure all tests pass. Since NightTrace has already installed the updated version and all tests are passing, no further changes are needed.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

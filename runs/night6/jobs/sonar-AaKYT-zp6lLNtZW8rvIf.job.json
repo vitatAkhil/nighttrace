@@ -1,0 +1,14 @@
+{
+  "id": "sonar-AaKYT-zp6lLNtZW8rvIf",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube VULNERABILITY (CRITICAL): Make sure that this dynamic injection or execution of code is safe.",
+  "riskScore": 65,
+  "files": [
+    "test/node-tests/docExpectations.js"
+  ],
+  "status": "gave-up",
+  "steps": [],
+  "rounds": [],
+  "testResults": [],
+  "gaveUpReason": "target not clean"
+}

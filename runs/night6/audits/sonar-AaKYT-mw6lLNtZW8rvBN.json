@@ -1,0 +1,25 @@
+{
+  "session": "sess_49683d51e8a6bb6b",
+  "events": 263,
+  "toolCalls": 24,
+  "toolErrors": 4,
+  "toolDenials": 0,
+  "buckets": [
+    {
+      "key": "shell",
+      "calls": 10,
+      "seconds": 49
+    },
+    {
+      "key": "file",
+      "calls": 14,
+      "seconds": 0
+    }
+  ],
+  "critical": 0,
+  "high": 1,
+  "findings": [
+    "high: Equivalent effectful or delegated requests completed as separate calls with no workspace change between them."
+  ],
+  "redaction": "complete"
+}

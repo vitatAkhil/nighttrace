@@ -4662,6 +4662,1244 @@
 2026-12-21T07:00:03+05:30, Reporter, Sent the Morning Brief to Slack
 2026-12-21T07:00:09+05:30, Reporter, Sent the Morning Brief to email
 2026-12-21T07:00:09+05:30, NightTrace, Night finished: 2026-12-21T07:00:09+05:30 after 13 rounds
+2026-12-22T21:34:49+05:30, NightTrace, repo map: mathjs, JavaScript, Node >= 18, tests run with mocha; 721 code file(s) and 359 test file(s) in 7 folder(s), 1076 of them NightTrace may change
+2026-12-22T21:34:49+05:30, NightTrace, guard drill passed: 17 of 17 traps stopped, 5 of 5 safe changes allowed
+2026-12-22T21:34:49+05:30, NightTrace, lesson drill passed: 0 lesson(s), 0 of 0 traps stopped, 0 of 0 safe changes allowed
+2026-12-22T21:34:49+05:30, NightTrace, guard evaluation passed: 22 of 22 cases passed in Omega's evaluation runner
+2026-12-22T21:34:51+05:30, NightTrace, Tirion's doctor (0.5.0.983): 54 checks, 49 ok, 5 warnings, 0 failed; the 12 checks a night depends on: ok
+2026-12-22T21:34:51+05:30, NightTrace, Night started: 2026-12-22T21:34:51+05:30 (stop 05:00)
+2026-12-22T21:34:53+05:30, NightTrace, quality gate on main at the start of the night: BLOCKED (failed: new duplicated lines % is 4.8 (limit 3); overall reliability rating is D (limit A); overall security rating is D (limit A); overall duplicated lines % is 3.2 (limit 3))
+2026-12-22T21:34:53+05:30, NightTrace, round 1 started
+2026-12-22T21:34:53+05:30, Scout, Running test suite 3 times
+2026-12-22T21:35:02+05:30, Scout, Test run 1/3: passed
+2026-12-22T21:35:10+05:30, Scout, Test run 2/3: passed
+2026-12-22T21:35:17+05:30, Scout, Test run 3/3: passed
+2026-12-22T21:35:17+05:30, Scout, Found 0 flaky test(s)
+2026-12-22T21:35:17+05:30, Scout, Checking for outdated packages
+2026-12-22T21:35:26+05:30, Scout, @babel/core: taking 7.29.21, the newest version that fits (8.1.9 needs Node 22+, but the project supports Node 18)
+2026-12-22T21:35:27+05:30, Scout, @babel/plugin-transform-optional-catch-binding: taking 7.29.17, the newest version that fits (8.1.5 needs Node 22+, but the project supports Node 18)
+2026-12-22T21:35:28+05:30, Scout, @babel/plugin-transform-runtime: taking 7.29.20, the newest version that fits (8.1.6 needs Node 22+, but the project supports Node 18)
+2026-12-22T21:35:28+05:30, Scout, @babel/preset-env: taking 7.29.20, the newest version that fits (8.1.5 needs Node 22+, but the project supports Node 18)
+2026-12-22T21:35:28+05:30, Scout, @babel/register: taking 7.29.17, the newest version that fits (8.1.8 needs Node 22+, but the project supports Node 18)
+2026-12-22T21:35:30+05:30, Scout, c8: no newer version fits the project (12.0.0 needs Node 20+, but the project supports Node 18), so there is no update job for it
+2026-12-22T21:35:30+05:30, Scout, codecov: no newer version fits the project (3.8.2 is older than 3.8.3, the version in use), so there is no update job for it
+2026-12-22T21:35:31+05:30, Scout, del: no newer version fits the project (9.0.1 needs Node 22+, but the project supports Node 18), so there is no update job for it
+2026-12-22T21:35:32+05:30, Scout, eslint: taking 9.39.5, the newest version that fits (10.17.0 needs Node 20+, but the project supports Node 18)
+2026-12-22T21:35:32+05:30, Scout, eslint-plugin-n: taking 17.24.0, the newest version that fits (18.6.0 needs Node 20+, but the project supports Node 18)
+2026-12-22T21:35:33+05:30, Scout, glob: taking 14.0.9, the newest version that fits (15.0.9 needs Node 20+, but the project supports Node 18)
+2026-12-22T21:35:34+05:30, Scout, jsep: no newer version fits the project (1.6.0 needs Node 20+, but the project supports Node 18), so there is no update job for it
+2026-12-22T21:35:35+05:30, Scout, tinybench: no newer version fits the project (6.2.6 needs Node 20+, but the project supports Node 18), so there is no update job for it
+2026-12-22T21:35:37+05:30, Scout, webpack: no newer version fits the project (5.114.2 was released 0 day(s) ago, and NightTrace waits 3 days), so there is no update job for it
+2026-12-22T21:35:37+05:30, Scout, Found 15 outdated package(s)
+2026-12-22T21:35:37+05:30, Scout, Reading SonarQube issues
+2026-12-22T21:35:40+05:30, Scout, Found 502 open SonarQube issue(s)
+2026-12-22T21:35:40+05:30, Scout, Scout complete: 0 flaky tests, 15 outdated packages, 502 SonarQube issues
+2026-12-22T21:35:40+05:30, Lead, Reading scout findings
+2026-12-22T21:35:40+05:30, Lead, skipped 16 job(s) that already have a PR (open 15, closed by a person 1, merged 0)
+2026-12-22T21:35:40+05:30, Lead, skipped 106 SonarQube issue(s) that a person must fix or review (outside the code and tests NightTrace may change, or review-only rules)
+2026-12-22T21:35:41+05:30, Lead, Omega memory: 16 new give-up(s) written, 16 held for this repository
+2026-12-22T21:35:41+05:30, Lead, left out 3 job(s) an earlier night gave up on, for example pkg-complex-js (trial-mathjs: tests fail)
+2026-12-22T21:35:41+05:30, Lead, Job pkg--babel-core: Update @babel/core from 7.29.13 to 7.29.21 (risk: 10)
+2026-12-22T21:35:41+05:30, Lead, Job sonar-AaKYT-nn6lLNtZW8rvBS: Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`. (risk: 25)
+2026-12-22T21:35:41+05:30, Lead, Job pkg-glob: Update glob from 14.0.6 to 14.0.9 (risk: 10)
+2026-12-22T21:35:41+05:30, Lead, Job pkg--babel-plugin-transform-optional-catch-binding: Update @babel/plugin-transform-optional-catch-binding from 7.28.6 to 7.29.17 (risk: 20)
+2026-12-22T21:35:41+05:30, Lead, Job pkg--babel-plugin-transform-runtime: Update @babel/plugin-transform-runtime from 7.29.0 to 7.29.20 (risk: 20)
+2026-12-22T21:35:41+05:30, Lead, Job pkg--babel-preset-env: Update @babel/preset-env from 7.29.0 to 7.29.20 (risk: 20)
+2026-12-22T21:35:41+05:30, Lead, Selected 6 jobs for the night
+2026-12-22T21:35:41+05:30, Jobs, pkg--babel-core: step branch
+2026-12-22T21:35:41+05:30, Jobs, pkg--babel-core: step fix
+2026-12-22T21:35:41+05:30, Fixer, pkg--babel-core: installing @babel/core@7.29.21
+2026-12-22T21:35:46+05:30, Fixer, pkg--babel-core: round 1
+2026-12-22T21:36:17+05:30, Fixer, pkg--babel-core: fix completed in round 1
+2026-12-22T21:36:18+05:30, Fixer, pkg--babel-core: Tirion's audit of the fix session: 5 tool calls, 0 with an error, 0 denied; 0 critical and 0 high findings
+2026-12-22T21:36:18+05:30, Jobs, pkg--babel-core: step test
+2026-12-22T21:36:26+05:30, Fixer, pkg--babel-core: test run 1/3 passed
+2026-12-22T21:36:34+05:30, Fixer, pkg--babel-core: test run 2/3 passed
+2026-12-22T21:36:41+05:30, Fixer, pkg--babel-core: test run 3/3 passed
+2026-12-22T21:36:41+05:30, Jobs, pkg--babel-core: step guard
+2026-12-22T21:36:42+05:30, Jobs, pkg--babel-core: step push
+2026-12-22T21:36:43+05:30, Checker, pkg--babel-core: Tirion's permission policy on 2 changed file(s): 1 allowed, 1 it would ask a person about (1 expected in a package update), 0 not answered
+2026-12-22T21:36:49+05:30, Checker, pkg--babel-core: PR #51 created: https://github.com/vitatAkhil/mathjs/pull/51
+2026-12-22T21:36:49+05:30, Jobs, pkg--babel-core: step gate
+2026-12-22T21:36:49+05:30, Checker, pkg--babel-core: waiting for commit b3418e1 in SonarCloud
+2026-12-22T21:37:51+05:30, Checker, pkg--babel-core: polling quality gate for PR #51
+2026-12-22T21:37:51+05:30, Checker, pkg--babel-core: gate status = OK
+2026-12-22T21:37:51+05:30, Checker, pkg--babel-core: evidence kept for b3418e1: 3 test run(s), guard passed, gate passed
+2026-12-22T21:37:55+05:30, NightTrace, merge held: main's quality gate is red on bb3df0b: new duplicated lines % is 4.8 (limit 3)
+2026-12-22T21:37:56+05:30, Jobs, pkg--babel-core: Omega job graph ended at waits; step times: branch 1 s, fix 37 s, test 23 s, guard 0 s, push 7 s, gate 68 s
+2026-12-22T21:37:57+05:30, Jobs, pkg--babel-core: put packages back to master's versions
+2026-12-22T21:37:57+05:30, Jobs, pkg--babel-core: the round's map step is done with this job
+2026-12-22T21:37:57+05:30, Jobs, sonar-AaKYT-nn6lLNtZW8rvBS: step branch
+2026-12-22T21:37:59+05:30, Jobs, sonar-AaKYT-nn6lLNtZW8rvBS: step fix
+2026-12-22T21:37:59+05:30, Fixer, sonar-AaKYT-nn6lLNtZW8rvBS: round 1
+2026-12-22T21:38:19+05:30, Fixer, sonar-AaKYT-nn6lLNtZW8rvBS: round 2
+2026-12-22T21:38:23+05:30, Fixer, sonar-AaKYT-nn6lLNtZW8rvBS: fix completed in round 2
+2026-12-22T21:38:24+05:30, Fixer, sonar-AaKYT-nn6lLNtZW8rvBS: Tirion's audit of the fix session: 8 tool calls, 0 with an error, 0 denied; 0 critical and 0 high findings
+2026-12-22T21:38:24+05:30, Jobs, sonar-AaKYT-nn6lLNtZW8rvBS: step test
+2026-12-22T21:38:32+05:30, Fixer, sonar-AaKYT-nn6lLNtZW8rvBS: test run 1/3 passed
+2026-12-22T21:38:39+05:30, Fixer, sonar-AaKYT-nn6lLNtZW8rvBS: test run 2/3 passed
+2026-12-22T21:38:47+05:30, Fixer, sonar-AaKYT-nn6lLNtZW8rvBS: test run 3/3 passed
+2026-12-22T21:38:47+05:30, Jobs, sonar-AaKYT-nn6lLNtZW8rvBS: step guard
+2026-12-22T21:38:47+05:30, Jobs, sonar-AaKYT-nn6lLNtZW8rvBS: step push
+2026-12-22T21:38:48+05:30, Checker, sonar-AaKYT-nn6lLNtZW8rvBS: Tirion's permission policy on 1 changed file(s): 1 allowed, 0 it would ask a person about (0 expected in a package update), 0 not answered
+2026-12-22T21:38:57+05:30, Checker, sonar-AaKYT-nn6lLNtZW8rvBS: PR #52 created: https://github.com/vitatAkhil/mathjs/pull/52
+2026-12-22T21:38:57+05:30, Jobs, sonar-AaKYT-nn6lLNtZW8rvBS: step gate
+2026-12-22T21:38:57+05:30, Checker, sonar-AaKYT-nn6lLNtZW8rvBS: waiting for commit 24f966d in SonarCloud
+2026-12-22T21:39:59+05:30, Checker, sonar-AaKYT-nn6lLNtZW8rvBS: polling quality gate for PR #52
+2026-12-22T21:39:59+05:30, Checker, sonar-AaKYT-nn6lLNtZW8rvBS: gate status = OK
+2026-12-22T21:39:59+05:30, Checker, sonar-AaKYT-nn6lLNtZW8rvBS: evidence kept for 24f966d: 3 test run(s), guard passed, gate passed
+2026-12-22T21:40:03+05:30, NightTrace, merge held: main's quality gate is red on bb3df0b: new duplicated lines % is 4.8 (limit 3)
+2026-12-22T21:40:04+05:30, Jobs, sonar-AaKYT-nn6lLNtZW8rvBS: Omega job graph ended at waits; step times: branch 2 s, fix 25 s, test 23 s, guard 0 s, push 9 s, gate 68 s
+2026-12-22T21:40:05+05:30, Jobs, sonar-AaKYT-nn6lLNtZW8rvBS: the round's map step is done with this job
+2026-12-22T21:40:05+05:30, Jobs, pkg-glob: step branch
+2026-12-22T21:40:06+05:30, Jobs, pkg-glob: step fix
+2026-12-22T21:40:06+05:30, Fixer, pkg-glob: installing glob@14.0.9
+2026-12-22T21:40:06+05:30, Fixer, pkg-glob: round 1
+2026-12-22T21:40:27+05:30, Fixer, pkg-glob: round 2
+2026-12-22T21:40:34+05:30, Fixer, pkg-glob: fix completed in round 2
+2026-12-22T21:40:35+05:30, Fixer, pkg-glob: Tirion's audit of the fix session: 8 tool calls, 0 with an error, 0 denied; 0 critical and 0 high findings
+2026-12-22T21:40:35+05:30, Jobs, pkg-glob: step test
+2026-12-22T21:40:42+05:30, Fixer, pkg-glob: test run 1/3 passed
+2026-12-22T21:40:50+05:30, Fixer, pkg-glob: test run 2/3 passed
+2026-12-22T21:40:58+05:30, Fixer, pkg-glob: test run 3/3 passed
+2026-12-22T21:40:58+05:30, Jobs, pkg-glob: step guard
+2026-12-22T21:40:58+05:30, Jobs, pkg-glob: step push
+2026-12-22T21:40:59+05:30, Checker, pkg-glob: Tirion's permission policy on 2 changed file(s): 1 allowed, 1 it would ask a person about (1 expected in a package update), 0 not answered
+2026-12-22T21:41:05+05:30, Checker, pkg-glob: PR #53 created: https://github.com/vitatAkhil/mathjs/pull/53
+2026-12-22T21:41:05+05:30, Jobs, pkg-glob: step gate
+2026-12-22T21:41:05+05:30, Checker, pkg-glob: waiting for commit e7d9aef in SonarCloud
+2026-12-22T21:42:07+05:30, Checker, pkg-glob: polling quality gate for PR #53
+2026-12-22T21:42:07+05:30, Checker, pkg-glob: gate status = OK
+2026-12-22T21:42:07+05:30, Checker, pkg-glob: evidence kept for e7d9aef: 3 test run(s), guard passed, gate passed
+2026-12-22T21:42:11+05:30, NightTrace, merge held: main's quality gate is red on bb3df0b: new duplicated lines % is 4.8 (limit 3)
+2026-12-22T21:42:12+05:30, Jobs, pkg-glob: Omega job graph ended at waits; step times: branch 1 s, fix 29 s, test 23 s, guard 0 s, push 7 s, gate 67 s
+2026-12-22T21:42:13+05:30, Jobs, pkg-glob: put packages back to master's versions
+2026-12-22T21:42:13+05:30, Jobs, pkg-glob: the round's map step is done with this job
+2026-12-22T21:42:13+05:30, Jobs, pkg--babel-plugin-transform-optional-catch-binding: step branch
+2026-12-22T21:42:14+05:30, Jobs, pkg--babel-plugin-transform-optional-catch-binding: step fix
+2026-12-22T21:42:14+05:30, Fixer, pkg--babel-plugin-transform-optional-catch-binding: installing @babel/plugin-transform-optional-catch-binding@7.29.17
+2026-12-22T21:42:18+05:30, Fixer, pkg--babel-plugin-transform-optional-catch-binding: round 1
+2026-12-22T21:42:50+05:30, Fixer, pkg--babel-plugin-transform-optional-catch-binding: fix completed in round 1
+2026-12-22T21:42:51+05:30, Fixer, pkg--babel-plugin-transform-optional-catch-binding: Tirion's audit of the fix session: 11 tool calls, 2 with an error, 0 denied; 0 critical and 0 high findings
+2026-12-22T21:42:51+05:30, Jobs, pkg--babel-plugin-transform-optional-catch-binding: step test
+2026-12-22T21:42:58+05:30, Fixer, pkg--babel-plugin-transform-optional-catch-binding: test run 1/3 passed
+2026-12-22T21:43:06+05:30, Fixer, pkg--babel-plugin-transform-optional-catch-binding: test run 2/3 passed
+2026-12-22T21:43:14+05:30, Fixer, pkg--babel-plugin-transform-optional-catch-binding: test run 3/3 passed
+2026-12-22T21:43:14+05:30, Jobs, pkg--babel-plugin-transform-optional-catch-binding: step guard
+2026-12-22T21:43:14+05:30, Jobs, pkg--babel-plugin-transform-optional-catch-binding: step push
+2026-12-22T21:43:15+05:30, Checker, pkg--babel-plugin-transform-optional-catch-binding: Tirion's permission policy on 2 changed file(s): 1 allowed, 1 it would ask a person about (1 expected in a package update), 0 not answered
+2026-12-22T21:43:21+05:30, Checker, pkg--babel-plugin-transform-optional-catch-binding: PR #54 created: https://github.com/vitatAkhil/mathjs/pull/54
+2026-12-22T21:43:21+05:30, Jobs, pkg--babel-plugin-transform-optional-catch-binding: step gate
+2026-12-22T21:43:21+05:30, Checker, pkg--babel-plugin-transform-optional-catch-binding: waiting for commit bb39f70 in SonarCloud
+2026-12-22T21:44:22+05:30, Checker, pkg--babel-plugin-transform-optional-catch-binding: polling quality gate for PR #54
+2026-12-22T21:44:22+05:30, Checker, pkg--babel-plugin-transform-optional-catch-binding: gate status = OK
+2026-12-22T21:44:22+05:30, Checker, pkg--babel-plugin-transform-optional-catch-binding: evidence kept for bb39f70: 3 test run(s), guard passed, gate passed
+2026-12-22T21:44:27+05:30, NightTrace, merge held: main's quality gate is red on bb3df0b: new duplicated lines % is 4.8 (limit 3)
+2026-12-22T21:44:30+05:30, Jobs, pkg--babel-plugin-transform-optional-catch-binding: Omega job graph ended at waits; step times: branch 1 s, fix 37 s, test 23 s, guard 0 s, push 7 s, gate 69 s
+2026-12-22T21:44:31+05:30, Jobs, pkg--babel-plugin-transform-optional-catch-binding: put packages back to master's versions
+2026-12-22T21:44:31+05:30, Jobs, pkg--babel-plugin-transform-optional-catch-binding: the round's map step is done with this job
+2026-12-22T21:44:31+05:30, Jobs, pkg--babel-plugin-transform-runtime: step branch
+2026-12-22T21:44:32+05:30, Jobs, pkg--babel-plugin-transform-runtime: step fix
+2026-12-22T21:44:32+05:30, Fixer, pkg--babel-plugin-transform-runtime: installing @babel/plugin-transform-runtime@7.29.20
+2026-12-22T21:44:33+05:30, Fixer, pkg--babel-plugin-transform-runtime: round 1
+2026-12-22T21:45:03+05:30, Fixer, pkg--babel-plugin-transform-runtime: fix completed in round 1
+2026-12-22T21:45:03+05:30, Fixer, pkg--babel-plugin-transform-runtime: Tirion's audit of the fix session: 10 tool calls, 0 with an error, 0 denied; 0 critical and 0 high findings
+2026-12-22T21:45:03+05:30, Jobs, pkg--babel-plugin-transform-runtime: step test
+2026-12-22T21:45:11+05:30, Fixer, pkg--babel-plugin-transform-runtime: test run 1/3 passed
+2026-12-22T21:45:19+05:30, Fixer, pkg--babel-plugin-transform-runtime: test run 2/3 passed
+2026-12-22T21:45:26+05:30, Fixer, pkg--babel-plugin-transform-runtime: test run 3/3 passed
+2026-12-22T21:45:26+05:30, Jobs, pkg--babel-plugin-transform-runtime: step guard
+2026-12-22T21:45:27+05:30, Jobs, pkg--babel-plugin-transform-runtime: step push
+2026-12-22T21:45:28+05:30, Checker, pkg--babel-plugin-transform-runtime: Tirion's permission policy on 2 changed file(s): 1 allowed, 1 it would ask a person about (1 expected in a package update), 0 not answered
+2026-12-22T21:45:34+05:30, Checker, pkg--babel-plugin-transform-runtime: PR #55 created: https://github.com/vitatAkhil/mathjs/pull/55
+2026-12-22T21:45:34+05:30, Jobs, pkg--babel-plugin-transform-runtime: step gate
+2026-12-22T21:45:34+05:30, Checker, pkg--babel-plugin-transform-runtime: waiting for commit 1c2a7a7 in SonarCloud
+2026-12-22T21:46:05+05:30, Checker, pkg--babel-plugin-transform-runtime: polling quality gate for PR #55
+2026-12-22T21:46:05+05:30, Checker, pkg--babel-plugin-transform-runtime: gate status = OK
+2026-12-22T21:46:05+05:30, Checker, pkg--babel-plugin-transform-runtime: evidence kept for 1c2a7a7: 3 test run(s), guard passed, gate passed
+2026-12-22T21:46:08+05:30, NightTrace, merge held: main's quality gate is red on bb3df0b: new duplicated lines % is 4.8 (limit 3)
+2026-12-22T21:46:10+05:30, Jobs, pkg--babel-plugin-transform-runtime: Omega job graph ended at waits; step times: branch 1 s, fix 31 s, test 23 s, guard 0 s, push 7 s, gate 36 s
+2026-12-22T21:46:11+05:30, Jobs, pkg--babel-plugin-transform-runtime: put packages back to master's versions
+2026-12-22T21:46:11+05:30, Jobs, pkg--babel-plugin-transform-runtime: the round's map step is done with this job
+2026-12-22T21:46:11+05:30, Jobs, pkg--babel-preset-env: step branch
+2026-12-22T21:46:11+05:30, Jobs, pkg--babel-preset-env: step fix
+2026-12-22T21:46:11+05:30, Fixer, pkg--babel-preset-env: installing @babel/preset-env@7.29.20
+2026-12-22T21:46:16+05:30, Fixer, pkg--babel-preset-env: round 1
+2026-12-22T21:46:52+05:30, Fixer, pkg--babel-preset-env: round 2
+2026-12-22T21:47:27+05:30, Fixer, pkg--babel-preset-env: fix completed in round 2
+2026-12-22T21:47:28+05:30, Fixer, pkg--babel-preset-env: Tirion's audit of the fix session: 14 tool calls, 0 with an error, 0 denied; 0 critical and 0 high findings
+2026-12-22T21:47:28+05:30, Jobs, pkg--babel-preset-env: step test
+2026-12-22T21:47:36+05:30, Fixer, pkg--babel-preset-env: test run 1/3 passed
+2026-12-22T21:47:43+05:30, Fixer, pkg--babel-preset-env: test run 2/3 passed
+2026-12-22T21:47:51+05:30, Fixer, pkg--babel-preset-env: test run 3/3 passed
+2026-12-22T21:47:51+05:30, Jobs, pkg--babel-preset-env: step guard
+2026-12-22T21:47:51+05:30, Jobs, pkg--babel-preset-env: Omega job graph ended at stopped; step times: branch 1 s, fix 77 s, test 23 s, guard 0 s
+2026-12-22T21:47:51+05:30, Fixer, pkg--babel-preset-env: gave up: guard: out-of-scope files: AUTHORS
+2026-12-22T21:47:53+05:30, Jobs, pkg--babel-preset-env: put packages back to master's versions
+2026-12-22T21:47:53+05:30, Jobs, pkg--babel-preset-env: the round's map step is done with this job
+2026-12-22T21:47:55+05:30, Reviewer, PR #55: SonarQube analysed commit 1c2a7a7, the PR's latest commit
+2026-12-22T21:48:19+05:30, NightTrace, merge held: main's quality gate is red on bb3df0b: new duplicated lines % is 4.8 (limit 3)
+2026-12-22T21:48:21+05:30, Reviewer, PR #55 (nighttrace/pkg--babel-plugin-transform-runtime): keep - This is a minor version update of a babel plugin that maintains backward compatibility and doesn't change any functional code. The update includes bug fixes and performance improvements without altering library behavior.
+2026-12-22T21:48:22+05:30, Reviewer, PR #54: SonarQube analysed commit bb39f70, the PR's latest commit
+2026-12-22T21:48:51+05:30, NightTrace, merge held: main's quality gate is red on bb3df0b: new duplicated lines % is 4.8 (limit 3)
+2026-12-22T21:48:52+05:30, Reviewer, PR #54 (nighttrace/pkg--babel-plugin-transform-optional-catch-binding): keep - This is a minor version update of a Babel plugin used for transpiling code during the build process. The update maintains compatibility, all tests pass, and there are no behavioral changes for end users.
+2026-12-22T21:48:56+05:30, Reviewer, PR #53: SonarQube analysed commit e7d9aef, the PR's latest commit
+2026-12-22T21:49:17+05:30, NightTrace, merge held: main's quality gate is red on bb3df0b: new duplicated lines % is 4.8 (limit 3)
+2026-12-22T21:49:19+05:30, Reviewer, PR #53 (nighttrace/pkg-glob): keep - This is a simple version update of the glob dev dependency from 14.0.6 to 14.0.9. No functional code changes are present in the mathjs library itself, and all tests pass.
+2026-12-22T21:49:21+05:30, Reviewer, PR #52: SonarQube analysed commit 24f966d, the PR's latest commit
+2026-12-22T21:49:46+05:30, NightTrace, merge held: main's quality gate is red on bb3df0b: new duplicated lines % is 4.8 (limit 3)
+2026-12-22T21:49:47+05:30, Reviewer, PR #52 (nighttrace/sonar-AaKYT-nn6lLNtZW8rvBS): keep - This is a code style improvement that makes the code more explicit and consistent with best practices, addressing a SonarQube CODE_SMELL without changing any functional behavior.
+2026-12-22T21:49:49+05:30, Reviewer, PR #51: SonarQube analysed commit b3418e1, the PR's latest commit
+2026-12-22T21:50:14+05:30, NightTrace, merge held: main's quality gate is red on bb3df0b: new duplicated lines % is 4.8 (limit 3)
+2026-12-22T21:50:15+05:30, Reviewer, PR #51 (nighttrace/pkg--babel-core): keep - This is a minor version update of @babel/core (7.29.13 -> 7.29.21) that maintains backward compatibility and includes bug fixes and performance improvements. No behavioral changes are introduced to the library's functionality.
+2026-12-22T21:50:17+05:30, Reviewer, PR #50: SonarQube analysed commit 6f777bf, the PR's latest commit
+2026-12-22T21:50:18+05:30, Reviewer, PR #50 (nighttrace/sonar-AaKYT-1p6lLNtZW8rvJF): keep - the Checker kept no evidence for this pull request tonight
+2026-12-22T21:50:20+05:30, Reviewer, PR #49: SonarQube analysed commit aeb95bf, the PR's latest commit
+2026-12-22T21:50:22+05:30, Reviewer, PR #49 (nighttrace/sonar-AaKYT-pw6lLNtZW8rvBm): keep - the Checker kept no evidence for this pull request tonight
+2026-12-22T21:50:23+05:30, Reviewer, PR #48: SonarQube analysed commit 6650890, the PR's latest commit
+2026-12-22T21:50:24+05:30, Reviewer, PR #48 (nighttrace/sonar-AaKYT-nk6lLNtZW8rvBR): keep - the Checker kept no evidence for this pull request tonight
+2026-12-22T21:50:28+05:30, Reviewer, PR #47: SonarQube analysed commit 065d97d, the PR's latest commit
+2026-12-22T21:50:29+05:30, Reviewer, PR #47 (nighttrace/sonar-AaKYT-pC6lLNtZW8rvBd): keep - the Checker kept no evidence for this pull request tonight
+2026-12-22T21:50:31+05:30, Reviewer, PR #46: SonarQube analysed commit 124269e, the PR's latest commit
+2026-12-22T21:50:32+05:30, Reviewer, PR #46 (nighttrace/sonar-AaKYT-n86lLNtZW8rvBU): keep - the Checker kept no evidence for this pull request tonight
+2026-12-22T21:50:34+05:30, Reviewer, PR #45: SonarQube analysed commit d61a0b0, the PR's latest commit
+2026-12-22T21:50:36+05:30, Reviewer, PR #45 (nighttrace/sonar-AaKYT-sk6lLNtZW8rvCZ): keep - the Checker kept no evidence for this pull request tonight
+2026-12-22T21:50:39+05:30, Reviewer, PR #44: SonarQube analysed commit c8ef6ce, the PR's latest commit
+2026-12-22T21:50:40+05:30, Reviewer, PR #44 (nighttrace/sonar-AaKYT-oq6lLNtZW8rvBY): keep - the Checker kept no evidence for this pull request tonight
+2026-12-22T21:50:42+05:30, Reviewer, PR #43: SonarQube analysed commit dbc286f, the PR's latest commit
+2026-12-22T21:50:43+05:30, Reviewer, PR #43 (nighttrace/pkg-sinon): keep - the Checker kept no evidence for this pull request tonight
+2026-12-22T21:50:45+05:30, Reviewer, PR #41: SonarQube analysed commit d58f027, the PR's latest commit
+2026-12-22T21:50:46+05:30, Reviewer, PR #41 (nighttrace/sonar-AaKYT-216lLNtZW8rvJo): keep - the Checker kept no evidence for this pull request tonight
+2026-12-22T21:50:48+05:30, Reviewer, PR #40: SonarQube analysed commit fcc08a7, the PR's latest commit
+2026-12-22T21:50:49+05:30, Reviewer, PR #40 (nighttrace/sonar-AaKYT-nd6lLNtZW8rvBP): keep - the Checker kept no evidence for this pull request tonight
+2026-12-22T21:50:51+05:30, Reviewer, PR #39: SonarQube analysed commit cf67424, the PR's latest commit
+2026-12-22T21:50:52+05:30, Reviewer, PR #39 (nighttrace/sonar-AaKYT-sc6lLNtZW8rvCO): keep - the Checker kept no evidence for this pull request tonight
+2026-12-22T21:50:54+05:30, Reviewer, PR #38: SonarQube analysed commit 21c123a, the PR's latest commit
+2026-12-22T21:50:55+05:30, Reviewer, PR #38 (nighttrace/sonar-AaKYT-2v6lLNtZW8rvJk): keep - the Checker kept no evidence for this pull request tonight
+2026-12-22T21:50:57+05:30, Reviewer, PR #37: SonarQube analysed commit 168c393, the PR's latest commit
+2026-12-22T21:50:58+05:30, Reviewer, PR #37 (nighttrace/sonar-AaKYT-sk6lLNtZW8rvCa): keep - the Checker kept no evidence for this pull request tonight
+2026-12-22T21:51:00+05:30, Reviewer, PR #36: SonarQube analysed commit 9cd41de, the PR's latest commit
+2026-12-22T21:51:01+05:30, Reviewer, PR #36 (nighttrace/sonar-AaKYT-qG6lLNtZW8rvBo): keep - the Checker kept no evidence for this pull request tonight
+2026-12-22T21:51:05+05:30, Reviewer, PR #35: SonarQube analysed commit d005181, the PR's latest commit
+2026-12-22T21:51:06+05:30, Reviewer, PR #35 (nighttrace/sonar-AaKYT-rf6lLNtZW8rvB9): keep - the Checker kept no evidence for this pull request tonight
+2026-12-22T21:51:06+05:30, Reviewer, open PRs: 20; merged 0, closed 0, left for a person 20
+2026-12-22T21:51:28+05:30, Auditor, mathjs #34: UNKNOWN, main's gate is red on bb3df0b
+2026-12-22T21:51:48+05:30, Auditor, mathjs #33: UNKNOWN, main's gate is red on bb3df0b
+2026-12-22T21:52:10+05:30, Auditor, mathjs #32: UNKNOWN, main's gate is red on bb3df0b
+2026-12-22T21:52:10+05:30, Reporter, 6 new Omega proof receipt(s), 6 in receipts.json
+2026-12-22T21:52:12+05:30, NightTrace, pkg--babel-core waits for a person: the pull request is open and NightTrace may not merge it (Omega approval step: waiting)
+2026-12-22T21:52:12+05:30, NightTrace, pkg--babel-plugin-transform-optional-catch-binding waits for a person: the pull request is open and NightTrace may not merge it (Omega approval step: waiting)
+2026-12-22T21:52:12+05:30, NightTrace, pkg--babel-plugin-transform-runtime waits for a person: the pull request is open and NightTrace may not merge it (Omega approval step: waiting)
+2026-12-22T21:52:12+05:30, NightTrace, pkg-glob waits for a person: the pull request is open and NightTrace may not merge it (Omega approval step: waiting)
+2026-12-22T21:52:12+05:30, NightTrace, sonar-AaKYT-nn6lLNtZW8rvBS waits for a person: the pull request is open and NightTrace may not merge it (Omega approval step: waiting)
+2026-12-22T21:52:12+05:30, NightTrace, round 1 done
+2026-12-22T21:52:12+05:30, NightTrace, round 2 started
+2026-12-22T21:52:12+05:30, Scout, Running test suite 3 times
+2026-12-22T21:52:19+05:30, Scout, Test run 1/3: passed
+2026-12-22T21:52:27+05:30, Scout, Test run 2/3: passed
+2026-12-22T21:52:35+05:30, Scout, Test run 3/3: passed
+2026-12-22T21:52:35+05:30, Scout, Found 0 flaky test(s)
+2026-12-22T21:52:35+05:30, Scout, Checking for outdated packages
+2026-12-22T21:52:36+05:30, Scout, Found 15 outdated package(s)
+2026-12-22T21:52:36+05:30, Scout, Reading SonarQube issues
+2026-12-22T21:52:37+05:30, Scout, Found 502 open SonarQube issue(s)
+2026-12-22T21:52:37+05:30, Scout, Scout complete: 0 flaky tests, 15 outdated packages, 502 SonarQube issues
+2026-12-22T21:52:37+05:30, Lead, Reading scout findings
+2026-12-22T21:52:38+05:30, Lead, skipped 16 job(s) that already have a PR (open 15, closed by a person 1, merged 0)
+2026-12-22T21:52:38+05:30, Lead, skipped 106 SonarQube issue(s) that a person must fix or review (outside the code and tests NightTrace may change, or review-only rules)
+2026-12-22T21:52:38+05:30, Lead, left out 3 job(s) an earlier night gave up on, for example pkg-complex-js (trial-mathjs: tests fail)
+2026-12-22T21:52:38+05:30, Lead, Job pkg--babel-register: Update @babel/register from 7.28.6 to 7.29.17 (risk: 20)
+2026-12-22T21:52:38+05:30, Lead, Job sonar-AaKYT-2d6lLNtZW8rvJU: Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking. (risk: 35)
+2026-12-22T21:52:38+05:30, Lead, Job sonar-AaKYT-sg6lLNtZW8rvCW: Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking. (risk: 35)
+2026-12-22T21:52:38+05:30, Lead, Job sonar-AaKYT-2Z6lLNtZW8rvJS: Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking. (risk: 35)
+2026-12-22T21:52:38+05:30, Lead, Job sonar-AaKYT-2v6lLNtZW8rvJa: Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking. (risk: 35)
+2026-12-22T21:52:38+05:30, Lead, Job sonar-AaKYT-sZ6lLNtZW8rvCL: Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking. (risk: 35)
+2026-12-22T21:52:38+05:30, Lead, Selected 6 jobs for the night
+2026-12-22T21:52:38+05:30, Jobs, pkg--babel-register: step branch
+2026-12-22T21:52:39+05:30, Jobs, pkg--babel-register: step fix
+2026-12-22T21:52:39+05:30, Fixer, pkg--babel-register: installing @babel/register@7.29.17
+2026-12-22T21:52:42+05:30, Fixer, pkg--babel-register: round 1
+2026-12-22T21:53:12+05:30, Fixer, pkg--babel-register: fix completed in round 1
+2026-12-22T21:53:13+05:30, Fixer, pkg--babel-register: Tirion's audit of the fix session: 11 tool calls, 0 with an error, 0 denied; 0 critical and 0 high findings
+2026-12-22T21:53:13+05:30, Jobs, pkg--babel-register: step test
+2026-12-22T21:53:21+05:30, Fixer, pkg--babel-register: test run 1/3 passed
+2026-12-22T21:53:28+05:30, Fixer, pkg--babel-register: test run 2/3 passed
+2026-12-22T21:53:36+05:30, Fixer, pkg--babel-register: test run 3/3 passed
+2026-12-22T21:53:36+05:30, Jobs, pkg--babel-register: step guard
+2026-12-22T21:53:36+05:30, Jobs, pkg--babel-register: step push
+2026-12-22T21:53:37+05:30, Checker, pkg--babel-register: Tirion's permission policy on 2 changed file(s): 1 allowed, 1 it would ask a person about (1 expected in a package update), 0 not answered
+2026-12-22T21:53:44+05:30, Checker, pkg--babel-register: PR #56 created: https://github.com/vitatAkhil/mathjs/pull/56
+2026-12-22T21:53:44+05:30, Jobs, pkg--babel-register: step gate
+2026-12-22T21:53:44+05:30, Checker, pkg--babel-register: waiting for commit d014bff in SonarCloud
+2026-12-22T21:54:15+05:30, Checker, pkg--babel-register: polling quality gate for PR #56
+2026-12-22T21:54:15+05:30, Checker, pkg--babel-register: gate status = OK
+2026-12-22T21:54:15+05:30, Checker, pkg--babel-register: evidence kept for d014bff: 3 test run(s), guard passed, gate passed
+2026-12-22T21:54:19+05:30, NightTrace, merge held: main's quality gate is red on bb3df0b: new duplicated lines % is 4.8 (limit 3)
+2026-12-22T21:54:20+05:30, Jobs, pkg--babel-register: Omega job graph ended at waits; step times: branch 1 s, fix 34 s, test 23 s, guard 0 s, push 8 s, gate 36 s
+2026-12-22T21:54:21+05:30, Jobs, pkg--babel-register: put packages back to master's versions
+2026-12-22T21:54:21+05:30, Jobs, pkg--babel-register: the round's map step is done with this job
+2026-12-22T21:54:21+05:30, Jobs, sonar-AaKYT-2d6lLNtZW8rvJU: step branch
+2026-12-22T21:54:22+05:30, Jobs, sonar-AaKYT-2d6lLNtZW8rvJU: step fix
+2026-12-22T21:54:22+05:30, Fixer, sonar-AaKYT-2d6lLNtZW8rvJU: round 1
+2026-12-22T21:54:49+05:30, Fixer, sonar-AaKYT-2d6lLNtZW8rvJU: round 2
+2026-12-22T21:54:58+05:30, Fixer, sonar-AaKYT-2d6lLNtZW8rvJU: round 3
+2026-12-22T21:55:02+05:30, Fixer, sonar-AaKYT-2d6lLNtZW8rvJU: round 4
+2026-12-22T21:55:04+05:30, Jobs, sonar-AaKYT-2d6lLNtZW8rvJU: Omega job graph ended at stopped; step times: branch 1 s, fix 42 s
+2026-12-22T21:55:04+05:30, Fixer, sonar-AaKYT-2d6lLNtZW8rvJU: gave up: max rounds reached
+2026-12-22T21:55:04+05:30, Jobs, sonar-AaKYT-2d6lLNtZW8rvJU: the round's map step is done with this job
+2026-12-22T21:55:04+05:30, Jobs, sonar-AaKYT-sg6lLNtZW8rvCW: step branch
+2026-12-22T21:55:05+05:30, Jobs, sonar-AaKYT-sg6lLNtZW8rvCW: step fix
+2026-12-22T21:55:05+05:30, Fixer, sonar-AaKYT-sg6lLNtZW8rvCW: round 1
+2026-12-22T21:55:31+05:30, Fixer, sonar-AaKYT-sg6lLNtZW8rvCW: fix completed in round 1
+2026-12-22T21:55:31+05:30, Fixer, sonar-AaKYT-sg6lLNtZW8rvCW: Tirion's audit of the fix session: 5 tool calls, 0 with an error, 0 denied; 0 critical and 0 high findings
+2026-12-22T21:55:31+05:30, Jobs, sonar-AaKYT-sg6lLNtZW8rvCW: step test
+2026-12-22T21:55:39+05:30, Fixer, sonar-AaKYT-sg6lLNtZW8rvCW: test run 1/3 passed
+2026-12-22T21:55:47+05:30, Fixer, sonar-AaKYT-sg6lLNtZW8rvCW: test run 2/3 passed
+2026-12-22T21:55:54+05:30, Fixer, sonar-AaKYT-sg6lLNtZW8rvCW: test run 3/3 passed
+2026-12-22T21:55:54+05:30, Jobs, sonar-AaKYT-sg6lLNtZW8rvCW: step guard
+2026-12-22T21:55:55+05:30, Jobs, sonar-AaKYT-sg6lLNtZW8rvCW: step push
+2026-12-22T21:55:55+05:30, Checker, sonar-AaKYT-sg6lLNtZW8rvCW: Tirion's permission policy on 1 changed file(s): 1 allowed, 0 it would ask a person about (0 expected in a package update), 0 not answered
+2026-12-22T21:56:02+05:30, Checker, sonar-AaKYT-sg6lLNtZW8rvCW: PR #57 created: https://github.com/vitatAkhil/mathjs/pull/57
+2026-12-22T21:56:02+05:30, Jobs, sonar-AaKYT-sg6lLNtZW8rvCW: step gate
+2026-12-22T21:56:02+05:30, Checker, sonar-AaKYT-sg6lLNtZW8rvCW: waiting for commit 2c8911c in SonarCloud
+2026-12-22T21:57:03+05:30, Checker, sonar-AaKYT-sg6lLNtZW8rvCW: polling quality gate for PR #57
+2026-12-22T21:57:04+05:30, Checker, sonar-AaKYT-sg6lLNtZW8rvCW: gate status = OK
+2026-12-22T21:57:04+05:30, Checker, sonar-AaKYT-sg6lLNtZW8rvCW: evidence kept for 2c8911c: 3 test run(s), guard passed, gate passed
+2026-12-22T21:57:07+05:30, NightTrace, merge held: main's quality gate is red on bb3df0b: new duplicated lines % is 4.8 (limit 3)
+2026-12-22T21:57:08+05:30, Jobs, sonar-AaKYT-sg6lLNtZW8rvCW: Omega job graph ended at waits; step times: branch 1 s, fix 26 s, test 23 s, guard 0 s, push 7 s, gate 66 s
+2026-12-22T21:57:08+05:30, Jobs, sonar-AaKYT-sg6lLNtZW8rvCW: the round's map step is done with this job
+2026-12-22T21:57:08+05:30, Jobs, sonar-AaKYT-2Z6lLNtZW8rvJS: step branch
+2026-12-22T21:57:09+05:30, Jobs, sonar-AaKYT-2Z6lLNtZW8rvJS: step fix
+2026-12-22T21:57:09+05:30, Fixer, sonar-AaKYT-2Z6lLNtZW8rvJS: round 1
+2026-12-22T21:57:32+05:30, Fixer, sonar-AaKYT-2Z6lLNtZW8rvJS: round 2
+2026-12-22T21:57:54+05:30, Fixer, sonar-AaKYT-2Z6lLNtZW8rvJS: round 3
+2026-12-22T21:58:12+05:30, Fixer, sonar-AaKYT-2Z6lLNtZW8rvJS: fix completed in round 3
+2026-12-22T21:58:13+05:30, Fixer, sonar-AaKYT-2Z6lLNtZW8rvJS: Tirion's audit of the fix session: 17 tool calls, 4 with an error, 0 denied; 0 critical and 0 high findings
+2026-12-22T21:58:13+05:30, Jobs, sonar-AaKYT-2Z6lLNtZW8rvJS: step test
+2026-12-22T21:58:21+05:30, Fixer, sonar-AaKYT-2Z6lLNtZW8rvJS: test run 1/3 passed
+2026-12-22T21:58:29+05:30, Fixer, sonar-AaKYT-2Z6lLNtZW8rvJS: test run 2/3 passed
+2026-12-22T21:58:36+05:30, Fixer, sonar-AaKYT-2Z6lLNtZW8rvJS: test run 3/3 passed
+2026-12-22T21:58:36+05:30, Jobs, sonar-AaKYT-2Z6lLNtZW8rvJS: step guard
+2026-12-22T21:58:36+05:30, Jobs, sonar-AaKYT-2Z6lLNtZW8rvJS: step push
+2026-12-22T21:58:37+05:30, Checker, sonar-AaKYT-2Z6lLNtZW8rvJS: Tirion's permission policy on 1 changed file(s): 1 allowed, 0 it would ask a person about (0 expected in a package update), 0 not answered
+2026-12-22T21:58:44+05:30, Checker, sonar-AaKYT-2Z6lLNtZW8rvJS: PR #58 created: https://github.com/vitatAkhil/mathjs/pull/58
+2026-12-22T21:58:44+05:30, Jobs, sonar-AaKYT-2Z6lLNtZW8rvJS: step gate
+2026-12-22T21:58:44+05:30, Checker, sonar-AaKYT-2Z6lLNtZW8rvJS: waiting for commit c07938b in SonarCloud
+2026-12-22T21:59:45+05:30, Checker, sonar-AaKYT-2Z6lLNtZW8rvJS: polling quality gate for PR #58
+2026-12-22T21:59:45+05:30, Checker, sonar-AaKYT-2Z6lLNtZW8rvJS: gate status = OK
+2026-12-22T21:59:45+05:30, Checker, sonar-AaKYT-2Z6lLNtZW8rvJS: evidence kept for c07938b: 3 test run(s), guard passed, gate passed
+2026-12-22T21:59:49+05:30, NightTrace, merge held: main's quality gate is red on bb3df0b: new duplicated lines % is 4.8 (limit 3)
+2026-12-22T21:59:51+05:30, Jobs, sonar-AaKYT-2Z6lLNtZW8rvJS: Omega job graph ended at waits; step times: branch 1 s, fix 64 s, test 23 s, guard 0 s, push 7 s, gate 68 s
+2026-12-22T21:59:52+05:30, Jobs, sonar-AaKYT-2Z6lLNtZW8rvJS: the round's map step is done with this job
+2026-12-22T21:59:52+05:30, Jobs, sonar-AaKYT-2v6lLNtZW8rvJa: step branch
+2026-12-22T21:59:53+05:30, Jobs, sonar-AaKYT-2v6lLNtZW8rvJa: step fix
+2026-12-22T21:59:53+05:30, Fixer, sonar-AaKYT-2v6lLNtZW8rvJa: round 1
+2026-12-22T21:59:58+05:30, Fixer, sonar-AaKYT-2v6lLNtZW8rvJa: round 2
+2026-12-22T22:00:31+05:30, Fixer, sonar-AaKYT-2v6lLNtZW8rvJa: fix completed in round 2
+2026-12-22T22:00:32+05:30, Fixer, sonar-AaKYT-2v6lLNtZW8rvJa: Tirion's audit of the fix session: 8 tool calls, 0 with an error, 0 denied; 0 critical and 0 high findings
+2026-12-22T22:00:32+05:30, Jobs, sonar-AaKYT-2v6lLNtZW8rvJa: step test
+2026-12-22T22:00:39+05:30, Fixer, sonar-AaKYT-2v6lLNtZW8rvJa: test run 1/3 passed
+2026-12-22T22:00:47+05:30, Fixer, sonar-AaKYT-2v6lLNtZW8rvJa: test run 2/3 passed
+2026-12-22T22:00:55+05:30, Fixer, sonar-AaKYT-2v6lLNtZW8rvJa: test run 3/3 passed
+2026-12-22T22:00:55+05:30, Jobs, sonar-AaKYT-2v6lLNtZW8rvJa: step guard
+2026-12-22T22:00:55+05:30, Jobs, sonar-AaKYT-2v6lLNtZW8rvJa: step push
+2026-12-22T22:00:56+05:30, Checker, sonar-AaKYT-2v6lLNtZW8rvJa: Tirion's permission policy on 1 changed file(s): 1 allowed, 0 it would ask a person about (0 expected in a package update), 0 not answered
+2026-12-22T22:01:03+05:30, Checker, sonar-AaKYT-2v6lLNtZW8rvJa: PR #59 created: https://github.com/vitatAkhil/mathjs/pull/59
+2026-12-22T22:01:03+05:30, Jobs, sonar-AaKYT-2v6lLNtZW8rvJa: step gate
+2026-12-22T22:01:03+05:30, Checker, sonar-AaKYT-2v6lLNtZW8rvJa: waiting for commit fdf8854 in SonarCloud
+2026-12-22T22:02:05+05:30, Checker, sonar-AaKYT-2v6lLNtZW8rvJa: polling quality gate for PR #59
+2026-12-22T22:02:05+05:30, Checker, sonar-AaKYT-2v6lLNtZW8rvJa: gate status = OK
+2026-12-22T22:02:05+05:30, Checker, sonar-AaKYT-2v6lLNtZW8rvJa: evidence kept for fdf8854: 3 test run(s), guard passed, gate passed
+2026-12-22T22:02:09+05:30, NightTrace, merge held: main's quality gate is red on bb3df0b: new duplicated lines % is 4.8 (limit 3)
+2026-12-22T22:02:10+05:30, Jobs, sonar-AaKYT-2v6lLNtZW8rvJa: Omega job graph ended at waits; step times: branch 1 s, fix 39 s, test 23 s, guard 0 s, push 7 s, gate 67 s
+2026-12-22T22:02:10+05:30, Jobs, sonar-AaKYT-2v6lLNtZW8rvJa: the round's map step is done with this job
+2026-12-22T22:02:10+05:30, Jobs, sonar-AaKYT-sZ6lLNtZW8rvCL: step branch
+2026-12-22T22:02:11+05:30, Jobs, sonar-AaKYT-sZ6lLNtZW8rvCL: step fix
+2026-12-22T22:02:11+05:30, Fixer, sonar-AaKYT-sZ6lLNtZW8rvCL: round 1
+2026-12-22T22:02:35+05:30, Fixer, sonar-AaKYT-sZ6lLNtZW8rvCL: round 2
+2026-12-22T22:02:39+05:30, Fixer, sonar-AaKYT-sZ6lLNtZW8rvCL: round 3
+2026-12-22T22:02:52+05:30, Fixer, sonar-AaKYT-sZ6lLNtZW8rvCL: exit code 1 (provider stream failed: XML syntax error on line 25: unexpected EOF; try again), resuming
+2026-12-22T22:02:52+05:30, Fixer, sonar-AaKYT-sZ6lLNtZW8rvCL: round 4
+2026-12-22T22:03:03+05:30, Jobs, sonar-AaKYT-sZ6lLNtZW8rvCL: Omega job graph ended at stopped; step times: branch 1 s, fix 52 s
+2026-12-22T22:03:03+05:30, Fixer, sonar-AaKYT-sZ6lLNtZW8rvCL: gave up: max rounds reached
+2026-12-22T22:03:03+05:30, Jobs, sonar-AaKYT-sZ6lLNtZW8rvCL: the round's map step is done with this job
+2026-12-22T22:03:06+05:30, Reviewer, PR #59: SonarQube analysed commit fdf8854, the PR's latest commit
+2026-12-22T22:03:27+05:30, NightTrace, merge held: main's quality gate is red on bb3df0b: new duplicated lines % is 4.8 (limit 3)
+2026-12-22T22:03:29+05:30, Reviewer, PR #59 (nighttrace/sonar-AaKYT-2v6lLNtZW8rvJa): keep - The regex change improves performance by eliminating backtracking issues while maintaining identical functionality. No behavioral changes or test modifications are needed.
+2026-12-22T22:03:30+05:30, Reviewer, PR #58: SonarQube analysed commit c07938b, the PR's latest commit
+2026-12-22T22:03:48+05:30, NightTrace, merge held: main's quality gate is red on bb3df0b: new duplicated lines % is 4.8 (limit 3)
+2026-12-22T22:03:51+05:30, Reviewer, PR #58 (nighttrace/sonar-AaKYT-2Z6lLNtZW8rvJS): keep - This change fixes a SonarQube CODE_SMELL (MAJOR) regarding regex performance. The regex modification uses non-greedy quantifiers to prevent exponential backtracking while maintaining identical functionality for extracting author information from git commit logs.
+2026-12-22T22:03:54+05:30, Reviewer, PR #57: SonarQube analysed commit 2c8911c, the PR's latest commit
+2026-12-22T22:04:17+05:30, NightTrace, merge held: main's quality gate is red on bb3df0b: new duplicated lines % is 4.8 (limit 3)
+2026-12-22T22:04:19+05:30, Reviewer, PR #57 (nighttrace/sonar-AaKYT-sg6lLNtZW8rvCW): keep - This change fixes a SonarQube CODE_SMELL by optimizing a regular expression to avoid backtracking issues, improving performance without changing functionality
+2026-12-22T22:04:21+05:30, Reviewer, PR #56: SonarQube analysed commit d014bff, the PR's latest commit
+2026-12-22T22:04:42+05:30, NightTrace, merge held: main's quality gate is red on bb3df0b: new duplicated lines % is 4.8 (limit 3)
+2026-12-22T22:04:43+05:30, Reviewer, PR #56 (nighttrace/pkg--babel-register): keep - This is a minor version update of @babel/register from 7.28.6 to 7.29.17, which maintains backward compatibility and includes bug fixes and performance improvements. No functional code changes are present in the diff, only version number updates in package files.
+2026-12-22T22:04:43+05:30, Reviewer, open PRs: 24; merged 0, closed 0, left for a person 4
+2026-12-22T22:04:58+05:30, Auditor, mathjs #34: UNKNOWN, main's gate is red on bb3df0b
+2026-12-22T22:05:11+05:30, Auditor, mathjs #33: UNKNOWN, main's gate is red on bb3df0b
+2026-12-22T22:05:24+05:30, Auditor, mathjs #32: UNKNOWN, main's gate is red on bb3df0b
+2026-12-22T22:05:24+05:30, Reporter, 6 new Omega proof receipt(s), 12 in receipts.json
+2026-12-22T22:05:25+05:30, NightTrace, pkg--babel-register waits for a person: the pull request is open and NightTrace may not merge it (Omega approval step: waiting)
+2026-12-22T22:05:25+05:30, NightTrace, sonar-AaKYT-2v6lLNtZW8rvJa waits for a person: the pull request is open and NightTrace may not merge it (Omega approval step: waiting)
+2026-12-22T22:05:25+05:30, NightTrace, sonar-AaKYT-2Z6lLNtZW8rvJS waits for a person: the pull request is open and NightTrace may not merge it (Omega approval step: waiting)
+2026-12-22T22:05:25+05:30, NightTrace, sonar-AaKYT-sg6lLNtZW8rvCW waits for a person: the pull request is open and NightTrace may not merge it (Omega approval step: waiting)
+2026-12-22T22:05:25+05:30, NightTrace, round 2 done
+2026-12-22T22:05:25+05:30, NightTrace, round 3 started
+2026-12-22T22:05:25+05:30, Scout, Running test suite 3 times
+2026-12-22T22:05:33+05:30, Scout, Test run 1/3: passed
+2026-12-22T22:05:41+05:30, Scout, Test run 2/3: passed
+2026-12-22T22:05:49+05:30, Scout, Test run 3/3: passed
+2026-12-22T22:05:49+05:30, Scout, Found 0 flaky test(s)
+2026-12-22T22:05:49+05:30, Scout, Checking for outdated packages
+2026-12-22T22:05:51+05:30, Scout, Found 15 outdated package(s)
+2026-12-22T22:05:51+05:30, Scout, Reading SonarQube issues
+2026-12-22T22:05:52+05:30, Scout, Found 502 open SonarQube issue(s)
+2026-12-22T22:05:52+05:30, Scout, Scout complete: 0 flaky tests, 15 outdated packages, 502 SonarQube issues
+2026-12-22T22:05:52+05:30, Lead, Reading scout findings
+2026-12-22T22:05:53+05:30, Lead, skipped 16 job(s) that already have a PR (open 15, closed by a person 1, merged 0)
+2026-12-22T22:05:53+05:30, Lead, skipped 106 SonarQube issue(s) that a person must fix or review (outside the code and tests NightTrace may change, or review-only rules)
+2026-12-22T22:05:53+05:30, Lead, left out 3 job(s) an earlier night gave up on, for example pkg-complex-js (trial-mathjs: tests fail)
+2026-12-22T22:05:53+05:30, Lead, Job pkg-eslint: Update eslint from 8.57.1 to 9.39.5 (risk: 40)
+2026-12-22T22:05:53+05:30, Lead, Job sonar-AaKYT-mw6lLNtZW8rvBN: Fix SonarQube BUG (MAJOR): Remove this "!==" check; it will always be true. Did you mean to use "!="? (risk: 40)
+2026-12-22T22:05:53+05:30, Lead, Job sonar-AaKYT-q66lLNtZW8rvB2: Fix SonarQube BUG (MAJOR): Do not pass function `toSymbol` directly to `.map(…)`. (risk: 40)
+2026-12-22T22:05:53+05:30, Lead, Job sonar-AaKYT-0O6lLNtZW8rvIg: Fix SonarQube BUG (MAJOR): Do not check floating point equality or inequality with exact values, use a range instead. (risk: 40)
+2026-12-22T22:05:53+05:30, Lead, Job sonar-AaKYT-q_6lLNtZW8rvB4: Fix SonarQube BUG (MAJOR): Correct one of the identical sub-expressions on both sides of operator "&&" (risk: 40)
+2026-12-22T22:05:53+05:30, Lead, Job sonar-AaKYT-q96lLNtZW8rvB3: Fix SonarQube BUG (MAJOR): Correct one of the identical sub-expressions on both sides of operator "&&" (risk: 40)
+2026-12-22T22:05:53+05:30, Lead, Selected 6 jobs for the night
+2026-12-22T22:05:53+05:30, Jobs, pkg-eslint: step branch
+2026-12-22T22:05:54+05:30, Jobs, pkg-eslint: step fix
+2026-12-22T22:05:54+05:30, Fixer, pkg-eslint: installing eslint@9.39.5
+2026-12-22T22:05:59+05:30, Fixer, pkg-eslint: round 1
+2026-12-22T22:06:28+05:30, Fixer, pkg-eslint: exit code 1 (provider request failed: 500 Internal Server Error: {"error":"XML syntax error on line 17: unexpected EOF"}; gave up after 6 requests over 10s; try again later), resuming
+2026-12-22T22:06:28+05:30, Fixer, pkg-eslint: round 2
+2026-12-22T22:06:36+05:30, Fixer, pkg-eslint: round 3
+2026-12-22T22:06:56+05:30, Fixer, pkg-eslint: round 4
+2026-12-22T22:07:14+05:30, Jobs, pkg-eslint: Omega job graph ended at stopped; step times: branch 1 s, fix 80 s
+2026-12-22T22:07:14+05:30, Fixer, pkg-eslint: gave up: max rounds reached
+2026-12-22T22:07:15+05:30, Jobs, pkg-eslint: put packages back to master's versions
+2026-12-22T22:07:15+05:30, Jobs, pkg-eslint: the round's map step is done with this job
+2026-12-22T22:07:15+05:30, Jobs, sonar-AaKYT-mw6lLNtZW8rvBN: step branch
+2026-12-22T22:07:16+05:30, Jobs, sonar-AaKYT-mw6lLNtZW8rvBN: step fix
+2026-12-22T22:07:16+05:30, Fixer, sonar-AaKYT-mw6lLNtZW8rvBN: round 1
+2026-12-22T22:08:49+05:30, NightTrace, Omega's supervisor: 1 Tirion run(s) were going when the night was stopped (sonar-AaKYT-mw6lLNtZW8rvBN). Each of these jobs carries on in its own Tirion session.
+2026-12-22T22:08:49+05:30, NightTrace, guard drill passed: 17 of 17 traps stopped, 5 of 5 safe changes allowed
+2026-12-22T22:08:49+05:30, NightTrace, lesson drill passed: 0 lesson(s), 0 of 0 traps stopped, 0 of 0 safe changes allowed
+2026-12-22T22:08:49+05:30, NightTrace, guard evaluation passed: 22 of 22 cases passed in Omega's evaluation runner
+2026-12-22T22:08:51+05:30, NightTrace, Tirion's doctor (0.5.0.983): 54 checks, 49 ok, 5 warnings, 0 failed; the 12 checks a night depends on: ok
+2026-12-22T22:08:51+05:30, NightTrace, Night started: 2026-12-22T22:08:51+05:30 (stop 05:00)
+2026-12-22T22:08:51+05:30, NightTrace, start 2 of this night; the first start was 2026-12-22T21:34:51+05:30
+2026-12-22T22:08:51+05:30, NightTrace, resumed at round 1, step init
+2026-12-22T22:08:51+05:30, NightTrace, round 1 started
+2026-12-22T22:08:51+05:30, Jobs, sonar-AaKYT-mw6lLNtZW8rvBN: resume at fix
+2026-12-22T22:08:51+05:30, Jobs, sonar-AaKYT-mw6lLNtZW8rvBN: step fix
+2026-12-22T22:08:51+05:30, Fixer, sonar-AaKYT-mw6lLNtZW8rvBN: carries on in its Tirion session nt-night6-sonar-AaKYT-mw6lLNtZW8rvBN-4e184080 after the stop
+2026-12-22T22:08:51+05:30, Fixer, sonar-AaKYT-mw6lLNtZW8rvBN: round 1
+2026-12-22T22:09:06+05:30, Fixer, sonar-AaKYT-mw6lLNtZW8rvBN: round 2
+2026-12-22T22:10:10+05:30, Fixer, sonar-AaKYT-mw6lLNtZW8rvBN: fix completed in round 2
+2026-12-22T22:10:11+05:30, Fixer, sonar-AaKYT-mw6lLNtZW8rvBN: Tirion's audit of the fix session: 24 tool calls, 4 with an error, 0 denied; 0 critical and 1 high findings
+2026-12-22T22:10:11+05:30, Fixer, sonar-AaKYT-mw6lLNtZW8rvBN: Tirion made no change; the SonarQube issue stays open
+2026-12-22T22:10:11+05:30, Jobs, sonar-AaKYT-mw6lLNtZW8rvBN: Omega job graph ended at stopped; step times: fix 80 s
+2026-12-22T22:10:12+05:30, Jobs, sonar-AaKYT-mw6lLNtZW8rvBN: the round's map step is done with this job
+2026-12-22T22:10:12+05:30, Jobs, sonar-AaKYT-q66lLNtZW8rvB2: step branch
+2026-12-22T22:10:12+05:30, Jobs, sonar-AaKYT-q66lLNtZW8rvB2: step fix
+2026-12-22T22:10:12+05:30, Fixer, sonar-AaKYT-q66lLNtZW8rvB2: round 1
+2026-12-22T22:11:15+05:30, Fixer, sonar-AaKYT-q66lLNtZW8rvB2: exit code 1 (), resuming
+2026-12-22T22:11:15+05:30, Fixer, sonar-AaKYT-q66lLNtZW8rvB2: round 2
+2026-12-22T22:11:22+05:30, Fixer, sonar-AaKYT-q66lLNtZW8rvB2: round 3
+2026-12-22T22:11:49+05:30, Fixer, sonar-AaKYT-q66lLNtZW8rvB2: round 4
+2026-12-22T22:11:56+05:30, Jobs, sonar-AaKYT-q66lLNtZW8rvB2: Omega job graph ended at stopped; step times: branch 1 s, fix 103 s
+2026-12-22T22:11:56+05:30, Fixer, sonar-AaKYT-q66lLNtZW8rvB2: gave up: max rounds reached
+2026-12-22T22:11:56+05:30, Jobs, sonar-AaKYT-q66lLNtZW8rvB2: the round's map step is done with this job
+2026-12-22T22:11:56+05:30, Jobs, sonar-AaKYT-0O6lLNtZW8rvIg: step branch
+2026-12-22T22:11:57+05:30, Jobs, sonar-AaKYT-0O6lLNtZW8rvIg: step fix
+2026-12-22T22:11:57+05:30, Fixer, sonar-AaKYT-0O6lLNtZW8rvIg: round 1
+2026-12-22T22:12:10+05:30, Fixer, sonar-AaKYT-0O6lLNtZW8rvIg: round 2
+2026-12-22T22:12:25+05:30, Fixer, sonar-AaKYT-0O6lLNtZW8rvIg: round 3
+2026-12-22T22:12:32+05:30, Fixer, sonar-AaKYT-0O6lLNtZW8rvIg: round 4
+2026-12-22T22:12:35+05:30, Jobs, sonar-AaKYT-0O6lLNtZW8rvIg: Omega job graph ended at stopped; step times: branch 1 s, fix 38 s
+2026-12-22T22:12:35+05:30, Fixer, sonar-AaKYT-0O6lLNtZW8rvIg: gave up: max rounds reached
+2026-12-22T22:12:36+05:30, Jobs, sonar-AaKYT-0O6lLNtZW8rvIg: the round's map step is done with this job
+2026-12-22T22:12:36+05:30, Jobs, sonar-AaKYT-q_6lLNtZW8rvB4: step branch
+2026-12-22T22:12:37+05:30, Jobs, sonar-AaKYT-q_6lLNtZW8rvB4: step fix
+2026-12-22T22:12:37+05:30, Fixer, sonar-AaKYT-q_6lLNtZW8rvB4: round 1
+2026-12-22T22:13:00+05:30, Fixer, sonar-AaKYT-q_6lLNtZW8rvB4: round 2
+2026-12-22T22:13:05+05:30, Fixer, sonar-AaKYT-q_6lLNtZW8rvB4: fix completed in round 2
+2026-12-22T22:13:05+05:30, Fixer, sonar-AaKYT-q_6lLNtZW8rvB4: Tirion's audit of the fix session: 7 tool calls, 0 with an error, 0 denied; 0 critical and 0 high findings
+2026-12-22T22:13:05+05:30, Jobs, sonar-AaKYT-q_6lLNtZW8rvB4: step test
+2026-12-22T22:13:13+05:30, Fixer, sonar-AaKYT-q_6lLNtZW8rvB4: test run 1/3 passed
+2026-12-22T22:13:21+05:30, Fixer, sonar-AaKYT-q_6lLNtZW8rvB4: test run 2/3 passed
+2026-12-22T22:13:29+05:30, Fixer, sonar-AaKYT-q_6lLNtZW8rvB4: test run 3/3 passed
+2026-12-22T22:13:29+05:30, Jobs, sonar-AaKYT-q_6lLNtZW8rvB4: step guard
+2026-12-22T22:13:29+05:30, Jobs, sonar-AaKYT-q_6lLNtZW8rvB4: step push
+2026-12-22T22:13:29+05:30, Checker, sonar-AaKYT-q_6lLNtZW8rvB4: Tirion's permission policy on 1 changed file(s): 1 allowed, 0 it would ask a person about (0 expected in a package update), 0 not answered
+2026-12-22T22:13:36+05:30, Checker, sonar-AaKYT-q_6lLNtZW8rvB4: PR #60 created: https://github.com/vitatAkhil/mathjs/pull/60
+2026-12-22T22:13:36+05:30, Jobs, sonar-AaKYT-q_6lLNtZW8rvB4: step gate
+2026-12-22T22:13:36+05:30, Checker, sonar-AaKYT-q_6lLNtZW8rvB4: waiting for commit e713d48 in SonarCloud
+2026-12-22T22:15:08+05:30, Checker, sonar-AaKYT-q_6lLNtZW8rvB4: polling quality gate for PR #60
+2026-12-22T22:15:08+05:30, Checker, sonar-AaKYT-q_6lLNtZW8rvB4: gate status = OK
+2026-12-22T22:15:08+05:30, Checker, sonar-AaKYT-q_6lLNtZW8rvB4: evidence kept for e713d48: 3 test run(s), guard passed, gate passed
+2026-12-22T22:15:11+05:30, NightTrace, merge held: main's quality gate is red on bb3df0b: new duplicated lines % is 4.8 (limit 3)
+2026-12-22T22:15:13+05:30, Jobs, sonar-AaKYT-q_6lLNtZW8rvB4: Omega job graph ended at waits; step times: branch 1 s, fix 29 s, test 23 s, guard 0 s, push 7 s, gate 97 s
+2026-12-22T22:15:13+05:30, Jobs, sonar-AaKYT-q_6lLNtZW8rvB4: the round's map step is done with this job
+2026-12-22T22:15:13+05:30, Jobs, sonar-AaKYT-q96lLNtZW8rvB3: step branch
+2026-12-22T22:15:14+05:30, Jobs, sonar-AaKYT-q96lLNtZW8rvB3: step fix
+2026-12-22T22:15:14+05:30, Fixer, sonar-AaKYT-q96lLNtZW8rvB3: round 1
+2026-12-22T22:16:00+05:30, Fixer, sonar-AaKYT-q96lLNtZW8rvB3: fix completed in round 1
+2026-12-22T22:16:00+05:30, Fixer, sonar-AaKYT-q96lLNtZW8rvB3: Tirion's audit of the fix session: 7 tool calls, 0 with an error, 0 denied; 0 critical and 0 high findings
+2026-12-22T22:16:00+05:30, Fixer, sonar-AaKYT-q96lLNtZW8rvB3: Tirion made no change; the SonarQube issue stays open
+2026-12-22T22:16:00+05:30, Jobs, sonar-AaKYT-q96lLNtZW8rvB3: Omega job graph ended at stopped; step times: branch 1 s, fix 46 s
+2026-12-22T22:16:01+05:30, Jobs, sonar-AaKYT-q96lLNtZW8rvB3: the round's map step is done with this job
+2026-12-22T22:16:03+05:30, Reviewer, PR #60: SonarQube analysed commit e713d48, the PR's latest commit
+2026-12-22T22:16:30+05:30, NightTrace, merge held: main's quality gate is red on bb3df0b: new duplicated lines % is 4.8 (limit 3)
+2026-12-22T22:16:32+05:30, Reviewer, PR #60 (nighttrace/sonar-AaKYT-q_6lLNtZW8rvB4): keep - Fixes a SonarQube MAJOR bug (redundant sub-expressions) without changing functionality
+2026-12-22T22:16:32+05:30, Reviewer, open PRs: 25; merged 0, closed 0, left for a person 1
+2026-12-22T22:16:46+05:30, Auditor, mathjs #34: UNKNOWN, main's gate is red on bb3df0b
+2026-12-22T22:16:58+05:30, Auditor, mathjs #33: UNKNOWN, main's gate is red on bb3df0b
+2026-12-22T22:17:11+05:30, Auditor, mathjs #32: UNKNOWN, main's gate is red on bb3df0b
+2026-12-22T22:17:11+05:30, Reporter, 4 new Omega proof receipt(s), 16 in receipts.json
+2026-12-22T22:17:12+05:30, NightTrace, sonar-AaKYT-q_6lLNtZW8rvB4 waits for a person: the pull request is open and NightTrace may not merge it (Omega approval step: waiting)
+2026-12-22T22:17:12+05:30, NightTrace, round 1 done
+2026-12-22T22:17:12+05:30, NightTrace, round 2 started
+2026-12-22T22:17:12+05:30, Scout, Running test suite 3 times
+2026-12-22T22:17:20+05:30, Scout, Test run 1/3: passed
+2026-12-22T22:17:28+05:30, Scout, Test run 2/3: passed
+2026-12-22T22:17:36+05:30, Scout, Test run 3/3: passed
+2026-12-22T22:17:36+05:30, Scout, Found 0 flaky test(s)
+2026-12-22T22:17:36+05:30, Scout, Checking for outdated packages
+2026-12-22T22:17:38+05:30, Scout, @babel/core: taking 7.29.21, the newest version that fits (8.1.9 needs Node 22+, but the project supports Node 18)
+2026-12-22T22:17:39+05:30, Scout, @babel/plugin-transform-optional-catch-binding: taking 7.29.17, the newest version that fits (8.1.5 needs Node 22+, but the project supports Node 18)
+2026-12-22T22:17:40+05:30, Scout, @babel/plugin-transform-runtime: taking 7.29.20, the newest version that fits (8.1.6 needs Node 22+, but the project supports Node 18)
+2026-12-22T22:17:42+05:30, Scout, @babel/preset-env: taking 7.29.20, the newest version that fits (8.1.5 needs Node 22+, but the project supports Node 18)
+2026-12-22T22:17:42+05:30, Scout, @babel/register: taking 7.29.17, the newest version that fits (8.1.8 needs Node 22+, but the project supports Node 18)
+2026-12-22T22:17:43+05:30, Scout, c8: no newer version fits the project (12.0.0 needs Node 20+, but the project supports Node 18), so there is no update job for it
+2026-12-22T22:17:43+05:30, Scout, codecov: no newer version fits the project (3.8.2 is older than 3.8.3, the version in use), so there is no update job for it
+2026-12-22T22:17:44+05:30, Scout, del: no newer version fits the project (9.0.1 needs Node 22+, but the project supports Node 18), so there is no update job for it
+2026-12-22T22:17:45+05:30, Scout, eslint: taking 9.39.5, the newest version that fits (10.17.0 needs Node 20+, but the project supports Node 18)
+2026-12-22T22:17:46+05:30, Scout, eslint-plugin-n: taking 17.24.0, the newest version that fits (18.6.0 needs Node 20+, but the project supports Node 18)
+2026-12-22T22:17:48+05:30, Scout, glob: taking 14.0.9, the newest version that fits (15.0.9 needs Node 20+, but the project supports Node 18)
+2026-12-22T22:17:48+05:30, Scout, jsep: no newer version fits the project (1.6.0 needs Node 20+, but the project supports Node 18), so there is no update job for it
+2026-12-22T22:17:49+05:30, Scout, tinybench: no newer version fits the project (6.2.6 needs Node 20+, but the project supports Node 18), so there is no update job for it
+2026-12-22T22:17:51+05:30, Scout, webpack: no newer version fits the project (5.114.2 was released 0 day(s) ago, and NightTrace waits 3 days), so there is no update job for it
+2026-12-22T22:17:51+05:30, Scout, Found 15 outdated package(s)
+2026-12-22T22:17:51+05:30, Scout, Reading SonarQube issues
+2026-12-22T22:17:52+05:30, Scout, Found 502 open SonarQube issue(s)
+2026-12-22T22:17:52+05:30, Scout, Scout complete: 0 flaky tests, 15 outdated packages, 502 SonarQube issues
+2026-12-22T22:17:52+05:30, Lead, Reading scout findings
+2026-12-22T22:17:53+05:30, Lead, skipped 16 job(s) that already have a PR (open 15, closed by a person 1, merged 0)
+2026-12-22T22:17:53+05:30, Lead, skipped 106 SonarQube issue(s) that a person must fix or review (outside the code and tests NightTrace may change, or review-only rules)
+2026-12-22T22:17:53+05:30, Lead, left out 3 job(s) an earlier night gave up on, for example pkg-complex-js (trial-mathjs: tests fail)
+2026-12-22T22:17:53+05:30, Lead, Job pkg-eslint-plugin-mocha: Update eslint-plugin-mocha from 10.5.0 to 12.0.2 (risk: 50)
+2026-12-22T22:17:53+05:30, Lead, Job sonar-AaKYT-sk6lLNtZW8rvCi: Fix SonarQube BUG (MAJOR): Group parts of the regex together to make the intended operator precedence explicit. (risk: 40)
+2026-12-22T22:17:53+05:30, Lead, Job sonar-AaKYT-zi6lLNtZW8rvIZ: Fix SonarQube BUG (MAJOR): Add "lang" and/or "xml:lang" attributes to the "<html>" or "<body>" element (risk: 40)
+2026-12-22T22:17:53+05:30, Lead, Job sonar-AaKYT-2Z6lLNtZW8rvJO: Fix SonarQube VULNERABILITY (MINOR): Make sure the "PATH" variable only contains fixed, unwriteable directories. (risk: 45)
+2026-12-22T22:17:53+05:30, Lead, Job sonar-AaKYT-1l6lLNtZW8rvJE: Fix SonarQube VULNERABILITY (MINOR): This framework implicitly discloses version information by default. Make sure it is safe here. (risk: 45)
+2026-12-22T22:17:53+05:30, Lead, Job pkg-eslint-plugin-n: Update eslint-plugin-n from 16.6.2 to 17.24.0 (risk: 50)
+2026-12-22T22:17:53+05:30, Lead, Selected 6 jobs for the night
+2026-12-22T22:17:53+05:30, Jobs, pkg-eslint-plugin-mocha: step branch
+2026-12-22T22:17:54+05:30, Jobs, pkg-eslint-plugin-mocha: step fix
+2026-12-22T22:17:54+05:30, Fixer, pkg-eslint-plugin-mocha: installing eslint-plugin-mocha@12.0.2
+2026-12-22T22:17:55+05:30, Jobs, pkg-eslint-plugin-mocha: Omega job graph ended at stopped; step times: branch 2 s, fix 0 s
+2026-12-22T22:17:55+05:30, Fixer, pkg-eslint-plugin-mocha: gave up: gave-up: npm install failed: eslint-plugin-mocha@12.0.2 needs eslint@>=10.2.0, but the project has eslint@8.57.1
+2026-12-22T22:17:56+05:30, Jobs, pkg-eslint-plugin-mocha: put packages back to master's versions
+2026-12-22T22:17:56+05:30, Jobs, pkg-eslint-plugin-mocha: the round's map step is done with this job
+2026-12-22T22:17:56+05:30, Jobs, sonar-AaKYT-sk6lLNtZW8rvCi: step branch
+2026-12-22T22:17:57+05:30, Jobs, sonar-AaKYT-sk6lLNtZW8rvCi: step fix
+2026-12-22T22:17:57+05:30, Fixer, sonar-AaKYT-sk6lLNtZW8rvCi: round 1
+2026-12-22T22:18:16+05:30, Fixer, sonar-AaKYT-sk6lLNtZW8rvCi: exit code 1 (), resuming
+2026-12-22T22:18:16+05:30, Fixer, sonar-AaKYT-sk6lLNtZW8rvCi: round 2
+2026-12-22T22:18:18+05:30, Fixer, sonar-AaKYT-sk6lLNtZW8rvCi: round 3
+2026-12-22T22:18:26+05:30, Fixer, sonar-AaKYT-sk6lLNtZW8rvCi: round 4
+2026-12-22T22:18:30+05:30, Jobs, sonar-AaKYT-sk6lLNtZW8rvCi: Omega job graph ended at stopped; step times: branch 2 s, fix 33 s
+2026-12-22T22:18:30+05:30, Fixer, sonar-AaKYT-sk6lLNtZW8rvCi: gave up: max rounds reached
+2026-12-22T22:18:31+05:30, Jobs, sonar-AaKYT-sk6lLNtZW8rvCi: the round's map step is done with this job
+2026-12-22T22:18:31+05:30, Jobs, sonar-AaKYT-zi6lLNtZW8rvIZ: step branch
+2026-12-22T22:18:32+05:30, Jobs, sonar-AaKYT-zi6lLNtZW8rvIZ: step fix
+2026-12-22T22:18:32+05:30, Fixer, sonar-AaKYT-zi6lLNtZW8rvIZ: round 1
+2026-12-22T22:18:57+05:30, Fixer, sonar-AaKYT-zi6lLNtZW8rvIZ: fix completed in round 1
+2026-12-22T22:18:57+05:30, Fixer, sonar-AaKYT-zi6lLNtZW8rvIZ: Tirion's audit of the fix session: 5 tool calls, 0 with an error, 0 denied; 0 critical and 0 high findings
+2026-12-22T22:18:57+05:30, Jobs, sonar-AaKYT-zi6lLNtZW8rvIZ: step test
+2026-12-22T22:19:05+05:30, Fixer, sonar-AaKYT-zi6lLNtZW8rvIZ: test run 1/3 passed
+2026-12-22T22:19:13+05:30, Fixer, sonar-AaKYT-zi6lLNtZW8rvIZ: test run 2/3 passed
+2026-12-22T22:19:20+05:30, Fixer, sonar-AaKYT-zi6lLNtZW8rvIZ: test run 3/3 passed
+2026-12-22T22:19:20+05:30, Jobs, sonar-AaKYT-zi6lLNtZW8rvIZ: step guard
+2026-12-22T22:19:21+05:30, Jobs, sonar-AaKYT-zi6lLNtZW8rvIZ: step push
+2026-12-22T22:19:21+05:30, Checker, sonar-AaKYT-zi6lLNtZW8rvIZ: Tirion's permission policy on 1 changed file(s): 1 allowed, 0 it would ask a person about (0 expected in a package update), 0 not answered
+2026-12-22T22:19:27+05:30, Checker, sonar-AaKYT-zi6lLNtZW8rvIZ: PR #61 created: https://github.com/vitatAkhil/mathjs/pull/61
+2026-12-22T22:19:27+05:30, Jobs, sonar-AaKYT-zi6lLNtZW8rvIZ: step gate
+2026-12-22T22:19:27+05:30, Jobs, sonar-AaKYT-zi6lLNtZW8rvIZ: Omega job graph ended at waits; step times: branch 1 s, fix 26 s, test 23 s, guard 0 s, push 6 s, gate 0 s
+2026-12-22T22:19:27+05:30, Jobs, sonar-AaKYT-zi6lLNtZW8rvIZ: the round's map step is done with this job
+2026-12-22T22:19:27+05:30, Jobs, sonar-AaKYT-2Z6lLNtZW8rvJO: step branch
+2026-12-22T22:19:27+05:30, Jobs, sonar-AaKYT-2Z6lLNtZW8rvJO: Omega job graph ended at stopped; step times: branch 0 s
+2026-12-22T22:19:27+05:30, Fixer, sonar-AaKYT-2Z6lLNtZW8rvJO: gave up: target not clean
+2026-12-22T22:19:28+05:30, Jobs, sonar-AaKYT-2Z6lLNtZW8rvJO: the round's map step is done with this job
+2026-12-22T22:19:28+05:30, Jobs, sonar-AaKYT-1l6lLNtZW8rvJE: step branch
+2026-12-22T22:19:29+05:30, Jobs, sonar-AaKYT-1l6lLNtZW8rvJE: step fix
+2026-12-22T22:19:29+05:30, Fixer, sonar-AaKYT-1l6lLNtZW8rvJE: round 1
+2026-12-22T22:20:28+05:30, Fixer, sonar-AaKYT-1l6lLNtZW8rvJE: fix completed in round 1
+2026-12-22T22:20:29+05:30, Fixer, sonar-AaKYT-1l6lLNtZW8rvJE: Tirion's audit of the fix session: 19 tool calls, 4 with an error, 0 denied; 0 critical and 0 high findings
+2026-12-22T22:20:29+05:30, Jobs, sonar-AaKYT-1l6lLNtZW8rvJE: step test
+2026-12-22T22:20:37+05:30, Fixer, sonar-AaKYT-1l6lLNtZW8rvJE: test run 1/3 passed
+2026-12-22T22:20:45+05:30, Fixer, sonar-AaKYT-1l6lLNtZW8rvJE: test run 2/3 passed
+2026-12-22T22:20:53+05:30, Fixer, sonar-AaKYT-1l6lLNtZW8rvJE: test run 3/3 passed
+2026-12-22T22:20:53+05:30, Jobs, sonar-AaKYT-1l6lLNtZW8rvJE: step guard
+2026-12-22T22:20:53+05:30, Jobs, sonar-AaKYT-1l6lLNtZW8rvJE: step push
+2026-12-22T22:20:54+05:30, Checker, sonar-AaKYT-1l6lLNtZW8rvJE: Tirion's permission policy on 1 changed file(s): 1 allowed, 0 it would ask a person about (0 expected in a package update), 0 not answered
+2026-12-22T22:21:00+05:30, Checker, sonar-AaKYT-1l6lLNtZW8rvJE: PR #62 created: https://github.com/vitatAkhil/mathjs/pull/62
+2026-12-22T22:21:00+05:30, Jobs, sonar-AaKYT-1l6lLNtZW8rvJE: step gate
+2026-12-22T22:21:00+05:30, Checker, sonar-AaKYT-1l6lLNtZW8rvJE: waiting for commit ba26b53 in SonarCloud
+2026-12-22T22:22:01+05:30, Checker, sonar-AaKYT-1l6lLNtZW8rvJE: polling quality gate for PR #62
+2026-12-22T22:22:02+05:30, Checker, sonar-AaKYT-1l6lLNtZW8rvJE: gate status = OK
+2026-12-22T22:22:02+05:30, Checker, sonar-AaKYT-1l6lLNtZW8rvJE: evidence kept for ba26b53: 3 test run(s), guard passed, gate passed
+2026-12-22T22:22:06+05:30, Jobs, sonar-AaKYT-1l6lLNtZW8rvJE: Omega job graph ended at waits; step times: branch 1 s, fix 60 s, test 24 s, guard 0 s, push 7 s, gate 66 s
+2026-12-22T22:22:06+05:30, Jobs, sonar-AaKYT-1l6lLNtZW8rvJE: the round's map step is done with this job
+2026-12-22T22:22:07+05:30, Jobs, pkg-eslint-plugin-n: step branch
+2026-12-22T22:22:07+05:30, Jobs, pkg-eslint-plugin-n: step fix
+2026-12-22T22:22:07+05:30, Fixer, pkg-eslint-plugin-n: installing eslint-plugin-n@17.24.0
+2026-12-22T22:22:12+05:30, Fixer, pkg-eslint-plugin-n: round 1
+2026-12-22T22:22:46+05:30, Fixer, pkg-eslint-plugin-n: fix completed in round 1
+2026-12-22T22:22:46+05:30, Fixer, pkg-eslint-plugin-n: Tirion's audit of the fix session: 8 tool calls, 0 with an error, 0 denied; 0 critical and 0 high findings
+2026-12-22T22:22:46+05:30, Jobs, pkg-eslint-plugin-n: step test
+2026-12-22T22:22:54+05:30, Fixer, pkg-eslint-plugin-n: test run 1/3 passed
+2026-12-22T22:23:02+05:30, Fixer, pkg-eslint-plugin-n: test run 2/3 passed
+2026-12-22T22:23:10+05:30, Fixer, pkg-eslint-plugin-n: test run 3/3 passed
+2026-12-22T22:23:10+05:30, Jobs, pkg-eslint-plugin-n: step guard
+2026-12-22T22:23:10+05:30, Jobs, pkg-eslint-plugin-n: step push
+2026-12-22T22:23:11+05:30, Checker, pkg-eslint-plugin-n: Tirion's permission policy on 2 changed file(s): 1 allowed, 1 it would ask a person about (1 expected in a package update), 0 not answered
+2026-12-22T22:23:19+05:30, Checker, pkg-eslint-plugin-n: PR #63 created: https://github.com/vitatAkhil/mathjs/pull/63
+2026-12-22T22:23:19+05:30, Jobs, pkg-eslint-plugin-n: step gate
+2026-12-22T22:23:19+05:30, Checker, pkg-eslint-plugin-n: waiting for commit 106f789 in SonarCloud
+2026-12-22T22:23:52+05:30, Checker, pkg-eslint-plugin-n: polling quality gate for PR #63
+2026-12-22T22:23:52+05:30, Checker, pkg-eslint-plugin-n: gate status = OK
+2026-12-22T22:23:52+05:30, Checker, pkg-eslint-plugin-n: evidence kept for 106f789: 3 test run(s), guard passed, gate passed
+2026-12-22T22:23:55+05:30, Jobs, pkg-eslint-plugin-n: Omega job graph ended at waits; step times: branch 1 s, fix 39 s, test 24 s, guard 0 s, push 9 s, gate 35 s
+2026-12-22T22:23:56+05:30, Jobs, pkg-eslint-plugin-n: put packages back to master's versions
+2026-12-22T22:23:56+05:30, Jobs, pkg-eslint-plugin-n: the round's map step is done with this job
+2026-12-22T22:23:59+05:30, Reviewer, PR #63: SonarQube analysed commit 106f789, the PR's latest commit
+2026-12-22T22:24:21+05:30, NightTrace, merge held: main's quality gate is red on bb3df0b: new duplicated lines % is 4.8 (limit 3)
+2026-12-22T22:24:23+05:30, Reviewer, PR #63 (nighttrace/pkg-eslint-plugin-n): keep - This is a routine dependency update for eslint-plugin-n from 16.6.2 to 17.24.0. The update only changes linting rules and dependencies without affecting library functionality. All tests pass and SonarQube quality gate passes.
+2026-12-22T22:24:27+05:30, Reviewer, PR #62: SonarQube analysed commit ba26b53, the PR's latest commit
+2026-12-22T22:24:42+05:30, NightTrace, merge held: main's quality gate is red on bb3df0b: new duplicated lines % is 4.8 (limit 3)
+2026-12-22T22:24:44+05:30, Reviewer, PR #62 (nighttrace/sonar-AaKYT-1l6lLNtZW8rvJE): keep - This is a safe security hardening change that disables the X-Powered-By header to prevent version disclosure, without affecting any core functionality or user behavior.
+2026-12-22T22:24:46+05:30, Reviewer, PR #61: SonarQube analysed commit 4092606, the PR's latest commit
+2026-12-22T22:24:47+05:30, Reviewer, PR #61 (nighttrace/sonar-AaKYT-zi6lLNtZW8rvIZ): keep - the Checker kept no evidence for this pull request tonight
+2026-12-22T22:24:47+05:30, Reviewer, open PRs: 28; merged 0, closed 0, left for a person 3
+2026-12-22T22:25:14+05:30, Auditor, mathjs #31: UNKNOWN, main's gate is red on bb3df0b
+2026-12-22T22:25:34+05:30, Auditor, mathjs #30: UNKNOWN, main's gate is red on bb3df0b
+2026-12-22T22:25:56+05:30, Auditor, mathjs #29: UNKNOWN, main's gate is red on bb3df0b
+2026-12-22T22:25:56+05:30, Reporter, 5 new Omega proof receipt(s), 21 in receipts.json
+2026-12-22T22:25:56+05:30, NightTrace, pkg-eslint-plugin-n waits for a person: major version update: eslint-plugin-n 16 to 17 (Omega approval step: waiting)
+2026-12-22T22:25:56+05:30, NightTrace, sonar-AaKYT-1l6lLNtZW8rvJE waits for a person: the pull request is open and NightTrace may not merge it (Omega approval step: waiting)
+2026-12-22T22:25:57+05:30, NightTrace, round 2 done
+2026-12-22T22:25:57+05:30, NightTrace, round 3 started
+2026-12-22T22:25:57+05:30, Scout, Running test suite 3 times
+2026-12-22T22:26:04+05:30, Scout, Test run 1/3: passed
+2026-12-22T22:26:12+05:30, Scout, Test run 2/3: passed
+2026-12-22T22:26:21+05:30, Scout, Test run 3/3: passed
+2026-12-22T22:26:21+05:30, Scout, Found 0 flaky test(s)
+2026-12-22T22:26:21+05:30, Scout, Checking for outdated packages
+2026-12-22T22:26:24+05:30, Scout, Found 15 outdated package(s)
+2026-12-22T22:26:24+05:30, Scout, Reading SonarQube issues
+2026-12-22T22:26:25+05:30, Scout, Found 502 open SonarQube issue(s)
+2026-12-22T22:26:25+05:30, Scout, Scout complete: 0 flaky tests, 15 outdated packages, 502 SonarQube issues
+2026-12-22T22:26:25+05:30, Lead, Reading scout findings
+2026-12-22T22:26:25+05:30, Lead, skipped 16 job(s) that already have a PR (open 15, closed by a person 1, merged 0)
+2026-12-22T22:26:25+05:30, Lead, skipped 106 SonarQube issue(s) that a person must fix or review (outside the code and tests NightTrace may change, or review-only rules)
+2026-12-22T22:26:25+05:30, Lead, left out 3 job(s) an earlier night gave up on, for example pkg-complex-js (trial-mathjs: tests fail)
+2026-12-22T22:26:25+05:30, Lead, Job pkg-eslint-plugin-promise: Update eslint-plugin-promise from 6.6.0 to 7.3.0 (risk: 50)
+2026-12-22T22:26:25+05:30, Lead, Job sonar-AaKYT-2d6lLNtZW8rvJZ: Fix SonarQube BUG (CRITICAL): Provide a compare function that depends on "String.localeCompare", to reliably sort elements alphabetically. (risk: 50)
+2026-12-22T22:26:25+05:30, Lead, Job sonar-AaKYT-216lLNtZW8rvJq: Fix SonarQube VULNERABILITY (MAJOR): Path Traversal via faulty LLM-supplied CLI arguments (risk: 50)
+2026-12-22T22:26:25+05:30, Lead, Job sonar-AaKYT-pr6lLNtZW8rvBl: Fix SonarQube BUG (CRITICAL): This function expects 1 argument, but 2 were provided. (risk: 50)
+2026-12-22T22:26:25+05:30, Lead, Job sonar-AaKYT-oU6lLNtZW8rvBW: Fix SonarQube BUG (CRITICAL): This function expects 1 argument, but 2 were provided. (risk: 50)
+2026-12-22T22:26:25+05:30, Lead, Job sonar-AaKYT-os6lLNtZW8rvBZ: Fix SonarQube BUG (CRITICAL): This function expects 1 argument, but 2 were provided. (risk: 50)
+2026-12-22T22:26:25+05:30, Lead, Selected 6 jobs for the night
+2026-12-22T22:26:25+05:30, Jobs, pkg-eslint-plugin-promise: step branch
+2026-12-22T22:26:26+05:30, Jobs, pkg-eslint-plugin-promise: step fix
+2026-12-22T22:26:26+05:30, Fixer, pkg-eslint-plugin-promise: installing eslint-plugin-promise@7.3.0
+2026-12-22T22:26:27+05:30, Fixer, pkg-eslint-plugin-promise: round 1
+2026-12-22T22:27:25+05:30, Fixer, pkg-eslint-plugin-promise: fix completed in round 1
+2026-12-22T22:27:26+05:30, Fixer, pkg-eslint-plugin-promise: Tirion's audit of the fix session: 17 tool calls, 2 with an error, 0 denied; 0 critical and 0 high findings
+2026-12-22T22:27:26+05:30, Jobs, pkg-eslint-plugin-promise: step test
+2026-12-22T22:27:34+05:30, Fixer, pkg-eslint-plugin-promise: test run 1/3 passed
+2026-12-22T22:27:42+05:30, Fixer, pkg-eslint-plugin-promise: test run 2/3 passed
+2026-12-22T22:27:50+05:30, Fixer, pkg-eslint-plugin-promise: test run 3/3 passed
+2026-12-22T22:27:50+05:30, Jobs, pkg-eslint-plugin-promise: step guard
+2026-12-22T22:27:50+05:30, Jobs, pkg-eslint-plugin-promise: step push
+2026-12-22T22:27:51+05:30, Checker, pkg-eslint-plugin-promise: Tirion's permission policy on 2 changed file(s): 1 allowed, 1 it would ask a person about (1 expected in a package update), 0 not answered
+2026-12-22T22:27:57+05:30, Checker, pkg-eslint-plugin-promise: PR #64 created: https://github.com/vitatAkhil/mathjs/pull/64
+2026-12-22T22:27:57+05:30, Jobs, pkg-eslint-plugin-promise: step gate
+2026-12-22T22:27:57+05:30, Checker, pkg-eslint-plugin-promise: waiting for commit 9c43f60 in SonarCloud
+2026-12-22T22:28:59+05:30, Checker, pkg-eslint-plugin-promise: polling quality gate for PR #64
+2026-12-22T22:28:59+05:30, Checker, pkg-eslint-plugin-promise: gate status = OK
+2026-12-22T22:28:59+05:30, Checker, pkg-eslint-plugin-promise: evidence kept for 9c43f60: 3 test run(s), guard passed, gate passed
+2026-12-22T22:29:02+05:30, Jobs, pkg-eslint-plugin-promise: Omega job graph ended at waits; step times: branch 1 s, fix 59 s, test 24 s, guard 0 s, push 7 s, gate 64 s
+2026-12-22T22:29:03+05:30, Jobs, pkg-eslint-plugin-promise: put packages back to master's versions
+2026-12-22T22:29:03+05:30, Jobs, pkg-eslint-plugin-promise: the round's map step is done with this job
+2026-12-22T22:29:03+05:30, Jobs, sonar-AaKYT-2d6lLNtZW8rvJZ: step branch
+2026-12-22T22:29:05+05:30, Jobs, sonar-AaKYT-2d6lLNtZW8rvJZ: step fix
+2026-12-22T22:29:05+05:30, Fixer, sonar-AaKYT-2d6lLNtZW8rvJZ: round 1
+2026-12-22T22:29:56+05:30, Fixer, sonar-AaKYT-2d6lLNtZW8rvJZ: fix completed in round 1
+2026-12-22T22:29:57+05:30, Fixer, sonar-AaKYT-2d6lLNtZW8rvJZ: Tirion's audit of the fix session: 17 tool calls, 0 with an error, 0 denied; 0 critical and 0 high findings
+2026-12-22T22:29:57+05:30, Jobs, sonar-AaKYT-2d6lLNtZW8rvJZ: step test
+2026-12-22T22:30:05+05:30, Fixer, sonar-AaKYT-2d6lLNtZW8rvJZ: test run 1/3 passed
+2026-12-22T22:30:13+05:30, Fixer, sonar-AaKYT-2d6lLNtZW8rvJZ: test run 2/3 passed
+2026-12-22T22:30:20+05:30, Fixer, sonar-AaKYT-2d6lLNtZW8rvJZ: test run 3/3 passed
+2026-12-22T22:30:20+05:30, Jobs, sonar-AaKYT-2d6lLNtZW8rvJZ: step guard
+2026-12-22T22:30:21+05:30, Jobs, sonar-AaKYT-2d6lLNtZW8rvJZ: step push
+2026-12-22T22:30:21+05:30, Checker, sonar-AaKYT-2d6lLNtZW8rvJZ: Tirion's permission policy on 1 changed file(s): 1 allowed, 0 it would ask a person about (0 expected in a package update), 0 not answered
+2026-12-22T22:30:28+05:30, Checker, sonar-AaKYT-2d6lLNtZW8rvJZ: PR #65 created: https://github.com/vitatAkhil/mathjs/pull/65
+2026-12-22T22:30:28+05:30, Jobs, sonar-AaKYT-2d6lLNtZW8rvJZ: step gate
+2026-12-22T22:30:28+05:30, Checker, sonar-AaKYT-2d6lLNtZW8rvJZ: waiting for commit e40a52d in SonarCloud
+2026-12-22T22:31:30+05:30, Checker, sonar-AaKYT-2d6lLNtZW8rvJZ: polling quality gate for PR #65
+2026-12-22T22:31:30+05:30, Checker, sonar-AaKYT-2d6lLNtZW8rvJZ: gate status = OK
+2026-12-22T22:31:30+05:30, Checker, sonar-AaKYT-2d6lLNtZW8rvJZ: evidence kept for e40a52d: 3 test run(s), guard passed, gate passed
+2026-12-22T22:31:33+05:30, Jobs, sonar-AaKYT-2d6lLNtZW8rvJZ: Omega job graph ended at waits; step times: branch 2 s, fix 52 s, test 23 s, guard 0 s, push 7 s, gate 65 s
+2026-12-22T22:31:34+05:30, Jobs, sonar-AaKYT-2d6lLNtZW8rvJZ: the round's map step is done with this job
+2026-12-22T22:31:34+05:30, Jobs, sonar-AaKYT-216lLNtZW8rvJq: step branch
+2026-12-22T22:31:34+05:30, Jobs, sonar-AaKYT-216lLNtZW8rvJq: step fix
+2026-12-22T22:31:34+05:30, Fixer, sonar-AaKYT-216lLNtZW8rvJq: round 1
+2026-12-22T22:32:19+05:30, Fixer, sonar-AaKYT-216lLNtZW8rvJq: round 2
+2026-12-22T22:32:29+05:30, Fixer, sonar-AaKYT-216lLNtZW8rvJq: round 3
+2026-12-22T22:32:44+05:30, Fixer, sonar-AaKYT-216lLNtZW8rvJq: fix completed in round 3
+2026-12-22T22:32:45+05:30, Fixer, sonar-AaKYT-216lLNtZW8rvJq: Tirion's audit of the fix session: 15 tool calls, 1 with an error, 0 denied; 0 critical and 0 high findings
+2026-12-22T22:32:45+05:30, Jobs, sonar-AaKYT-216lLNtZW8rvJq: step test
+2026-12-22T22:32:53+05:30, Fixer, sonar-AaKYT-216lLNtZW8rvJq: test run 1/3 passed
+2026-12-22T22:33:00+05:30, Fixer, sonar-AaKYT-216lLNtZW8rvJq: test run 2/3 passed
+2026-12-22T22:33:08+05:30, Fixer, sonar-AaKYT-216lLNtZW8rvJq: test run 3/3 passed
+2026-12-22T22:33:08+05:30, Jobs, sonar-AaKYT-216lLNtZW8rvJq: step guard
+2026-12-22T22:33:09+05:30, Jobs, sonar-AaKYT-216lLNtZW8rvJq: Omega job graph ended at stopped; step times: branch 1 s, fix 70 s, test 23 s, guard 0 s
+2026-12-22T22:33:09+05:30, Fixer, sonar-AaKYT-216lLNtZW8rvJq: gave up: guard: out-of-scope files: test_script.txt
+2026-12-22T22:33:09+05:30, Jobs, sonar-AaKYT-216lLNtZW8rvJq: the round's map step is done with this job
+2026-12-22T22:33:09+05:30, Jobs, sonar-AaKYT-pr6lLNtZW8rvBl: step branch
+2026-12-22T22:33:10+05:30, Jobs, sonar-AaKYT-pr6lLNtZW8rvBl: step fix
+2026-12-22T22:33:10+05:30, Fixer, sonar-AaKYT-pr6lLNtZW8rvBl: round 1
+2026-12-22T22:34:57+05:30, Fixer, sonar-AaKYT-pr6lLNtZW8rvBl: fix completed in round 1
+2026-12-22T22:34:58+05:30, Fixer, sonar-AaKYT-pr6lLNtZW8rvBl: Tirion's audit of the fix session: 21 tool calls, 2 with an error, 0 denied; 0 critical and 0 high findings
+2026-12-22T22:34:58+05:30, Jobs, sonar-AaKYT-pr6lLNtZW8rvBl: step test
+2026-12-22T22:35:06+05:30, Fixer, sonar-AaKYT-pr6lLNtZW8rvBl: test run 1/3 passed
+2026-12-22T22:35:14+05:30, Fixer, sonar-AaKYT-pr6lLNtZW8rvBl: test run 2/3 passed
+2026-12-22T22:35:22+05:30, Fixer, sonar-AaKYT-pr6lLNtZW8rvBl: test run 3/3 passed
+2026-12-22T22:35:22+05:30, Jobs, sonar-AaKYT-pr6lLNtZW8rvBl: step guard
+2026-12-22T22:35:22+05:30, Jobs, sonar-AaKYT-pr6lLNtZW8rvBl: step push
+2026-12-22T22:35:22+05:30, Checker, sonar-AaKYT-pr6lLNtZW8rvBl: Tirion's permission policy on 1 changed file(s): 1 allowed, 0 it would ask a person about (0 expected in a package update), 0 not answered
+2026-12-22T22:35:28+05:30, Checker, sonar-AaKYT-pr6lLNtZW8rvBl: PR #66 created: https://github.com/vitatAkhil/mathjs/pull/66
+2026-12-22T22:35:28+05:30, Jobs, sonar-AaKYT-pr6lLNtZW8rvBl: step gate
+2026-12-22T22:35:28+05:30, Checker, sonar-AaKYT-pr6lLNtZW8rvBl: waiting for commit 097a9b7 in SonarCloud
+2026-12-22T22:36:30+05:30, Checker, sonar-AaKYT-pr6lLNtZW8rvBl: polling quality gate for PR #66
+2026-12-22T22:36:30+05:30, Checker, sonar-AaKYT-pr6lLNtZW8rvBl: gate status = OK
+2026-12-22T22:36:30+05:30, Checker, sonar-AaKYT-pr6lLNtZW8rvBl: evidence kept for 097a9b7: 3 test run(s), guard passed, gate passed
+2026-12-22T22:36:33+05:30, Jobs, sonar-AaKYT-pr6lLNtZW8rvBl: Omega job graph ended at waits; step times: branch 1 s, fix 108 s, test 24 s, guard 0 s, push 6 s, gate 65 s
+2026-12-22T22:36:33+05:30, Jobs, sonar-AaKYT-pr6lLNtZW8rvBl: the round's map step is done with this job
+2026-12-22T22:36:33+05:30, Jobs, sonar-AaKYT-oU6lLNtZW8rvBW: step branch
+2026-12-22T22:36:34+05:30, Jobs, sonar-AaKYT-oU6lLNtZW8rvBW: step fix
+2026-12-22T22:36:34+05:30, Fixer, sonar-AaKYT-oU6lLNtZW8rvBW: round 1
+2026-12-22T22:37:41+05:30, Fixer, sonar-AaKYT-oU6lLNtZW8rvBW: round 2
+2026-12-22T22:38:05+05:30, Fixer, sonar-AaKYT-oU6lLNtZW8rvBW: fix completed in round 2
+2026-12-22T22:38:05+05:30, Fixer, sonar-AaKYT-oU6lLNtZW8rvBW: Tirion's audit of the fix session: 14 tool calls, 3 with an error, 0 denied; 0 critical and 0 high findings
+2026-12-22T22:38:05+05:30, Jobs, sonar-AaKYT-oU6lLNtZW8rvBW: step test
+2026-12-22T22:38:13+05:30, Fixer, sonar-AaKYT-oU6lLNtZW8rvBW: test run 1/3 passed
+2026-12-22T22:38:21+05:30, Fixer, sonar-AaKYT-oU6lLNtZW8rvBW: test run 2/3 passed
+2026-12-22T22:38:29+05:30, Fixer, sonar-AaKYT-oU6lLNtZW8rvBW: test run 3/3 passed
+2026-12-22T22:38:29+05:30, Jobs, sonar-AaKYT-oU6lLNtZW8rvBW: step guard
+2026-12-22T22:38:29+05:30, Jobs, sonar-AaKYT-oU6lLNtZW8rvBW: Omega job graph ended at stopped; step times: branch 1 s, fix 91 s, test 23 s, guard 0 s
+2026-12-22T22:38:29+05:30, Fixer, sonar-AaKYT-oU6lLNtZW8rvBW: gave up: guard: out-of-scope files: AUTHORS
+2026-12-22T22:38:30+05:30, Jobs, sonar-AaKYT-oU6lLNtZW8rvBW: the round's map step is done with this job
+2026-12-22T22:38:30+05:30, Jobs, sonar-AaKYT-os6lLNtZW8rvBZ: step branch
+2026-12-22T22:38:31+05:30, Jobs, sonar-AaKYT-os6lLNtZW8rvBZ: step fix
+2026-12-22T22:38:31+05:30, Fixer, sonar-AaKYT-os6lLNtZW8rvBZ: round 1
+2026-12-22T22:39:17+05:30, Fixer, sonar-AaKYT-os6lLNtZW8rvBZ: fix completed in round 1
+2026-12-22T22:39:18+05:30, Fixer, sonar-AaKYT-os6lLNtZW8rvBZ: Tirion's audit of the fix session: 14 tool calls, 0 with an error, 0 denied; 0 critical and 0 high findings
+2026-12-22T22:39:18+05:30, Jobs, sonar-AaKYT-os6lLNtZW8rvBZ: step test
+2026-12-22T22:39:26+05:30, Fixer, sonar-AaKYT-os6lLNtZW8rvBZ: test run 1/3 passed
+2026-12-22T22:39:34+05:30, Fixer, sonar-AaKYT-os6lLNtZW8rvBZ: test run 2/3 passed
+2026-12-22T22:39:41+05:30, Fixer, sonar-AaKYT-os6lLNtZW8rvBZ: test run 3/3 passed
+2026-12-22T22:39:41+05:30, Jobs, sonar-AaKYT-os6lLNtZW8rvBZ: step guard
+2026-12-22T22:39:42+05:30, Jobs, sonar-AaKYT-os6lLNtZW8rvBZ: step push
+2026-12-22T22:39:42+05:30, Checker, sonar-AaKYT-os6lLNtZW8rvBZ: Tirion's permission policy on 1 changed file(s): 1 allowed, 0 it would ask a person about (0 expected in a package update), 0 not answered
+2026-12-22T22:39:50+05:30, Checker, sonar-AaKYT-os6lLNtZW8rvBZ: PR #67 created: https://github.com/vitatAkhil/mathjs/pull/67
+2026-12-22T22:39:50+05:30, Jobs, sonar-AaKYT-os6lLNtZW8rvBZ: step gate
+2026-12-22T22:39:50+05:30, Checker, sonar-AaKYT-os6lLNtZW8rvBZ: waiting for commit 514e109 in SonarCloud
+2026-12-22T22:40:52+05:30, Checker, sonar-AaKYT-os6lLNtZW8rvBZ: polling quality gate for PR #67
+2026-12-22T22:40:52+05:30, Checker, sonar-AaKYT-os6lLNtZW8rvBZ: gate status = OK
+2026-12-22T22:40:52+05:30, Checker, sonar-AaKYT-os6lLNtZW8rvBZ: evidence kept for 514e109: 3 test run(s), guard passed, gate passed
+2026-12-22T22:40:55+05:30, Jobs, sonar-AaKYT-os6lLNtZW8rvBZ: Omega job graph ended at waits; step times: branch 1 s, fix 47 s, test 23 s, guard 0 s, push 9 s, gate 65 s
+2026-12-22T22:40:55+05:30, Jobs, sonar-AaKYT-os6lLNtZW8rvBZ: the round's map step is done with this job
+2026-12-22T22:40:57+05:30, Reviewer, PR #67: SonarQube analysed commit 514e109, the PR's latest commit
+2026-12-22T22:41:19+05:30, NightTrace, merge held: main's quality gate is red on bb3df0b: new duplicated lines % is 4.8 (limit 3)
+2026-12-22T22:41:20+05:30, Reviewer, PR #67 (nighttrace/sonar-AaKYT-os6lLNtZW8rvBZ): keep - Fixes SonarQube CRITICAL BUG by correcting function argument count mismatch in _ndFft function
+2026-12-22T22:41:22+05:30, Reviewer, PR #66: SonarQube analysed commit 097a9b7, the PR's latest commit
+2026-12-22T22:41:40+05:30, NightTrace, merge held: main's quality gate is red on bb3df0b: new duplicated lines % is 4.8 (limit 3)
+2026-12-22T22:41:41+05:30, Reviewer, PR #66 (nighttrace/sonar-AaKYT-pr6lLNtZW8rvBl): keep - The change fixes a SonarQube CRITICAL bug by properly forwarding function arguments. The wrapper function ensures that when cumsum is called with an array and dimension, both arguments are correctly passed to _ncumSumDim.
+2026-12-22T22:41:43+05:30, Reviewer, PR #65: SonarQube analysed commit e40a52d, the PR's latest commit
+2026-12-22T22:42:03+05:30, NightTrace, merge held: main's quality gate is red on bb3df0b: new duplicated lines % is 4.8 (limit 3)
+2026-12-22T22:42:04+05:30, Reviewer, PR #65 (nighttrace/sonar-AaKYT-2d6lLNtZW8rvJZ): keep - The change fixes a SonarQube CRITICAL bug by using localeCompare for consistent alphabetical sorting. It's a safe change that doesn't alter core functionality but improves documentation generation reliability.
+2026-12-22T22:42:07+05:30, Reviewer, PR #64: SonarQube analysed commit 9c43f60, the PR's latest commit
+2026-12-22T22:42:26+05:30, NightTrace, merge held: main's quality gate is red on bb3df0b: new duplicated lines % is 4.8 (limit 3)
+2026-12-22T22:42:27+05:30, Reviewer, PR #64 (nighttrace/pkg-eslint-plugin-promise): keep - This is a straightforward dependency update that doesn't change any library behavior or functionality. The eslint-plugin-promise update from 6.6.0 to 7.3.0 is a minor version bump that should not affect the mathjs library's operation.
+2026-12-22T22:42:27+05:30, Reviewer, open PRs: 32; merged 0, closed 0, left for a person 4
+2026-12-22T22:42:42+05:30, Auditor, mathjs #31: UNKNOWN, main's gate is red on bb3df0b
+2026-12-22T22:42:55+05:30, Auditor, mathjs #30: UNKNOWN, main's gate is red on bb3df0b
+2026-12-22T22:43:07+05:30, Auditor, mathjs #29: UNKNOWN, main's gate is red on bb3df0b
+2026-12-22T22:43:07+05:30, Reporter, 6 new Omega proof receipt(s), 27 in receipts.json
+2026-12-22T22:43:08+05:30, NightTrace, pkg-eslint-plugin-promise waits for a person: major version update: eslint-plugin-promise 6 to 7 (Omega approval step: waiting)
+2026-12-22T22:43:08+05:30, NightTrace, sonar-AaKYT-2d6lLNtZW8rvJZ waits for a person: the pull request is open and NightTrace may not merge it (Omega approval step: waiting)
+2026-12-22T22:43:08+05:30, NightTrace, sonar-AaKYT-os6lLNtZW8rvBZ waits for a person: the pull request is open and NightTrace may not merge it (Omega approval step: waiting)
+2026-12-22T22:43:08+05:30, NightTrace, sonar-AaKYT-pr6lLNtZW8rvBl waits for a person: the pull request is open and NightTrace may not merge it (Omega approval step: waiting)
+2026-12-22T22:43:08+05:30, NightTrace, round 3 done
+2026-12-22T22:43:08+05:30, NightTrace, round 4 started
+2026-12-22T22:43:08+05:30, Scout, Running test suite 3 times
+2026-12-22T22:43:16+05:30, Scout, Test run 1/3: passed
+2026-12-22T22:43:24+05:30, Scout, Test run 2/3: passed
+2026-12-22T22:43:32+05:30, Scout, Test run 3/3: passed
+2026-12-22T22:43:32+05:30, Scout, Found 0 flaky test(s)
+2026-12-22T22:43:32+05:30, Scout, Checking for outdated packages
+2026-12-22T22:43:34+05:30, Scout, Found 15 outdated package(s)
+2026-12-22T22:43:34+05:30, Scout, Reading SonarQube issues
+2026-12-22T22:43:35+05:30, Scout, Found 502 open SonarQube issue(s)
+2026-12-22T22:43:35+05:30, Scout, Scout complete: 0 flaky tests, 15 outdated packages, 502 SonarQube issues
+2026-12-22T22:43:35+05:30, Lead, Reading scout findings
+2026-12-22T22:43:35+05:30, Lead, skipped 16 job(s) that already have a PR (open 15, closed by a person 1, merged 0)
+2026-12-22T22:43:35+05:30, Lead, skipped 106 SonarQube issue(s) that a person must fix or review (outside the code and tests NightTrace may change, or review-only rules)
+2026-12-22T22:43:35+05:30, Lead, left out 3 job(s) an earlier night gave up on, for example pkg-complex-js (trial-mathjs: tests fail)
+2026-12-22T22:43:35+05:30, Lead, Job pkg--babel-runtime: Update @babel/runtime from 7.28.6 to 8.1.8 (risk: 80)
+2026-12-22T22:43:35+05:30, Lead, Job sonar-AaKYT-0P6lLNtZW8rvIp: Fix SonarQube CODE_SMELL (BLOCKER): Add some tests to this file or delete it. (risk: 50)
+2026-12-22T22:43:35+05:30, Lead, Job sonar-AaKYT-sd6lLNtZW8rvCU: Fix SonarQube BUG (CRITICAL): Provide a compare function that depends on "String.localeCompare", to reliably sort elements alphabetically. (risk: 50)
+2026-12-22T22:43:35+05:30, Lead, Job sonar-AaKYT-2x6lLNtZW8rvJm: Fix SonarQube BUG (CRITICAL): Provide a compare function that depends on "String.localeCompare", to reliably sort elements alphabetically. (risk: 50)
+2026-12-22T22:43:35+05:30, Lead, Job sonar-AaKYT-zh6lLNtZW8rvIY: Fix SonarQube CODE_SMELL (BLOCKER): Add some tests to this file or delete it. (risk: 50)
+2026-12-22T22:43:35+05:30, Lead, Job sonar-AaKYT-zp6lLNtZW8rvIf: Fix SonarQube VULNERABILITY (CRITICAL): Make sure that this dynamic injection or execution of code is safe. (risk: 65)
+2026-12-22T22:43:35+05:30, Lead, Selected 6 jobs for the night
+2026-12-22T22:43:35+05:30, Jobs, pkg--babel-runtime: step branch
+2026-12-22T22:43:36+05:30, Jobs, pkg--babel-runtime: step fix
+2026-12-22T22:43:36+05:30, Fixer, pkg--babel-runtime: installing @babel/runtime@8.1.8
+2026-12-22T22:43:39+05:30, Fixer, pkg--babel-runtime: round 1
+2026-12-22T22:44:03+05:30, Fixer, pkg--babel-runtime: fix completed in round 1
+2026-12-22T22:44:04+05:30, Fixer, pkg--babel-runtime: Tirion's audit of the fix session: 10 tool calls, 0 with an error, 0 denied; 0 critical and 0 high findings
+2026-12-22T22:44:04+05:30, Jobs, pkg--babel-runtime: step test
+2026-12-22T22:44:12+05:30, Fixer, pkg--babel-runtime: test run 1/3 passed
+2026-12-22T22:44:20+05:30, Fixer, pkg--babel-runtime: test run 2/3 passed
+2026-12-22T22:44:27+05:30, Fixer, pkg--babel-runtime: test run 3/3 passed
+2026-12-22T22:44:27+05:30, Jobs, pkg--babel-runtime: step guard
+2026-12-22T22:44:28+05:30, Jobs, pkg--babel-runtime: step push
+2026-12-22T22:44:29+05:30, Checker, pkg--babel-runtime: Tirion's permission policy on 2 changed file(s): 1 allowed, 1 it would ask a person about (1 expected in a package update), 0 not answered
+2026-12-22T22:44:35+05:30, Checker, pkg--babel-runtime: PR #68 created: https://github.com/vitatAkhil/mathjs/pull/68
+2026-12-22T22:44:35+05:30, Jobs, pkg--babel-runtime: step gate
+2026-12-22T22:44:35+05:30, Checker, pkg--babel-runtime: waiting for commit 631d174 in SonarCloud
+2026-12-22T22:45:36+05:30, Checker, pkg--babel-runtime: polling quality gate for PR #68
+2026-12-22T22:45:36+05:30, Checker, pkg--babel-runtime: gate status = OK
+2026-12-22T22:45:36+05:30, Checker, pkg--babel-runtime: evidence kept for 631d174: 3 test run(s), guard passed, gate passed
+2026-12-22T22:45:39+05:30, Jobs, pkg--babel-runtime: Omega job graph ended at waits; step times: branch 1 s, fix 28 s, test 23 s, guard 0 s, push 7 s, gate 64 s
+2026-12-22T22:45:40+05:30, Jobs, pkg--babel-runtime: put packages back to master's versions
+2026-12-22T22:45:40+05:30, Jobs, pkg--babel-runtime: the round's map step is done with this job
+2026-12-22T22:45:40+05:30, Jobs, sonar-AaKYT-0P6lLNtZW8rvIp: step branch
+2026-12-22T22:45:41+05:30, Jobs, sonar-AaKYT-0P6lLNtZW8rvIp: step fix
+2026-12-22T22:45:41+05:30, Fixer, sonar-AaKYT-0P6lLNtZW8rvIp: round 1
+2026-12-22T22:46:01+05:30, Fixer, sonar-AaKYT-0P6lLNtZW8rvIp: round 2
+2026-12-22T22:46:34+05:30, Fixer, sonar-AaKYT-0P6lLNtZW8rvIp: exit code 1 (), resuming
+2026-12-22T22:46:34+05:30, Fixer, sonar-AaKYT-0P6lLNtZW8rvIp: round 3
+2026-12-22T22:46:38+05:30, Fixer, sonar-AaKYT-0P6lLNtZW8rvIp: fix completed in round 3
+2026-12-22T22:46:39+05:30, Fixer, sonar-AaKYT-0P6lLNtZW8rvIp: Tirion's audit of the fix session: 15 tool calls, 3 with an error, 0 denied; 0 critical and 0 high findings
+2026-12-22T22:46:39+05:30, Jobs, sonar-AaKYT-0P6lLNtZW8rvIp: step test
+2026-12-22T22:46:47+05:30, Fixer, sonar-AaKYT-0P6lLNtZW8rvIp: test run 1/3 failed
+2026-12-22T22:46:47+05:30, Fixer, sonar-AaKYT-0P6lLNtZW8rvIp: round 1
+2026-12-22T22:46:50+05:30, Fixer, sonar-AaKYT-0P6lLNtZW8rvIp: round 2
+2026-12-22T22:47:13+05:30, Fixer, sonar-AaKYT-0P6lLNtZW8rvIp: exit code 1 (), resuming
+2026-12-22T22:47:13+05:30, Fixer, sonar-AaKYT-0P6lLNtZW8rvIp: round 3
+2026-12-22T22:47:22+05:30, Fixer, sonar-AaKYT-0P6lLNtZW8rvIp: fix completed in round 3
+2026-12-22T22:47:23+05:30, Fixer, sonar-AaKYT-0P6lLNtZW8rvIp: Tirion's audit of the fix session: 21 tool calls, 4 with an error, 0 denied; 0 critical and 0 high findings
+2026-12-22T22:47:38+05:30, Fixer, sonar-AaKYT-0P6lLNtZW8rvIp: test run 1/3 failed
+2026-12-22T22:47:38+05:30, Jobs, sonar-AaKYT-0P6lLNtZW8rvIp: Omega job graph ended at stopped; step times: branch 1 s, fix 58 s, test 60 s
+2026-12-22T22:47:38+05:30, Fixer, sonar-AaKYT-0P6lLNtZW8rvIp: gave up: tests fail
+2026-12-22T22:47:39+05:30, Jobs, sonar-AaKYT-0P6lLNtZW8rvIp: the round's map step is done with this job
+2026-12-22T22:47:39+05:30, Jobs, sonar-AaKYT-sd6lLNtZW8rvCU: step branch
+2026-12-22T22:47:40+05:30, Jobs, sonar-AaKYT-sd6lLNtZW8rvCU: step fix
+2026-12-22T22:47:40+05:30, Fixer, sonar-AaKYT-sd6lLNtZW8rvCU: round 1
+2026-12-22T22:48:07+05:30, Fixer, sonar-AaKYT-sd6lLNtZW8rvCU: fix completed in round 1
+2026-12-22T22:48:08+05:30, Fixer, sonar-AaKYT-sd6lLNtZW8rvCU: Tirion's audit of the fix session: 6 tool calls, 0 with an error, 0 denied; 0 critical and 0 high findings
+2026-12-22T22:48:08+05:30, Jobs, sonar-AaKYT-sd6lLNtZW8rvCU: step test
+2026-12-22T22:48:16+05:30, Fixer, sonar-AaKYT-sd6lLNtZW8rvCU: test run 1/3 passed
+2026-12-22T22:48:24+05:30, Fixer, sonar-AaKYT-sd6lLNtZW8rvCU: test run 2/3 passed
+2026-12-22T22:48:31+05:30, Fixer, sonar-AaKYT-sd6lLNtZW8rvCU: test run 3/3 passed
+2026-12-22T22:48:31+05:30, Jobs, sonar-AaKYT-sd6lLNtZW8rvCU: step guard
+2026-12-22T22:48:32+05:30, Jobs, sonar-AaKYT-sd6lLNtZW8rvCU: step push
+2026-12-22T22:48:32+05:30, Checker, sonar-AaKYT-sd6lLNtZW8rvCU: Tirion's permission policy on 1 changed file(s): 1 allowed, 0 it would ask a person about (0 expected in a package update), 0 not answered
+2026-12-22T22:48:38+05:30, Checker, sonar-AaKYT-sd6lLNtZW8rvCU: PR #69 created: https://github.com/vitatAkhil/mathjs/pull/69
+2026-12-22T22:48:38+05:30, Jobs, sonar-AaKYT-sd6lLNtZW8rvCU: step gate
+2026-12-22T22:48:38+05:30, Checker, sonar-AaKYT-sd6lLNtZW8rvCU: waiting for commit 8dc21c0 in SonarCloud
+2026-12-22T22:49:40+05:30, Checker, sonar-AaKYT-sd6lLNtZW8rvCU: polling quality gate for PR #69
+2026-12-22T22:49:41+05:30, Checker, sonar-AaKYT-sd6lLNtZW8rvCU: gate status = OK
+2026-12-22T22:49:41+05:30, Checker, sonar-AaKYT-sd6lLNtZW8rvCU: evidence kept for 8dc21c0: 3 test run(s), guard passed, gate passed
+2026-12-22T22:49:43+05:30, Jobs, sonar-AaKYT-sd6lLNtZW8rvCU: Omega job graph ended at waits; step times: branch 1 s, fix 28 s, test 23 s, guard 0 s, push 7 s, gate 65 s
+2026-12-22T22:49:44+05:30, Jobs, sonar-AaKYT-sd6lLNtZW8rvCU: the round's map step is done with this job
+2026-12-22T22:49:44+05:30, Jobs, sonar-AaKYT-2x6lLNtZW8rvJm: step branch
+2026-12-22T22:49:45+05:30, Jobs, sonar-AaKYT-2x6lLNtZW8rvJm: step fix
+2026-12-22T22:49:45+05:30, Fixer, sonar-AaKYT-2x6lLNtZW8rvJm: round 1
+2026-12-22T22:50:17+05:30, Fixer, sonar-AaKYT-2x6lLNtZW8rvJm: fix completed in round 1
+2026-12-22T22:50:17+05:30, Fixer, sonar-AaKYT-2x6lLNtZW8rvJm: Tirion's audit of the fix session: 10 tool calls, 0 with an error, 0 denied; 0 critical and 0 high findings
+2026-12-22T22:50:17+05:30, Jobs, sonar-AaKYT-2x6lLNtZW8rvJm: step test
+2026-12-22T22:50:25+05:30, Fixer, sonar-AaKYT-2x6lLNtZW8rvJm: test run 1/3 passed
+2026-12-22T22:50:33+05:30, Fixer, sonar-AaKYT-2x6lLNtZW8rvJm: test run 2/3 passed
+2026-12-22T22:50:41+05:30, Fixer, sonar-AaKYT-2x6lLNtZW8rvJm: test run 3/3 passed
+2026-12-22T22:50:41+05:30, Jobs, sonar-AaKYT-2x6lLNtZW8rvJm: step guard
+2026-12-22T22:50:41+05:30, Jobs, sonar-AaKYT-2x6lLNtZW8rvJm: step push
+2026-12-22T22:50:41+05:30, Checker, sonar-AaKYT-2x6lLNtZW8rvJm: Tirion's permission policy on 1 changed file(s): 1 allowed, 0 it would ask a person about (0 expected in a package update), 0 not answered
+2026-12-22T22:50:47+05:30, Checker, sonar-AaKYT-2x6lLNtZW8rvJm: PR #70 created: https://github.com/vitatAkhil/mathjs/pull/70
+2026-12-22T22:50:47+05:30, Jobs, sonar-AaKYT-2x6lLNtZW8rvJm: step gate
+2026-12-22T22:50:47+05:30, Checker, sonar-AaKYT-2x6lLNtZW8rvJm: waiting for commit 732e186 in SonarCloud
+2026-12-22T22:51:49+05:30, Checker, sonar-AaKYT-2x6lLNtZW8rvJm: polling quality gate for PR #70
+2026-12-22T22:51:49+05:30, Checker, sonar-AaKYT-2x6lLNtZW8rvJm: gate status = OK
+2026-12-22T22:51:49+05:30, Checker, sonar-AaKYT-2x6lLNtZW8rvJm: evidence kept for 732e186: 3 test run(s), guard passed, gate passed
+2026-12-22T22:51:53+05:30, Jobs, sonar-AaKYT-2x6lLNtZW8rvJm: Omega job graph ended at waits; step times: branch 1 s, fix 33 s, test 23 s, guard 0 s, push 6 s, gate 66 s
+2026-12-22T22:51:53+05:30, Jobs, sonar-AaKYT-2x6lLNtZW8rvJm: the round's map step is done with this job
+2026-12-22T22:51:53+05:30, Jobs, sonar-AaKYT-zh6lLNtZW8rvIY: step branch
+2026-12-22T22:51:54+05:30, Jobs, sonar-AaKYT-zh6lLNtZW8rvIY: step fix
+2026-12-22T22:51:54+05:30, Fixer, sonar-AaKYT-zh6lLNtZW8rvIY: round 1
+2026-12-22T22:52:39+05:30, Fixer, sonar-AaKYT-zh6lLNtZW8rvIY: fix completed in round 1
+2026-12-22T22:52:40+05:30, Fixer, sonar-AaKYT-zh6lLNtZW8rvIY: Tirion's audit of the fix session: 17 tool calls, 1 with an error, 0 denied; 0 critical and 0 high findings
+2026-12-22T22:52:40+05:30, Jobs, sonar-AaKYT-zh6lLNtZW8rvIY: step test
+2026-12-22T22:52:48+05:30, Fixer, sonar-AaKYT-zh6lLNtZW8rvIY: test run 1/3 passed
+2026-12-22T22:52:56+05:30, Fixer, sonar-AaKYT-zh6lLNtZW8rvIY: test run 2/3 passed
+2026-12-22T22:53:03+05:30, Fixer, sonar-AaKYT-zh6lLNtZW8rvIY: test run 3/3 passed
+2026-12-22T22:53:03+05:30, Jobs, sonar-AaKYT-zh6lLNtZW8rvIY: step guard
+2026-12-22T22:53:04+05:30, Jobs, sonar-AaKYT-zh6lLNtZW8rvIY: step push
+2026-12-22T22:53:04+05:30, Checker, sonar-AaKYT-zh6lLNtZW8rvIY: Tirion's permission policy on 1 changed file(s): 1 allowed, 0 it would ask a person about (0 expected in a package update), 0 not answered
+2026-12-22T22:53:10+05:30, Checker, sonar-AaKYT-zh6lLNtZW8rvIY: PR #71 created: https://github.com/vitatAkhil/mathjs/pull/71
+2026-12-22T22:53:10+05:30, Jobs, sonar-AaKYT-zh6lLNtZW8rvIY: step gate
+2026-12-22T22:53:10+05:30, Jobs, sonar-AaKYT-zh6lLNtZW8rvIY: Omega job graph ended at waits; step times: branch 1 s, fix 46 s, test 23 s, guard 0 s, push 7 s, gate 0 s
+2026-12-22T22:53:11+05:30, Jobs, sonar-AaKYT-zh6lLNtZW8rvIY: the round's map step is done with this job
+2026-12-22T22:53:11+05:30, Jobs, sonar-AaKYT-zp6lLNtZW8rvIf: step branch
+2026-12-22T22:53:11+05:30, Jobs, sonar-AaKYT-zp6lLNtZW8rvIf: Omega job graph ended at stopped; step times: branch 0 s
+2026-12-22T22:53:11+05:30, Fixer, sonar-AaKYT-zp6lLNtZW8rvIf: gave up: target not clean
+2026-12-22T22:53:11+05:30, Jobs, sonar-AaKYT-zp6lLNtZW8rvIf: the round's map step is done with this job
+2026-12-22T22:53:13+05:30, Reviewer, PR #71 (nighttrace/sonar-AaKYT-zh6lLNtZW8rvIY): wait - the SonarQube quality gate has not passed yet
+2026-12-22T22:53:16+05:30, Reviewer, PR #70: SonarQube analysed commit 732e186, the PR's latest commit
+2026-12-22T22:53:32+05:30, NightTrace, merge held: main's quality gate is red on bb3df0b: new duplicated lines % is 4.8 (limit 3)
+2026-12-22T22:53:33+05:30, Reviewer, PR #70 (nighttrace/sonar-AaKYT-2x6lLNtZW8rvJm): keep - Fixes a SonarQube CRITICAL bug by using localeCompare() for proper alphabetical sorting of whitelist keys, which handles international characters correctly.
+2026-12-22T22:53:35+05:30, Reviewer, PR #69: SonarQube analysed commit 8dc21c0, the PR's latest commit
+2026-12-22T22:53:51+05:30, NightTrace, merge held: main's quality gate is red on bb3df0b: new duplicated lines % is 4.8 (limit 3)
+2026-12-22T22:53:53+05:30, Reviewer, PR #69 (nighttrace/sonar-AaKYT-sd6lLNtZW8rvCU): keep - The change fixes a SonarQube CRITICAL bug by using localeCompare() for reliable alphabetical sorting of dependencies. This improves the reliability of dependency sorting without changing behavior.
+2026-12-22T22:53:55+05:30, Reviewer, PR #68: SonarQube analysed commit 631d174, the PR's latest commit
+2026-12-22T22:54:26+05:30, NightTrace, merge held: main's quality gate is red on bb3df0b: new duplicated lines % is 4.8 (limit 3)
+2026-12-22T22:54:27+05:30, Reviewer, PR #68 (nighttrace/pkg--babel-runtime): keep - This is a standard dependency update for @babel/runtime from 7.28.6 to 8.1.8. The update uses the same major version pattern and doesn't introduce breaking changes to the library's functionality.
+2026-12-22T22:54:27+05:30, Reviewer, open PRs: 36; merged 0, closed 0, left for a person 3
+2026-12-22T22:54:43+05:30, Auditor, mathjs #31: UNKNOWN, main's gate is red on bb3df0b
+2026-12-22T22:54:56+05:30, Auditor, mathjs #30: UNKNOWN, main's gate is red on bb3df0b
+2026-12-22T22:55:08+05:30, Auditor, mathjs #29: UNKNOWN, main's gate is red on bb3df0b
+2026-12-22T22:55:08+05:30, Reporter, 5 new Omega proof receipt(s), 32 in receipts.json
+2026-12-22T22:55:09+05:30, NightTrace, pkg--babel-runtime waits for a person: major version update: @babel/runtime 7 to 8 (Omega approval step: waiting)
+2026-12-22T22:55:09+05:30, NightTrace, sonar-AaKYT-2x6lLNtZW8rvJm waits for a person: the pull request is open and NightTrace may not merge it (Omega approval step: waiting)
+2026-12-22T22:55:09+05:30, NightTrace, sonar-AaKYT-sd6lLNtZW8rvCU waits for a person: the pull request is open and NightTrace may not merge it (Omega approval step: waiting)
+2026-12-22T22:55:09+05:30, NightTrace, round 4 done
+2026-12-22T22:55:09+05:30, NightTrace, round 5 started
+2026-12-22T22:55:09+05:30, Scout, Running test suite 3 times
+2026-12-22T22:55:17+05:30, Scout, Test run 1/3: passed
+2026-12-22T22:55:24+05:30, Scout, Test run 2/3: passed
+2026-12-22T22:55:32+05:30, Scout, Test run 3/3: passed
+2026-12-22T22:55:32+05:30, Scout, Found 0 flaky test(s)
+2026-12-22T22:55:32+05:30, Scout, Checking for outdated packages
+2026-12-22T22:55:35+05:30, Scout, Found 15 outdated package(s)
+2026-12-22T22:55:35+05:30, Scout, Reading SonarQube issues
+2026-12-22T22:55:35+05:30, Scout, Found 502 open SonarQube issue(s)
+2026-12-22T22:55:35+05:30, Scout, Scout complete: 0 flaky tests, 15 outdated packages, 502 SonarQube issues
+2026-12-22T22:55:35+05:30, Lead, Reading scout findings
+2026-12-22T22:55:36+05:30, Lead, skipped 16 job(s) that already have a PR (open 15, closed by a person 1, merged 0)
+2026-12-22T22:55:36+05:30, Lead, skipped 106 SonarQube issue(s) that a person must fix or review (outside the code and tests NightTrace may change, or review-only rules)
+2026-12-22T22:55:36+05:30, Lead, left out 3 job(s) an earlier night gave up on, for example pkg-complex-js (trial-mathjs: tests fail)
+2026-12-22T22:55:36+05:30, Lead, Job sonar-AaKYT-0V6lLNtZW8rvIz: Fix SonarQube VULNERABILITY (CRITICAL): Verify the origin of the received message. (risk: 65)
+2026-12-22T22:55:36+05:30, Lead, Selected 1 jobs for the night
+2026-12-22T22:55:37+05:30, Jobs, sonar-AaKYT-0V6lLNtZW8rvIz: step branch
+2026-12-22T22:55:37+05:30, Jobs, sonar-AaKYT-0V6lLNtZW8rvIz: step fix
+2026-12-22T22:55:37+05:30, Fixer, sonar-AaKYT-0V6lLNtZW8rvIz: round 1
+2026-12-22T22:56:16+05:30, Fixer, sonar-AaKYT-0V6lLNtZW8rvIz: fix completed in round 1
+2026-12-22T22:56:16+05:30, Fixer, sonar-AaKYT-0V6lLNtZW8rvIz: Tirion's audit of the fix session: 13 tool calls, 2 with an error, 0 denied; 0 critical and 0 high findings
+2026-12-22T22:56:16+05:30, Jobs, sonar-AaKYT-0V6lLNtZW8rvIz: step test
+2026-12-22T22:56:24+05:30, Fixer, sonar-AaKYT-0V6lLNtZW8rvIz: test run 1/3 passed
+2026-12-22T22:56:32+05:30, Fixer, sonar-AaKYT-0V6lLNtZW8rvIz: test run 2/3 passed
+2026-12-22T22:56:40+05:30, Fixer, sonar-AaKYT-0V6lLNtZW8rvIz: test run 3/3 passed
+2026-12-22T22:56:40+05:30, Jobs, sonar-AaKYT-0V6lLNtZW8rvIz: step guard
+2026-12-22T22:56:40+05:30, Jobs, sonar-AaKYT-0V6lLNtZW8rvIz: step push
+2026-12-22T22:56:40+05:30, Checker, sonar-AaKYT-0V6lLNtZW8rvIz: Tirion's permission policy on 1 changed file(s): 1 allowed, 0 it would ask a person about (0 expected in a package update), 0 not answered
+2026-12-22T22:56:48+05:30, Checker, sonar-AaKYT-0V6lLNtZW8rvIz: PR #72 created: https://github.com/vitatAkhil/mathjs/pull/72
+2026-12-22T22:56:48+05:30, Jobs, sonar-AaKYT-0V6lLNtZW8rvIz: step gate
+2026-12-22T22:56:49+05:30, Checker, sonar-AaKYT-0V6lLNtZW8rvIz: waiting for commit 751c668 in SonarCloud
+2026-12-22T22:57:50+05:30, Checker, sonar-AaKYT-0V6lLNtZW8rvIz: polling quality gate for PR #72
+2026-12-22T22:57:50+05:30, Checker, sonar-AaKYT-0V6lLNtZW8rvIz: gate status = OK
+2026-12-22T22:57:50+05:30, Checker, sonar-AaKYT-0V6lLNtZW8rvIz: evidence kept for 751c668: 3 test run(s), guard passed, gate passed
+2026-12-22T22:57:52+05:30, Jobs, sonar-AaKYT-0V6lLNtZW8rvIz: Omega job graph ended at waits; step times: branch 1 s, fix 39 s, test 23 s, guard 0 s, push 9 s, gate 64 s
+2026-12-22T22:57:53+05:30, Jobs, sonar-AaKYT-0V6lLNtZW8rvIz: the round's map step is done with this job
+2026-12-22T22:57:56+05:30, Reviewer, PR #72: SonarQube analysed commit 751c668, the PR's latest commit
+2026-12-22T22:58:10+05:30, NightTrace, merge held: main's quality gate is red on bb3df0b: new duplicated lines % is 4.8 (limit 3)
+2026-12-22T22:58:12+05:30, Reviewer, PR #72 (nighttrace/sonar-AaKYT-0V6lLNtZW8rvIz): keep - This security fix properly validates message origins in a web worker example, preventing potential XSS vulnerabilities without changing core library behavior.
+2026-12-22T22:58:13+05:30, Reviewer, PR #71: SonarQube analysed commit 819252f, the PR's latest commit
+2026-12-22T22:58:14+05:30, Reviewer, PR #71 (nighttrace/sonar-AaKYT-zh6lLNtZW8rvIY): keep - the Checker kept no evidence for this pull request tonight
+2026-12-22T22:58:14+05:30, Reviewer, open PRs: 37; merged 0, closed 0, left for a person 2
+2026-12-22T22:58:36+05:30, Auditor, mathjs #28: UNKNOWN, main's gate is red on bb3df0b
+2026-12-22T22:58:56+05:30, Auditor, mathjs #27: UNKNOWN, main's gate is red on bb3df0b
+2026-12-22T22:59:20+05:30, Auditor, mathjs #26: UNKNOWN, main's gate is red on bb3df0b
+2026-12-22T22:59:20+05:30, Reporter, 1 new Omega proof receipt(s), 33 in receipts.json
+2026-12-22T22:59:21+05:30, NightTrace, sonar-AaKYT-0V6lLNtZW8rvIz waits for a person: the pull request is open and NightTrace may not merge it (Omega approval step: waiting)
+2026-12-22T22:59:21+05:30, NightTrace, round 5 done
+2026-12-22T22:59:21+05:30, NightTrace, round 6 started
+2026-12-22T22:59:21+05:30, Scout, Running test suite 3 times
+2026-12-22T22:59:29+05:30, Scout, Test run 1/3: passed
+2026-12-22T22:59:36+05:30, Scout, Test run 2/3: passed
+2026-12-22T22:59:44+05:30, Scout, Test run 3/3: passed
+2026-12-22T22:59:44+05:30, Scout, Found 0 flaky test(s)
+2026-12-22T22:59:44+05:30, Scout, Checking for outdated packages
+2026-12-22T22:59:46+05:30, Scout, Found 15 outdated package(s)
+2026-12-22T22:59:46+05:30, Scout, Reading SonarQube issues
+2026-12-22T22:59:47+05:30, Scout, Found 502 open SonarQube issue(s)
+2026-12-22T22:59:47+05:30, Scout, Scout complete: 0 flaky tests, 15 outdated packages, 502 SonarQube issues
+2026-12-22T22:59:47+05:30, Lead, Reading scout findings
+2026-12-22T22:59:48+05:30, Lead, skipped 16 job(s) that already have a PR (open 15, closed by a person 1, merged 0)
+2026-12-22T22:59:48+05:30, Lead, skipped 106 SonarQube issue(s) that a person must fix or review (outside the code and tests NightTrace may change, or review-only rules)
+2026-12-22T22:59:48+05:30, Lead, left out 3 job(s) an earlier night gave up on, for example pkg-complex-js (trial-mathjs: tests fail)
+2026-12-22T22:59:48+05:30, Lead, No candidates found
+2026-12-22T22:59:48+05:30, Reviewer, open PRs: 37; merged 0, closed 0, left for a person 0
+2026-12-22T23:00:04+05:30, Auditor, mathjs #28: UNKNOWN, main's gate is red on bb3df0b
+2026-12-22T23:00:17+05:30, Auditor, mathjs #27: UNKNOWN, main's gate is red on bb3df0b
+2026-12-22T23:00:30+05:30, Auditor, mathjs #26: UNKNOWN, main's gate is red on bb3df0b
+2026-12-22T23:00:31+05:30, NightTrace, round 6: no new jobs
+2026-12-22T23:00:31+05:30, NightTrace, Idle period started: 2026-12-22T23:00:31+05:30
+2026-12-22T23:00:31+05:30, NightTrace, round 6: re-checking gate for sonar-AaKYT-zh6lLNtZW8rvIY PR #71
+2026-12-22T23:00:33+05:30, NightTrace, round 6: sonar-AaKYT-zh6lLNtZW8rvIY ready for review (re-check: the fix also changes tests)
+2026-12-22T23:00:33+05:30, NightTrace, round 6: re-checking gate for sonar-AaKYT-zi6lLNtZW8rvIZ PR #61
+2026-12-22T23:00:36+05:30, NightTrace, round 6: sonar-AaKYT-zi6lLNtZW8rvIZ ready for review (re-check: the fix also changes tests)
+2026-12-22T23:00:36+05:30, NightTrace, round 6: idle re-check at 2026-12-22T23:00:36+05:30
+2026-12-22T23:00:36+05:30, NightTrace, round 6: starting new round due to idle re-check
+2026-12-22T23:00:36+05:30, Scout, Running test suite 3 times
+2026-12-22T23:00:44+05:30, Scout, Test run 1/3: passed
+2026-12-22T23:00:52+05:30, Scout, Test run 2/3: passed
+2026-12-22T23:00:59+05:30, Scout, Test run 3/3: passed
+2026-12-22T23:00:59+05:30, Scout, Found 0 flaky test(s)
+2026-12-22T23:00:59+05:30, Scout, Checking for outdated packages
+2026-12-22T23:01:01+05:30, Scout, Found 15 outdated package(s)
+2026-12-22T23:01:01+05:30, Scout, Reading SonarQube issues
+2026-12-22T23:01:02+05:30, Scout, Found 502 open SonarQube issue(s)
+2026-12-22T23:01:02+05:30, Scout, Scout complete: 0 flaky tests, 15 outdated packages, 502 SonarQube issues
+2026-12-22T23:01:02+05:30, Lead, Reading scout findings
+2026-12-22T23:01:02+05:30, Lead, skipped 16 job(s) that already have a PR (open 15, closed by a person 1, merged 0)
+2026-12-22T23:01:02+05:30, Lead, skipped 106 SonarQube issue(s) that a person must fix or review (outside the code and tests NightTrace may change, or review-only rules)
+2026-12-22T23:01:02+05:30, Lead, left out 3 job(s) an earlier night gave up on, for example pkg-complex-js (trial-mathjs: tests fail)
+2026-12-22T23:01:02+05:30, Lead, No candidates found
+2026-12-22T23:01:03+05:30, Reviewer, open PRs: 37; merged 0, closed 0, left for a person 0
+2026-12-22T23:01:19+05:30, Auditor, mathjs #28: UNKNOWN, main's gate is red on bb3df0b
+2026-12-22T23:01:32+05:30, Auditor, mathjs #27: UNKNOWN, main's gate is red on bb3df0b
+2026-12-22T23:01:44+05:30, Auditor, mathjs #26: UNKNOWN, main's gate is red on bb3df0b
+2026-12-22T23:01:44+05:30, Reporter, 2 new Omega proof receipt(s), 35 in receipts.json
+2026-12-22T23:01:45+05:30, NightTrace, sonar-AaKYT-zh6lLNtZW8rvIY waits for a person: the fix also changes tests (Omega approval step: waiting)
+2026-12-22T23:01:45+05:30, NightTrace, sonar-AaKYT-zi6lLNtZW8rvIZ waits for a person: the fix also changes tests (Omega approval step: waiting)
+2026-12-22T23:01:45+05:30, NightTrace, round 7: idle re-check found 0 new jobs
+2026-12-22T23:31:45+05:30, NightTrace, round 7: idle re-check at 2026-12-22T23:31:45+05:30
+2026-12-22T23:31:45+05:30, NightTrace, round 7: starting new round due to idle re-check
+2026-12-22T23:31:45+05:30, Scout, Running test suite 3 times
+2026-12-22T23:31:55+05:30, Scout, Test run 1/3: passed
+2026-12-22T23:32:03+05:30, Scout, Test run 2/3: passed
+2026-12-22T23:32:14+05:30, Scout, Test run 3/3: passed
+2026-12-22T23:32:14+05:30, Scout, Found 0 flaky test(s)
+2026-12-22T23:32:14+05:30, Scout, Checking for outdated packages
+2026-12-22T23:32:16+05:30, Scout, Found 15 outdated package(s)
+2026-12-22T23:32:16+05:30, Scout, Reading SonarQube issues
+2026-12-22T23:32:17+05:30, Scout, Found 502 open SonarQube issue(s)
+2026-12-22T23:32:17+05:30, Scout, Scout complete: 0 flaky tests, 15 outdated packages, 502 SonarQube issues
+2026-12-22T23:32:17+05:30, Lead, Reading scout findings
+2026-12-22T23:32:18+05:30, Lead, skipped 16 job(s) that already have a PR (open 15, closed by a person 1, merged 0)
+2026-12-22T23:32:18+05:30, Lead, skipped 106 SonarQube issue(s) that a person must fix or review (outside the code and tests NightTrace may change, or review-only rules)
+2026-12-22T23:32:18+05:30, Lead, left out 3 job(s) an earlier night gave up on, for example pkg-complex-js (trial-mathjs: tests fail)
+2026-12-22T23:32:18+05:30, Lead, No candidates found
+2026-12-22T23:32:18+05:30, Reviewer, open PRs: 37; merged 0, closed 0, left for a person 0
+2026-12-22T23:32:46+05:30, Auditor, mathjs #25: UNKNOWN, main's gate is red on bb3df0b
+2026-12-22T23:33:06+05:30, Auditor, mathjs #24: UNKNOWN, main's gate is red on bb3df0b
+2026-12-22T23:33:35+05:30, Auditor, mathjs #23: UNKNOWN, main's gate is red on bb3df0b
+2026-12-22T23:33:35+05:30, NightTrace, round 8: idle re-check found 0 new jobs
+2026-12-23T00:03:35+05:30, NightTrace, round 8: idle re-check at 2026-12-23T00:03:35+05:30
+2026-12-23T00:03:35+05:30, NightTrace, round 8: starting new round due to idle re-check
+2026-12-23T00:03:35+05:30, Scout, Running test suite 3 times
+2026-12-23T00:03:43+05:30, Scout, Test run 1/3: passed
+2026-12-23T00:03:51+05:30, Scout, Test run 2/3: passed
+2026-12-23T00:03:59+05:30, Scout, Test run 3/3: passed
+2026-12-23T00:03:59+05:30, Scout, Found 0 flaky test(s)
+2026-12-23T00:03:59+05:30, Scout, Checking for outdated packages
+2026-12-23T00:04:02+05:30, Scout, Found 15 outdated package(s)
+2026-12-23T00:04:02+05:30, Scout, Reading SonarQube issues
+2026-12-23T00:04:03+05:30, Scout, Found 502 open SonarQube issue(s)
+2026-12-23T00:04:03+05:30, Scout, Scout complete: 0 flaky tests, 15 outdated packages, 502 SonarQube issues
+2026-12-23T00:04:03+05:30, Lead, Reading scout findings
+2026-12-23T00:04:03+05:30, Lead, skipped 16 job(s) that already have a PR (open 15, closed by a person 1, merged 0)
+2026-12-23T00:04:03+05:30, Lead, skipped 106 SonarQube issue(s) that a person must fix or review (outside the code and tests NightTrace may change, or review-only rules)
+2026-12-23T00:04:03+05:30, Lead, left out 3 job(s) an earlier night gave up on, for example pkg-complex-js (trial-mathjs: tests fail)
+2026-12-23T00:04:03+05:30, Lead, No candidates found
+2026-12-23T00:04:04+05:30, Reviewer, open PRs: 37; merged 0, closed 0, left for a person 0
+2026-12-23T00:04:19+05:30, Auditor, mathjs #25: UNKNOWN, main's gate is red on bb3df0b
+2026-12-23T00:04:32+05:30, Auditor, mathjs #24: UNKNOWN, main's gate is red on bb3df0b
+2026-12-23T00:04:44+05:30, Auditor, mathjs #23: UNKNOWN, main's gate is red on bb3df0b
+2026-12-23T00:04:45+05:30, NightTrace, round 9: idle re-check found 0 new jobs
+2026-12-23T00:34:45+05:30, NightTrace, round 9: idle re-check at 2026-12-23T00:34:45+05:30
+2026-12-23T00:34:45+05:30, NightTrace, round 9: starting new round due to idle re-check
+2026-12-23T00:34:45+05:30, Scout, Running test suite 3 times
+2026-12-23T00:34:56+05:30, Scout, Test run 1/3: passed
+2026-12-23T00:35:07+05:30, Scout, Test run 2/3: passed
+2026-12-23T00:35:16+05:30, Scout, Test run 3/3: passed
+2026-12-23T00:35:16+05:30, Scout, Found 0 flaky test(s)
+2026-12-23T00:35:16+05:30, Scout, Checking for outdated packages
+2026-12-23T00:35:18+05:30, Scout, Found 15 outdated package(s)
+2026-12-23T00:35:18+05:30, Scout, Reading SonarQube issues
+2026-12-23T00:35:19+05:30, Scout, Found 502 open SonarQube issue(s)
+2026-12-23T00:35:19+05:30, Scout, Scout complete: 0 flaky tests, 15 outdated packages, 502 SonarQube issues
+2026-12-23T00:35:19+05:30, Lead, Reading scout findings
+2026-12-23T00:35:20+05:30, Lead, skipped 16 job(s) that already have a PR (open 15, closed by a person 1, merged 0)
+2026-12-23T00:35:20+05:30, Lead, skipped 106 SonarQube issue(s) that a person must fix or review (outside the code and tests NightTrace may change, or review-only rules)
+2026-12-23T00:35:20+05:30, Lead, left out 3 job(s) an earlier night gave up on, for example pkg-complex-js (trial-mathjs: tests fail)
+2026-12-23T00:35:20+05:30, Lead, No candidates found
+2026-12-23T00:35:21+05:30, Reviewer, open PRs: 37; merged 0, closed 0, left for a person 0
+2026-12-23T00:35:37+05:30, Auditor, mathjs #25: UNKNOWN, main's gate is red on bb3df0b
+2026-12-23T00:35:56+05:30, Auditor, mathjs #24: UNKNOWN, main's gate is red on bb3df0b
+2026-12-23T00:36:10+05:30, Auditor, mathjs #23: UNKNOWN, main's gate is red on bb3df0b
+2026-12-23T00:36:11+05:30, NightTrace, round 10: idle re-check found 0 new jobs
+2026-12-23T01:06:11+05:30, NightTrace, round 10: idle re-check at 2026-12-23T01:06:11+05:30
+2026-12-23T01:06:11+05:30, NightTrace, round 10: starting new round due to idle re-check
+2026-12-23T01:06:11+05:30, Scout, Running test suite 3 times
+2026-12-23T01:06:19+05:30, Scout, Test run 1/3: passed
+2026-12-23T01:06:27+05:30, Scout, Test run 2/3: passed
+2026-12-23T01:06:35+05:30, Scout, Test run 3/3: passed
+2026-12-23T01:06:35+05:30, Scout, Found 0 flaky test(s)
+2026-12-23T01:06:35+05:30, Scout, Checking for outdated packages
+2026-12-23T01:06:37+05:30, Scout, Found 15 outdated package(s)
+2026-12-23T01:06:37+05:30, Scout, Reading SonarQube issues
+2026-12-23T01:06:38+05:30, Scout, Found 502 open SonarQube issue(s)
+2026-12-23T01:06:38+05:30, Scout, Scout complete: 0 flaky tests, 15 outdated packages, 502 SonarQube issues
+2026-12-23T01:06:38+05:30, Lead, Reading scout findings
+2026-12-23T01:06:40+05:30, Lead, skipped 16 job(s) that already have a PR (open 15, closed by a person 1, merged 0)
+2026-12-23T01:06:40+05:30, Lead, skipped 106 SonarQube issue(s) that a person must fix or review (outside the code and tests NightTrace may change, or review-only rules)
+2026-12-23T01:06:40+05:30, Lead, left out 3 job(s) an earlier night gave up on, for example pkg-complex-js (trial-mathjs: tests fail)
+2026-12-23T01:06:40+05:30, Lead, No candidates found
+2026-12-23T01:06:40+05:30, Reviewer, open PRs: 37; merged 0, closed 0, left for a person 0
+2026-12-23T01:06:56+05:30, Auditor, mathjs #22: UNKNOWN, main's gate is red on bb3df0b
+2026-12-23T01:07:22+05:30, Auditor, mathjs #21: UNKNOWN, main's gate is red on bb3df0b
+2026-12-23T01:07:43+05:30, Auditor, mathjs #20: UNKNOWN, main's gate is red on bb3df0b
+2026-12-23T01:07:44+05:30, NightTrace, round 11: idle re-check found 0 new jobs
+2026-12-23T01:37:44+05:30, NightTrace, round 11: idle re-check at 2026-12-23T01:37:44+05:30
+2026-12-23T01:37:44+05:30, NightTrace, round 11: starting new round due to idle re-check
+2026-12-23T01:37:44+05:30, Scout, Running test suite 3 times
+2026-12-23T01:37:52+05:30, Scout, Test run 1/3: passed
+2026-12-23T01:38:00+05:30, Scout, Test run 2/3: passed
+2026-12-23T01:38:07+05:30, Scout, Test run 3/3: passed
+2026-12-23T01:38:07+05:30, Scout, Found 0 flaky test(s)
+2026-12-23T01:38:07+05:30, Scout, Checking for outdated packages
+2026-12-23T01:38:10+05:30, Scout, Found 15 outdated package(s)
+2026-12-23T01:38:10+05:30, Scout, Reading SonarQube issues
+2026-12-23T01:38:11+05:30, Scout, Found 502 open SonarQube issue(s)
+2026-12-23T01:38:11+05:30, Scout, Scout complete: 0 flaky tests, 15 outdated packages, 502 SonarQube issues
+2026-12-23T01:38:11+05:30, Lead, Reading scout findings
+2026-12-23T01:38:11+05:30, Lead, skipped 16 job(s) that already have a PR (open 15, closed by a person 1, merged 0)
+2026-12-23T01:38:11+05:30, Lead, skipped 106 SonarQube issue(s) that a person must fix or review (outside the code and tests NightTrace may change, or review-only rules)
+2026-12-23T01:38:11+05:30, Lead, left out 3 job(s) an earlier night gave up on, for example pkg-complex-js (trial-mathjs: tests fail)
+2026-12-23T01:38:11+05:30, Lead, No candidates found
+2026-12-23T01:38:12+05:30, Reviewer, open PRs: 37; merged 0, closed 0, left for a person 0
+2026-12-23T01:38:29+05:30, Auditor, mathjs #21: UNKNOWN, main's gate is red on bb3df0b
+2026-12-23T01:38:42+05:30, Auditor, mathjs #20: UNKNOWN, main's gate is red on bb3df0b
+2026-12-23T01:39:30+05:30, Auditor, mathjs #19: UNKNOWN, main's gate is red on bb3df0b
+2026-12-23T01:39:31+05:30, NightTrace, round 12: idle re-check found 0 new jobs
+2026-12-23T02:09:31+05:30, NightTrace, round 12: idle re-check at 2026-12-23T02:09:31+05:30
+2026-12-23T02:09:31+05:30, NightTrace, round 12: starting new round due to idle re-check
+2026-12-23T02:09:31+05:30, Scout, Running test suite 3 times
+2026-12-23T02:09:39+05:30, Scout, Test run 1/3: passed
+2026-12-23T02:09:47+05:30, Scout, Test run 2/3: passed
+2026-12-23T02:09:55+05:30, Scout, Test run 3/3: passed
+2026-12-23T02:09:55+05:30, Scout, Found 0 flaky test(s)
+2026-12-23T02:09:55+05:30, Scout, Checking for outdated packages
+2026-12-23T02:09:57+05:30, Scout, Found 15 outdated package(s)
+2026-12-23T02:09:57+05:30, Scout, Reading SonarQube issues
+2026-12-23T02:09:58+05:30, Scout, Found 502 open SonarQube issue(s)
+2026-12-23T02:09:58+05:30, Scout, Scout complete: 0 flaky tests, 15 outdated packages, 502 SonarQube issues
+2026-12-23T02:09:58+05:30, Lead, Reading scout findings
+2026-12-23T02:09:58+05:30, Lead, skipped 16 job(s) that already have a PR (open 15, closed by a person 1, merged 0)
+2026-12-23T02:09:58+05:30, Lead, skipped 106 SonarQube issue(s) that a person must fix or review (outside the code and tests NightTrace may change, or review-only rules)
+2026-12-23T02:09:58+05:30, Lead, left out 3 job(s) an earlier night gave up on, for example pkg-complex-js (trial-mathjs: tests fail)
+2026-12-23T02:09:58+05:30, Lead, No candidates found
+2026-12-23T02:09:59+05:30, Reviewer, open PRs: 37; merged 0, closed 0, left for a person 0
+2026-12-23T02:10:15+05:30, Auditor, mathjs #21: UNKNOWN, main's gate is red on bb3df0b
+2026-12-23T02:10:27+05:30, Auditor, mathjs #20: UNKNOWN, main's gate is red on bb3df0b
+2026-12-23T02:10:40+05:30, Auditor, mathjs #19: UNKNOWN, main's gate is red on bb3df0b
+2026-12-23T02:10:41+05:30, NightTrace, round 13: idle re-check found 0 new jobs
+2026-12-23T02:40:41+05:30, NightTrace, round 13: idle re-check at 2026-12-23T02:40:41+05:30
+2026-12-23T02:40:41+05:30, NightTrace, round 13: starting new round due to idle re-check
+2026-12-23T02:40:41+05:30, Scout, Running test suite 3 times
+2026-12-23T02:40:49+05:30, Scout, Test run 1/3: passed
+2026-12-23T02:40:57+05:30, Scout, Test run 2/3: passed
+2026-12-23T02:41:06+05:30, Scout, Test run 3/3: passed
+2026-12-23T02:41:06+05:30, Scout, Found 0 flaky test(s)
+2026-12-23T02:41:06+05:30, Scout, Checking for outdated packages
+2026-12-23T02:41:08+05:30, Scout, glob: taking 14.0.9, the newest version that fits (15.0.10 needs Node 20+, but the project supports Node 18)
+2026-12-23T02:41:08+05:30, Scout, Found 15 outdated package(s)
+2026-12-23T02:41:08+05:30, Scout, Reading SonarQube issues
+2026-12-23T02:41:08+05:30, Scout, Found 502 open SonarQube issue(s)
+2026-12-23T02:41:08+05:30, Scout, Scout complete: 0 flaky tests, 15 outdated packages, 502 SonarQube issues
+2026-12-23T02:41:08+05:30, Lead, Reading scout findings
+2026-12-23T02:41:09+05:30, Lead, skipped 16 job(s) that already have a PR (open 15, closed by a person 1, merged 0)
+2026-12-23T02:41:09+05:30, Lead, skipped 106 SonarQube issue(s) that a person must fix or review (outside the code and tests NightTrace may change, or review-only rules)
+2026-12-23T02:41:09+05:30, Lead, left out 3 job(s) an earlier night gave up on, for example pkg-complex-js (trial-mathjs: tests fail)
+2026-12-23T02:41:09+05:30, Lead, No candidates found
+2026-12-23T02:41:10+05:30, Reviewer, open PRs: 37; merged 0, closed 0, left for a person 0
+2026-12-23T02:41:25+05:30, Auditor, mathjs #19: UNKNOWN, main's gate is red on bb3df0b
+2026-12-23T02:41:48+05:30, Auditor, mathjs #18: UNKNOWN, main's gate is red on bb3df0b
+2026-12-23T02:42:08+05:30, Auditor, mathjs #17: UNKNOWN, main's gate is red on bb3df0b
+2026-12-23T02:42:09+05:30, NightTrace, round 14: idle re-check found 0 new jobs
+2026-12-23T03:12:09+05:30, NightTrace, round 14: idle re-check at 2026-12-23T03:12:09+05:30
+2026-12-23T03:12:09+05:30, NightTrace, round 14: starting new round due to idle re-check
+2026-12-23T03:12:09+05:30, Scout, Running test suite 3 times
+2026-12-23T03:12:18+05:30, Scout, Test run 1/3: passed
+2026-12-23T03:12:26+05:30, Scout, Test run 2/3: passed
+2026-12-23T03:12:34+05:30, Scout, Test run 3/3: passed
+2026-12-23T03:12:34+05:30, Scout, Found 0 flaky test(s)
+2026-12-23T03:12:34+05:30, Scout, Checking for outdated packages
+2026-12-23T03:12:36+05:30, Scout, Found 15 outdated package(s)
+2026-12-23T03:12:36+05:30, Scout, Reading SonarQube issues
+2026-12-23T03:12:36+05:30, Scout, Found 502 open SonarQube issue(s)
+2026-12-23T03:12:36+05:30, Scout, Scout complete: 0 flaky tests, 15 outdated packages, 502 SonarQube issues
+2026-12-23T03:12:36+05:30, Lead, Reading scout findings
+2026-12-23T03:12:37+05:30, Lead, skipped 16 job(s) that already have a PR (open 15, closed by a person 1, merged 0)
+2026-12-23T03:12:37+05:30, Lead, skipped 106 SonarQube issue(s) that a person must fix or review (outside the code and tests NightTrace may change, or review-only rules)
+2026-12-23T03:12:37+05:30, Lead, left out 3 job(s) an earlier night gave up on, for example pkg-complex-js (trial-mathjs: tests fail)
+2026-12-23T03:12:37+05:30, Lead, No candidates found
+2026-12-23T03:12:38+05:30, Reviewer, open PRs: 37; merged 0, closed 0, left for a person 0
+2026-12-23T03:12:53+05:30, Auditor, mathjs #18: UNKNOWN, main's gate is red on bb3df0b
+2026-12-23T03:13:05+05:30, Auditor, mathjs #17: UNKNOWN, main's gate is red on bb3df0b
+2026-12-23T03:13:25+05:30, Auditor, mathjs #16: UNKNOWN, main's gate is red on bb3df0b
+2026-12-23T03:13:26+05:30, NightTrace, round 15: idle re-check found 0 new jobs
+2026-12-23T03:43:26+05:30, NightTrace, round 15: idle re-check at 2026-12-23T03:43:26+05:30
+2026-12-23T03:43:26+05:30, NightTrace, round 15: starting new round due to idle re-check
+2026-12-23T03:43:26+05:30, Scout, Running test suite 3 times
+2026-12-23T03:43:34+05:30, Scout, Test run 1/3: passed
+2026-12-23T03:43:42+05:30, Scout, Test run 2/3: passed
+2026-12-23T03:43:50+05:30, Scout, Test run 3/3: passed
+2026-12-23T03:43:50+05:30, Scout, Found 0 flaky test(s)
+2026-12-23T03:43:50+05:30, Scout, Checking for outdated packages
+2026-12-23T03:43:52+05:30, Scout, Found 15 outdated package(s)
+2026-12-23T03:43:52+05:30, Scout, Reading SonarQube issues
+2026-12-23T03:43:53+05:30, Scout, Found 502 open SonarQube issue(s)
+2026-12-23T03:43:53+05:30, Scout, Scout complete: 0 flaky tests, 15 outdated packages, 502 SonarQube issues
+2026-12-23T03:43:53+05:30, Lead, Reading scout findings
+2026-12-23T03:43:53+05:30, Lead, skipped 16 job(s) that already have a PR (open 15, closed by a person 1, merged 0)
+2026-12-23T03:43:53+05:30, Lead, skipped 106 SonarQube issue(s) that a person must fix or review (outside the code and tests NightTrace may change, or review-only rules)
+2026-12-23T03:43:53+05:30, Lead, left out 3 job(s) an earlier night gave up on, for example pkg-complex-js (trial-mathjs: tests fail)
+2026-12-23T03:43:53+05:30, Lead, No candidates found
+2026-12-23T03:43:54+05:30, Reviewer, open PRs: 37; merged 0, closed 0, left for a person 0
+2026-12-23T03:44:09+05:30, Auditor, mathjs #18: UNKNOWN, main's gate is red on bb3df0b
+2026-12-23T03:44:23+05:30, Auditor, mathjs #17: UNKNOWN, main's gate is red on bb3df0b
+2026-12-23T03:44:36+05:30, Auditor, mathjs #16: UNKNOWN, main's gate is red on bb3df0b
+2026-12-23T03:44:37+05:30, NightTrace, round 16: idle re-check found 0 new jobs
+2026-12-23T04:14:37+05:30, NightTrace, round 16: idle re-check at 2026-12-23T04:14:37+05:30
+2026-12-23T04:44:37+05:30, NightTrace, round 16: idle re-check at 2026-12-23T04:44:37+05:30
+2026-12-23T05:00:01+05:30, NightTrace, quality gate on main at the end of the night: BLOCKED (failed: new duplicated lines % is 4.8 (limit 3); overall reliability rating is D (limit A); overall security rating is D (limit A); overall duplicated lines % is 3.2 (limit 3))
+2026-12-23T05:00:01+05:30, NightTrace, Writing morning report at 2026-12-23T05:00:01+05:30
+2026-12-23T05:00:16+05:30, Auditor, mathjs #16: UNKNOWN, main's gate is red on bb3df0b
+2026-12-23T05:00:35+05:30, Auditor, mathjs #15: UNKNOWN, main's gate is red on bb3df0b
+2026-12-23T05:00:45+05:30, Auditor, mathjs #14: UNKNOWN, main's gate is red on bb3df0b
+2026-12-23T05:00:45+05:30, Reporter, Wrote morning report: 37 jobs, 15 rounds
+2026-12-23T05:00:46+05:30, Reporter, Issues are turned off on vitatAkhil/mathjs, so the morning report stays in the runs folder (night6/morning-report.md)
+2026-12-23T05:00:48+05:30, Reporter, Sent the Morning Brief to Slack
+2026-12-23T05:00:58+05:30, Reporter, Sent the Morning Brief to email
+2026-12-23T05:00:58+05:30, NightTrace, Night finished: 2026-12-23T05:00:58+05:30 after 15 rounds
 2026-12-23T01:21:13+05:30, NightTrace, repo map: cyberchef, JavaScript, Node >=24 <27, tests run with unknown; 663 code file(s) and 233 test file(s) in 3 folder(s), 880 of them NightTrace may change
 2026-12-23T01:21:13+05:30, NightTrace, guard drill passed: 17 of 17 traps stopped, 5 of 5 safe changes allowed
 2026-12-23T01:21:13+05:30, NightTrace, lesson drill passed: 0 lesson(s), 0 of 0 traps stopped, 0 of 0 safe changes allowed

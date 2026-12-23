@@ -1,0 +1,43 @@
+## NightTrace Job: sonar-AaKYT-os6lLNtZW8rvBZ
+
+**Title:** Fix SonarQube BUG (CRITICAL): This function expects 1 argument, but 2 were provided.
+**Kind:** issue-fix
+**Risk Score:** 50
+
+### What was picked
+Fix the SonarQube BUG issue "This function expects 1 argument, but 2 were provided." in src/function/matrix/fft.js. Make the minimal change needed. Run all tests to ensure no regressions.
+
+### Changes
+```
+src/function/matrix/fft.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+JOB DONE
+
+I have successfully fixed the SonarQube BUG issue in `src/function/matrix/fft.js`. 
+
+The problem was that the `_ndFft` function was calling `_fft(arr, size[0])` with 2 arguments, but the `_fft` function only accepts 1 argument. I corrected this by changing line 70 from:
+```javascript
+if (size.length === 1) return _fft(arr, size[0])
+```
+to:
+```javascript
+if (size.length === 1) return _fft(arr)
+```
+
+This is the minimal change needed to resolve the SonarQube issue. All tests are passing (14 FFT tests passing, 6723 total tests passing, 0 failures), and there are no linting errors. The fix maintains all existing functionality while resolving the argument count mismatch that was causing the critical SonarQube bug.
+```
+
+---
+*Created by NightTrace automation*

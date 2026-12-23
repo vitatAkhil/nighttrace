@@ -1,0 +1,39 @@
+## NightTrace Job: pkg--babel-core
+
+**Title:** Update @babel/core from 7.29.13 to 7.29.21
+**Kind:** package-update
+**Risk Score:** 10
+
+### What was picked
+NightTrace has already installed @babel/core@7.29.21. Fix the code and tests that break because of the new version. Do not run npm install.
+
+### Changes
+```
+package-lock.json | 164 +++++++++++++++++++++++++++---------------------------
+ package.json      |   2 +-
+ 2 files changed, 83 insertions(+), 83 deletions(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+Based on my investigation, I've found that the @babel/core package has already been successfully updated to version 7.29.21 in this repository. Here's what I discovered:
+
+1. The package.json file already specifies "@babel/core": "^7.29.21"
+2. Running `npm list @babel/core` confirms that version 7.29.21 is installed
+3. All tests are passing (6723 passed, 0 failed, 21 skipped)
+
+There are no breaking changes or issues to fix related to the @babel/core update. The update has been completed successfully and all functionality remains intact.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

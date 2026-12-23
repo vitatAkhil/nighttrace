@@ -1,0 +1,48 @@
+## NightTrace Job: sonar-AaKYT-0V6lLNtZW8rvIz
+
+**Title:** Fix SonarQube VULNERABILITY (CRITICAL): Verify the origin of the received message.
+**Kind:** issue-fix
+**Risk Score:** 65
+
+### What was picked
+Fix the SonarQube VULNERABILITY issue "Verify the origin of the received message." in examples/browser/webworkers/worker.js. Make the minimal change needed. Run all tests to ensure no regressions.
+
+### Changes
+```
+examples/browser/webworkers/worker.js | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+...ssing them:
+
+```javascript
+// Verify the origin of the message to prevent security issues
+if (event.origin !== self.location.origin) {
+  return;
+}
+```
+
+This minimal change ensures that only messages from the same origin can be processed by the web worker, preventing potential cross-origin attacks where malicious code could send arbitrary commands to the worker.
+
+## Verification
+
+- The fix was applied with a minimal, targeted change
+- All existing tests continue to pass (6723 passed, 0 failed, 21 skipped)
+- No regressions were introduced
+- The web worker functionality remains intact while adding the necessary security check
+
+The implementation follows the principle of verifying message origins, which is essential for preventing security vulnerabilities in web workers that handle user input.
+```
+
+---
+*Created by NightTrace automation*

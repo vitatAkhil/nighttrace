@@ -1,0 +1,62 @@
+{
+  "id": "sonar-AaKYT-sk6lLNtZW8rvCi",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube BUG (MAJOR): Group parts of the regex together to make the intended operator precedence explicit.",
+  "riskScore": 40,
+  "files": [
+    "src/utils/number.js"
+  ],
+  "status": "gave-up",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "exitCode": 1
+    },
+    {
+      "round": 2,
+      "exitCode": 0,
+      "sessionId": "sess_a206182716003bd8"
+    },
+    {
+      "round": 3,
+      "exitCode": 0,
+      "sessionId": "sess_a206182716003bd8"
+    },
+    {
+      "round": 4,
+      "exitCode": 0,
+      "sessionId": "sess_a206182716003bd8"
+    }
+  ],
+  "testResults": [],
+  "omegaResults": [
+    {
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 18301,
+      "summary": "{\"schema_version\":1,\"session_id\":\"sess_a206182716003bd8\",\"outcome\":{\"status\":\"incomplete\",\"reason\":\"recovery_exhausted\"},\"exit_code\":1,\"exit_classification\":\"incomplete\",\"turn_ids\":[\"turn-1\"],\"final_t"
+    },
+    {
+      "status": "succeeded",
+      "exitCode": 0,
+      "durationMs": 2033,
+      "summary": "{\"schema_version\":1,\"session_id\":\"sess_a206182716003bd8\",\"outcome\":{\"status\":\"completed\"},\"exit_code\":0,\"exit_classification\":\"success\",\"turn_ids\":[\"turn-2\"],\"final_text\":\"Let me first revert to the o"
+    },
+    {
+      "status": "succeeded",
+      "exitCode": 0,
+      "durationMs": 8337,
+      "summary": "{\"schema_version\":1,\"session_id\":\"sess_a206182716003bd8\",\"outcome\":{\"status\":\"completed\"},\"exit_code\":0,\"exit_classification\":\"success\",\"turn_ids\":[\"turn-3\"],\"final_text\":\"Let me get a better view of "
+    },
+    {
+      "status": "succeeded",
+      "exitCode": 0,
+      "durationMs": 4190,
+      "summary": "{\"schema_version\":1,\"session_id\":\"sess_a206182716003bd8\",\"outcome\":{\"status\":\"completed\"},\"exit_code\":0,\"exit_classification\":\"success\",\"turn_ids\":[\"turn-4\"],\"final_text\":\"Now I can see the exact issu"
+    }
+  ],
+  "gaveUpReason": "max rounds reached"
+}

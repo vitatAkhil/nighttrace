@@ -1,0 +1,17 @@
+{
+  "id": "pkg-eslint-plugin-mocha",
+  "kind": "package-update",
+  "title": "Update eslint-plugin-mocha from 10.5.0 to 12.0.2",
+  "riskScore": 50,
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "status": "gave-up",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [],
+  "testResults": [],
+  "gaveUpReason": "gave-up: npm install failed: eslint-plugin-mocha@12.0.2 needs eslint@>=10.2.0, but the project has eslint@8.57.1"
+}

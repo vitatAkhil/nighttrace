@@ -1,0 +1,30 @@
+## NightTrace Job: sonar-AaKYT-2v6lLNtZW8rvJa
+
+**Title:** Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.
+**Kind:** issue-fix
+**Risk Score:** 35
+
+### What was picked
+Fix the SonarQube CODE_SMELL issue "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking." in tools/matrixmarket.js. Make the minimal change needed. Run all tests to ensure no regressions.
+
+### Changes
+```
+tools/matrixmarket.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

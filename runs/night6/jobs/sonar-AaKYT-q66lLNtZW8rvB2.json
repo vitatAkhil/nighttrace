@@ -1,0 +1,16 @@
+{
+  "id": "sonar-AaKYT-q66lLNtZW8rvB2",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube BUG (MAJOR): Do not pass function `toSymbol` directly to `.map(…)`.",
+  "files": [
+    "src/expression/node/FunctionAssignmentNode.js"
+  ],
+  "done": "SonarQube issue AaKYT-q66lLNtZW8rvB2 is resolved",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "instructions": "Fix the SonarQube BUG issue \"Do not pass function `toSymbol` directly to `.map(…)`.\" in src/expression/node/FunctionAssignmentNode.js. Make the minimal change needed. Run all tests to ensure no regressions.",
+  "riskScore": 40,
+  "reason": "SonarQube issue AaKYT-q66lLNtZW8rvB2"
+}

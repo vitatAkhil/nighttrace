@@ -1,0 +1,19 @@
+{
+  "id": "pkg--babel-core",
+  "kind": "package-update",
+  "title": "Update @babel/core from 7.29.13 to 7.29.21",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "@babel/core is updated to 7.29.21 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "@babel/core",
+  "version": "7.29.21",
+  "instructions": "NightTrace has already installed @babel/core@7.29.21. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 10,
+  "reason": "outdated package @babel/core"
+}

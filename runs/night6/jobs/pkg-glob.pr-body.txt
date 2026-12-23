@@ -1,0 +1,40 @@
+## NightTrace Job: pkg-glob
+
+**Title:** Update glob from 14.0.6 to 14.0.9
+**Kind:** package-update
+**Risk Score:** 10
+
+### What was picked
+NightTrace has already installed glob@14.0.9. Fix the code and tests that break because of the new version. Do not run npm install.
+
+### Changes
+```
+package-lock.json | 10 +++++-----
+ package.json      |  2 +-
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+Based on my investigation, I can see that:
+
+1. The package.json already lists glob as "^14.0.9" in devDependencies
+2. All tests are passing (6744 passed, 0 failed)
+3. The docgenerator.js tool that uses glob is working correctly
+4. There are no breaking changes or issues with the current glob version 14.0.9
+
+The job has already been completed as NightTrace has already installed glob@14.0.9 and all tests pass. No further changes are needed.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

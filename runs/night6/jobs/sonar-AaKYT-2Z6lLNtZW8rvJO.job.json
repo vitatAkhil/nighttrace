@@ -1,0 +1,14 @@
+{
+  "id": "sonar-AaKYT-2Z6lLNtZW8rvJO",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube VULNERABILITY (MINOR): Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+  "riskScore": 45,
+  "files": [
+    "tools/update-authors.js"
+  ],
+  "status": "gave-up",
+  "steps": [],
+  "rounds": [],
+  "testResults": [],
+  "gaveUpReason": "target not clean"
+}
