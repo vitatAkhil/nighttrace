@@ -1,0 +1,19 @@
+{
+  "id": "pkg-eslint-plugin-n",
+  "kind": "package-update",
+  "title": "Update eslint-plugin-n from 16.6.2 to 17.24.0",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "eslint-plugin-n is updated to 17.24.0 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "eslint-plugin-n",
+  "version": "17.24.0",
+  "instructions": "NightTrace has already installed eslint-plugin-n@17.24.0. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 50,
+  "reason": "outdated package eslint-plugin-n"
+}

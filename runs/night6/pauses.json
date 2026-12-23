@@ -1,0 +1,486 @@
+[
+  {
+    "kind": "approval",
+    "id": "pkg--babel-core",
+    "reason": "the pull request is open and NightTrace may not merge it",
+    "status": "waiting",
+    "omega": [
+      "waiting"
+    ],
+    "at": "2026-12-22T16:22:12.012Z",
+    "pullRequest": 51,
+    "repo": "vitatAkhil/mathjs",
+    "expiresAt": "2026-12-25T16:22:12.012Z",
+    "checkpoint": "pause-checkpoints/pkg--babel-core.json",
+    "omegaRun": "workflow_run_9819cf12-800f-4097-a9d4-afb499d964f6",
+    "expiresMs": 259200000
+  },
+  {
+    "kind": "approval",
+    "id": "pkg--babel-plugin-transform-optional-catch-binding",
+    "reason": "the pull request is open and NightTrace may not merge it",
+    "status": "waiting",
+    "omega": [
+      "waiting"
+    ],
+    "at": "2026-12-22T16:22:12.013Z",
+    "pullRequest": 54,
+    "repo": "vitatAkhil/mathjs",
+    "expiresAt": "2026-12-25T16:22:12.013Z",
+    "checkpoint": "pause-checkpoints/pkg--babel-plugin-transform-optional-catch-binding.json",
+    "omegaRun": "workflow_run_adfa0d0e-3d23-4413-8014-5e2f417c0d8a",
+    "expiresMs": 259200000
+  },
+  {
+    "kind": "approval",
+    "id": "pkg--babel-plugin-transform-runtime",
+    "reason": "the pull request is open and NightTrace may not merge it",
+    "status": "waiting",
+    "omega": [
+      "waiting"
+    ],
+    "at": "2026-12-22T16:22:12.013Z",
+    "pullRequest": 55,
+    "repo": "vitatAkhil/mathjs",
+    "expiresAt": "2026-12-25T16:22:12.013Z",
+    "checkpoint": "pause-checkpoints/pkg--babel-plugin-transform-runtime.json",
+    "omegaRun": "workflow_run_cf19251b-dc41-4952-8758-c2cbe9803fa4",
+    "expiresMs": 259200000
+  },
+  {
+    "kind": "approval",
+    "id": "pkg-glob",
+    "reason": "the pull request is open and NightTrace may not merge it",
+    "status": "waiting",
+    "omega": [
+      "waiting"
+    ],
+    "at": "2026-12-22T16:22:12.014Z",
+    "pullRequest": 53,
+    "repo": "vitatAkhil/mathjs",
+    "expiresAt": "2026-12-25T16:22:12.014Z",
+    "checkpoint": "pause-checkpoints/pkg-glob.json",
+    "omegaRun": "workflow_run_c2618552-6e33-4fd6-bed5-6e44c046b0f3",
+    "expiresMs": 259200000
+  },
+  {
+    "kind": "approval",
+    "id": "sonar-AaKYT-nn6lLNtZW8rvBS",
+    "reason": "the pull request is open and NightTrace may not merge it",
+    "status": "waiting",
+    "omega": [
+      "waiting"
+    ],
+    "at": "2026-12-22T16:22:12.015Z",
+    "pullRequest": 52,
+    "repo": "vitatAkhil/mathjs",
+    "expiresAt": "2026-12-25T16:22:12.014Z",
+    "checkpoint": "pause-checkpoints/sonar-AaKYT-nn6lLNtZW8rvBS.json",
+    "omegaRun": "workflow_run_82ec61d9-e28a-4f60-806a-364fea424e9a",
+    "expiresMs": 259200000
+  },
+  {
+    "kind": "approval",
+    "id": "pkg--babel-register",
+    "reason": "the pull request is open and NightTrace may not merge it",
+    "status": "waiting",
+    "omega": [
+      "waiting"
+    ],
+    "at": "2026-12-22T16:35:25.858Z",
+    "pullRequest": 56,
+    "repo": "vitatAkhil/mathjs",
+    "expiresAt": "2026-12-25T16:35:25.857Z",
+    "checkpoint": "pause-checkpoints/pkg--babel-register.json",
+    "omegaRun": "workflow_run_885f1aa5-4f7b-48c2-b766-35f6bad14910",
+    "expiresMs": 259200000
+  },
+  {
+    "kind": "approval",
+    "id": "sonar-AaKYT-2v6lLNtZW8rvJa",
+    "reason": "the pull request is open and NightTrace may not merge it",
+    "status": "waiting",
+    "omega": [
+      "waiting"
+    ],
+    "at": "2026-12-22T16:35:25.859Z",
+    "pullRequest": 59,
+    "repo": "vitatAkhil/mathjs",
+    "expiresAt": "2026-12-25T16:35:25.859Z",
+    "checkpoint": "pause-checkpoints/sonar-AaKYT-2v6lLNtZW8rvJa.json",
+    "omegaRun": "workflow_run_ffa58ea2-f8f6-428d-995a-3320bbb5589b",
+    "expiresMs": 259200000
+  },
+  {
+    "kind": "approval",
+    "id": "sonar-AaKYT-2Z6lLNtZW8rvJS",
+    "reason": "the pull request is open and NightTrace may not merge it",
+    "status": "waiting",
+    "omega": [
+      "waiting"
+    ],
+    "at": "2026-12-22T16:35:25.859Z",
+    "pullRequest": 58,
+    "repo": "vitatAkhil/mathjs",
+    "expiresAt": "2026-12-25T16:35:25.859Z",
+    "checkpoint": "pause-checkpoints/sonar-AaKYT-2Z6lLNtZW8rvJS.json",
+    "omegaRun": "workflow_run_b2c72956-e813-471d-a344-49fc2dc1fa77",
+    "expiresMs": 259200000
+  },
+  {
+    "kind": "approval",
+    "id": "sonar-AaKYT-sg6lLNtZW8rvCW",
+    "reason": "the pull request is open and NightTrace may not merge it",
+    "status": "waiting",
+    "omega": [
+      "waiting"
+    ],
+    "at": "2026-12-22T16:35:25.860Z",
+    "pullRequest": 57,
+    "repo": "vitatAkhil/mathjs",
+    "expiresAt": "2026-12-25T16:35:25.860Z",
+    "checkpoint": "pause-checkpoints/sonar-AaKYT-sg6lLNtZW8rvCW.json",
+    "omegaRun": "workflow_run_53f7e232-d3eb-4e00-8d24-11720f7b0fd9",
+    "expiresMs": 259200000
+  },
+  {
+    "kind": "approval",
+    "id": "sonar-AaKYT-q_6lLNtZW8rvB4",
+    "reason": "the pull request is open and NightTrace may not merge it",
+    "status": "waiting",
+    "omega": [
+      "waiting"
+    ],
+    "at": "2026-12-22T16:47:12.713Z",
+    "pullRequest": 60,
+    "repo": "vitatAkhil/mathjs",
+    "expiresAt": "2026-12-25T16:47:12.713Z",
+    "checkpoint": "pause-checkpoints/sonar-AaKYT-q_6lLNtZW8rvB4.json",
+    "omegaRun": "workflow_run_32e8d88b-ae24-445b-99d2-651f73d241c5",
+    "expiresMs": 259200000
+  },
+  {
+    "kind": "approval",
+    "id": "pkg-eslint-plugin-n",
+    "reason": "major version update: eslint-plugin-n 16 to 17",
+    "status": "waiting",
+    "omega": [
+      "waiting"
+    ],
+    "at": "2026-12-22T16:55:56.983Z",
+    "pullRequest": 63,
+    "repo": "vitatAkhil/mathjs",
+    "expiresAt": "2026-12-25T16:55:56.983Z",
+    "checkpoint": "pause-checkpoints/pkg-eslint-plugin-n.json",
+    "omegaRun": "workflow_run_c0e922e1-3ec4-4360-bd25-28b6f09eca38",
+    "expiresMs": 259200000
+  },
+  {
+    "kind": "approval",
+    "id": "sonar-AaKYT-1l6lLNtZW8rvJE",
+    "reason": "the pull request is open and NightTrace may not merge it",
+    "status": "waiting",
+    "omega": [
+      "waiting"
+    ],
+    "at": "2026-12-22T16:55:56.984Z",
+    "pullRequest": 62,
+    "repo": "vitatAkhil/mathjs",
+    "expiresAt": "2026-12-25T16:55:56.984Z",
+    "checkpoint": "pause-checkpoints/sonar-AaKYT-1l6lLNtZW8rvJE.json",
+    "omegaRun": "workflow_run_f8c9a770-05c0-40b7-8d96-f3aee1570556",
+    "expiresMs": 259200000
+  },
+  {
+    "kind": "approval",
+    "id": "pkg-eslint-plugin-promise",
+    "reason": "major version update: eslint-plugin-promise 6 to 7",
+    "status": "waiting",
+    "omega": [
+      "waiting"
+    ],
+    "at": "2026-12-22T17:13:08.630Z",
+    "pullRequest": 64,
+    "repo": "vitatAkhil/mathjs",
+    "expiresAt": "2026-12-25T17:13:08.630Z",
+    "checkpoint": "pause-checkpoints/pkg-eslint-plugin-promise.json",
+    "omegaRun": "workflow_run_a02a963a-3847-44f0-9cb7-3acacfc9fc01",
+    "expiresMs": 259200000
+  },
+  {
+    "kind": "approval",
+    "id": "sonar-AaKYT-2d6lLNtZW8rvJZ",
+    "reason": "the pull request is open and NightTrace may not merge it",
+    "status": "waiting",
+    "omega": [
+      "waiting"
+    ],
+    "at": "2026-12-22T17:13:08.631Z",
+    "pullRequest": 65,
+    "repo": "vitatAkhil/mathjs",
+    "expiresAt": "2026-12-25T17:13:08.631Z",
+    "checkpoint": "pause-checkpoints/sonar-AaKYT-2d6lLNtZW8rvJZ.json",
+    "omegaRun": "workflow_run_af8a9b6a-4e0d-4448-b004-ca63230eca3d",
+    "expiresMs": 259200000
+  },
+  {
+    "kind": "approval",
+    "id": "sonar-AaKYT-os6lLNtZW8rvBZ",
+    "reason": "the pull request is open and NightTrace may not merge it",
+    "status": "waiting",
+    "omega": [
+      "waiting"
+    ],
+    "at": "2026-12-22T17:13:08.631Z",
+    "pullRequest": 67,
+    "repo": "vitatAkhil/mathjs",
+    "expiresAt": "2026-12-25T17:13:08.631Z",
+    "checkpoint": "pause-checkpoints/sonar-AaKYT-os6lLNtZW8rvBZ.json",
+    "omegaRun": "workflow_run_170bc840-3b14-419a-a937-0ab442445ff6",
+    "expiresMs": 259200000
+  },
+  {
+    "kind": "approval",
+    "id": "sonar-AaKYT-pr6lLNtZW8rvBl",
+    "reason": "the pull request is open and NightTrace may not merge it",
+    "status": "waiting",
+    "omega": [
+      "waiting"
+    ],
+    "at": "2026-12-22T17:13:08.632Z",
+    "pullRequest": 66,
+    "repo": "vitatAkhil/mathjs",
+    "expiresAt": "2026-12-25T17:13:08.632Z",
+    "checkpoint": "pause-checkpoints/sonar-AaKYT-pr6lLNtZW8rvBl.json",
+    "omegaRun": "workflow_run_66c7f528-d904-42ed-8dfa-410f1557e40b",
+    "expiresMs": 259200000
+  },
+  {
+    "kind": "approval",
+    "id": "pkg--babel-runtime",
+    "reason": "major version update: @babel/runtime 7 to 8",
+    "status": "waiting",
+    "omega": [
+      "waiting"
+    ],
+    "at": "2026-12-22T17:25:09.372Z",
+    "pullRequest": 68,
+    "repo": "vitatAkhil/mathjs",
+    "expiresAt": "2026-12-25T17:25:09.371Z",
+    "checkpoint": "pause-checkpoints/pkg--babel-runtime.json",
+    "omegaRun": "workflow_run_afb58b58-636d-4d20-bde3-bb2af2874307",
+    "expiresMs": 259200000
+  },
+  {
+    "kind": "approval",
+    "id": "sonar-AaKYT-2x6lLNtZW8rvJm",
+    "reason": "the pull request is open and NightTrace may not merge it",
+    "status": "waiting",
+    "omega": [
+      "waiting"
+    ],
+    "at": "2026-12-22T17:25:09.373Z",
+    "pullRequest": 70,
+    "repo": "vitatAkhil/mathjs",
+    "expiresAt": "2026-12-25T17:25:09.373Z",
+    "checkpoint": "pause-checkpoints/sonar-AaKYT-2x6lLNtZW8rvJm.json",
+    "omegaRun": "workflow_run_adcee034-5d15-482a-bd67-751482f4e912",
+    "expiresMs": 259200000
+  },
+  {
+    "kind": "approval",
+    "id": "sonar-AaKYT-sd6lLNtZW8rvCU",
+    "reason": "the pull request is open and NightTrace may not merge it",
+    "status": "waiting",
+    "omega": [
+      "waiting"
+    ],
+    "at": "2026-12-22T17:25:09.373Z",
+    "pullRequest": 69,
+    "repo": "vitatAkhil/mathjs",
+    "expiresAt": "2026-12-25T17:25:09.373Z",
+    "checkpoint": "pause-checkpoints/sonar-AaKYT-sd6lLNtZW8rvCU.json",
+    "omegaRun": "workflow_run_9800e75e-8f96-4733-8261-db43734ee8f4",
+    "expiresMs": 259200000
+  },
+  {
+    "kind": "approval",
+    "id": "sonar-AaKYT-0V6lLNtZW8rvIz",
+    "reason": "the pull request is open and NightTrace may not merge it",
+    "status": "waiting",
+    "omega": [
+      "waiting"
+    ],
+    "at": "2026-12-22T17:29:21.075Z",
+    "pullRequest": 72,
+    "repo": "vitatAkhil/mathjs",
+    "expiresAt": "2026-12-25T17:29:21.074Z",
+    "checkpoint": "pause-checkpoints/sonar-AaKYT-0V6lLNtZW8rvIz.json",
+    "omegaRun": "workflow_run_c32a77d3-b9d9-4322-b1fb-ac53a70e91b3",
+    "expiresMs": 259200000
+  },
+  {
+    "kind": "approval",
+    "id": "sonar-AaKYT-zh6lLNtZW8rvIY",
+    "reason": "the fix also changes tests",
+    "status": "waiting",
+    "omega": [
+      "waiting"
+    ],
+    "at": "2026-12-22T17:31:45.689Z",
+    "pullRequest": 71,
+    "repo": "vitatAkhil/mathjs",
+    "expiresAt": "2026-12-25T17:31:45.689Z",
+    "checkpoint": "pause-checkpoints/sonar-AaKYT-zh6lLNtZW8rvIY.json",
+    "omegaRun": "workflow_run_dc9b2a60-7efa-43a9-9f2b-d06f8e9992ef",
+    "expiresMs": 259200000
+  },
+  {
+    "kind": "approval",
+    "id": "sonar-AaKYT-zi6lLNtZW8rvIZ",
+    "reason": "the fix also changes tests",
+    "status": "waiting",
+    "omega": [
+      "waiting"
+    ],
+    "at": "2026-12-22T17:31:45.690Z",
+    "pullRequest": 61,
+    "repo": "vitatAkhil/mathjs",
+    "expiresAt": "2026-12-25T17:31:45.689Z",
+    "checkpoint": "pause-checkpoints/sonar-AaKYT-zi6lLNtZW8rvIZ.json",
+    "omegaRun": "workflow_run_f82afba4-54fa-436c-b384-2292a64e8aea",
+    "expiresMs": 259200000
+  },
+  {
+    "kind": "wait",
+    "id": "round-7",
+    "reason": "round 7 is done; the next look at the repository is in 30 minute(s)",
+    "status": "resumed",
+    "omega": [
+      "waiting",
+      "succeeded"
+    ],
+    "at": "2026-12-22T17:31:45.705Z"
+  },
+  {
+    "kind": "wait",
+    "id": "round-8",
+    "reason": "round 8 is done; the next look at the repository is in 30 minute(s)",
+    "status": "resumed",
+    "omega": [
+      "waiting",
+      "succeeded"
+    ],
+    "at": "2026-12-22T18:03:35.769Z"
+  },
+  {
+    "kind": "wait",
+    "id": "round-9",
+    "reason": "round 9 is done; the next look at the repository is in 30 minute(s)",
+    "status": "resumed",
+    "omega": [
+      "waiting",
+      "succeeded"
+    ],
+    "at": "2026-12-22T18:34:45.481Z"
+  },
+  {
+    "kind": "wait",
+    "id": "round-10",
+    "reason": "round 10 is done; the next look at the repository is in 30 minute(s)",
+    "status": "resumed",
+    "omega": [
+      "waiting",
+      "succeeded"
+    ],
+    "at": "2026-12-22T19:06:11.500Z"
+  },
+  {
+    "kind": "wait",
+    "id": "round-11",
+    "reason": "round 11 is done; the next look at the repository is in 30 minute(s)",
+    "status": "resumed",
+    "omega": [
+      "waiting",
+      "succeeded"
+    ],
+    "at": "2026-12-22T19:37:44.605Z"
+  },
+  {
+    "kind": "wait",
+    "id": "round-12",
+    "reason": "round 12 is done; the next look at the repository is in 30 minute(s)",
+    "status": "resumed",
+    "omega": [
+      "waiting",
+      "succeeded"
+    ],
+    "at": "2026-12-22T20:09:31.541Z"
+  },
+  {
+    "kind": "wait",
+    "id": "round-13",
+    "reason": "round 13 is done; the next look at the repository is in 30 minute(s)",
+    "status": "resumed",
+    "omega": [
+      "waiting",
+      "succeeded"
+    ],
+    "at": "2026-12-22T20:40:41.394Z"
+  },
+  {
+    "kind": "wait",
+    "id": "round-14",
+    "reason": "round 14 is done; the next look at the repository is in 30 minute(s)",
+    "status": "resumed",
+    "omega": [
+      "waiting",
+      "succeeded"
+    ],
+    "at": "2026-12-22T21:12:09.738Z"
+  },
+  {
+    "kind": "wait",
+    "id": "round-15",
+    "reason": "round 15 is done; the next look at the repository is in 30 minute(s)",
+    "status": "resumed",
+    "omega": [
+      "waiting",
+      "succeeded"
+    ],
+    "at": "2026-12-22T21:43:26.431Z"
+  },
+  {
+    "kind": "wait",
+    "id": "round-16",
+    "reason": "round 16 is done; the next look at the repository is in 30 minute(s)",
+    "status": "resumed",
+    "omega": [
+      "waiting",
+      "succeeded"
+    ],
+    "at": "2026-12-22T22:14:37.160Z"
+  },
+  {
+    "kind": "wait",
+    "id": "round-16",
+    "reason": "round 16 is done; the next look at the repository is in 30 minute(s)",
+    "status": "resumed",
+    "omega": [
+      "waiting",
+      "succeeded"
+    ],
+    "at": "2026-12-22T22:44:37.270Z"
+  },
+  {
+    "kind": "wait",
+    "id": "round-16",
+    "reason": "round 16 is done; the next look at the repository is in 15 minute(s)",
+    "status": "resumed",
+    "omega": [
+      "waiting",
+      "succeeded"
+    ],
+    "at": "2026-12-22T23:14:37.378Z"
+  }
+]

@@ -1,0 +1,82 @@
+{
+  "workflowRunId": "workflow_run_dc9b2a60-7efa-43a9-9f2b-d06f8e9992ef",
+  "checkpoint": {
+    "id": "workflow_checkpoint_0ceb20c9-046d-4316-a892-5fccb9a5c84d",
+    "phase": "waiting",
+    "superstep": 1,
+    "createdAt": "2026-12-22T17:31:45.689Z",
+    "completedNodeIds": [
+      "input"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "pause"
+    ],
+    "matchedEdgeIds": [
+      "input-pause"
+    ],
+    "nextNodeIds": [
+      "pause"
+    ],
+    "state": {
+      "input": {
+        "reason": "the fix also changes tests"
+      },
+      "nodes": {
+        "input": {
+          "reason": "the fix also changes tests"
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-22T17:31:45.688Z",
+          "endedAt": "2026-12-22T17:31:45.689Z",
+          "input": {
+            "reason": "the fix also changes tests"
+          },
+          "output": {
+            "reason": "the fix also changes tests"
+          }
+        },
+        {
+          "nodeId": "pause",
+          "kind": "approval",
+          "status": "waiting",
+          "superstep": 1,
+          "startedAt": "2026-12-22T17:31:45.689Z",
+          "endedAt": "2026-12-22T17:31:45.689Z",
+          "input": {
+            "reason": "the fix also changes tests"
+          },
+          "output": {
+            "waiting": {
+              "kind": "approval",
+              "nodeId": "pause",
+              "reason": "the fix also changes tests",
+              "approvalId": "pause",
+              "expiresAt": "2026-12-25T17:31:45.689Z",
+              "input": {
+                "reason": "the fix also changes tests"
+              }
+            }
+          },
+          "waiting": {
+            "kind": "approval",
+            "nodeId": "pause",
+            "reason": "the fix also changes tests",
+            "approvalId": "pause",
+            "expiresAt": "2026-12-25T17:31:45.689Z",
+            "input": {
+              "reason": "the fix also changes tests"
+            }
+          }
+        }
+      ]
+    },
+    "graphFingerprint": "bd9cdb8eef8f65ac0fcf6b8cde56d8a2a0a047166ab435a2e1b7395399253986"
+  }
+}

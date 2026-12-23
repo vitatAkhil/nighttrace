@@ -1,0 +1,2897 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "id": "night6:pkg--babel-core:ready-for-review",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "warning",
+      "passed": true,
+      "surface": "nighttrace/night6",
+      "source": "nighttrace",
+      "generatedAt": "2026-12-22T16:22:10.714Z",
+      "createdAt": "2026-12-22T16:22:10.715Z",
+      "fingerprint": "3e57d7c0e5128f5ef81bdf54c11dd0868b8fa450ff5fd4421102fd547487d079",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "passed": true,
+        "surface": "nighttrace/night6",
+        "generatedAt": "2026-12-22T16:22:10.714Z",
+        "checks": 4,
+        "failedChecks": 0,
+        "warningChecks": 1,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=warning surface=nighttrace/night6 subject=package-update:pkg--babel-core checks=4 warnings=1",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "generatedAt": "2026-12-22T16:22:10.714Z",
+        "surface": "nighttrace/night6",
+        "subject": {
+          "kind": "package-update",
+          "id": "pkg--babel-core",
+          "ref": "b3418e1e8777b7e216d6b2a4e589fd89511db6bc"
+        },
+        "checks": [
+          {
+            "id": "tests",
+            "status": "passed",
+            "assertions": [
+              "3 of 3 test runs passed on this commit, 3 are needed"
+            ]
+          },
+          {
+            "id": "guard",
+            "status": "passed",
+            "assertions": [
+              "all checks passed"
+            ]
+          },
+          {
+            "id": "sonarqube-gate",
+            "status": "passed",
+            "assertions": [
+              "SonarQube's quality gate on the pull request, read after it analysed exactly this commit"
+            ]
+          },
+          {
+            "id": "outcome",
+            "status": "warning",
+            "assertions": [
+              "the pull request waits for a person"
+            ]
+          }
+        ],
+        "metadata": {
+          "night": "night6",
+          "jobStatus": "ready-for-review",
+          "title": "Update @babel/core from 7.29.13 to 7.29.21",
+          "pullRequest": 51
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "2d9e727d544552ac7592af042bab99eaf11db8540f3bc342e7c789c8010e6d96"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "nighttrace/night6",
+        "warning",
+        "night6",
+        "ready-for-review"
+      ]
+    },
+    {
+      "id": "night6:pkg--babel-plugin-transform-optional-catch-binding:ready-for-review",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "warning",
+      "passed": true,
+      "surface": "nighttrace/night6",
+      "source": "nighttrace",
+      "generatedAt": "2026-12-22T16:22:10.717Z",
+      "createdAt": "2026-12-22T16:22:10.717Z",
+      "fingerprint": "38f204092a64dd8fc0278a8d1fabe0b7c83d05b92d219b03b9ef648db31d4b72",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "passed": true,
+        "surface": "nighttrace/night6",
+        "generatedAt": "2026-12-22T16:22:10.717Z",
+        "checks": 4,
+        "failedChecks": 0,
+        "warningChecks": 1,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=warning surface=nighttrace/night6 subject=package-update:pkg--babel-plugin-transform-optional-catch-binding checks=4 warnings=1",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "generatedAt": "2026-12-22T16:22:10.717Z",
+        "surface": "nighttrace/night6",
+        "subject": {
+          "kind": "package-update",
+          "id": "pkg--babel-plugin-transform-optional-catch-binding",
+          "ref": "bb39f70e1a3add4d5fa9d00ffd5ee6f804ab4677"
+        },
+        "checks": [
+          {
+            "id": "tests",
+            "status": "passed",
+            "assertions": [
+              "3 of 3 test runs passed on this commit, 3 are needed"
+            ]
+          },
+          {
+            "id": "guard",
+            "status": "passed",
+            "assertions": [
+              "all checks passed"
+            ]
+          },
+          {
+            "id": "sonarqube-gate",
+            "status": "passed",
+            "assertions": [
+              "SonarQube's quality gate on the pull request, read after it analysed exactly this commit"
+            ]
+          },
+          {
+            "id": "outcome",
+            "status": "warning",
+            "assertions": [
+              "the pull request waits for a person"
+            ]
+          }
+        ],
+        "metadata": {
+          "night": "night6",
+          "jobStatus": "ready-for-review",
+          "title": "Update @babel/plugin-transform-optional-catch-binding from 7.28.6 to 7.29.17",
+          "pullRequest": 54
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "9e4c584c18ea0104b473f6f9ae863bee7b0539fd6c8a5a3bccf8b3c39b2ddfee"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "nighttrace/night6",
+        "warning",
+        "night6",
+        "ready-for-review"
+      ]
+    },
+    {
+      "id": "night6:pkg--babel-plugin-transform-runtime:ready-for-review",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "warning",
+      "passed": true,
+      "surface": "nighttrace/night6",
+      "source": "nighttrace",
+      "generatedAt": "2026-12-22T16:22:10.720Z",
+      "createdAt": "2026-12-22T16:22:10.720Z",
+      "fingerprint": "46756fa42c7ecbb68dde71b86474f52ec7a29db447bd8b3ab6bddbb845b85c1f",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "passed": true,
+        "surface": "nighttrace/night6",
+        "generatedAt": "2026-12-22T16:22:10.720Z",
+        "checks": 4,
+        "failedChecks": 0,
+        "warningChecks": 1,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=warning surface=nighttrace/night6 subject=package-update:pkg--babel-plugin-transform-runtime checks=4 warnings=1",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "generatedAt": "2026-12-22T16:22:10.720Z",
+        "surface": "nighttrace/night6",
+        "subject": {
+          "kind": "package-update",
+          "id": "pkg--babel-plugin-transform-runtime",
+          "ref": "1c2a7a79623ae09c7cd7f42657c1388890b50710"
+        },
+        "checks": [
+          {
+            "id": "tests",
+            "status": "passed",
+            "assertions": [
+              "3 of 3 test runs passed on this commit, 3 are needed"
+            ]
+          },
+          {
+            "id": "guard",
+            "status": "passed",
+            "assertions": [
+              "all checks passed"
+            ]
+          },
+          {
+            "id": "sonarqube-gate",
+            "status": "passed",
+            "assertions": [
+              "SonarQube's quality gate on the pull request, read after it analysed exactly this commit"
+            ]
+          },
+          {
+            "id": "outcome",
+            "status": "warning",
+            "assertions": [
+              "the pull request waits for a person"
+            ]
+          }
+        ],
+        "metadata": {
+          "night": "night6",
+          "jobStatus": "ready-for-review",
+          "title": "Update @babel/plugin-transform-runtime from 7.29.0 to 7.29.20",
+          "pullRequest": 55
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "cad3611a9e4234825e23ba1d67f5977354f306fae88fcaec44223d78438ed00d"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "nighttrace/night6",
+        "warning",
+        "night6",
+        "ready-for-review"
+      ]
+    },
+    {
+      "id": "night6:pkg--babel-preset-env:gave-up",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "failed",
+      "passed": false,
+      "surface": "nighttrace/night6",
+      "source": "nighttrace",
+      "generatedAt": "2026-12-22T16:22:10.723Z",
+      "createdAt": "2026-12-22T16:22:10.723Z",
+      "fingerprint": "a9d89862831357945f1082163758a3cca18b67f2eb7c622836790c166d582ccd",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "passed": false,
+        "surface": "nighttrace/night6",
+        "generatedAt": "2026-12-22T16:22:10.723Z",
+        "checks": 4,
+        "failedChecks": 1,
+        "warningChecks": 0,
+        "skippedChecks": 3,
+        "summary": "omega-evidence-proof/v0 status=failed surface=nighttrace/night6 subject=package-update:pkg--babel-preset-env checks=4 failed=1 skipped=3",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "generatedAt": "2026-12-22T16:22:10.723Z",
+        "surface": "nighttrace/night6",
+        "subject": {
+          "kind": "package-update",
+          "id": "pkg--babel-preset-env",
+          "ref": "2c56f5b2d8642d950264b40326b05240f03b28e8"
+        },
+        "checks": [
+          {
+            "id": "tests",
+            "status": "skipped",
+            "assertions": [
+              "0 of 0 test runs passed on this commit, 3 are needed"
+            ]
+          },
+          {
+            "id": "guard",
+            "status": "skipped",
+            "assertions": [
+              "out-of-scope files: AUTHORS"
+            ]
+          },
+          {
+            "id": "sonarqube-gate",
+            "status": "skipped",
+            "assertions": [
+              "SonarQube's quality gate on the pull request, read after it analysed exactly this commit"
+            ]
+          },
+          {
+            "id": "outcome",
+            "status": "failed",
+            "assertions": [
+              "guard: out-of-scope files: AUTHORS"
+            ]
+          }
+        ],
+        "metadata": {
+          "night": "night6",
+          "jobStatus": "gave-up",
+          "title": "Update @babel/preset-env from 7.29.0 to 7.29.20"
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "d3fc71dd0e1ac1074d7cd6a2a1b945ecf46c9b17a31682873ab5c5477c8cce8d"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "nighttrace/night6",
+        "failed",
+        "night6",
+        "gave-up"
+      ]
+    },
+    {
+      "id": "night6:pkg-glob:ready-for-review",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "warning",
+      "passed": true,
+      "surface": "nighttrace/night6",
+      "source": "nighttrace",
+      "generatedAt": "2026-12-22T16:22:10.725Z",
+      "createdAt": "2026-12-22T16:22:10.725Z",
+      "fingerprint": "3dad2685df9933ffd75cfd61e825a7a75f899935bf97f4cb7f209b619b874c8c",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "passed": true,
+        "surface": "nighttrace/night6",
+        "generatedAt": "2026-12-22T16:22:10.725Z",
+        "checks": 4,
+        "failedChecks": 0,
+        "warningChecks": 1,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=warning surface=nighttrace/night6 subject=package-update:pkg-glob checks=4 warnings=1",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "generatedAt": "2026-12-22T16:22:10.725Z",
+        "surface": "nighttrace/night6",
+        "subject": {
+          "kind": "package-update",
+          "id": "pkg-glob",
+          "ref": "e7d9aef569e0f55f1f846d9dc142bdc198a5f7f4"
+        },
+        "checks": [
+          {
+            "id": "tests",
+            "status": "passed",
+            "assertions": [
+              "3 of 3 test runs passed on this commit, 3 are needed"
+            ]
+          },
+          {
+            "id": "guard",
+            "status": "passed",
+            "assertions": [
+              "all checks passed"
+            ]
+          },
+          {
+            "id": "sonarqube-gate",
+            "status": "passed",
+            "assertions": [
+              "SonarQube's quality gate on the pull request, read after it analysed exactly this commit"
+            ]
+          },
+          {
+            "id": "outcome",
+            "status": "warning",
+            "assertions": [
+              "the pull request waits for a person"
+            ]
+          }
+        ],
+        "metadata": {
+          "night": "night6",
+          "jobStatus": "ready-for-review",
+          "title": "Update glob from 14.0.6 to 14.0.9",
+          "pullRequest": 53
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "1080fb6db4f1b19a54293042f4400918703ddf7e3bcf571ca70345aaab6c1b0c"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "nighttrace/night6",
+        "warning",
+        "night6",
+        "ready-for-review"
+      ]
+    },
+    {
+      "id": "night6:sonar-AaKYT-nn6lLNtZW8rvBS:ready-for-review",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "warning",
+      "passed": true,
+      "surface": "nighttrace/night6",
+      "source": "nighttrace",
+      "generatedAt": "2026-12-22T16:22:10.728Z",
+      "createdAt": "2026-12-22T16:22:10.728Z",
+      "fingerprint": "b98612a37b4a4a65237c662f648fd9bd8296fbd3d6d92681a976002fba1044c0",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "passed": true,
+        "surface": "nighttrace/night6",
+        "generatedAt": "2026-12-22T16:22:10.728Z",
+        "checks": 4,
+        "failedChecks": 0,
+        "warningChecks": 1,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=warning surface=nighttrace/night6 subject=issue-fix:sonar-AaKYT-nn6lLNtZW8rvBS checks=4 warnings=1",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "generatedAt": "2026-12-22T16:22:10.728Z",
+        "surface": "nighttrace/night6",
+        "subject": {
+          "kind": "issue-fix",
+          "id": "sonar-AaKYT-nn6lLNtZW8rvBS",
+          "ref": "24f966d9ef9b423fbefa6f615424b51460b5a2c1"
+        },
+        "checks": [
+          {
+            "id": "tests",
+            "status": "passed",
+            "assertions": [
+              "3 of 3 test runs passed on this commit, 3 are needed"
+            ]
+          },
+          {
+            "id": "guard",
+            "status": "passed",
+            "assertions": [
+              "all checks passed"
+            ]
+          },
+          {
+            "id": "sonarqube-gate",
+            "status": "passed",
+            "assertions": [
+              "SonarQube's quality gate on the pull request, read after it analysed exactly this commit"
+            ]
+          },
+          {
+            "id": "outcome",
+            "status": "warning",
+            "assertions": [
+              "the pull request waits for a person"
+            ]
+          }
+        ],
+        "metadata": {
+          "night": "night6",
+          "jobStatus": "ready-for-review",
+          "title": "Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.",
+          "pullRequest": 52
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "21a16ea9fd79c3cd827b1f095db410c37e1c00b1a02178f3d55f103e86f60c81"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "nighttrace/night6",
+        "warning",
+        "night6",
+        "ready-for-review"
+      ]
+    },
+    {
+      "id": "night6:pkg--babel-register:ready-for-review",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "warning",
+      "passed": true,
+      "surface": "nighttrace/night6",
+      "source": "nighttrace",
+      "generatedAt": "2026-12-22T16:35:24.156Z",
+      "createdAt": "2026-12-22T16:35:24.156Z",
+      "fingerprint": "2e867c88bcfda14a736b8a64272ff4123cf1e6b83c59d966e2cdf464c393a653",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "passed": true,
+        "surface": "nighttrace/night6",
+        "generatedAt": "2026-12-22T16:35:24.156Z",
+        "checks": 4,
+        "failedChecks": 0,
+        "warningChecks": 1,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=warning surface=nighttrace/night6 subject=package-update:pkg--babel-register checks=4 warnings=1",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "generatedAt": "2026-12-22T16:35:24.156Z",
+        "surface": "nighttrace/night6",
+        "subject": {
+          "kind": "package-update",
+          "id": "pkg--babel-register",
+          "ref": "d014bffac3630a07ae367360ca4d36c36ef585b2"
+        },
+        "checks": [
+          {
+            "id": "tests",
+            "status": "passed",
+            "assertions": [
+              "3 of 3 test runs passed on this commit, 3 are needed"
+            ]
+          },
+          {
+            "id": "guard",
+            "status": "passed",
+            "assertions": [
+              "all checks passed"
+            ]
+          },
+          {
+            "id": "sonarqube-gate",
+            "status": "passed",
+            "assertions": [
+              "SonarQube's quality gate on the pull request, read after it analysed exactly this commit"
+            ]
+          },
+          {
+            "id": "outcome",
+            "status": "warning",
+            "assertions": [
+              "the pull request waits for a person"
+            ]
+          }
+        ],
+        "metadata": {
+          "night": "night6",
+          "jobStatus": "ready-for-review",
+          "title": "Update @babel/register from 7.28.6 to 7.29.17",
+          "pullRequest": 56
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "1149caf973b035295a5b3276dd63d36a2245c73c1b038d8c90bc4dcaa26259ee"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "nighttrace/night6",
+        "warning",
+        "night6",
+        "ready-for-review"
+      ]
+    },
+    {
+      "id": "night6:sonar-AaKYT-2d6lLNtZW8rvJU:gave-up",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "failed",
+      "passed": false,
+      "surface": "nighttrace/night6",
+      "source": "nighttrace",
+      "generatedAt": "2026-12-22T16:35:24.160Z",
+      "createdAt": "2026-12-22T16:35:24.160Z",
+      "fingerprint": "f0e48deb843a290d1621943f8de35d856828e5fb0977d6113f00fe3f69292cc0",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "passed": false,
+        "surface": "nighttrace/night6",
+        "generatedAt": "2026-12-22T16:35:24.160Z",
+        "checks": 4,
+        "failedChecks": 1,
+        "warningChecks": 0,
+        "skippedChecks": 3,
+        "summary": "omega-evidence-proof/v0 status=failed surface=nighttrace/night6 subject=issue-fix:sonar-AaKYT-2d6lLNtZW8rvJU checks=4 failed=1 skipped=3",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "generatedAt": "2026-12-22T16:35:24.160Z",
+        "surface": "nighttrace/night6",
+        "subject": {
+          "kind": "issue-fix",
+          "id": "sonar-AaKYT-2d6lLNtZW8rvJU",
+          "ref": "no commit"
+        },
+        "checks": [
+          {
+            "id": "tests",
+            "status": "skipped",
+            "assertions": [
+              "0 of 0 test runs passed on this commit, 3 are needed"
+            ]
+          },
+          {
+            "id": "guard",
+            "status": "skipped",
+            "assertions": [
+              "no guard result kept"
+            ]
+          },
+          {
+            "id": "sonarqube-gate",
+            "status": "skipped",
+            "assertions": [
+              "SonarQube's quality gate on the pull request, read after it analysed exactly this commit"
+            ]
+          },
+          {
+            "id": "outcome",
+            "status": "failed",
+            "assertions": [
+              "max rounds reached"
+            ]
+          }
+        ],
+        "metadata": {
+          "night": "night6",
+          "jobStatus": "gave-up",
+          "title": "Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking."
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "81fbb7824136e1472da2c4af92d38fc03bbadb9daf68f0fbae63eaeef3a88526"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "nighttrace/night6",
+        "failed",
+        "night6",
+        "gave-up"
+      ]
+    },
+    {
+      "id": "night6:sonar-AaKYT-2v6lLNtZW8rvJa:ready-for-review",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "warning",
+      "passed": true,
+      "surface": "nighttrace/night6",
+      "source": "nighttrace",
+      "generatedAt": "2026-12-22T16:35:24.164Z",
+      "createdAt": "2026-12-22T16:35:24.164Z",
+      "fingerprint": "29052a768211c08803cc071237544b70d75b582642691ac41d0a2112534b19dd",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "passed": true,
+        "surface": "nighttrace/night6",
+        "generatedAt": "2026-12-22T16:35:24.164Z",
+        "checks": 4,
+        "failedChecks": 0,
+        "warningChecks": 1,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=warning surface=nighttrace/night6 subject=issue-fix:sonar-AaKYT-2v6lLNtZW8rvJa checks=4 warnings=1",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "generatedAt": "2026-12-22T16:35:24.164Z",
+        "surface": "nighttrace/night6",
+        "subject": {
+          "kind": "issue-fix",
+          "id": "sonar-AaKYT-2v6lLNtZW8rvJa",
+          "ref": "fdf8854336050baccd352783b0c1c179f0acf212"
+        },
+        "checks": [
+          {
+            "id": "tests",
+            "status": "passed",
+            "assertions": [
+              "3 of 3 test runs passed on this commit, 3 are needed"
+            ]
+          },
+          {
+            "id": "guard",
+            "status": "passed",
+            "assertions": [
+              "all checks passed"
+            ]
+          },
+          {
+            "id": "sonarqube-gate",
+            "status": "passed",
+            "assertions": [
+              "SonarQube's quality gate on the pull request, read after it analysed exactly this commit"
+            ]
+          },
+          {
+            "id": "outcome",
+            "status": "warning",
+            "assertions": [
+              "the pull request waits for a person"
+            ]
+          }
+        ],
+        "metadata": {
+          "night": "night6",
+          "jobStatus": "ready-for-review",
+          "title": "Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+          "pullRequest": 59
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "069a7d23d85c3ffc8adabe274fa372559b75a97cf7a203bf5ae64af962e69ab7"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "nighttrace/night6",
+        "warning",
+        "night6",
+        "ready-for-review"
+      ]
+    },
+    {
+      "id": "night6:sonar-AaKYT-2Z6lLNtZW8rvJS:ready-for-review",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "warning",
+      "passed": true,
+      "surface": "nighttrace/night6",
+      "source": "nighttrace",
+      "generatedAt": "2026-12-22T16:35:24.168Z",
+      "createdAt": "2026-12-22T16:35:24.168Z",
+      "fingerprint": "40bc6adc28adb26691f3e6183321246ee94da3ec9e7c5bf2ab320018648f122b",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "passed": true,
+        "surface": "nighttrace/night6",
+        "generatedAt": "2026-12-22T16:35:24.168Z",
+        "checks": 4,
+        "failedChecks": 0,
+        "warningChecks": 1,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=warning surface=nighttrace/night6 subject=issue-fix:sonar-AaKYT-2Z6lLNtZW8rvJS checks=4 warnings=1",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "generatedAt": "2026-12-22T16:35:24.168Z",
+        "surface": "nighttrace/night6",
+        "subject": {
+          "kind": "issue-fix",
+          "id": "sonar-AaKYT-2Z6lLNtZW8rvJS",
+          "ref": "c07938b451ab89cb00e6fde362e2bf0caf17103b"
+        },
+        "checks": [
+          {
+            "id": "tests",
+            "status": "passed",
+            "assertions": [
+              "3 of 3 test runs passed on this commit, 3 are needed"
+            ]
+          },
+          {
+            "id": "guard",
+            "status": "passed",
+            "assertions": [
+              "all checks passed"
+            ]
+          },
+          {
+            "id": "sonarqube-gate",
+            "status": "passed",
+            "assertions": [
+              "SonarQube's quality gate on the pull request, read after it analysed exactly this commit"
+            ]
+          },
+          {
+            "id": "outcome",
+            "status": "warning",
+            "assertions": [
+              "the pull request waits for a person"
+            ]
+          }
+        ],
+        "metadata": {
+          "night": "night6",
+          "jobStatus": "ready-for-review",
+          "title": "Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+          "pullRequest": 58
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "8e65fa65924c17052e50296369f4a17341d415519ff8a294c963f88d6b333213"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "nighttrace/night6",
+        "warning",
+        "night6",
+        "ready-for-review"
+      ]
+    },
+    {
+      "id": "night6:sonar-AaKYT-sg6lLNtZW8rvCW:ready-for-review",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "warning",
+      "passed": true,
+      "surface": "nighttrace/night6",
+      "source": "nighttrace",
+      "generatedAt": "2026-12-22T16:35:24.173Z",
+      "createdAt": "2026-12-22T16:35:24.173Z",
+      "fingerprint": "00bc7d521e7b534866101c6e73c5d65018305462baf641a47f4e366e2506d941",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "passed": true,
+        "surface": "nighttrace/night6",
+        "generatedAt": "2026-12-22T16:35:24.173Z",
+        "checks": 4,
+        "failedChecks": 0,
+        "warningChecks": 1,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=warning surface=nighttrace/night6 subject=issue-fix:sonar-AaKYT-sg6lLNtZW8rvCW checks=4 warnings=1",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "generatedAt": "2026-12-22T16:35:24.173Z",
+        "surface": "nighttrace/night6",
+        "subject": {
+          "kind": "issue-fix",
+          "id": "sonar-AaKYT-sg6lLNtZW8rvCW",
+          "ref": "2c8911cea0df162b30b55fc6c524e1d15ca5230a"
+        },
+        "checks": [
+          {
+            "id": "tests",
+            "status": "passed",
+            "assertions": [
+              "3 of 3 test runs passed on this commit, 3 are needed"
+            ]
+          },
+          {
+            "id": "guard",
+            "status": "passed",
+            "assertions": [
+              "all checks passed"
+            ]
+          },
+          {
+            "id": "sonarqube-gate",
+            "status": "passed",
+            "assertions": [
+              "SonarQube's quality gate on the pull request, read after it analysed exactly this commit"
+            ]
+          },
+          {
+            "id": "outcome",
+            "status": "warning",
+            "assertions": [
+              "the pull request waits for a person"
+            ]
+          }
+        ],
+        "metadata": {
+          "night": "night6",
+          "jobStatus": "ready-for-review",
+          "title": "Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+          "pullRequest": 57
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "e19fefe82e8e5f0502f954a89ed5740cdd589d8094af3c8b53d569aa51de938d"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "nighttrace/night6",
+        "warning",
+        "night6",
+        "ready-for-review"
+      ]
+    },
+    {
+      "id": "night6:sonar-AaKYT-sZ6lLNtZW8rvCL:gave-up",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "failed",
+      "passed": false,
+      "surface": "nighttrace/night6",
+      "source": "nighttrace",
+      "generatedAt": "2026-12-22T16:35:24.177Z",
+      "createdAt": "2026-12-22T16:35:24.177Z",
+      "fingerprint": "6c86413e87e52fd0635d42f260b544f869fbf28e669199b48c3cacf2bc836989",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "passed": false,
+        "surface": "nighttrace/night6",
+        "generatedAt": "2026-12-22T16:35:24.177Z",
+        "checks": 4,
+        "failedChecks": 1,
+        "warningChecks": 0,
+        "skippedChecks": 3,
+        "summary": "omega-evidence-proof/v0 status=failed surface=nighttrace/night6 subject=issue-fix:sonar-AaKYT-sZ6lLNtZW8rvCL checks=4 failed=1 skipped=3",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "generatedAt": "2026-12-22T16:35:24.177Z",
+        "surface": "nighttrace/night6",
+        "subject": {
+          "kind": "issue-fix",
+          "id": "sonar-AaKYT-sZ6lLNtZW8rvCL",
+          "ref": "no commit"
+        },
+        "checks": [
+          {
+            "id": "tests",
+            "status": "skipped",
+            "assertions": [
+              "0 of 0 test runs passed on this commit, 3 are needed"
+            ]
+          },
+          {
+            "id": "guard",
+            "status": "skipped",
+            "assertions": [
+              "no guard result kept"
+            ]
+          },
+          {
+            "id": "sonarqube-gate",
+            "status": "skipped",
+            "assertions": [
+              "SonarQube's quality gate on the pull request, read after it analysed exactly this commit"
+            ]
+          },
+          {
+            "id": "outcome",
+            "status": "failed",
+            "assertions": [
+              "max rounds reached"
+            ]
+          }
+        ],
+        "metadata": {
+          "night": "night6",
+          "jobStatus": "gave-up",
+          "title": "Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking."
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "1038c3d7c07bccdd44fc76c800df23dfa3277e1f77f3c96c8770c798cafd5f67"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "nighttrace/night6",
+        "failed",
+        "night6",
+        "gave-up"
+      ]
+    },
+    {
+      "id": "night6:pkg-eslint:gave-up",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "failed",
+      "passed": false,
+      "surface": "nighttrace/night6",
+      "source": "nighttrace",
+      "generatedAt": "2026-12-22T16:47:11.641Z",
+      "createdAt": "2026-12-22T16:47:11.641Z",
+      "fingerprint": "cbfdfdbb5510cc7de785511797c79585899493eb80ca4419856e3f17c8d25e32",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "passed": false,
+        "surface": "nighttrace/night6",
+        "generatedAt": "2026-12-22T16:47:11.641Z",
+        "checks": 4,
+        "failedChecks": 1,
+        "warningChecks": 0,
+        "skippedChecks": 3,
+        "summary": "omega-evidence-proof/v0 status=failed surface=nighttrace/night6 subject=package-update:pkg-eslint checks=4 failed=1 skipped=3",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "generatedAt": "2026-12-22T16:47:11.641Z",
+        "surface": "nighttrace/night6",
+        "subject": {
+          "kind": "package-update",
+          "id": "pkg-eslint",
+          "ref": "no commit"
+        },
+        "checks": [
+          {
+            "id": "tests",
+            "status": "skipped",
+            "assertions": [
+              "0 of 0 test runs passed on this commit, 3 are needed"
+            ]
+          },
+          {
+            "id": "guard",
+            "status": "skipped",
+            "assertions": [
+              "no guard result kept"
+            ]
+          },
+          {
+            "id": "sonarqube-gate",
+            "status": "skipped",
+            "assertions": [
+              "SonarQube's quality gate on the pull request, read after it analysed exactly this commit"
+            ]
+          },
+          {
+            "id": "outcome",
+            "status": "failed",
+            "assertions": [
+              "max rounds reached"
+            ]
+          }
+        ],
+        "metadata": {
+          "night": "night6",
+          "jobStatus": "gave-up",
+          "title": "Update eslint from 8.57.1 to 9.39.5"
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "7d93d6b60149887eab8cef94657d8e04c5d877000b89c2c00e8817443ff3f76a"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "nighttrace/night6",
+        "failed",
+        "night6",
+        "gave-up"
+      ]
+    },
+    {
+      "id": "night6:sonar-AaKYT-0O6lLNtZW8rvIg:gave-up",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "failed",
+      "passed": false,
+      "surface": "nighttrace/night6",
+      "source": "nighttrace",
+      "generatedAt": "2026-12-22T16:47:11.648Z",
+      "createdAt": "2026-12-22T16:47:11.648Z",
+      "fingerprint": "6cdde9a3b9f78c85d33dd2a7ab02b1bd1139f413f628f3f9a8dcdca7a1e40f50",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "passed": false,
+        "surface": "nighttrace/night6",
+        "generatedAt": "2026-12-22T16:47:11.648Z",
+        "checks": 4,
+        "failedChecks": 1,
+        "warningChecks": 0,
+        "skippedChecks": 3,
+        "summary": "omega-evidence-proof/v0 status=failed surface=nighttrace/night6 subject=issue-fix:sonar-AaKYT-0O6lLNtZW8rvIg checks=4 failed=1 skipped=3",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "generatedAt": "2026-12-22T16:47:11.648Z",
+        "surface": "nighttrace/night6",
+        "subject": {
+          "kind": "issue-fix",
+          "id": "sonar-AaKYT-0O6lLNtZW8rvIg",
+          "ref": "no commit"
+        },
+        "checks": [
+          {
+            "id": "tests",
+            "status": "skipped",
+            "assertions": [
+              "0 of 0 test runs passed on this commit, 3 are needed"
+            ]
+          },
+          {
+            "id": "guard",
+            "status": "skipped",
+            "assertions": [
+              "no guard result kept"
+            ]
+          },
+          {
+            "id": "sonarqube-gate",
+            "status": "skipped",
+            "assertions": [
+              "SonarQube's quality gate on the pull request, read after it analysed exactly this commit"
+            ]
+          },
+          {
+            "id": "outcome",
+            "status": "failed",
+            "assertions": [
+              "max rounds reached"
+            ]
+          }
+        ],
+        "metadata": {
+          "night": "night6",
+          "jobStatus": "gave-up",
+          "title": "Fix SonarQube BUG (MAJOR): Do not check floating point equality or inequality with exact values, use a range instead."
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "eaef93fe8468fe843a7dc90abe76197d0a8c943b1d64ffb007c743e4144051ea"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "nighttrace/night6",
+        "failed",
+        "night6",
+        "gave-up"
+      ]
+    },
+    {
+      "id": "night6:sonar-AaKYT-q_6lLNtZW8rvB4:ready-for-review",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "warning",
+      "passed": true,
+      "surface": "nighttrace/night6",
+      "source": "nighttrace",
+      "generatedAt": "2026-12-22T16:47:11.658Z",
+      "createdAt": "2026-12-22T16:47:11.658Z",
+      "fingerprint": "1a9801fa4599e9d85ccfd84eb3cab830b6551b0a9efd2c8c86b8d64e4edfab07",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "passed": true,
+        "surface": "nighttrace/night6",
+        "generatedAt": "2026-12-22T16:47:11.658Z",
+        "checks": 4,
+        "failedChecks": 0,
+        "warningChecks": 1,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=warning surface=nighttrace/night6 subject=issue-fix:sonar-AaKYT-q_6lLNtZW8rvB4 checks=4 warnings=1",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "generatedAt": "2026-12-22T16:47:11.658Z",
+        "surface": "nighttrace/night6",
+        "subject": {
+          "kind": "issue-fix",
+          "id": "sonar-AaKYT-q_6lLNtZW8rvB4",
+          "ref": "e713d48c0c38d12c109a32f9d3e355d05acda043"
+        },
+        "checks": [
+          {
+            "id": "tests",
+            "status": "passed",
+            "assertions": [
+              "3 of 3 test runs passed on this commit, 3 are needed"
+            ]
+          },
+          {
+            "id": "guard",
+            "status": "passed",
+            "assertions": [
+              "all checks passed"
+            ]
+          },
+          {
+            "id": "sonarqube-gate",
+            "status": "passed",
+            "assertions": [
+              "SonarQube's quality gate on the pull request, read after it analysed exactly this commit"
+            ]
+          },
+          {
+            "id": "outcome",
+            "status": "warning",
+            "assertions": [
+              "the pull request waits for a person"
+            ]
+          }
+        ],
+        "metadata": {
+          "night": "night6",
+          "jobStatus": "ready-for-review",
+          "title": "Fix SonarQube BUG (MAJOR): Correct one of the identical sub-expressions on both sides of operator \"&&\"",
+          "pullRequest": 60
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "16133e18ab3ed6b4cbe107eba2c4c6f9069e09219a8dcd17195b787445a30e7c"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "nighttrace/night6",
+        "warning",
+        "night6",
+        "ready-for-review"
+      ]
+    },
+    {
+      "id": "night6:sonar-AaKYT-q66lLNtZW8rvB2:gave-up",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "failed",
+      "passed": false,
+      "surface": "nighttrace/night6",
+      "source": "nighttrace",
+      "generatedAt": "2026-12-22T16:47:11.662Z",
+      "createdAt": "2026-12-22T16:47:11.662Z",
+      "fingerprint": "dcb903c185a8f4072a97b0cdd906bb3f7fb09091c3f6ade30733dacd552d024a",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "passed": false,
+        "surface": "nighttrace/night6",
+        "generatedAt": "2026-12-22T16:47:11.662Z",
+        "checks": 4,
+        "failedChecks": 1,
+        "warningChecks": 0,
+        "skippedChecks": 3,
+        "summary": "omega-evidence-proof/v0 status=failed surface=nighttrace/night6 subject=issue-fix:sonar-AaKYT-q66lLNtZW8rvB2 checks=4 failed=1 skipped=3",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "generatedAt": "2026-12-22T16:47:11.662Z",
+        "surface": "nighttrace/night6",
+        "subject": {
+          "kind": "issue-fix",
+          "id": "sonar-AaKYT-q66lLNtZW8rvB2",
+          "ref": "no commit"
+        },
+        "checks": [
+          {
+            "id": "tests",
+            "status": "skipped",
+            "assertions": [
+              "0 of 0 test runs passed on this commit, 3 are needed"
+            ]
+          },
+          {
+            "id": "guard",
+            "status": "skipped",
+            "assertions": [
+              "no guard result kept"
+            ]
+          },
+          {
+            "id": "sonarqube-gate",
+            "status": "skipped",
+            "assertions": [
+              "SonarQube's quality gate on the pull request, read after it analysed exactly this commit"
+            ]
+          },
+          {
+            "id": "outcome",
+            "status": "failed",
+            "assertions": [
+              "max rounds reached"
+            ]
+          }
+        ],
+        "metadata": {
+          "night": "night6",
+          "jobStatus": "gave-up",
+          "title": "Fix SonarQube BUG (MAJOR): Do not pass function `toSymbol` directly to `.map(…)`."
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "29d723325b779da4c2df6202098b16542489c1b4141d0531e9034cb8a4ccc9fa"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "nighttrace/night6",
+        "failed",
+        "night6",
+        "gave-up"
+      ]
+    },
+    {
+      "id": "night6:pkg-eslint-plugin-mocha:gave-up",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "failed",
+      "passed": false,
+      "surface": "nighttrace/night6",
+      "source": "nighttrace",
+      "generatedAt": "2026-12-22T16:55:56.340Z",
+      "createdAt": "2026-12-22T16:55:56.341Z",
+      "fingerprint": "e485d5de4f12600c28bcf60a61986ca484582f2e079ac198d82a240a3bac3957",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "passed": false,
+        "surface": "nighttrace/night6",
+        "generatedAt": "2026-12-22T16:55:56.340Z",
+        "checks": 4,
+        "failedChecks": 1,
+        "warningChecks": 0,
+        "skippedChecks": 3,
+        "summary": "omega-evidence-proof/v0 status=failed surface=nighttrace/night6 subject=package-update:pkg-eslint-plugin-mocha checks=4 failed=1 skipped=3",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "generatedAt": "2026-12-22T16:55:56.340Z",
+        "surface": "nighttrace/night6",
+        "subject": {
+          "kind": "package-update",
+          "id": "pkg-eslint-plugin-mocha",
+          "ref": "no commit"
+        },
+        "checks": [
+          {
+            "id": "tests",
+            "status": "skipped",
+            "assertions": [
+              "0 of 0 test runs passed on this commit, 3 are needed"
+            ]
+          },
+          {
+            "id": "guard",
+            "status": "skipped",
+            "assertions": [
+              "no guard result kept"
+            ]
+          },
+          {
+            "id": "sonarqube-gate",
+            "status": "skipped",
+            "assertions": [
+              "SonarQube's quality gate on the pull request, read after it analysed exactly this commit"
+            ]
+          },
+          {
+            "id": "outcome",
+            "status": "failed",
+            "assertions": [
+              "gave-up: npm install failed: eslint-plugin-mocha@12.0.2 needs eslint@>=10.2.0, but the project has eslint@8.57.1"
+            ]
+          }
+        ],
+        "metadata": {
+          "night": "night6",
+          "jobStatus": "gave-up",
+          "title": "Update eslint-plugin-mocha from 10.5.0 to 12.0.2"
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "cd1b12e331180e95af021a8fc955d671e8638f30cbea5a0b8b55115a41234163"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "nighttrace/night6",
+        "failed",
+        "night6",
+        "gave-up"
+      ]
+    },
+    {
+      "id": "night6:pkg-eslint-plugin-n:ready-for-review",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "warning",
+      "passed": true,
+      "surface": "nighttrace/night6",
+      "source": "nighttrace",
+      "generatedAt": "2026-12-22T16:55:56.346Z",
+      "createdAt": "2026-12-22T16:55:56.346Z",
+      "fingerprint": "a8c8b71b70c86621bde6700fe5b19df9e1cc084b42e1f0b52d48da0f7abe2b84",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "passed": true,
+        "surface": "nighttrace/night6",
+        "generatedAt": "2026-12-22T16:55:56.346Z",
+        "checks": 4,
+        "failedChecks": 0,
+        "warningChecks": 1,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=warning surface=nighttrace/night6 subject=package-update:pkg-eslint-plugin-n checks=4 warnings=1",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "generatedAt": "2026-12-22T16:55:56.346Z",
+        "surface": "nighttrace/night6",
+        "subject": {
+          "kind": "package-update",
+          "id": "pkg-eslint-plugin-n",
+          "ref": "106f7899a8863414ac85a3a61fa5c2bf89ad048c"
+        },
+        "checks": [
+          {
+            "id": "tests",
+            "status": "passed",
+            "assertions": [
+              "3 of 3 test runs passed on this commit, 3 are needed"
+            ]
+          },
+          {
+            "id": "guard",
+            "status": "passed",
+            "assertions": [
+              "all checks passed"
+            ]
+          },
+          {
+            "id": "sonarqube-gate",
+            "status": "passed",
+            "assertions": [
+              "SonarQube's quality gate on the pull request, read after it analysed exactly this commit"
+            ]
+          },
+          {
+            "id": "outcome",
+            "status": "warning",
+            "assertions": [
+              "the pull request waits for a person"
+            ]
+          }
+        ],
+        "metadata": {
+          "night": "night6",
+          "jobStatus": "ready-for-review",
+          "title": "Update eslint-plugin-n from 16.6.2 to 17.24.0",
+          "pullRequest": 63
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "cc896fa616baad9136dc7f3062a7d11046ec59fbe677d8663e595015b0bd69d0"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "nighttrace/night6",
+        "warning",
+        "night6",
+        "ready-for-review"
+      ]
+    },
+    {
+      "id": "night6:sonar-AaKYT-1l6lLNtZW8rvJE:ready-for-review",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "warning",
+      "passed": true,
+      "surface": "nighttrace/night6",
+      "source": "nighttrace",
+      "generatedAt": "2026-12-22T16:55:56.356Z",
+      "createdAt": "2026-12-22T16:55:56.356Z",
+      "fingerprint": "e4c74e1c7532cb6a9e985320c07e937282eaedacf306b06ec6967d20c0bd268b",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "passed": true,
+        "surface": "nighttrace/night6",
+        "generatedAt": "2026-12-22T16:55:56.356Z",
+        "checks": 4,
+        "failedChecks": 0,
+        "warningChecks": 1,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=warning surface=nighttrace/night6 subject=issue-fix:sonar-AaKYT-1l6lLNtZW8rvJE checks=4 warnings=1",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "generatedAt": "2026-12-22T16:55:56.356Z",
+        "surface": "nighttrace/night6",
+        "subject": {
+          "kind": "issue-fix",
+          "id": "sonar-AaKYT-1l6lLNtZW8rvJE",
+          "ref": "ba26b53cd93952d8a6e6288a9118e9c2c3c8426e"
+        },
+        "checks": [
+          {
+            "id": "tests",
+            "status": "passed",
+            "assertions": [
+              "3 of 3 test runs passed on this commit, 3 are needed"
+            ]
+          },
+          {
+            "id": "guard",
+            "status": "passed",
+            "assertions": [
+              "all checks passed"
+            ]
+          },
+          {
+            "id": "sonarqube-gate",
+            "status": "passed",
+            "assertions": [
+              "SonarQube's quality gate on the pull request, read after it analysed exactly this commit"
+            ]
+          },
+          {
+            "id": "outcome",
+            "status": "warning",
+            "assertions": [
+              "the pull request waits for a person"
+            ]
+          }
+        ],
+        "metadata": {
+          "night": "night6",
+          "jobStatus": "ready-for-review",
+          "title": "Fix SonarQube VULNERABILITY (MINOR): This framework implicitly discloses version information by default. Make sure it is safe here.",
+          "pullRequest": 62
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "dd2e101f2023925354346f8a90a7a13771694072179fb282321320e95a45e56b"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "nighttrace/night6",
+        "warning",
+        "night6",
+        "ready-for-review"
+      ]
+    },
+    {
+      "id": "night6:sonar-AaKYT-2Z6lLNtZW8rvJO:gave-up",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "failed",
+      "passed": false,
+      "surface": "nighttrace/night6",
+      "source": "nighttrace",
+      "generatedAt": "2026-12-22T16:55:56.363Z",
+      "createdAt": "2026-12-22T16:55:56.363Z",
+      "fingerprint": "75ebec0ecc34119cf5695cca4ad127e437d656feef3ff85822278acacca78237",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "passed": false,
+        "surface": "nighttrace/night6",
+        "generatedAt": "2026-12-22T16:55:56.363Z",
+        "checks": 4,
+        "failedChecks": 1,
+        "warningChecks": 0,
+        "skippedChecks": 3,
+        "summary": "omega-evidence-proof/v0 status=failed surface=nighttrace/night6 subject=issue-fix:sonar-AaKYT-2Z6lLNtZW8rvJO checks=4 failed=1 skipped=3",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "generatedAt": "2026-12-22T16:55:56.363Z",
+        "surface": "nighttrace/night6",
+        "subject": {
+          "kind": "issue-fix",
+          "id": "sonar-AaKYT-2Z6lLNtZW8rvJO",
+          "ref": "no commit"
+        },
+        "checks": [
+          {
+            "id": "tests",
+            "status": "skipped",
+            "assertions": [
+              "0 of 0 test runs passed on this commit, 3 are needed"
+            ]
+          },
+          {
+            "id": "guard",
+            "status": "skipped",
+            "assertions": [
+              "no guard result kept"
+            ]
+          },
+          {
+            "id": "sonarqube-gate",
+            "status": "skipped",
+            "assertions": [
+              "SonarQube's quality gate on the pull request, read after it analysed exactly this commit"
+            ]
+          },
+          {
+            "id": "outcome",
+            "status": "failed",
+            "assertions": [
+              "target not clean"
+            ]
+          }
+        ],
+        "metadata": {
+          "night": "night6",
+          "jobStatus": "gave-up",
+          "title": "Fix SonarQube VULNERABILITY (MINOR): Make sure the \"PATH\" variable only contains fixed, unwriteable directories."
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "3ec572491d14d5175fc78f56a19e72fd411c2b2943aefc4540922fd88fc6d0a9"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "nighttrace/night6",
+        "failed",
+        "night6",
+        "gave-up"
+      ]
+    },
+    {
+      "id": "night6:sonar-AaKYT-sk6lLNtZW8rvCi:gave-up",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "failed",
+      "passed": false,
+      "surface": "nighttrace/night6",
+      "source": "nighttrace",
+      "generatedAt": "2026-12-22T16:55:56.379Z",
+      "createdAt": "2026-12-22T16:55:56.379Z",
+      "fingerprint": "71ef9454da4639ce479b37e0c31266b69722a784907a74caeaf911e0a09bce53",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "passed": false,
+        "surface": "nighttrace/night6",
+        "generatedAt": "2026-12-22T16:55:56.379Z",
+        "checks": 4,
+        "failedChecks": 1,
+        "warningChecks": 0,
+        "skippedChecks": 3,
+        "summary": "omega-evidence-proof/v0 status=failed surface=nighttrace/night6 subject=issue-fix:sonar-AaKYT-sk6lLNtZW8rvCi checks=4 failed=1 skipped=3",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "generatedAt": "2026-12-22T16:55:56.379Z",
+        "surface": "nighttrace/night6",
+        "subject": {
+          "kind": "issue-fix",
+          "id": "sonar-AaKYT-sk6lLNtZW8rvCi",
+          "ref": "no commit"
+        },
+        "checks": [
+          {
+            "id": "tests",
+            "status": "skipped",
+            "assertions": [
+              "0 of 0 test runs passed on this commit, 3 are needed"
+            ]
+          },
+          {
+            "id": "guard",
+            "status": "skipped",
+            "assertions": [
+              "no guard result kept"
+            ]
+          },
+          {
+            "id": "sonarqube-gate",
+            "status": "skipped",
+            "assertions": [
+              "SonarQube's quality gate on the pull request, read after it analysed exactly this commit"
+            ]
+          },
+          {
+            "id": "outcome",
+            "status": "failed",
+            "assertions": [
+              "max rounds reached"
+            ]
+          }
+        ],
+        "metadata": {
+          "night": "night6",
+          "jobStatus": "gave-up",
+          "title": "Fix SonarQube BUG (MAJOR): Group parts of the regex together to make the intended operator precedence explicit."
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "88c5106d7018bb1ac78eaf26728e32f6efe1add9eb601e0734dd3ec82012c318"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "nighttrace/night6",
+        "failed",
+        "night6",
+        "gave-up"
+      ]
+    },
+    {
+      "id": "night6:pkg-eslint-plugin-promise:ready-for-review",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "warning",
+      "passed": true,
+      "surface": "nighttrace/night6",
+      "source": "nighttrace",
+      "generatedAt": "2026-12-22T17:13:07.897Z",
+      "createdAt": "2026-12-22T17:13:07.897Z",
+      "fingerprint": "cfd2b051f144e19332f4b055a4284ceb6ad6c4012abd2f778cdf4e55c87aeb60",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "passed": true,
+        "surface": "nighttrace/night6",
+        "generatedAt": "2026-12-22T17:13:07.897Z",
+        "checks": 4,
+        "failedChecks": 0,
+        "warningChecks": 1,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=warning surface=nighttrace/night6 subject=package-update:pkg-eslint-plugin-promise checks=4 warnings=1",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "generatedAt": "2026-12-22T17:13:07.897Z",
+        "surface": "nighttrace/night6",
+        "subject": {
+          "kind": "package-update",
+          "id": "pkg-eslint-plugin-promise",
+          "ref": "9c43f6076a37d4f7214fb5a08057b0ebacb5c5a2"
+        },
+        "checks": [
+          {
+            "id": "tests",
+            "status": "passed",
+            "assertions": [
+              "3 of 3 test runs passed on this commit, 3 are needed"
+            ]
+          },
+          {
+            "id": "guard",
+            "status": "passed",
+            "assertions": [
+              "all checks passed"
+            ]
+          },
+          {
+            "id": "sonarqube-gate",
+            "status": "passed",
+            "assertions": [
+              "SonarQube's quality gate on the pull request, read after it analysed exactly this commit"
+            ]
+          },
+          {
+            "id": "outcome",
+            "status": "warning",
+            "assertions": [
+              "the pull request waits for a person"
+            ]
+          }
+        ],
+        "metadata": {
+          "night": "night6",
+          "jobStatus": "ready-for-review",
+          "title": "Update eslint-plugin-promise from 6.6.0 to 7.3.0",
+          "pullRequest": 64
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "e4a97eebbc9d09f3671683124e8abf65bb0fbce18b1024f0c6b067f854c08d1b"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "nighttrace/night6",
+        "warning",
+        "night6",
+        "ready-for-review"
+      ]
+    },
+    {
+      "id": "night6:sonar-AaKYT-216lLNtZW8rvJq:gave-up",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "failed",
+      "passed": false,
+      "surface": "nighttrace/night6",
+      "source": "nighttrace",
+      "generatedAt": "2026-12-22T17:13:07.911Z",
+      "createdAt": "2026-12-22T17:13:07.911Z",
+      "fingerprint": "491aaaa60c609ba41ac5f3f23ec7b51c47e80b56b24b7a90bf834df29a213c6d",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "passed": false,
+        "surface": "nighttrace/night6",
+        "generatedAt": "2026-12-22T17:13:07.911Z",
+        "checks": 4,
+        "failedChecks": 1,
+        "warningChecks": 0,
+        "skippedChecks": 3,
+        "summary": "omega-evidence-proof/v0 status=failed surface=nighttrace/night6 subject=issue-fix:sonar-AaKYT-216lLNtZW8rvJq checks=4 failed=1 skipped=3",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "generatedAt": "2026-12-22T17:13:07.911Z",
+        "surface": "nighttrace/night6",
+        "subject": {
+          "kind": "issue-fix",
+          "id": "sonar-AaKYT-216lLNtZW8rvJq",
+          "ref": "9415fbf6ec3673b99c9f1bdac56a44caecdf3a7c"
+        },
+        "checks": [
+          {
+            "id": "tests",
+            "status": "skipped",
+            "assertions": [
+              "0 of 0 test runs passed on this commit, 3 are needed"
+            ]
+          },
+          {
+            "id": "guard",
+            "status": "skipped",
+            "assertions": [
+              "out-of-scope files: test_script.txt"
+            ]
+          },
+          {
+            "id": "sonarqube-gate",
+            "status": "skipped",
+            "assertions": [
+              "SonarQube's quality gate on the pull request, read after it analysed exactly this commit"
+            ]
+          },
+          {
+            "id": "outcome",
+            "status": "failed",
+            "assertions": [
+              "guard: out-of-scope files: test_script.txt"
+            ]
+          }
+        ],
+        "metadata": {
+          "night": "night6",
+          "jobStatus": "gave-up",
+          "title": "Fix SonarQube VULNERABILITY (MAJOR): Path Traversal via faulty LLM-supplied CLI arguments"
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "a15c984dd058db9c4f9324410c510f18b5e600f6483f95fd83b748468a2190f1"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "nighttrace/night6",
+        "failed",
+        "night6",
+        "gave-up"
+      ]
+    },
+    {
+      "id": "night6:sonar-AaKYT-2d6lLNtZW8rvJZ:ready-for-review",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "warning",
+      "passed": true,
+      "surface": "nighttrace/night6",
+      "source": "nighttrace",
+      "generatedAt": "2026-12-22T17:13:07.918Z",
+      "createdAt": "2026-12-22T17:13:07.918Z",
+      "fingerprint": "e48b4f53d48d61bd8708e0c70ee8e315173cfae3e1e9e1d1eccabec77f34724a",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "passed": true,
+        "surface": "nighttrace/night6",
+        "generatedAt": "2026-12-22T17:13:07.918Z",
+        "checks": 4,
+        "failedChecks": 0,
+        "warningChecks": 1,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=warning surface=nighttrace/night6 subject=issue-fix:sonar-AaKYT-2d6lLNtZW8rvJZ checks=4 warnings=1",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "generatedAt": "2026-12-22T17:13:07.918Z",
+        "surface": "nighttrace/night6",
+        "subject": {
+          "kind": "issue-fix",
+          "id": "sonar-AaKYT-2d6lLNtZW8rvJZ",
+          "ref": "e40a52d9b3d03b4a32c316ed026bcfc7d4af54d2"
+        },
+        "checks": [
+          {
+            "id": "tests",
+            "status": "passed",
+            "assertions": [
+              "3 of 3 test runs passed on this commit, 3 are needed"
+            ]
+          },
+          {
+            "id": "guard",
+            "status": "passed",
+            "assertions": [
+              "all checks passed"
+            ]
+          },
+          {
+            "id": "sonarqube-gate",
+            "status": "passed",
+            "assertions": [
+              "SonarQube's quality gate on the pull request, read after it analysed exactly this commit"
+            ]
+          },
+          {
+            "id": "outcome",
+            "status": "warning",
+            "assertions": [
+              "the pull request waits for a person"
+            ]
+          }
+        ],
+        "metadata": {
+          "night": "night6",
+          "jobStatus": "ready-for-review",
+          "title": "Fix SonarQube BUG (CRITICAL): Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+          "pullRequest": 65
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "2b63a31bdfe1cf5e3e7e92afb3bb6647e4ae1f605c216b027d6642a687a81403"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "nighttrace/night6",
+        "warning",
+        "night6",
+        "ready-for-review"
+      ]
+    },
+    {
+      "id": "night6:sonar-AaKYT-os6lLNtZW8rvBZ:ready-for-review",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "warning",
+      "passed": true,
+      "surface": "nighttrace/night6",
+      "source": "nighttrace",
+      "generatedAt": "2026-12-22T17:13:07.930Z",
+      "createdAt": "2026-12-22T17:13:07.930Z",
+      "fingerprint": "285421436e44f45132ae28af847608f97499649301ad274d5e3fc6afda07315a",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "passed": true,
+        "surface": "nighttrace/night6",
+        "generatedAt": "2026-12-22T17:13:07.930Z",
+        "checks": 4,
+        "failedChecks": 0,
+        "warningChecks": 1,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=warning surface=nighttrace/night6 subject=issue-fix:sonar-AaKYT-os6lLNtZW8rvBZ checks=4 warnings=1",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "generatedAt": "2026-12-22T17:13:07.930Z",
+        "surface": "nighttrace/night6",
+        "subject": {
+          "kind": "issue-fix",
+          "id": "sonar-AaKYT-os6lLNtZW8rvBZ",
+          "ref": "514e109979ca4cf079ce6feee0dd7e97683c0139"
+        },
+        "checks": [
+          {
+            "id": "tests",
+            "status": "passed",
+            "assertions": [
+              "3 of 3 test runs passed on this commit, 3 are needed"
+            ]
+          },
+          {
+            "id": "guard",
+            "status": "passed",
+            "assertions": [
+              "all checks passed"
+            ]
+          },
+          {
+            "id": "sonarqube-gate",
+            "status": "passed",
+            "assertions": [
+              "SonarQube's quality gate on the pull request, read after it analysed exactly this commit"
+            ]
+          },
+          {
+            "id": "outcome",
+            "status": "warning",
+            "assertions": [
+              "the pull request waits for a person"
+            ]
+          }
+        ],
+        "metadata": {
+          "night": "night6",
+          "jobStatus": "ready-for-review",
+          "title": "Fix SonarQube BUG (CRITICAL): This function expects 1 argument, but 2 were provided.",
+          "pullRequest": 67
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "a1af951f6b2a506925c723dd01694147c627cf8939d8cc529b85f223e339173e"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "nighttrace/night6",
+        "warning",
+        "night6",
+        "ready-for-review"
+      ]
+    },
+    {
+      "id": "night6:sonar-AaKYT-oU6lLNtZW8rvBW:gave-up",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "failed",
+      "passed": false,
+      "surface": "nighttrace/night6",
+      "source": "nighttrace",
+      "generatedAt": "2026-12-22T17:13:07.936Z",
+      "createdAt": "2026-12-22T17:13:07.936Z",
+      "fingerprint": "ed778d017c9834e724bb107dc7fe60df558739b1832772a347892e7df5091ee8",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "passed": false,
+        "surface": "nighttrace/night6",
+        "generatedAt": "2026-12-22T17:13:07.936Z",
+        "checks": 4,
+        "failedChecks": 1,
+        "warningChecks": 0,
+        "skippedChecks": 3,
+        "summary": "omega-evidence-proof/v0 status=failed surface=nighttrace/night6 subject=issue-fix:sonar-AaKYT-oU6lLNtZW8rvBW checks=4 failed=1 skipped=3",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "generatedAt": "2026-12-22T17:13:07.936Z",
+        "surface": "nighttrace/night6",
+        "subject": {
+          "kind": "issue-fix",
+          "id": "sonar-AaKYT-oU6lLNtZW8rvBW",
+          "ref": "67beed327c7e320e80c39f2dda06dc5dc0e5d8e7"
+        },
+        "checks": [
+          {
+            "id": "tests",
+            "status": "skipped",
+            "assertions": [
+              "0 of 0 test runs passed on this commit, 3 are needed"
+            ]
+          },
+          {
+            "id": "guard",
+            "status": "skipped",
+            "assertions": [
+              "out-of-scope files: AUTHORS"
+            ]
+          },
+          {
+            "id": "sonarqube-gate",
+            "status": "skipped",
+            "assertions": [
+              "SonarQube's quality gate on the pull request, read after it analysed exactly this commit"
+            ]
+          },
+          {
+            "id": "outcome",
+            "status": "failed",
+            "assertions": [
+              "guard: out-of-scope files: AUTHORS"
+            ]
+          }
+        ],
+        "metadata": {
+          "night": "night6",
+          "jobStatus": "gave-up",
+          "title": "Fix SonarQube BUG (CRITICAL): This function expects 1 argument, but 2 were provided."
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "088f7082fdfae03621cefdfcd9c88435c2c4d200329204275fa8c3288c6c34b9"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "nighttrace/night6",
+        "failed",
+        "night6",
+        "gave-up"
+      ]
+    },
+    {
+      "id": "night6:sonar-AaKYT-pr6lLNtZW8rvBl:ready-for-review",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "warning",
+      "passed": true,
+      "surface": "nighttrace/night6",
+      "source": "nighttrace",
+      "generatedAt": "2026-12-22T17:13:07.942Z",
+      "createdAt": "2026-12-22T17:13:07.942Z",
+      "fingerprint": "f0ee2b875f1a54e54cef3abb171f41ad50cfd6776f4fcf697880d8bbfb940182",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "passed": true,
+        "surface": "nighttrace/night6",
+        "generatedAt": "2026-12-22T17:13:07.942Z",
+        "checks": 4,
+        "failedChecks": 0,
+        "warningChecks": 1,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=warning surface=nighttrace/night6 subject=issue-fix:sonar-AaKYT-pr6lLNtZW8rvBl checks=4 warnings=1",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "generatedAt": "2026-12-22T17:13:07.942Z",
+        "surface": "nighttrace/night6",
+        "subject": {
+          "kind": "issue-fix",
+          "id": "sonar-AaKYT-pr6lLNtZW8rvBl",
+          "ref": "097a9b761efa49b6566871a3c648a6013da8364c"
+        },
+        "checks": [
+          {
+            "id": "tests",
+            "status": "passed",
+            "assertions": [
+              "3 of 3 test runs passed on this commit, 3 are needed"
+            ]
+          },
+          {
+            "id": "guard",
+            "status": "passed",
+            "assertions": [
+              "all checks passed"
+            ]
+          },
+          {
+            "id": "sonarqube-gate",
+            "status": "passed",
+            "assertions": [
+              "SonarQube's quality gate on the pull request, read after it analysed exactly this commit"
+            ]
+          },
+          {
+            "id": "outcome",
+            "status": "warning",
+            "assertions": [
+              "the pull request waits for a person"
+            ]
+          }
+        ],
+        "metadata": {
+          "night": "night6",
+          "jobStatus": "ready-for-review",
+          "title": "Fix SonarQube BUG (CRITICAL): This function expects 1 argument, but 2 were provided.",
+          "pullRequest": 66
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "39a5ff65baa59f1f7cb1c3e00757b42514960079520dbacc684eba750d568d91"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "nighttrace/night6",
+        "warning",
+        "night6",
+        "ready-for-review"
+      ]
+    },
+    {
+      "id": "night6:pkg--babel-runtime:ready-for-review",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "warning",
+      "passed": true,
+      "surface": "nighttrace/night6",
+      "source": "nighttrace",
+      "generatedAt": "2026-12-22T17:25:08.594Z",
+      "createdAt": "2026-12-22T17:25:08.594Z",
+      "fingerprint": "1474037350970f4d27cc12678ca8fda5158dc8e3ac8974d1017bdc67905e276c",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "passed": true,
+        "surface": "nighttrace/night6",
+        "generatedAt": "2026-12-22T17:25:08.594Z",
+        "checks": 4,
+        "failedChecks": 0,
+        "warningChecks": 1,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=warning surface=nighttrace/night6 subject=package-update:pkg--babel-runtime checks=4 warnings=1",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "generatedAt": "2026-12-22T17:25:08.594Z",
+        "surface": "nighttrace/night6",
+        "subject": {
+          "kind": "package-update",
+          "id": "pkg--babel-runtime",
+          "ref": "631d1742a08b5374b7f27de33ea25b787d41db5e"
+        },
+        "checks": [
+          {
+            "id": "tests",
+            "status": "passed",
+            "assertions": [
+              "3 of 3 test runs passed on this commit, 3 are needed"
+            ]
+          },
+          {
+            "id": "guard",
+            "status": "passed",
+            "assertions": [
+              "all checks passed"
+            ]
+          },
+          {
+            "id": "sonarqube-gate",
+            "status": "passed",
+            "assertions": [
+              "SonarQube's quality gate on the pull request, read after it analysed exactly this commit"
+            ]
+          },
+          {
+            "id": "outcome",
+            "status": "warning",
+            "assertions": [
+              "the pull request waits for a person"
+            ]
+          }
+        ],
+        "metadata": {
+          "night": "night6",
+          "jobStatus": "ready-for-review",
+          "title": "Update @babel/runtime from 7.28.6 to 8.1.8",
+          "pullRequest": 68
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "1259276d361873bbcaa5bc8813063564739bc6c485c63b0a9e365cbf9d25af43"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "nighttrace/night6",
+        "warning",
+        "night6",
+        "ready-for-review"
+      ]
+    },
+    {
+      "id": "night6:sonar-AaKYT-0P6lLNtZW8rvIp:gave-up",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "failed",
+      "passed": false,
+      "surface": "nighttrace/night6",
+      "source": "nighttrace",
+      "generatedAt": "2026-12-22T17:25:08.623Z",
+      "createdAt": "2026-12-22T17:25:08.623Z",
+      "fingerprint": "5b140a6c098c9cd612c65f004f23ae0e31643e3c1552eb0a5bb9ed005e8e5a89",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "passed": false,
+        "surface": "nighttrace/night6",
+        "generatedAt": "2026-12-22T17:25:08.623Z",
+        "checks": 4,
+        "failedChecks": 1,
+        "warningChecks": 0,
+        "skippedChecks": 3,
+        "summary": "omega-evidence-proof/v0 status=failed surface=nighttrace/night6 subject=issue-fix:sonar-AaKYT-0P6lLNtZW8rvIp checks=4 failed=1 skipped=3",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "generatedAt": "2026-12-22T17:25:08.623Z",
+        "surface": "nighttrace/night6",
+        "subject": {
+          "kind": "issue-fix",
+          "id": "sonar-AaKYT-0P6lLNtZW8rvIp",
+          "ref": "c389a135b4e0b85661fe99daf6053300b0135f2a"
+        },
+        "checks": [
+          {
+            "id": "tests",
+            "status": "skipped",
+            "assertions": [
+              "0 of 0 test runs passed on this commit, 3 are needed"
+            ]
+          },
+          {
+            "id": "guard",
+            "status": "skipped",
+            "assertions": [
+              "no guard result kept"
+            ]
+          },
+          {
+            "id": "sonarqube-gate",
+            "status": "skipped",
+            "assertions": [
+              "SonarQube's quality gate on the pull request, read after it analysed exactly this commit"
+            ]
+          },
+          {
+            "id": "outcome",
+            "status": "failed",
+            "assertions": [
+              "tests fail"
+            ]
+          }
+        ],
+        "metadata": {
+          "night": "night6",
+          "jobStatus": "gave-up",
+          "title": "Fix SonarQube CODE_SMELL (BLOCKER): Add some tests to this file or delete it."
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "42647b089f9d453f7dca83c573d7588fa3803d75034de255e62eb210f416d9f5"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "nighttrace/night6",
+        "failed",
+        "night6",
+        "gave-up"
+      ]
+    },
+    {
+      "id": "night6:sonar-AaKYT-2x6lLNtZW8rvJm:ready-for-review",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "warning",
+      "passed": true,
+      "surface": "nighttrace/night6",
+      "source": "nighttrace",
+      "generatedAt": "2026-12-22T17:25:08.642Z",
+      "createdAt": "2026-12-22T17:25:08.642Z",
+      "fingerprint": "f9c150efdc865179f2a1df0b203e2bf1e0ee21df62f6dc055863bd0b273503ae",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "passed": true,
+        "surface": "nighttrace/night6",
+        "generatedAt": "2026-12-22T17:25:08.642Z",
+        "checks": 4,
+        "failedChecks": 0,
+        "warningChecks": 1,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=warning surface=nighttrace/night6 subject=issue-fix:sonar-AaKYT-2x6lLNtZW8rvJm checks=4 warnings=1",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "generatedAt": "2026-12-22T17:25:08.642Z",
+        "surface": "nighttrace/night6",
+        "subject": {
+          "kind": "issue-fix",
+          "id": "sonar-AaKYT-2x6lLNtZW8rvJm",
+          "ref": "732e18682294adcbfcda5c8bf22d8a6b219c8b61"
+        },
+        "checks": [
+          {
+            "id": "tests",
+            "status": "passed",
+            "assertions": [
+              "3 of 3 test runs passed on this commit, 3 are needed"
+            ]
+          },
+          {
+            "id": "guard",
+            "status": "passed",
+            "assertions": [
+              "all checks passed"
+            ]
+          },
+          {
+            "id": "sonarqube-gate",
+            "status": "passed",
+            "assertions": [
+              "SonarQube's quality gate on the pull request, read after it analysed exactly this commit"
+            ]
+          },
+          {
+            "id": "outcome",
+            "status": "warning",
+            "assertions": [
+              "the pull request waits for a person"
+            ]
+          }
+        ],
+        "metadata": {
+          "night": "night6",
+          "jobStatus": "ready-for-review",
+          "title": "Fix SonarQube BUG (CRITICAL): Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+          "pullRequest": 70
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "5fa8bae5c6372a4f985090fca2be46436587b629571757acffdb6fab5b8e9645"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "nighttrace/night6",
+        "warning",
+        "night6",
+        "ready-for-review"
+      ]
+    },
+    {
+      "id": "night6:sonar-AaKYT-sd6lLNtZW8rvCU:ready-for-review",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "warning",
+      "passed": true,
+      "surface": "nighttrace/night6",
+      "source": "nighttrace",
+      "generatedAt": "2026-12-22T17:25:08.670Z",
+      "createdAt": "2026-12-22T17:25:08.670Z",
+      "fingerprint": "8891610beab6d085ca7b8ee7936c9a5dc431edbb982cc7c1303d6ce797fa4afe",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "passed": true,
+        "surface": "nighttrace/night6",
+        "generatedAt": "2026-12-22T17:25:08.670Z",
+        "checks": 4,
+        "failedChecks": 0,
+        "warningChecks": 1,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=warning surface=nighttrace/night6 subject=issue-fix:sonar-AaKYT-sd6lLNtZW8rvCU checks=4 warnings=1",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "generatedAt": "2026-12-22T17:25:08.670Z",
+        "surface": "nighttrace/night6",
+        "subject": {
+          "kind": "issue-fix",
+          "id": "sonar-AaKYT-sd6lLNtZW8rvCU",
+          "ref": "8dc21c0a28c87359efef64ce018433bcfd271eb1"
+        },
+        "checks": [
+          {
+            "id": "tests",
+            "status": "passed",
+            "assertions": [
+              "3 of 3 test runs passed on this commit, 3 are needed"
+            ]
+          },
+          {
+            "id": "guard",
+            "status": "passed",
+            "assertions": [
+              "all checks passed"
+            ]
+          },
+          {
+            "id": "sonarqube-gate",
+            "status": "passed",
+            "assertions": [
+              "SonarQube's quality gate on the pull request, read after it analysed exactly this commit"
+            ]
+          },
+          {
+            "id": "outcome",
+            "status": "warning",
+            "assertions": [
+              "the pull request waits for a person"
+            ]
+          }
+        ],
+        "metadata": {
+          "night": "night6",
+          "jobStatus": "ready-for-review",
+          "title": "Fix SonarQube BUG (CRITICAL): Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+          "pullRequest": 69
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "73fa7fcd32a9cb7aa2803ee4db4ff6308ed87f3078f032560d6ec3132dab52b9"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "nighttrace/night6",
+        "warning",
+        "night6",
+        "ready-for-review"
+      ]
+    },
+    {
+      "id": "night6:sonar-AaKYT-zp6lLNtZW8rvIf:gave-up",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "failed",
+      "passed": false,
+      "surface": "nighttrace/night6",
+      "source": "nighttrace",
+      "generatedAt": "2026-12-22T17:25:08.683Z",
+      "createdAt": "2026-12-22T17:25:08.683Z",
+      "fingerprint": "b551b1e96851f44f65bfba4d26162127f1fff3b9974381c325a6e44d6f0b1e5e",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "passed": false,
+        "surface": "nighttrace/night6",
+        "generatedAt": "2026-12-22T17:25:08.683Z",
+        "checks": 4,
+        "failedChecks": 1,
+        "warningChecks": 0,
+        "skippedChecks": 3,
+        "summary": "omega-evidence-proof/v0 status=failed surface=nighttrace/night6 subject=issue-fix:sonar-AaKYT-zp6lLNtZW8rvIf checks=4 failed=1 skipped=3",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "failed",
+        "generatedAt": "2026-12-22T17:25:08.683Z",
+        "surface": "nighttrace/night6",
+        "subject": {
+          "kind": "issue-fix",
+          "id": "sonar-AaKYT-zp6lLNtZW8rvIf",
+          "ref": "no commit"
+        },
+        "checks": [
+          {
+            "id": "tests",
+            "status": "skipped",
+            "assertions": [
+              "0 of 0 test runs passed on this commit, 3 are needed"
+            ]
+          },
+          {
+            "id": "guard",
+            "status": "skipped",
+            "assertions": [
+              "no guard result kept"
+            ]
+          },
+          {
+            "id": "sonarqube-gate",
+            "status": "skipped",
+            "assertions": [
+              "SonarQube's quality gate on the pull request, read after it analysed exactly this commit"
+            ]
+          },
+          {
+            "id": "outcome",
+            "status": "failed",
+            "assertions": [
+              "target not clean"
+            ]
+          }
+        ],
+        "metadata": {
+          "night": "night6",
+          "jobStatus": "gave-up",
+          "title": "Fix SonarQube VULNERABILITY (CRITICAL): Make sure that this dynamic injection or execution of code is safe."
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "eeb7045edea90ec2694d26b81bee1452ff3b91cddfd9762b844fd6681e4804b5"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "nighttrace/night6",
+        "failed",
+        "night6",
+        "gave-up"
+      ]
+    },
+    {
+      "id": "night6:sonar-AaKYT-0V6lLNtZW8rvIz:ready-for-review",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "warning",
+      "passed": true,
+      "surface": "nighttrace/night6",
+      "source": "nighttrace",
+      "generatedAt": "2026-12-22T17:29:20.107Z",
+      "createdAt": "2026-12-22T17:29:20.108Z",
+      "fingerprint": "c40b61ec6b5c60a658984ef8f8b6733ecdbd6ffcad6eb322e7bd3cf81d6de615",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "passed": true,
+        "surface": "nighttrace/night6",
+        "generatedAt": "2026-12-22T17:29:20.107Z",
+        "checks": 4,
+        "failedChecks": 0,
+        "warningChecks": 1,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=warning surface=nighttrace/night6 subject=issue-fix:sonar-AaKYT-0V6lLNtZW8rvIz checks=4 warnings=1",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "generatedAt": "2026-12-22T17:29:20.107Z",
+        "surface": "nighttrace/night6",
+        "subject": {
+          "kind": "issue-fix",
+          "id": "sonar-AaKYT-0V6lLNtZW8rvIz",
+          "ref": "751c66818be84a5fe56570847c60dea7655872ca"
+        },
+        "checks": [
+          {
+            "id": "tests",
+            "status": "passed",
+            "assertions": [
+              "3 of 3 test runs passed on this commit, 3 are needed"
+            ]
+          },
+          {
+            "id": "guard",
+            "status": "passed",
+            "assertions": [
+              "all checks passed"
+            ]
+          },
+          {
+            "id": "sonarqube-gate",
+            "status": "passed",
+            "assertions": [
+              "SonarQube's quality gate on the pull request, read after it analysed exactly this commit"
+            ]
+          },
+          {
+            "id": "outcome",
+            "status": "warning",
+            "assertions": [
+              "the pull request waits for a person"
+            ]
+          }
+        ],
+        "metadata": {
+          "night": "night6",
+          "jobStatus": "ready-for-review",
+          "title": "Fix SonarQube VULNERABILITY (CRITICAL): Verify the origin of the received message.",
+          "pullRequest": 72
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "d0673718e95965e95b0d3553a9ff8e314aa995634df4a6a5e9cf006cc429dc81"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "nighttrace/night6",
+        "warning",
+        "night6",
+        "ready-for-review"
+      ]
+    },
+    {
+      "id": "night6:sonar-AaKYT-zh6lLNtZW8rvIY:ready-for-review",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "warning",
+      "passed": true,
+      "surface": "nighttrace/night6",
+      "source": "nighttrace",
+      "generatedAt": "2026-12-22T17:31:44.865Z",
+      "createdAt": "2026-12-22T17:31:44.865Z",
+      "fingerprint": "0fb81d3e046b08d8cec0a82a573c44f01c6753ee98cfa594dee7222ab672169d",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "passed": true,
+        "surface": "nighttrace/night6",
+        "generatedAt": "2026-12-22T17:31:44.865Z",
+        "checks": 4,
+        "failedChecks": 0,
+        "warningChecks": 1,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=warning surface=nighttrace/night6 subject=issue-fix:sonar-AaKYT-zh6lLNtZW8rvIY checks=4 warnings=1",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "generatedAt": "2026-12-22T17:31:44.865Z",
+        "surface": "nighttrace/night6",
+        "subject": {
+          "kind": "issue-fix",
+          "id": "sonar-AaKYT-zh6lLNtZW8rvIY",
+          "ref": "819252fb6cbcb4f440b72612e320aa7dac356341"
+        },
+        "checks": [
+          {
+            "id": "tests",
+            "status": "passed",
+            "assertions": [
+              "3 of 3 test runs passed on this commit, 3 are needed"
+            ]
+          },
+          {
+            "id": "guard",
+            "status": "passed",
+            "assertions": [
+              "all checks passed"
+            ]
+          },
+          {
+            "id": "sonarqube-gate",
+            "status": "passed",
+            "assertions": [
+              "SonarQube's quality gate on the pull request, read after it analysed exactly this commit"
+            ]
+          },
+          {
+            "id": "outcome",
+            "status": "warning",
+            "assertions": [
+              "the pull request waits for a person"
+            ]
+          }
+        ],
+        "metadata": {
+          "night": "night6",
+          "jobStatus": "ready-for-review",
+          "title": "Fix SonarQube CODE_SMELL (BLOCKER): Add some tests to this file or delete it.",
+          "pullRequest": 71
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "d3755e1e23e6210302e7321e95fbd8ecaf51f6ba1658c5f596a3d553b04e954b"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "nighttrace/night6",
+        "warning",
+        "night6",
+        "ready-for-review"
+      ]
+    },
+    {
+      "id": "night6:sonar-AaKYT-zi6lLNtZW8rvIZ:ready-for-review",
+      "protocol": "omega-evidence-proof/v0",
+      "status": "warning",
+      "passed": true,
+      "surface": "nighttrace/night6",
+      "source": "nighttrace",
+      "generatedAt": "2026-12-22T17:31:44.873Z",
+      "createdAt": "2026-12-22T17:31:44.873Z",
+      "fingerprint": "4e0fed473b14332dc03c7b83ba8711650152f5373de6eaa9a6ed89839a362d42",
+      "summary": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "passed": true,
+        "surface": "nighttrace/night6",
+        "generatedAt": "2026-12-22T17:31:44.873Z",
+        "checks": 4,
+        "failedChecks": 0,
+        "warningChecks": 1,
+        "skippedChecks": 0,
+        "summary": "omega-evidence-proof/v0 status=warning surface=nighttrace/night6 subject=issue-fix:sonar-AaKYT-zi6lLNtZW8rvIZ checks=4 warnings=1",
+        "integrity": "verified"
+      },
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "warning",
+        "generatedAt": "2026-12-22T17:31:44.873Z",
+        "surface": "nighttrace/night6",
+        "subject": {
+          "kind": "issue-fix",
+          "id": "sonar-AaKYT-zi6lLNtZW8rvIZ",
+          "ref": "40926064042e134a6ce8a4beda4683b1c5500c87"
+        },
+        "checks": [
+          {
+            "id": "tests",
+            "status": "passed",
+            "assertions": [
+              "3 of 3 test runs passed on this commit, 3 are needed"
+            ]
+          },
+          {
+            "id": "guard",
+            "status": "passed",
+            "assertions": [
+              "all checks passed"
+            ]
+          },
+          {
+            "id": "sonarqube-gate",
+            "status": "passed",
+            "assertions": [
+              "SonarQube's quality gate on the pull request, read after it analysed exactly this commit"
+            ]
+          },
+          {
+            "id": "outcome",
+            "status": "warning",
+            "assertions": [
+              "the pull request waits for a person"
+            ]
+          }
+        ],
+        "metadata": {
+          "night": "night6",
+          "jobStatus": "ready-for-review",
+          "title": "Fix SonarQube BUG (MAJOR): Add \"lang\" and/or \"xml:lang\" attributes to the \"<html>\" or \"<body>\" element",
+          "pullRequest": 61
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "8669490a8d0f83ddeac2e2fcf2189252c5413aa1cf4db0f0e1271e8bd84073c6"
+        }
+      },
+      "tags": [
+        "proof-receipt",
+        "omega-evidence-proof/v0",
+        "nighttrace/night6",
+        "warning",
+        "night6",
+        "ready-for-review"
+      ]
+    }
+  ]
+}

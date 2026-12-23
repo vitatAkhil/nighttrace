@@ -1,0 +1,63 @@
+{
+  "id": "pkg-eslint",
+  "kind": "package-update",
+  "title": "Update eslint from 8.57.1 to 9.39.5",
+  "riskScore": 40,
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "status": "gave-up",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "exitCode": 1
+    },
+    {
+      "round": 2,
+      "exitCode": 0,
+      "sessionId": "sess_cc6f8e1bbb6d3378"
+    },
+    {
+      "round": 3,
+      "exitCode": 0,
+      "sessionId": "sess_cc6f8e1bbb6d3378"
+    },
+    {
+      "round": 4,
+      "exitCode": 0,
+      "sessionId": "sess_cc6f8e1bbb6d3378"
+    }
+  ],
+  "testResults": [],
+  "omegaResults": [
+    {
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 28999,
+      "summary": "{\"schema_version\":1,\"session_id\":\"sess_cc6f8e1bbb6d3378\",\"outcome\":{\"status\":\"failed\"},\"exit_code\":1,\"exit_classification\":\"failure\",\"final_text\":\"I'll help you update eslint from 8.57.1 to 9.39.5 and"
+    },
+    {
+      "status": "succeeded",
+      "exitCode": 0,
+      "durationMs": 7843,
+      "summary": "{\"schema_version\":1,\"session_id\":\"sess_cc6f8e1bbb6d3378\",\"outcome\":{\"status\":\"completed\"},\"exit_code\":0,\"exit_classification\":\"success\",\"turn_ids\":[\"turn-2\"],\"final_text\":\"Now let's test if the lint c"
+    },
+    {
+      "status": "succeeded",
+      "exitCode": 0,
+      "durationMs": 19792,
+      "summary": "{\"schema_version\":1,\"session_id\":\"sess_cc6f8e1bbb6d3378\",\"outcome\":{\"status\":\"completed\"},\"exit_code\":0,\"exit_classification\":\"success\",\"turn_ids\":[\"turn-3\"],\"final_text\":\"Now let's test the lint comm"
+    },
+    {
+      "status": "succeeded",
+      "exitCode": 0,
+      "durationMs": 17886,
+      "summary": "{\"schema_version\":1,\"session_id\":\"sess_cc6f8e1bbb6d3378\",\"outcome\":{\"status\":\"completed\"},\"exit_code\":0,\"exit_classification\":\"success\",\"turn_ids\":[\"turn-4\"],\"final_text\":\"Great! The tests are passing"
+    }
+  ],
+  "gaveUpReason": "max rounds reached"
+}

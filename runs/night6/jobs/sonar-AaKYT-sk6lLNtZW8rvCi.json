@@ -1,0 +1,16 @@
+{
+  "id": "sonar-AaKYT-sk6lLNtZW8rvCi",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube BUG (MAJOR): Group parts of the regex together to make the intended operator precedence explicit.",
+  "files": [
+    "src/utils/number.js"
+  ],
+  "done": "SonarQube issue AaKYT-sk6lLNtZW8rvCi is resolved",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "instructions": "Fix the SonarQube BUG issue \"Group parts of the regex together to make the intended operator precedence explicit.\" in src/utils/number.js. Make the minimal change needed. Run all tests to ensure no regressions.",
+  "riskScore": 40,
+  "reason": "SonarQube issue AaKYT-sk6lLNtZW8rvCi"
+}

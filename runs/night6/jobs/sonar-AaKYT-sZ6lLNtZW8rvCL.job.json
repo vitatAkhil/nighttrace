@@ -1,0 +1,62 @@
+{
+  "id": "sonar-AaKYT-sZ6lLNtZW8rvCL",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+  "riskScore": 35,
+  "files": [
+    "src/utils/bignumber/formatter.js"
+  ],
+  "status": "gave-up",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "exitCode": 0
+    },
+    {
+      "round": 2,
+      "exitCode": 0,
+      "sessionId": "sess_d9413b0041a79897"
+    },
+    {
+      "round": 3,
+      "exitCode": 1,
+      "sessionId": "sess_d9413b0041a79897"
+    },
+    {
+      "round": 4,
+      "exitCode": 0,
+      "sessionId": "sess_d9413b0041a79897"
+    }
+  ],
+  "testResults": [],
+  "omegaResults": [
+    {
+      "status": "succeeded",
+      "exitCode": 0,
+      "durationMs": 24026,
+      "summary": "{\"schema_version\":1,\"session_id\":\"sess_d9413b0041a79897\",\"outcome\":{\"status\":\"completed\"},\"exit_code\":0,\"exit_classification\":\"success\",\"turn_ids\":[\"turn-1\"],\"final_text\":\"Let me run a test to underst"
+    },
+    {
+      "status": "succeeded",
+      "exitCode": 0,
+      "durationMs": 4267,
+      "summary": "{\"schema_version\":1,\"session_id\":\"sess_d9413b0041a79897\",\"outcome\":{\"status\":\"completed\"},\"exit_code\":0,\"exit_classification\":\"success\",\"turn_ids\":[\"turn-2\"],\"final_text\":\"Let me analyze what this reg"
+    },
+    {
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 12305,
+      "summary": "{\"schema_version\":1,\"session_id\":\"sess_d9413b0041a79897\",\"outcome\":{\"status\":\"failed\"},\"exit_code\":1,\"exit_classification\":\"failure\",\"final_text\":\"Looking at the regex more carefully:\\n\\n```javascript"
+    },
+    {
+      "status": "succeeded",
+      "exitCode": 0,
+      "durationMs": 10972,
+      "summary": "{\"schema_version\":1,\"session_id\":\"sess_d9413b0041a79897\",\"outcome\":{\"status\":\"completed\"},\"exit_code\":0,\"exit_classification\":\"success\",\"turn_ids\":[\"turn-4\"],\"final_text\":\"Now I'll make the correct fi"
+    }
+  ],
+  "gaveUpReason": "max rounds reached"
+}

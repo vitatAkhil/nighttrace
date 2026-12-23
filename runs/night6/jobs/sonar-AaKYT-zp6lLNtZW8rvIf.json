@@ -1,0 +1,16 @@
+{
+  "id": "sonar-AaKYT-zp6lLNtZW8rvIf",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube VULNERABILITY (CRITICAL): Make sure that this dynamic injection or execution of code is safe.",
+  "files": [
+    "test/node-tests/docExpectations.js"
+  ],
+  "done": "SonarQube issue AaKYT-zp6lLNtZW8rvIf is resolved",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "instructions": "Fix the SonarQube VULNERABILITY issue \"Make sure that this dynamic injection or execution of code is safe.\" in test/node-tests/docExpectations.js. Make the minimal change needed. Run all tests to ensure no regressions.",
+  "riskScore": 65,
+  "reason": "SonarQube issue AaKYT-zp6lLNtZW8rvIf"
+}

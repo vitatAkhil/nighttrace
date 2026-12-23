@@ -1,0 +1,21 @@
+{
+  "id": "sonar-AaKYT-q96lLNtZW8rvB3",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube BUG (MAJOR): Correct one of the identical sub-expressions on both sides of operator \"&&\"",
+  "riskScore": 40,
+  "files": [
+    "src/expression/node/RangeNode.js"
+  ],
+  "status": "already-fixed",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "exitCode": 0
+    }
+  ],
+  "testResults": [],
+  "gaveUpReason": "Tirion made no change"
+}

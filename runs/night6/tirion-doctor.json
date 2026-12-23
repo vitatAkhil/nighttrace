@@ -1,0 +1,58 @@
+{
+  "version": "0.5.0.983",
+  "checks": 54,
+  "ok": 49,
+  "warnings": 5,
+  "failures": 0,
+  "needed": [
+    {
+      "name": "config",
+      "status": "ok"
+    },
+    {
+      "name": "network",
+      "status": "ok"
+    },
+    {
+      "name": "provider:ollama",
+      "status": "ok"
+    },
+    {
+      "name": "providers",
+      "status": "ok"
+    },
+    {
+      "name": "session_store",
+      "status": "ok"
+    },
+    {
+      "name": "state_store",
+      "status": "ok"
+    },
+    {
+      "name": "network:ollama",
+      "status": "ok"
+    },
+    {
+      "name": "git",
+      "status": "ok"
+    },
+    {
+      "name": "sandbox",
+      "status": "ok"
+    },
+    {
+      "name": "sandbox:binary",
+      "status": "ok"
+    },
+    {
+      "name": "sandbox:userns",
+      "status": "ok"
+    },
+    {
+      "name": "sandbox:start",
+      "status": "ok"
+    }
+  ],
+  "otherFailed": []
+}

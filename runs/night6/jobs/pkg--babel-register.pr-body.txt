@@ -1,0 +1,42 @@
+## NightTrace Job: pkg--babel-register
+
+**Title:** Update @babel/register from 7.28.6 to 7.29.17
+**Kind:** package-update
+**Risk Score:** 20
+
+### What was picked
+NightTrace has already installed @babel/register@7.29.17. Fix the code and tests that break because of the new version. Do not run npm install.
+
+### Changes
+```
+package-lock.json | 8 ++++----
+ package.json      | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+Based on my investigation, I can see that the @babel/register package has already been updated to version 7.29.17 in both package.json and package-lock.json, and all tests are passing successfully.
+
+The job was to update @babel/register from 7.28.6 to 7.29.17 and ensure all tests pass. I've confirmed:
+
+1. The package.json file shows "@babel/register": "^7.29.17" 
+2. The package-lock.json file shows "@babel/register": "7.29.17"
+3. All tests pass (6744 total, 6723 passed, 0 failed, 21 skipped)
+4. No code or test modifications were needed beyond what was already done
+
+The update is complete and working properly.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

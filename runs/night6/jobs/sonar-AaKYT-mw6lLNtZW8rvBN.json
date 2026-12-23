@@ -1,0 +1,16 @@
+{
+  "id": "sonar-AaKYT-mw6lLNtZW8rvBN",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube BUG (MAJOR): Remove this \"!==\" check; it will always be true. Did you mean to use \"!=\"?",
+  "files": [
+    "src/function/arithmetic/mod.js"
+  ],
+  "done": "SonarQube issue AaKYT-mw6lLNtZW8rvBN is resolved",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "instructions": "Fix the SonarQube BUG issue \"Remove this \"!==\" check; it will always be true. Did you mean to use \"!=\"?\" in src/function/arithmetic/mod.js. Make the minimal change needed. Run all tests to ensure no regressions.",
+  "riskScore": 40,
+  "reason": "SonarQube issue AaKYT-mw6lLNtZW8rvBN"
+}

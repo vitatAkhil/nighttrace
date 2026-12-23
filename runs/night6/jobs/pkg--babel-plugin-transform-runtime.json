@@ -1,0 +1,19 @@
+{
+  "id": "pkg--babel-plugin-transform-runtime",
+  "kind": "package-update",
+  "title": "Update @babel/plugin-transform-runtime from 7.29.0 to 7.29.20",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "@babel/plugin-transform-runtime is updated to 7.29.20 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "@babel/plugin-transform-runtime",
+  "version": "7.29.20",
+  "instructions": "NightTrace has already installed @babel/plugin-transform-runtime@7.29.20. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 20,
+  "reason": "outdated package @babel/plugin-transform-runtime"
+}

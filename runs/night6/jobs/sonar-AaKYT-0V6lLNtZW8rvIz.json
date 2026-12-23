@@ -1,0 +1,16 @@
+{
+  "id": "sonar-AaKYT-0V6lLNtZW8rvIz",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube VULNERABILITY (CRITICAL): Verify the origin of the received message.",
+  "files": [
+    "examples/browser/webworkers/worker.js"
+  ],
+  "done": "SonarQube issue AaKYT-0V6lLNtZW8rvIz is resolved",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "instructions": "Fix the SonarQube VULNERABILITY issue \"Verify the origin of the received message.\" in examples/browser/webworkers/worker.js. Make the minimal change needed. Run all tests to ensure no regressions.",
+  "riskScore": 65,
+  "reason": "SonarQube issue AaKYT-0V6lLNtZW8rvIz"
+}

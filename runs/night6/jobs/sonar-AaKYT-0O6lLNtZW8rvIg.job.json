@@ -1,0 +1,62 @@
+{
+  "id": "sonar-AaKYT-0O6lLNtZW8rvIg",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube BUG (MAJOR): Do not check floating point equality or inequality with exact values, use a range instead.",
+  "riskScore": 40,
+  "files": [
+    "test/typescript-tests/testTypes.ts"
+  ],
+  "status": "gave-up",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "exitCode": 0
+    },
+    {
+      "round": 2,
+      "exitCode": 0,
+      "sessionId": "sess_95cc443973978c73"
+    },
+    {
+      "round": 3,
+      "exitCode": 0,
+      "sessionId": "sess_95cc443973978c73"
+    },
+    {
+      "round": 4,
+      "exitCode": 0,
+      "sessionId": "sess_95cc443973978c73"
+    }
+  ],
+  "testResults": [],
+  "omegaResults": [
+    {
+      "status": "succeeded",
+      "exitCode": 0,
+      "durationMs": 12672,
+      "summary": "{\"schema_version\":1,\"session_id\":\"sess_95cc443973978c73\",\"outcome\":{\"status\":\"completed\"},\"exit_code\":0,\"exit_classification\":\"success\",\"turn_ids\":[\"turn-1\"],\"final_text\":\"Let me look more closely at "
+    },
+    {
+      "status": "succeeded",
+      "exitCode": 0,
+      "durationMs": 15038,
+      "summary": "{\"schema_version\":1,\"session_id\":\"sess_95cc443973978c73\",\"outcome\":{\"status\":\"completed\"},\"exit_code\":0,\"exit_classification\":\"success\",\"turn_ids\":[\"turn-2\"],\"final_text\":\"Let me run a more specific t"
+    },
+    {
+      "status": "succeeded",
+      "exitCode": 0,
+      "durationMs": 7457,
+      "summary": "{\"schema_version\":1,\"session_id\":\"sess_95cc443973978c73\",\"outcome\":{\"status\":\"completed\"},\"exit_code\":0,\"exit_classification\":\"success\",\"turn_ids\":[\"turn-3\"],\"final_text\":\"Let me take a different appr"
+    },
+    {
+      "status": "succeeded",
+      "exitCode": 0,
+      "durationMs": 3209,
+      "summary": "{\"schema_version\":1,\"session_id\":\"sess_95cc443973978c73\",\"outcome\":{\"status\":\"completed\"},\"exit_code\":0,\"exit_classification\":\"success\",\"turn_ids\":[\"turn-4\"],\"final_text\":\"Let me run the actual tests "
+    }
+  ],
+  "gaveUpReason": "max rounds reached"
+}

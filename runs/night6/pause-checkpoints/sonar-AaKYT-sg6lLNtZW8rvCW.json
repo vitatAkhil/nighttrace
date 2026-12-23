@@ -1,0 +1,82 @@
+{
+  "workflowRunId": "workflow_run_53f7e232-d3eb-4e00-8d24-11720f7b0fd9",
+  "checkpoint": {
+    "id": "workflow_checkpoint_7d5af520-018e-4897-b5b9-9570d023e762",
+    "phase": "waiting",
+    "superstep": 1,
+    "createdAt": "2026-12-22T16:35:25.860Z",
+    "completedNodeIds": [
+      "input"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "pause"
+    ],
+    "matchedEdgeIds": [
+      "input-pause"
+    ],
+    "nextNodeIds": [
+      "pause"
+    ],
+    "state": {
+      "input": {
+        "reason": "the pull request is open and NightTrace may not merge it"
+      },
+      "nodes": {
+        "input": {
+          "reason": "the pull request is open and NightTrace may not merge it"
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-22T16:35:25.859Z",
+          "endedAt": "2026-12-22T16:35:25.860Z",
+          "input": {
+            "reason": "the pull request is open and NightTrace may not merge it"
+          },
+          "output": {
+            "reason": "the pull request is open and NightTrace may not merge it"
+          }
+        },
+        {
+          "nodeId": "pause",
+          "kind": "approval",
+          "status": "waiting",
+          "superstep": 1,
+          "startedAt": "2026-12-22T16:35:25.860Z",
+          "endedAt": "2026-12-22T16:35:25.860Z",
+          "input": {
+            "reason": "the pull request is open and NightTrace may not merge it"
+          },
+          "output": {
+            "waiting": {
+              "kind": "approval",
+              "nodeId": "pause",
+              "reason": "the pull request is open and NightTrace may not merge it",
+              "approvalId": "pause",
+              "expiresAt": "2026-12-25T16:35:25.860Z",
+              "input": {
+                "reason": "the pull request is open and NightTrace may not merge it"
+              }
+            }
+          },
+          "waiting": {
+            "kind": "approval",
+            "nodeId": "pause",
+            "reason": "the pull request is open and NightTrace may not merge it",
+            "approvalId": "pause",
+            "expiresAt": "2026-12-25T16:35:25.860Z",
+            "input": {
+              "reason": "the pull request is open and NightTrace may not merge it"
+            }
+          }
+        }
+      ]
+    },
+    "graphFingerprint": "d342ca3e6270f007bc743fe28bb4be24b34cdd81367f61b87db6d9ba0b0baa2c"
+  }
+}

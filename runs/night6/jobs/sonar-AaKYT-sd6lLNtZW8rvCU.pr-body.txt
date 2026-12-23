@@ -1,0 +1,30 @@
+## NightTrace Job: sonar-AaKYT-sd6lLNtZW8rvCU
+
+**Title:** Fix SonarQube BUG (CRITICAL): Provide a compare function that depends on "String.localeCompare", to reliably sort elements alphabetically.
+**Kind:** issue-fix
+**Risk Score:** 50
+
+### What was picked
+Fix the SonarQube BUG issue "Provide a compare function that depends on "String.localeCompare", to reliably sort elements alphabetically." in src/utils/factory.js. Make the minimal change needed. Run all tests to ensure no regressions.
+
+### Changes
+```
+src/utils/factory.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

@@ -1,0 +1,19 @@
+{
+  "id": "pkg-eslint-plugin-mocha",
+  "kind": "package-update",
+  "title": "Update eslint-plugin-mocha from 10.5.0 to 12.0.2",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "eslint-plugin-mocha is updated to 12.0.2 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "eslint-plugin-mocha",
+  "version": "12.0.2",
+  "instructions": "NightTrace has already installed eslint-plugin-mocha@12.0.2. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 50,
+  "reason": "outdated package eslint-plugin-mocha"
+}

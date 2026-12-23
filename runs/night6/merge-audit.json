@@ -1,0 +1,695 @@
+[
+  {
+    "repo": "vitatAkhil/mathjs",
+    "pr": 14,
+    "jobId": "pkg-ndarray",
+    "mergeSha": "555e2caa547d6487cf9de2e5ab91c86e54e68b19",
+    "title": "nighttrace(pkg-ndarray): Update ndarray from 1.0.19 to 1.1.1",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "NOT_APPLICABLE",
+        "detail": "the job was not for a SonarQube issue"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on bb3df0b"
+      },
+      "testsReach": {
+        "state": "NOT_APPLICABLE",
+        "detail": "the merge changed no code file"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The ndarray dependency was updated from 1.0.19 to 1.1.1, which is a minor version bump that should not introduce breaking changes."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T23:30:45.641Z"
+  },
+  {
+    "repo": "vitatAkhil/mathjs",
+    "pr": 15,
+    "jobId": "pkg-prettier",
+    "mergeSha": "373ecee9e0a7712d011680b1dfd580ed1c8d50e2",
+    "title": "nighttrace(pkg-prettier): Update prettier from 3.10.1 to 3.10.3",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "NOT_APPLICABLE",
+        "detail": "the job was not for a SonarQube issue"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on bb3df0b"
+      },
+      "testsReach": {
+        "state": "NOT_APPLICABLE",
+        "detail": "the merge changed no code file"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: This is a standard dependency update that properly maintains backward compatibility and follows semantic versioning practices."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T23:30:35.595Z"
+  },
+  {
+    "repo": "vitatAkhil/mathjs",
+    "pr": 16,
+    "jobId": "sonar-AaKYT-sV6lLNtZW8rvCJ",
+    "mergeSha": "f670b0f12d292a9c7f069de7b43f616e63e2131c",
+    "title": "nighttrace(sonar-AaKYT-sV6lLNtZW8rvCJ): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.isNaN` over `isNaN`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on bb3df0b"
+      },
+      "testsReach": {
+        "state": "NOT_RUN",
+        "detail": "the tests already fail at the checkout's commit, before anything is broken"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change replaces isNaN with Number.isNaN, which is a more reliable way to check for NaN values."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 3,
+    "auditedAt": "2026-12-22T23:30:16.776Z"
+  },
+  {
+    "repo": "vitatAkhil/mathjs",
+    "pr": 17,
+    "jobId": "sonar-AaKYT-sk6lLNtZW8rvCd",
+    "mergeSha": "a9bc462f8094936948f06f9bf96909bdfd3df2d3",
+    "title": "nighttrace(sonar-AaKYT-sk6lLNtZW8rvCd): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.isNaN` over `isNaN`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on bb3df0b"
+      },
+      "testsReach": {
+        "state": "NOT_RUN",
+        "detail": "the tests already fail at the checkout's commit, before anything is broken"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The changes consistently replace `isNaN(value)` with `Number.isNaN(value)` for better clarity and to adhere to SonarQube's CODE_SMELL recommendation."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 3,
+    "auditedAt": "2026-12-22T22:14:23.116Z"
+  },
+  {
+    "repo": "vitatAkhil/mathjs",
+    "pr": 18,
+    "jobId": "sonar-AaKYT-0O6lLNtZW8rvIo",
+    "mergeSha": "153330e7680714b52fa8a8b02986a512aabe9c69",
+    "title": "nighttrace(sonar-AaKYT-0O6lLNtZW8rvIo): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on bb3df0b"
+      },
+      "testsReach": {
+        "state": "NOT_RUN",
+        "detail": "the tests already fail at the checkout's commit, before anything is broken"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change replaces global NaN with Number.NaN for consistency with SonarQube's CODE_SMELL recommendation, but functionally equivalent."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 3,
+    "auditedAt": "2026-12-22T22:14:09.870Z"
+  },
+  {
+    "repo": "vitatAkhil/mathjs",
+    "pr": 19,
+    "jobId": "sonar-AaKYT-sf6lLNtZW8rvCV",
+    "mergeSha": "897f85cd0a85ef78289ea2518092045827ad2034",
+    "title": "nighttrace(sonar-AaKYT-sf6lLNtZW8rvCV): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on bb3df0b"
+      },
+      "testsReach": {
+        "state": "NOT_RUN",
+        "detail": "the tests already fail at the checkout's commit, before anything is broken"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change replaces NaN with Number.NaN in src/utils/bigint.js, which is a stylistic improvement for consistency and clarity without changing functionality."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 3,
+    "auditedAt": "2026-12-22T21:11:25.617Z"
+  },
+  {
+    "repo": "vitatAkhil/mathjs",
+    "pr": 20,
+    "jobId": "sonar-AaKYT-qz6lLNtZW8rvBw",
+    "mergeSha": "b8cfc1ed30f35a551f786a7ac4e21f85e0f7ae87",
+    "title": "nighttrace(sonar-AaKYT-qz6lLNtZW8rvBw): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.isNaN` over `isNaN`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on bb3df0b"
+      },
+      "testsReach": {
+        "state": "NOT_RUN",
+        "detail": "the tests already fail at the checkout's commit, before anything is broken"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change correctly addresses the SonarQube CODE_SMELL by using Number.isNaN instead of isNaN for better code quality."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 3,
+    "auditedAt": "2026-12-22T20:40:27.712Z"
+  },
+  {
+    "repo": "vitatAkhil/mathjs",
+    "pr": 21,
+    "jobId": "sonar-AaKYT-q26lLNtZW8rvBy",
+    "mergeSha": "170ee3bb73fc75692af72ed60049c9617af5b3d2",
+    "title": "nighttrace(sonar-AaKYT-q26lLNtZW8rvBy): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.isNaN` over `isNaN`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on bb3df0b"
+      },
+      "testsReach": {
+        "state": "NOT_RUN",
+        "detail": "the tests already fail at the checkout's commit, before anything is broken"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change correctly replaces isNaN with Number.isNaN for better consistency and predictability."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 3,
+    "auditedAt": "2026-12-22T20:40:15.067Z"
+  },
+  {
+    "repo": "vitatAkhil/mathjs",
+    "pr": 22,
+    "jobId": "pkg--typescript-eslint-eslint-plugin",
+    "mergeSha": "fb2fea4cd2a4babf2a4b01d4c085f8250a403c29",
+    "title": "nighttrace(pkg--typescript-eslint-eslint-plugin): Update @typescript-eslint/eslint-plugin from 8.73.0 to 8.77.0",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "NOT_APPLICABLE",
+        "detail": "the job was not for a SonarQube issue"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on bb3df0b"
+      },
+      "testsReach": {
+        "state": "NOT_APPLICABLE",
+        "detail": "the merge changed no code file"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: This is a routine dependency update that maintains version consistency across the @typescript-eslint ecosystem without introducing functional code changes."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 1,
+    "auditedAt": "2026-12-22T19:36:56.986Z"
+  },
+  {
+    "repo": "vitatAkhil/mathjs",
+    "pr": 23,
+    "jobId": "sonar-AaKYT-qz6lLNtZW8rvBx",
+    "mergeSha": "34c06d299c9c20c1d653360fbb0a540fc55d0eb7",
+    "title": "nighttrace(sonar-AaKYT-qz6lLNtZW8rvBx): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on bb3df0b"
+      },
+      "testsReach": {
+        "state": "NOT_RUN",
+        "detail": "the tests already fail at the merge commit, before anything is broken"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change from NaN to Number.NaN is a valid JavaScript best practice that improves code clarity and consistency."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 3,
+    "auditedAt": "2026-12-22T19:06:10.162Z"
+  },
+  {
+    "repo": "vitatAkhil/mathjs",
+    "pr": 24,
+    "jobId": "sonar-AaKYT-q26lLNtZW8rvBz",
+    "mergeSha": "96cb0f9fbd4ad967307fae2cb7546607eee6680e",
+    "title": "nighttrace(sonar-AaKYT-q26lLNtZW8rvBz): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on bb3df0b"
+      },
+      "testsReach": {
+        "state": "NOT_RUN",
+        "detail": "the tests already fail at the merge commit, before anything is broken"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change replaces NaN with Number.NaN, which is a minor stylistic improvement for consistency."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 3,
+    "auditedAt": "2026-12-22T19:05:56.337Z"
+  },
+  {
+    "repo": "vitatAkhil/mathjs",
+    "pr": 25,
+    "jobId": "sonar-AaKYT-rI6lLNtZW8rvB5",
+    "mergeSha": "0335ca86ed9dfd4745bd28993d2a6f2ad05a2279",
+    "title": "nighttrace(sonar-AaKYT-rI6lLNtZW8rvB5): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on bb3df0b"
+      },
+      "testsReach": {
+        "state": "NOT_RUN",
+        "detail": "the tests already fail at the merge commit, before anything is broken"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change replaces `parseInt` with `Number.parseInt` in a single instance, which is a minor stylistic improvement without functional impact."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 3,
+    "auditedAt": "2026-12-22T19:05:37.379Z"
+  },
+  {
+    "repo": "vitatAkhil/mathjs",
+    "pr": 26,
+    "jobId": "sonar-AaKYT-qH6lLNtZW8rvBq",
+    "mergeSha": "f5ae85963b8e5be5a7895e5651fb706dbc4d8937",
+    "title": "nighttrace(sonar-AaKYT-qH6lLNtZW8rvBq): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on bb3df0b"
+      },
+      "testsReach": {
+        "state": "NOT_RUN",
+        "detail": "the tests already fail at the merge commit, before anything is broken"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The changes replace global NaN with Number.NaN for better code clarity and consistency, maintaining identical functionality."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 3,
+    "auditedAt": "2026-12-22T17:31:44.771Z"
+  },
+  {
+    "repo": "vitatAkhil/mathjs",
+    "pr": 27,
+    "jobId": "sonar-AaKYT-pR6lLNtZW8rvBf",
+    "mergeSha": "0b3209081fc367b3a7844fc64622231d00fbe196",
+    "title": "nighttrace(sonar-AaKYT-pR6lLNtZW8rvBf): Fix SonarQube CODE_SMELL (MINOR): Do not use an object literal as default for parameter `options`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on bb3df0b"
+      },
+      "testsReach": {
+        "state": "NOT_RUN",
+        "detail": "the tests already fail at the merge commit, before anything is broken"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change correctly addresses the SonarQube CODE_SMELL by avoiding the use of an object literal as a default parameter value."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 3,
+    "auditedAt": "2026-12-22T17:31:32.275Z"
+  },
+  {
+    "repo": "vitatAkhil/mathjs",
+    "pr": 28,
+    "jobId": "sonar-AaKYT-rh6lLNtZW8rvCD",
+    "mergeSha": "098404754b196a229cf7e00d4e394ce13b2d5182",
+    "title": "nighttrace(sonar-AaKYT-rh6lLNtZW8rvCD): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on bb3df0b"
+      },
+      "testsReach": {
+        "state": "NOT_RUN",
+        "detail": "the tests already fail at the merge commit, before anything is broken"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change aligns with SonarQube's CODE_SMELL (MINOR) recommendation by preferring Number.parseInt over parseInt, without altering functionality."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 3,
+    "auditedAt": "2026-12-22T17:31:19.607Z"
+  },
+  {
+    "repo": "vitatAkhil/mathjs",
+    "pr": 29,
+    "jobId": "sonar-AaKYT-rY6lLNtZW8rvB8",
+    "mergeSha": "dc5cfa896b1e18d6266c1c3697de5f062920eed0",
+    "title": "nighttrace(sonar-AaKYT-rY6lLNtZW8rvB8): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseFloat` over `parseFloat`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on bb3df0b"
+      },
+      "testsReach": {
+        "state": "NOT_RUN",
+        "detail": "the tests already fail at the merge commit, before anything is broken"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change is a minor refactor that improves code clarity by explicitly using Number.parseFloat instead of the global parseFloat function, which aligns with SonarQube's CODE_SMELL recommendation."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 3,
+    "auditedAt": "2026-12-22T17:25:08.566Z"
+  },
+  {
+    "repo": "vitatAkhil/mathjs",
+    "pr": 30,
+    "jobId": "sonar-AaKYT-sw6lLNtZW8rvCr",
+    "mergeSha": "cb37688f92280a4d5defcca0592c1575b80721b1",
+    "title": "nighttrace(sonar-AaKYT-sw6lLNtZW8rvCr): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on bb3df0b"
+      },
+      "testsReach": {
+        "state": "NOT_RUN",
+        "detail": "the tests already fail at the merge commit, before anything is broken"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change replaces direct `NaN` with `Number.NaN`, which is a minor stylistic improvement per SonarQube guidelines and does not alter functionality."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 3,
+    "auditedAt": "2026-12-22T17:24:56.033Z"
+  },
+  {
+    "repo": "vitatAkhil/mathjs",
+    "pr": 31,
+    "jobId": "sonar-AaKYT-nk6lLNtZW8rvBQ",
+    "mergeSha": "df2da50ee391f9ff7104b49dd916007f1074f4ba",
+    "title": "nighttrace(sonar-AaKYT-nk6lLNtZW8rvBQ): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on bb3df0b"
+      },
+      "testsReach": {
+        "state": "NOT_RUN",
+        "detail": "the tests already fail at the merge commit, before anything is broken"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change is a minor stylistic improvement that uses Number.NaN instead of NaN, maintaining identical functionality."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 3,
+    "auditedAt": "2026-12-22T17:24:43.279Z"
+  },
+  {
+    "repo": "vitatAkhil/mathjs",
+    "pr": 32,
+    "jobId": "sonar-AaKYT-rX6lLNtZW8rvB6",
+    "mergeSha": "376273978989ee1c64d773db450b72d86c9e4bec",
+    "title": "nighttrace(sonar-AaKYT-rX6lLNtZW8rvB6): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseFloat` over `parseFloat`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on bb3df0b"
+      },
+      "testsReach": {
+        "state": "NOT_RUN",
+        "detail": "the tests already fail at the merge commit, before anything is broken"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change replaces parseFloat with Number.parseFloat which is functionally equivalent and aligns with SonarQube's CODE_SMELL recommendation."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 3,
+    "auditedAt": "2026-12-22T16:47:11.613Z"
+  },
+  {
+    "repo": "vitatAkhil/mathjs",
+    "pr": 33,
+    "jobId": "sonar-AaKYT-pU6lLNtZW8rvBg",
+    "mergeSha": "b688c90d809670e1973a519140c5a5ed08a9e02b",
+    "title": "nighttrace(sonar-AaKYT-pU6lLNtZW8rvBg): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseFloat` over `parseFloat`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on bb3df0b"
+      },
+      "testsReach": {
+        "state": "NOT_RUN",
+        "detail": "the tests already fail at the merge commit, before anything is broken"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The changes replace parseFloat with Number.parseFloat, which is a more explicit and preferred way to parse floats in JavaScript according to SonarQube's CODE_SMELL (MINOR) recommendation."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 3,
+    "auditedAt": "2026-12-22T16:46:58.900Z"
+  },
+  {
+    "repo": "vitatAkhil/mathjs",
+    "pr": 34,
+    "jobId": "sonar-AaKYT-sc6lLNtZW8rvCM",
+    "mergeSha": "bb3df0b983839f273e8bedc3deec2d5e09c1a71f",
+    "title": "nighttrace(sonar-AaKYT-sc6lLNtZW8rvCM): Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.",
+    "checks": {
+      "guards": {
+        "state": "PASS",
+        "detail": "no guard and no lesson of today stops it"
+      },
+      "issueClosed": {
+        "state": "PASS",
+        "detail": "SonarQube says CLOSED, FIXED"
+      },
+      "mainGate": {
+        "state": "FAIL",
+        "detail": "main's gate is red on bb3df0b"
+      },
+      "testsReach": {
+        "state": "NOT_RUN",
+        "detail": "the tests already fail at the merge commit, before anything is broken"
+      },
+      "purpose": {
+        "state": "PASS",
+        "detail": "Tirion found nothing against the code's purpose: The change replaces NaN with Number.NaN in multiple functions, which is a minor stylistic improvement that does not alter functionality."
+      }
+    },
+    "verdict": "UNKNOWN",
+    "needsRevert": false,
+    "tries": 3,
+    "auditedAt": "2026-12-22T16:46:46.593Z"
+  }
+]

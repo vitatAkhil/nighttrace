@@ -1,0 +1,24 @@
+2026-12-22T16:04:48+00:00 pull-the-plug test: waiting 20 minutes
+2026-12-22T16:38:18+00:00 night process 482414, Tirion fixing a job as process 531413. Running now:
+ 482414  482414 node --env-file-if-exists=.env dist/cli.js --target /home/viratakhil/mathjs
+ 531413  531413 /usr/bin/bwrap --symlink usr/bin /bin --dev-bind /boot /boot --dev-bind /dev /dev --dev-bind /etc /etc --ro-bind /init /init --symlink usr/lib /
+ 531414  531414 /home/viratakhil/.local/bin/tirion --prompt @/home/viratakhil/nightcrew/runs/night6/jobs/sonar-AaKYT-mw6lLNtZW8rvBN.prompt.txt --cd /home/virata
+ 532929  531414 /home/viratakhil/.local/bin/tirion __tirion_session_network
+ 533441  533441 /usr/bin/bwrap --die-with-parent --new-session --unshare-user --unshare-ipc --ro-bind / / --dev /dev --bind /home/viratakhil/.bun /home/viratakh
+ 533443  533443 /bin/bash -c { npm run test:src -- test/unit-tests/function/arithmetic/mod.test.js && __tirion_check_status=0 || __tirion_check_status=$?; { pri
+ 533444  533443 npm run test:src test/unit-tests/function/arithmetic/mod.test.js
+ 533465  533443 sh -c mocha test/unit-tests test/unit-tests/function/arithmetic/mod.test.js
+ 533466  533443 node /home/viratakhil/mathjs/node_modules/.bin/mocha test/unit-tests test/unit-tests/function/arithmetic/mod.test.js
+2026-12-22T16:38:18+00:00 last lines of the night log before the kill:
+2026-12-22T22:07:15+05:30, Jobs, sonar-AaKYT-mw6lLNtZW8rvBN: step branch
+2026-12-22T22:07:16+05:30, Jobs, sonar-AaKYT-mw6lLNtZW8rvBN: step fix
+2026-12-22T22:07:16+05:30, Fixer, sonar-AaKYT-mw6lLNtZW8rvBN: round 1
+2026-12-22T16:38:18+00:00 PLUG PULLED: sent SIGKILL to the night process and the 8 programs under it, at once
+2026-12-22T16:38:21+00:00 programs still running after the kill: 0
+2026-12-22T16:38:51+00:00 the night started again as process 533662
+2026-12-22T16:39:51+00:00 night log after the restart:
+2026-12-22T22:08:51+05:30, Jobs, sonar-AaKYT-mw6lLNtZW8rvBN: resume at fix
+2026-12-22T22:08:51+05:30, Jobs, sonar-AaKYT-mw6lLNtZW8rvBN: step fix
+2026-12-22T22:08:51+05:30, Fixer, sonar-AaKYT-mw6lLNtZW8rvBN: carries on in its Tirion session nt-night6-sonar-AaKYT-mw6lLNtZW8rvBN-4e184080 after the stop
+2026-12-22T22:08:51+05:30, Fixer, sonar-AaKYT-mw6lLNtZW8rvBN: round 1
+2026-12-22T22:09:06+05:30, Fixer, sonar-AaKYT-mw6lLNtZW8rvBN: round 2

@@ -1,0 +1,19 @@
+{
+  "id": "pkg-eslint",
+  "kind": "package-update",
+  "title": "Update eslint from 8.57.1 to 9.39.5",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "eslint is updated to 9.39.5 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "eslint",
+  "version": "9.39.5",
+  "instructions": "NightTrace has already installed eslint@9.39.5. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 40,
+  "reason": "outdated package eslint"
+}

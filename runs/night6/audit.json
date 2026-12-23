@@ -1,0 +1,2538 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "entryId": "audit-000000000000-0e502207866a",
+      "recordedAt": "2026-12-22T16:05:41.837Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/pkg--babel-core",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/pkg--babel-core"
+        ],
+        "metadata": {
+          "job": "pkg--babel-core"
+        },
+        "authorizationId": "operation-authorization-0e502207866a8493",
+        "fingerprint": "0e502207866a84933005aa8fc6e636cd0e567d6dcf244d8b176d7505e8bf54fe",
+        "at": "2026-12-22T16:05:41.836Z"
+      },
+      "previousHash": null,
+      "alg": "sha256",
+      "hash": "63284d4a47dd2cfdc28971480f7c19524cd7fcf1ce08e50796e54df081706127"
+    },
+    {
+      "entryId": "audit-000000000001-2ffbbed459b5",
+      "recordedAt": "2026-12-22T16:06:43.159Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "nighttrace/pkg--babel-core",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants push on branch/nighttrace/pkg--babel-core"
+        ],
+        "metadata": {
+          "job": "pkg--babel-core"
+        },
+        "authorizationId": "operation-authorization-2ffbbed459b54a34",
+        "fingerprint": "2ffbbed459b54a34e8085eb5c4e2c1a78076ece4e1b3459d7822c1e01928d77a",
+        "at": "2026-12-22T16:06:43.158Z"
+      },
+      "previousHash": "63284d4a47dd2cfdc28971480f7c19524cd7fcf1ce08e50796e54df081706127",
+      "alg": "sha256",
+      "hash": "d2ec755991698545116ed93e25fbc58a6b764ee448b45363cf1935dad65c3d5c"
+    },
+    {
+      "entryId": "audit-000000000002-1daa521b4cb5",
+      "recordedAt": "2026-12-22T16:06:45.844Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "open",
+        "resource": "pull-request",
+        "resourceId": "nighttrace/pkg--babel-core",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "pull-request",
+          "actions": [
+            "open",
+            "merge"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants open on pull-request/nighttrace/pkg--babel-core"
+        ],
+        "metadata": {
+          "job": "pkg--babel-core"
+        },
+        "authorizationId": "operation-authorization-1daa521b4cb5fa42",
+        "fingerprint": "1daa521b4cb5fa42078b5763cded2a92edf377ab6fd69c9d075c0d59293c263e",
+        "at": "2026-12-22T16:06:45.844Z"
+      },
+      "previousHash": "d2ec755991698545116ed93e25fbc58a6b764ee448b45363cf1935dad65c3d5c",
+      "alg": "sha256",
+      "hash": "7fb00885497555d2e9e3baea0d717f7114779f998851b0cfa1c383fd3fc15c12"
+    },
+    {
+      "entryId": "audit-000000000003-f44547945e55",
+      "recordedAt": "2026-12-22T16:07:59.580Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-nn6lLNtZW8rvBS",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/sonar-AaKYT-nn6lLNtZW8rvBS"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-nn6lLNtZW8rvBS"
+        },
+        "authorizationId": "operation-authorization-f44547945e55720e",
+        "fingerprint": "f44547945e55720e2ae813721c050e71a0da646ee1042eede9cac314852b417c",
+        "at": "2026-12-22T16:07:59.580Z"
+      },
+      "previousHash": "7fb00885497555d2e9e3baea0d717f7114779f998851b0cfa1c383fd3fc15c12",
+      "alg": "sha256",
+      "hash": "23d817e80f569466d9c5f65cb79c7138b4eed1fd1e41326e19682c50346858cd"
+    },
+    {
+      "entryId": "audit-000000000004-e93d49134069",
+      "recordedAt": "2026-12-22T16:08:48.235Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-nn6lLNtZW8rvBS",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants push on branch/nighttrace/sonar-AaKYT-nn6lLNtZW8rvBS"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-nn6lLNtZW8rvBS"
+        },
+        "authorizationId": "operation-authorization-e93d49134069ad77",
+        "fingerprint": "e93d49134069ad77425829cabaec955a15fe8ff2cd5082e236543ffd2da9b9b8",
+        "at": "2026-12-22T16:08:48.234Z"
+      },
+      "previousHash": "23d817e80f569466d9c5f65cb79c7138b4eed1fd1e41326e19682c50346858cd",
+      "alg": "sha256",
+      "hash": "52e8e98fa131cdb90f1a5e479a12992285f06c434d5ae1dd00fb0cd7bede82d6"
+    },
+    {
+      "entryId": "audit-000000000005-ce46991b2986",
+      "recordedAt": "2026-12-22T16:08:51.875Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "open",
+        "resource": "pull-request",
+        "resourceId": "nighttrace/sonar-AaKYT-nn6lLNtZW8rvBS",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "pull-request",
+          "actions": [
+            "open",
+            "merge"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants open on pull-request/nighttrace/sonar-AaKYT-nn6lLNtZW8rvBS"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-nn6lLNtZW8rvBS"
+        },
+        "authorizationId": "operation-authorization-ce46991b29868b6a",
+        "fingerprint": "ce46991b29868b6a04b5064a0d5a9d8adcd36fa5a172a40c6e59919978bcabcd",
+        "at": "2026-12-22T16:08:51.874Z"
+      },
+      "previousHash": "52e8e98fa131cdb90f1a5e479a12992285f06c434d5ae1dd00fb0cd7bede82d6",
+      "alg": "sha256",
+      "hash": "5143a631f4ee3609f294aea2861b1b9660ff9275779f90453f4e45922da689f7"
+    },
+    {
+      "entryId": "audit-000000000006-7d317d6321ba",
+      "recordedAt": "2026-12-22T16:10:06.045Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/pkg-glob",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/pkg-glob"
+        ],
+        "metadata": {
+          "job": "pkg-glob"
+        },
+        "authorizationId": "operation-authorization-7d317d6321ba83d5",
+        "fingerprint": "7d317d6321ba83d5ca2842542a1914723452b1653c562261a0676eb72875dccf",
+        "at": "2026-12-22T16:10:06.045Z"
+      },
+      "previousHash": "5143a631f4ee3609f294aea2861b1b9660ff9275779f90453f4e45922da689f7",
+      "alg": "sha256",
+      "hash": "4124278d42712d8ff5272a72c313283687fdb3b4f75441da7d41ea2f59492dab"
+    },
+    {
+      "entryId": "audit-000000000007-6453ed8baf1b",
+      "recordedAt": "2026-12-22T16:10:59.503Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "nighttrace/pkg-glob",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants push on branch/nighttrace/pkg-glob"
+        ],
+        "metadata": {
+          "job": "pkg-glob"
+        },
+        "authorizationId": "operation-authorization-6453ed8baf1bc15f",
+        "fingerprint": "6453ed8baf1bc15f4931812ba64d6d2d79bf637c065702c31c15b2474f7f31e4",
+        "at": "2026-12-22T16:10:59.503Z"
+      },
+      "previousHash": "4124278d42712d8ff5272a72c313283687fdb3b4f75441da7d41ea2f59492dab",
+      "alg": "sha256",
+      "hash": "68f7ae93ad3a3d83226632abaebdec6a9030b8f1240d794e79f579de32df7744"
+    },
+    {
+      "entryId": "audit-000000000008-1d1876bec79d",
+      "recordedAt": "2026-12-22T16:11:02.259Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "open",
+        "resource": "pull-request",
+        "resourceId": "nighttrace/pkg-glob",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "pull-request",
+          "actions": [
+            "open",
+            "merge"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants open on pull-request/nighttrace/pkg-glob"
+        ],
+        "metadata": {
+          "job": "pkg-glob"
+        },
+        "authorizationId": "operation-authorization-1d1876bec79d90a3",
+        "fingerprint": "1d1876bec79d90a3c745e17dcb7eda2f4e2dcfa75401041157385bc5c03bb25a",
+        "at": "2026-12-22T16:11:02.258Z"
+      },
+      "previousHash": "68f7ae93ad3a3d83226632abaebdec6a9030b8f1240d794e79f579de32df7744",
+      "alg": "sha256",
+      "hash": "fb803c7accf789564441c8d095a285567d7392c799e8c90b59a2e203efd9b6a2"
+    },
+    {
+      "entryId": "audit-000000000009-f21c1b38ba38",
+      "recordedAt": "2026-12-22T16:12:14.515Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/pkg--babel-plugin-transform-optional-catch-binding",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/pkg--babel-plugin-transform-optional-catch-binding"
+        ],
+        "metadata": {
+          "job": "pkg--babel-plugin-transform-optional-catch-binding"
+        },
+        "authorizationId": "operation-authorization-f21c1b38ba38ab7f",
+        "fingerprint": "f21c1b38ba38ab7f646528efe8659d707b055e918ab01f7ea491ce7fd6e051de",
+        "at": "2026-12-22T16:12:14.515Z"
+      },
+      "previousHash": "fb803c7accf789564441c8d095a285567d7392c799e8c90b59a2e203efd9b6a2",
+      "alg": "sha256",
+      "hash": "f7131410d7524bb4d0ab5228dec2203d12d7b90b1ad3702e819a38949dafe9fe"
+    },
+    {
+      "entryId": "audit-000000000010-aa86a08ed556",
+      "recordedAt": "2026-12-22T16:13:15.333Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "nighttrace/pkg--babel-plugin-transform-optional-catch-binding",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants push on branch/nighttrace/pkg--babel-plugin-transform-optional-catch-binding"
+        ],
+        "metadata": {
+          "job": "pkg--babel-plugin-transform-optional-catch-binding"
+        },
+        "authorizationId": "operation-authorization-aa86a08ed556fcee",
+        "fingerprint": "aa86a08ed556fcee10d6bfe37a229d5aecad642a46a7247ac4649e2cc89e694f",
+        "at": "2026-12-22T16:13:15.333Z"
+      },
+      "previousHash": "f7131410d7524bb4d0ab5228dec2203d12d7b90b1ad3702e819a38949dafe9fe",
+      "alg": "sha256",
+      "hash": "e0491865c11bf8dee063733342ae8eb1e49a999d006996297e84ed36d3c44da9"
+    },
+    {
+      "entryId": "audit-000000000011-cb2e7d488b19",
+      "recordedAt": "2026-12-22T16:13:18.452Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "open",
+        "resource": "pull-request",
+        "resourceId": "nighttrace/pkg--babel-plugin-transform-optional-catch-binding",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "pull-request",
+          "actions": [
+            "open",
+            "merge"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants open on pull-request/nighttrace/pkg--babel-plugin-transform-optional-catch-binding"
+        ],
+        "metadata": {
+          "job": "pkg--babel-plugin-transform-optional-catch-binding"
+        },
+        "authorizationId": "operation-authorization-cb2e7d488b197c35",
+        "fingerprint": "cb2e7d488b197c35667960e5554fe3a2ee4f9e6199417d3c331d0801611f96b5",
+        "at": "2026-12-22T16:13:18.452Z"
+      },
+      "previousHash": "e0491865c11bf8dee063733342ae8eb1e49a999d006996297e84ed36d3c44da9",
+      "alg": "sha256",
+      "hash": "b33726c1100db0b98821b2c604f63ef30ffeeb14075e64c6c5a7b8671dcc4219"
+    },
+    {
+      "entryId": "audit-000000000012-18ad3b12035e",
+      "recordedAt": "2026-12-22T16:14:32.383Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/pkg--babel-plugin-transform-runtime",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/pkg--babel-plugin-transform-runtime"
+        ],
+        "metadata": {
+          "job": "pkg--babel-plugin-transform-runtime"
+        },
+        "authorizationId": "operation-authorization-18ad3b12035ec7e9",
+        "fingerprint": "18ad3b12035ec7e970668373b1e2651f86564e898f9f9bd50b25587c08e0ea3c",
+        "at": "2026-12-22T16:14:32.382Z"
+      },
+      "previousHash": "b33726c1100db0b98821b2c604f63ef30ffeeb14075e64c6c5a7b8671dcc4219",
+      "alg": "sha256",
+      "hash": "c68dd86bcac04ff8431ff11259ae7a5395cb778aed19fb7737dba227dce7c3e4"
+    },
+    {
+      "entryId": "audit-000000000013-7353b2f5954b",
+      "recordedAt": "2026-12-22T16:15:28.046Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "nighttrace/pkg--babel-plugin-transform-runtime",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants push on branch/nighttrace/pkg--babel-plugin-transform-runtime"
+        ],
+        "metadata": {
+          "job": "pkg--babel-plugin-transform-runtime"
+        },
+        "authorizationId": "operation-authorization-7353b2f5954bc217",
+        "fingerprint": "7353b2f5954bc2179b34e263ee479362956dc98450b04c19e8b77508f76ccd32",
+        "at": "2026-12-22T16:15:28.045Z"
+      },
+      "previousHash": "c68dd86bcac04ff8431ff11259ae7a5395cb778aed19fb7737dba227dce7c3e4",
+      "alg": "sha256",
+      "hash": "509f49e3db4e40b6bbdbd7d75babd49420abc2674e8409dda4c61d3d39bfdacf"
+    },
+    {
+      "entryId": "audit-000000000014-dc4fe9883d7b",
+      "recordedAt": "2026-12-22T16:15:30.963Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "open",
+        "resource": "pull-request",
+        "resourceId": "nighttrace/pkg--babel-plugin-transform-runtime",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "pull-request",
+          "actions": [
+            "open",
+            "merge"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants open on pull-request/nighttrace/pkg--babel-plugin-transform-runtime"
+        ],
+        "metadata": {
+          "job": "pkg--babel-plugin-transform-runtime"
+        },
+        "authorizationId": "operation-authorization-dc4fe9883d7b8beb",
+        "fingerprint": "dc4fe9883d7b8bebeeb636cfddeef132065677a9eeac376f30667593afcfe3fe",
+        "at": "2026-12-22T16:15:30.963Z"
+      },
+      "previousHash": "509f49e3db4e40b6bbdbd7d75babd49420abc2674e8409dda4c61d3d39bfdacf",
+      "alg": "sha256",
+      "hash": "1bcaae1e0c720d9762db99f478dab3a9f4657b7c98383478907306fd1b4468b8"
+    },
+    {
+      "entryId": "audit-000000000015-459b85341f5f",
+      "recordedAt": "2026-12-22T16:16:11.929Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/pkg--babel-preset-env",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/pkg--babel-preset-env"
+        ],
+        "metadata": {
+          "job": "pkg--babel-preset-env"
+        },
+        "authorizationId": "operation-authorization-459b85341f5fead1",
+        "fingerprint": "459b85341f5fead19d5a828ca4284ed0e77139b9640272c2baa96eb8883824ad",
+        "at": "2026-12-22T16:16:11.929Z"
+      },
+      "previousHash": "1bcaae1e0c720d9762db99f478dab3a9f4657b7c98383478907306fd1b4468b8",
+      "alg": "sha256",
+      "hash": "d2124efdde895ddd3180328bbb210399f585fe7b912e060a30e200b4ac9c35ce"
+    },
+    {
+      "entryId": "audit-000000000016-50a97bc81145",
+      "recordedAt": "2026-12-22T16:22:39.735Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/pkg--babel-register",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/pkg--babel-register"
+        ],
+        "metadata": {
+          "job": "pkg--babel-register"
+        },
+        "authorizationId": "operation-authorization-50a97bc811455e1f",
+        "fingerprint": "50a97bc811455e1fea05cb25940b17b21fa9384a682682a46c9d571c28b9d4ec",
+        "at": "2026-12-22T16:22:39.735Z"
+      },
+      "previousHash": "d2124efdde895ddd3180328bbb210399f585fe7b912e060a30e200b4ac9c35ce",
+      "alg": "sha256",
+      "hash": "f652877b4733748a1aa19680809f2664694713ee6abac9789a2fa87b447b9be1"
+    },
+    {
+      "entryId": "audit-000000000017-f4e3160612b2",
+      "recordedAt": "2026-12-22T16:23:37.674Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "nighttrace/pkg--babel-register",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants push on branch/nighttrace/pkg--babel-register"
+        ],
+        "metadata": {
+          "job": "pkg--babel-register"
+        },
+        "authorizationId": "operation-authorization-f4e3160612b24636",
+        "fingerprint": "f4e3160612b24636d73462cc9368a5602ca16fd8fc93ed608e820f2538a251d9",
+        "at": "2026-12-22T16:23:37.673Z"
+      },
+      "previousHash": "f652877b4733748a1aa19680809f2664694713ee6abac9789a2fa87b447b9be1",
+      "alg": "sha256",
+      "hash": "1f1c04f566a40ae660bf8153d0cb47f535db84df051493fe2ee3b03ba0cf8ea9"
+    },
+    {
+      "entryId": "audit-000000000018-7b37154a1f99",
+      "recordedAt": "2026-12-22T16:23:41.563Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "open",
+        "resource": "pull-request",
+        "resourceId": "nighttrace/pkg--babel-register",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "pull-request",
+          "actions": [
+            "open",
+            "merge"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants open on pull-request/nighttrace/pkg--babel-register"
+        ],
+        "metadata": {
+          "job": "pkg--babel-register"
+        },
+        "authorizationId": "operation-authorization-7b37154a1f99f891",
+        "fingerprint": "7b37154a1f99f8914df4634b75aaa18ff14e013286aa2a124bfa4e70834bca11",
+        "at": "2026-12-22T16:23:41.562Z"
+      },
+      "previousHash": "1f1c04f566a40ae660bf8153d0cb47f535db84df051493fe2ee3b03ba0cf8ea9",
+      "alg": "sha256",
+      "hash": "de60364ea221d3c06a67bfae3dfa87741f7d9771bade166d52c646c376f0a1d1"
+    },
+    {
+      "entryId": "audit-000000000019-3e6e6ceffc62",
+      "recordedAt": "2026-12-22T16:24:22.320Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-2d6lLNtZW8rvJU",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/sonar-AaKYT-2d6lLNtZW8rvJU"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-2d6lLNtZW8rvJU"
+        },
+        "authorizationId": "operation-authorization-3e6e6ceffc62e896",
+        "fingerprint": "3e6e6ceffc62e896db9d652ae560c4d8daca9ec39e5c5a3ad862817ffe3f5c9b",
+        "at": "2026-12-22T16:24:22.320Z"
+      },
+      "previousHash": "de60364ea221d3c06a67bfae3dfa87741f7d9771bade166d52c646c376f0a1d1",
+      "alg": "sha256",
+      "hash": "67183201be981e4b763da09428a247ce04a59381f13302f7838d79fea4ab5b8a"
+    },
+    {
+      "entryId": "audit-000000000020-d0b987dbee7f",
+      "recordedAt": "2026-12-22T16:25:05.975Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-sg6lLNtZW8rvCW",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/sonar-AaKYT-sg6lLNtZW8rvCW"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-sg6lLNtZW8rvCW"
+        },
+        "authorizationId": "operation-authorization-d0b987dbee7fad74",
+        "fingerprint": "d0b987dbee7fad74d2e3062a8a8172ff2fe6154fd7257a4958503200e792852f",
+        "at": "2026-12-22T16:25:05.975Z"
+      },
+      "previousHash": "67183201be981e4b763da09428a247ce04a59381f13302f7838d79fea4ab5b8a",
+      "alg": "sha256",
+      "hash": "d6809b97427dcabd22ef27d71ebd7d5b959234d457c0bbc1bd7cf19d4e5d185c"
+    },
+    {
+      "entryId": "audit-000000000021-79692b6d2561",
+      "recordedAt": "2026-12-22T16:25:55.707Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-sg6lLNtZW8rvCW",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants push on branch/nighttrace/sonar-AaKYT-sg6lLNtZW8rvCW"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-sg6lLNtZW8rvCW"
+        },
+        "authorizationId": "operation-authorization-79692b6d25613e3a",
+        "fingerprint": "79692b6d25613e3ac96847476d9a8e57ba9440b3fcbd99b196f0d5335889f69a",
+        "at": "2026-12-22T16:25:55.706Z"
+      },
+      "previousHash": "d6809b97427dcabd22ef27d71ebd7d5b959234d457c0bbc1bd7cf19d4e5d185c",
+      "alg": "sha256",
+      "hash": "4313cd9e734c4b46eb55739bb9378127036717050a3d9410301739f3c3fbeb59"
+    },
+    {
+      "entryId": "audit-000000000022-c1cff5f1a8fc",
+      "recordedAt": "2026-12-22T16:25:58.424Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "open",
+        "resource": "pull-request",
+        "resourceId": "nighttrace/sonar-AaKYT-sg6lLNtZW8rvCW",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "pull-request",
+          "actions": [
+            "open",
+            "merge"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants open on pull-request/nighttrace/sonar-AaKYT-sg6lLNtZW8rvCW"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-sg6lLNtZW8rvCW"
+        },
+        "authorizationId": "operation-authorization-c1cff5f1a8fcb1e5",
+        "fingerprint": "c1cff5f1a8fcb1e581a27441f0dfc024d41e5663de013336973f07e3be03bcac",
+        "at": "2026-12-22T16:25:58.424Z"
+      },
+      "previousHash": "4313cd9e734c4b46eb55739bb9378127036717050a3d9410301739f3c3fbeb59",
+      "alg": "sha256",
+      "hash": "bac2dd5fe835c46f4c1f094880748c39364e7f61c0478d4982efdde186f2c380"
+    },
+    {
+      "entryId": "audit-000000000023-776cd3dc586d",
+      "recordedAt": "2026-12-22T16:27:09.859Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-2Z6lLNtZW8rvJS",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/sonar-AaKYT-2Z6lLNtZW8rvJS"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-2Z6lLNtZW8rvJS"
+        },
+        "authorizationId": "operation-authorization-776cd3dc586d411d",
+        "fingerprint": "776cd3dc586d411db54c5f93b7a9e44df80af1f54be37b41bb01ffd2d840a32c",
+        "at": "2026-12-22T16:27:09.859Z"
+      },
+      "previousHash": "bac2dd5fe835c46f4c1f094880748c39364e7f61c0478d4982efdde186f2c380",
+      "alg": "sha256",
+      "hash": "ba2c36708f9e558ba10f24fc4b822db5647753008ed2601c67a13b62d4e53ef6"
+    },
+    {
+      "entryId": "audit-000000000024-c011d9b9786d",
+      "recordedAt": "2026-12-22T16:28:37.465Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-2Z6lLNtZW8rvJS",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants push on branch/nighttrace/sonar-AaKYT-2Z6lLNtZW8rvJS"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-2Z6lLNtZW8rvJS"
+        },
+        "authorizationId": "operation-authorization-c011d9b9786dd6e3",
+        "fingerprint": "c011d9b9786dd6e380d1032881531259f1dffaff12156a195d2ea4d849a25b91",
+        "at": "2026-12-22T16:28:37.465Z"
+      },
+      "previousHash": "ba2c36708f9e558ba10f24fc4b822db5647753008ed2601c67a13b62d4e53ef6",
+      "alg": "sha256",
+      "hash": "a12056db7d0deeb3b3bf42bb85770350ba4b0983a46598123a35e661a877a6ee"
+    },
+    {
+      "entryId": "audit-000000000025-29fa128c8109",
+      "recordedAt": "2026-12-22T16:28:40.057Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "open",
+        "resource": "pull-request",
+        "resourceId": "nighttrace/sonar-AaKYT-2Z6lLNtZW8rvJS",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "pull-request",
+          "actions": [
+            "open",
+            "merge"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants open on pull-request/nighttrace/sonar-AaKYT-2Z6lLNtZW8rvJS"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-2Z6lLNtZW8rvJS"
+        },
+        "authorizationId": "operation-authorization-29fa128c81098299",
+        "fingerprint": "29fa128c81098299e5379bb156cedbc9c23ba9b4486e66f400f6b898a5b2ba4d",
+        "at": "2026-12-22T16:28:40.056Z"
+      },
+      "previousHash": "a12056db7d0deeb3b3bf42bb85770350ba4b0983a46598123a35e661a877a6ee",
+      "alg": "sha256",
+      "hash": "7def7d3572cf61da6182322c0a2ce4d8c908cbe173543948285771aa03e90d34"
+    },
+    {
+      "entryId": "audit-000000000026-c7ee3289e10a",
+      "recordedAt": "2026-12-22T16:29:53.075Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-2v6lLNtZW8rvJa",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/sonar-AaKYT-2v6lLNtZW8rvJa"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-2v6lLNtZW8rvJa"
+        },
+        "authorizationId": "operation-authorization-c7ee3289e10ae176",
+        "fingerprint": "c7ee3289e10ae176dfc1225ef83caf862ab29c37eb0f8e659ad47209b4005106",
+        "at": "2026-12-22T16:29:53.075Z"
+      },
+      "previousHash": "7def7d3572cf61da6182322c0a2ce4d8c908cbe173543948285771aa03e90d34",
+      "alg": "sha256",
+      "hash": "5ee430a0ec58c2411c892ea893e9df6329c2101f48ca262ede13e44a0654d1ce"
+    },
+    {
+      "entryId": "audit-000000000027-706696d1b731",
+      "recordedAt": "2026-12-22T16:30:56.117Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-2v6lLNtZW8rvJa",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants push on branch/nighttrace/sonar-AaKYT-2v6lLNtZW8rvJa"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-2v6lLNtZW8rvJa"
+        },
+        "authorizationId": "operation-authorization-706696d1b731abf3",
+        "fingerprint": "706696d1b731abf3ed122a0f8e3183300c3fd1c4a8b2f629c61d91b1141288d7",
+        "at": "2026-12-22T16:30:56.116Z"
+      },
+      "previousHash": "5ee430a0ec58c2411c892ea893e9df6329c2101f48ca262ede13e44a0654d1ce",
+      "alg": "sha256",
+      "hash": "b93b921b3f43650355ea11871fc9e19df10ad4f19765bd367f64237b8c087eee"
+    },
+    {
+      "entryId": "audit-000000000028-5d3d550675a0",
+      "recordedAt": "2026-12-22T16:30:59.837Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "open",
+        "resource": "pull-request",
+        "resourceId": "nighttrace/sonar-AaKYT-2v6lLNtZW8rvJa",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "pull-request",
+          "actions": [
+            "open",
+            "merge"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants open on pull-request/nighttrace/sonar-AaKYT-2v6lLNtZW8rvJa"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-2v6lLNtZW8rvJa"
+        },
+        "authorizationId": "operation-authorization-5d3d550675a02340",
+        "fingerprint": "5d3d550675a0234093cde60d2f93185a7d09154d7ca9697d43d2f50fb18f84e4",
+        "at": "2026-12-22T16:30:59.837Z"
+      },
+      "previousHash": "b93b921b3f43650355ea11871fc9e19df10ad4f19765bd367f64237b8c087eee",
+      "alg": "sha256",
+      "hash": "b461ffd63019078c4fb9405ce6679b0f8510f018624cc9a7e330c042ec86fb00"
+    },
+    {
+      "entryId": "audit-000000000029-415dd4910a66",
+      "recordedAt": "2026-12-22T16:32:11.659Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-sZ6lLNtZW8rvCL",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/sonar-AaKYT-sZ6lLNtZW8rvCL"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-sZ6lLNtZW8rvCL"
+        },
+        "authorizationId": "operation-authorization-415dd4910a66fc91",
+        "fingerprint": "415dd4910a66fc9121707bfcc17b8f1e4f288f4c8665c1925c288535dd4c6024",
+        "at": "2026-12-22T16:32:11.659Z"
+      },
+      "previousHash": "b461ffd63019078c4fb9405ce6679b0f8510f018624cc9a7e330c042ec86fb00",
+      "alg": "sha256",
+      "hash": "ca30768df91698dd49bbb4c64bec045c3cb6fbfa5e081a7a4875390212a56319"
+    },
+    {
+      "entryId": "audit-000000000030-b257018811eb",
+      "recordedAt": "2026-12-22T16:35:54.142Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/pkg-eslint",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/pkg-eslint"
+        ],
+        "metadata": {
+          "job": "pkg-eslint"
+        },
+        "authorizationId": "operation-authorization-b257018811eb3b24",
+        "fingerprint": "b257018811eb3b24a14d87d80ef60ce6e9ece3feaba9cec03e3733f73cdd3f8f",
+        "at": "2026-12-22T16:35:54.141Z"
+      },
+      "previousHash": "ca30768df91698dd49bbb4c64bec045c3cb6fbfa5e081a7a4875390212a56319",
+      "alg": "sha256",
+      "hash": "baea3744cea5a74a85ed311c4817b6638a2f31d5b91bdf36d50d25885cb2fe78"
+    },
+    {
+      "entryId": "audit-000000000031-f00a98f64009",
+      "recordedAt": "2026-12-22T16:37:16.367Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-mw6lLNtZW8rvBN",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/sonar-AaKYT-mw6lLNtZW8rvBN"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-mw6lLNtZW8rvBN"
+        },
+        "authorizationId": "operation-authorization-f00a98f64009fb6c",
+        "fingerprint": "f00a98f64009fb6ccaf9317782f42dfff23c7898ef80d3de072ee5b3b791c4a6",
+        "at": "2026-12-22T16:37:16.366Z"
+      },
+      "previousHash": "baea3744cea5a74a85ed311c4817b6638a2f31d5b91bdf36d50d25885cb2fe78",
+      "alg": "sha256",
+      "hash": "58cf54e049a0b8ace853c4c895a969dae07b78c54a8d474f36314a3397a514ea"
+    },
+    {
+      "entryId": "audit-000000000032-f00a98f64009",
+      "recordedAt": "2026-12-22T16:38:51.436Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-mw6lLNtZW8rvBN",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/sonar-AaKYT-mw6lLNtZW8rvBN"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-mw6lLNtZW8rvBN"
+        },
+        "authorizationId": "operation-authorization-f00a98f64009fb6c",
+        "fingerprint": "f00a98f64009fb6ccaf9317782f42dfff23c7898ef80d3de072ee5b3b791c4a6",
+        "at": "2026-12-22T16:38:51.435Z"
+      },
+      "previousHash": "58cf54e049a0b8ace853c4c895a969dae07b78c54a8d474f36314a3397a514ea",
+      "alg": "sha256",
+      "hash": "9d990d58122b129c1b2a5fe74f5ccaf53d9df07dfe5375c0fbaa5dd9ed68288e"
+    },
+    {
+      "entryId": "audit-000000000033-28b8dc32ac61",
+      "recordedAt": "2026-12-22T16:40:12.905Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-q66lLNtZW8rvB2",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/sonar-AaKYT-q66lLNtZW8rvB2"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-q66lLNtZW8rvB2"
+        },
+        "authorizationId": "operation-authorization-28b8dc32ac61edae",
+        "fingerprint": "28b8dc32ac61edae40503a12f8d7c8be649b6d972f05e8801b0efae654b51422",
+        "at": "2026-12-22T16:40:12.905Z"
+      },
+      "previousHash": "9d990d58122b129c1b2a5fe74f5ccaf53d9df07dfe5375c0fbaa5dd9ed68288e",
+      "alg": "sha256",
+      "hash": "ef816877bbaf07f76821178b3b5d7299a528e526a1fc715fcd888e9cbdb3c690"
+    },
+    {
+      "entryId": "audit-000000000034-b6c879bc6803",
+      "recordedAt": "2026-12-22T16:41:57.375Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-0O6lLNtZW8rvIg",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/sonar-AaKYT-0O6lLNtZW8rvIg"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-0O6lLNtZW8rvIg"
+        },
+        "authorizationId": "operation-authorization-b6c879bc6803a358",
+        "fingerprint": "b6c879bc6803a358e69fe3bbb288af34c5968fe5171148a06ac48a36bd3d2255",
+        "at": "2026-12-22T16:41:57.374Z"
+      },
+      "previousHash": "ef816877bbaf07f76821178b3b5d7299a528e526a1fc715fcd888e9cbdb3c690",
+      "alg": "sha256",
+      "hash": "dc94867603064d1d5ca18808fa00ef943631727de2b51c376dadae3f98c8e563"
+    },
+    {
+      "entryId": "audit-000000000035-4b57841fc3ff",
+      "recordedAt": "2026-12-22T16:42:37.122Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-q_6lLNtZW8rvB4",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/sonar-AaKYT-q_6lLNtZW8rvB4"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-q_6lLNtZW8rvB4"
+        },
+        "authorizationId": "operation-authorization-4b57841fc3ff68f0",
+        "fingerprint": "4b57841fc3ff68f004e36edc9f92c4a1cc880c854efa73cec0c1bae7795fb7bf",
+        "at": "2026-12-22T16:42:37.122Z"
+      },
+      "previousHash": "dc94867603064d1d5ca18808fa00ef943631727de2b51c376dadae3f98c8e563",
+      "alg": "sha256",
+      "hash": "c510fbd5a6854eacc0afc5c21d723b9592091adf5cbd9b2ae3411d2a0c1b408b"
+    },
+    {
+      "entryId": "audit-000000000036-5a0356614322",
+      "recordedAt": "2026-12-22T16:43:29.823Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-q_6lLNtZW8rvB4",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants push on branch/nighttrace/sonar-AaKYT-q_6lLNtZW8rvB4"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-q_6lLNtZW8rvB4"
+        },
+        "authorizationId": "operation-authorization-5a03566143224ed5",
+        "fingerprint": "5a03566143224ed596bf8a3560fa1d32eea7f3015206fd09f7e0f307e9dfbb4d",
+        "at": "2026-12-22T16:43:29.822Z"
+      },
+      "previousHash": "c510fbd5a6854eacc0afc5c21d723b9592091adf5cbd9b2ae3411d2a0c1b408b",
+      "alg": "sha256",
+      "hash": "a0413c9231627a265f419e3de739e0ebd2727835948f78c3d3518925709d8adc"
+    },
+    {
+      "entryId": "audit-000000000037-11469369561a",
+      "recordedAt": "2026-12-22T16:43:33.196Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "open",
+        "resource": "pull-request",
+        "resourceId": "nighttrace/sonar-AaKYT-q_6lLNtZW8rvB4",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "pull-request",
+          "actions": [
+            "open",
+            "merge"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants open on pull-request/nighttrace/sonar-AaKYT-q_6lLNtZW8rvB4"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-q_6lLNtZW8rvB4"
+        },
+        "authorizationId": "operation-authorization-11469369561a1716",
+        "fingerprint": "11469369561a17167b434a17c160bfea18aeee678527800f3912f81db4d6b01a",
+        "at": "2026-12-22T16:43:33.195Z"
+      },
+      "previousHash": "a0413c9231627a265f419e3de739e0ebd2727835948f78c3d3518925709d8adc",
+      "alg": "sha256",
+      "hash": "8ff03e02974b1a6336e91af89e88278110e65702451ff3464b1c71d043c06bdc"
+    },
+    {
+      "entryId": "audit-000000000038-49f1a27863dd",
+      "recordedAt": "2026-12-22T16:45:14.590Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-q96lLNtZW8rvB3",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/sonar-AaKYT-q96lLNtZW8rvB3"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-q96lLNtZW8rvB3"
+        },
+        "authorizationId": "operation-authorization-49f1a27863ddddda",
+        "fingerprint": "49f1a27863ddddda000b9a4a1e66788d1e02092edadc2c0bcb9c2effa8a39f5f",
+        "at": "2026-12-22T16:45:14.589Z"
+      },
+      "previousHash": "8ff03e02974b1a6336e91af89e88278110e65702451ff3464b1c71d043c06bdc",
+      "alg": "sha256",
+      "hash": "39572b07a34b72fc5c558bccc77c3a01f4c76b1ced411e01c16ac820c21e42ba"
+    },
+    {
+      "entryId": "audit-000000000039-4fbf754bb80b",
+      "recordedAt": "2026-12-22T16:47:54.902Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/pkg-eslint-plugin-mocha",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/pkg-eslint-plugin-mocha"
+        ],
+        "metadata": {
+          "job": "pkg-eslint-plugin-mocha"
+        },
+        "authorizationId": "operation-authorization-4fbf754bb80b95d0",
+        "fingerprint": "4fbf754bb80b95d0621616667dd0d219af04dfb28a36b80686a429c48ba90228",
+        "at": "2026-12-22T16:47:54.902Z"
+      },
+      "previousHash": "39572b07a34b72fc5c558bccc77c3a01f4c76b1ced411e01c16ac820c21e42ba",
+      "alg": "sha256",
+      "hash": "ab3c63041b7237c3553d6aa25c7df873fffbece0dc0f6e08da154661c1ef52a0"
+    },
+    {
+      "entryId": "audit-000000000040-7da4ba392d9a",
+      "recordedAt": "2026-12-22T16:47:57.894Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-sk6lLNtZW8rvCi",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/sonar-AaKYT-sk6lLNtZW8rvCi"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-sk6lLNtZW8rvCi"
+        },
+        "authorizationId": "operation-authorization-7da4ba392d9aa99f",
+        "fingerprint": "7da4ba392d9aa99f60c6ce75ff8d4028a57d33eb3c41a21d654a5937eca57aec",
+        "at": "2026-12-22T16:47:57.894Z"
+      },
+      "previousHash": "ab3c63041b7237c3553d6aa25c7df873fffbece0dc0f6e08da154661c1ef52a0",
+      "alg": "sha256",
+      "hash": "6eb7c9e57f380cf7e289a6bcafdf897d242f9acde3832985614e1435c95760b2"
+    },
+    {
+      "entryId": "audit-000000000041-852034883938",
+      "recordedAt": "2026-12-22T16:48:32.094Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-zi6lLNtZW8rvIZ",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/sonar-AaKYT-zi6lLNtZW8rvIZ"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-zi6lLNtZW8rvIZ"
+        },
+        "authorizationId": "operation-authorization-852034883938a0f1",
+        "fingerprint": "852034883938a0f151145659024cd9210af27edcf135fb81385a9e03f73683d3",
+        "at": "2026-12-22T16:48:32.093Z"
+      },
+      "previousHash": "6eb7c9e57f380cf7e289a6bcafdf897d242f9acde3832985614e1435c95760b2",
+      "alg": "sha256",
+      "hash": "fe3a7571b8eb0b07e0b355ef6d2c21b4a4eead0f18b3e5a2a4bb173076d35ea3"
+    },
+    {
+      "entryId": "audit-000000000042-be7c5546451f",
+      "recordedAt": "2026-12-22T16:49:21.602Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-zi6lLNtZW8rvIZ",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants push on branch/nighttrace/sonar-AaKYT-zi6lLNtZW8rvIZ"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-zi6lLNtZW8rvIZ"
+        },
+        "authorizationId": "operation-authorization-be7c5546451f641d",
+        "fingerprint": "be7c5546451f641d055605ab6d219484d5b4169d052974116e50462bef711b28",
+        "at": "2026-12-22T16:49:21.600Z"
+      },
+      "previousHash": "fe3a7571b8eb0b07e0b355ef6d2c21b4a4eead0f18b3e5a2a4bb173076d35ea3",
+      "alg": "sha256",
+      "hash": "b004687194cceaf55ab2d6fc5ffb749b9238126595e5dddf635a1ccb5f3fd46b"
+    },
+    {
+      "entryId": "audit-000000000043-24b21b1f3e71",
+      "recordedAt": "2026-12-22T16:49:24.239Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "open",
+        "resource": "pull-request",
+        "resourceId": "nighttrace/sonar-AaKYT-zi6lLNtZW8rvIZ",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "pull-request",
+          "actions": [
+            "open",
+            "merge"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants open on pull-request/nighttrace/sonar-AaKYT-zi6lLNtZW8rvIZ"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-zi6lLNtZW8rvIZ"
+        },
+        "authorizationId": "operation-authorization-24b21b1f3e71cb19",
+        "fingerprint": "24b21b1f3e71cb19b553408e2751a8288852ab8540621421da05c408e78c9fe2",
+        "at": "2026-12-22T16:49:24.238Z"
+      },
+      "previousHash": "b004687194cceaf55ab2d6fc5ffb749b9238126595e5dddf635a1ccb5f3fd46b",
+      "alg": "sha256",
+      "hash": "97e23158eb699fdb247ac13c30d85a5e3ec8846c66191572aed2dc9d7696e5cc"
+    },
+    {
+      "entryId": "audit-000000000044-710428e4aeb3",
+      "recordedAt": "2026-12-22T16:49:29.433Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-1l6lLNtZW8rvJE",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/sonar-AaKYT-1l6lLNtZW8rvJE"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-1l6lLNtZW8rvJE"
+        },
+        "authorizationId": "operation-authorization-710428e4aeb38b52",
+        "fingerprint": "710428e4aeb38b52c9970a8425ab22527d73e561ede8a7eb956333bd591bbab5",
+        "at": "2026-12-22T16:49:29.432Z"
+      },
+      "previousHash": "97e23158eb699fdb247ac13c30d85a5e3ec8846c66191572aed2dc9d7696e5cc",
+      "alg": "sha256",
+      "hash": "02c7db2476d8e23d63d2326d22ab3cfd91cacf0f4f936080a594472c5c3ba0b8"
+    },
+    {
+      "entryId": "audit-000000000045-9893f0893b3d",
+      "recordedAt": "2026-12-22T16:50:54.234Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-1l6lLNtZW8rvJE",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants push on branch/nighttrace/sonar-AaKYT-1l6lLNtZW8rvJE"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-1l6lLNtZW8rvJE"
+        },
+        "authorizationId": "operation-authorization-9893f0893b3d9cb6",
+        "fingerprint": "9893f0893b3d9cb6c3f7ea8d8d8d68e2613d261c7ac8ec587b709abd8ec9c93f",
+        "at": "2026-12-22T16:50:54.232Z"
+      },
+      "previousHash": "02c7db2476d8e23d63d2326d22ab3cfd91cacf0f4f936080a594472c5c3ba0b8",
+      "alg": "sha256",
+      "hash": "3c9ca75cb5751b2c41ed47f375ce5bb81310872764f5d57169b2a1908aada8ea"
+    },
+    {
+      "entryId": "audit-000000000046-b1c759e54790",
+      "recordedAt": "2026-12-22T16:50:56.879Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "open",
+        "resource": "pull-request",
+        "resourceId": "nighttrace/sonar-AaKYT-1l6lLNtZW8rvJE",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "pull-request",
+          "actions": [
+            "open",
+            "merge"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants open on pull-request/nighttrace/sonar-AaKYT-1l6lLNtZW8rvJE"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-1l6lLNtZW8rvJE"
+        },
+        "authorizationId": "operation-authorization-b1c759e5479043a3",
+        "fingerprint": "b1c759e5479043a3f88a019861f99591dde1810bcdc84d37b6e56fa321bf218d",
+        "at": "2026-12-22T16:50:56.878Z"
+      },
+      "previousHash": "3c9ca75cb5751b2c41ed47f375ce5bb81310872764f5d57169b2a1908aada8ea",
+      "alg": "sha256",
+      "hash": "af3a648b8536ea940a694c0d86eeb7222bf3b925ebc3a48fe6467b2788c2155f"
+    },
+    {
+      "entryId": "audit-000000000047-71b66489d339",
+      "recordedAt": "2026-12-22T16:52:07.772Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/pkg-eslint-plugin-n",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/pkg-eslint-plugin-n"
+        ],
+        "metadata": {
+          "job": "pkg-eslint-plugin-n"
+        },
+        "authorizationId": "operation-authorization-71b66489d3397be6",
+        "fingerprint": "71b66489d3397be6303dde8a9cf1d73db597f54f5127ebda49f6929eb2a94af7",
+        "at": "2026-12-22T16:52:07.771Z"
+      },
+      "previousHash": "af3a648b8536ea940a694c0d86eeb7222bf3b925ebc3a48fe6467b2788c2155f",
+      "alg": "sha256",
+      "hash": "9d0c6c082d9073233ce74a2639799f83cf5cd6ba88ab17fd1a3cfac2a0ef619b"
+    },
+    {
+      "entryId": "audit-000000000048-5ba329834842",
+      "recordedAt": "2026-12-22T16:53:11.788Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "nighttrace/pkg-eslint-plugin-n",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants push on branch/nighttrace/pkg-eslint-plugin-n"
+        ],
+        "metadata": {
+          "job": "pkg-eslint-plugin-n"
+        },
+        "authorizationId": "operation-authorization-5ba329834842bc5b",
+        "fingerprint": "5ba329834842bc5b6b306e619e779e989d8dfecda0e96f6adc5ecb68f9195748",
+        "at": "2026-12-22T16:53:11.787Z"
+      },
+      "previousHash": "9d0c6c082d9073233ce74a2639799f83cf5cd6ba88ab17fd1a3cfac2a0ef619b",
+      "alg": "sha256",
+      "hash": "7157c2d3430c33269922d1d54b30a4e3fb0f1f810d8b594ff5a24e593ee044e6"
+    },
+    {
+      "entryId": "audit-000000000049-4007786da940",
+      "recordedAt": "2026-12-22T16:53:15.043Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "open",
+        "resource": "pull-request",
+        "resourceId": "nighttrace/pkg-eslint-plugin-n",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "pull-request",
+          "actions": [
+            "open",
+            "merge"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants open on pull-request/nighttrace/pkg-eslint-plugin-n"
+        ],
+        "metadata": {
+          "job": "pkg-eslint-plugin-n"
+        },
+        "authorizationId": "operation-authorization-4007786da94055ff",
+        "fingerprint": "4007786da94055ffc8b93819028e5eae607b664b89c5d8aabce20f324c1a0fe9",
+        "at": "2026-12-22T16:53:15.043Z"
+      },
+      "previousHash": "7157c2d3430c33269922d1d54b30a4e3fb0f1f810d8b594ff5a24e593ee044e6",
+      "alg": "sha256",
+      "hash": "a6de645a1c0984d16a73d34bff3153adb20fda29cbf69deed7e0cac9b37f42a5"
+    },
+    {
+      "entryId": "audit-000000000050-dd2675a650c1",
+      "recordedAt": "2026-12-22T16:56:26.780Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/pkg-eslint-plugin-promise",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/pkg-eslint-plugin-promise"
+        ],
+        "metadata": {
+          "job": "pkg-eslint-plugin-promise"
+        },
+        "authorizationId": "operation-authorization-dd2675a650c17b0c",
+        "fingerprint": "dd2675a650c17b0c96eb8b3d3461e9930923a660fde58958765b7ebd59908ee0",
+        "at": "2026-12-22T16:56:26.780Z"
+      },
+      "previousHash": "a6de645a1c0984d16a73d34bff3153adb20fda29cbf69deed7e0cac9b37f42a5",
+      "alg": "sha256",
+      "hash": "d3c51fffe700f23493e284db6401e92b6a8433ec633d5c4b6b683fd76ab1d352"
+    },
+    {
+      "entryId": "audit-000000000051-7bd4fc73e5a5",
+      "recordedAt": "2026-12-22T16:57:51.504Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "nighttrace/pkg-eslint-plugin-promise",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants push on branch/nighttrace/pkg-eslint-plugin-promise"
+        ],
+        "metadata": {
+          "job": "pkg-eslint-plugin-promise"
+        },
+        "authorizationId": "operation-authorization-7bd4fc73e5a53954",
+        "fingerprint": "7bd4fc73e5a5395408870dce196b1a56604e900febca9d9e62937f8f2902dd3f",
+        "at": "2026-12-22T16:57:51.503Z"
+      },
+      "previousHash": "d3c51fffe700f23493e284db6401e92b6a8433ec633d5c4b6b683fd76ab1d352",
+      "alg": "sha256",
+      "hash": "fad51a1fd16291eb17492554676f274505a053d5dde931f9554a7c36681632c5"
+    },
+    {
+      "entryId": "audit-000000000052-50efae39a7b6",
+      "recordedAt": "2026-12-22T16:57:54.302Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "open",
+        "resource": "pull-request",
+        "resourceId": "nighttrace/pkg-eslint-plugin-promise",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "pull-request",
+          "actions": [
+            "open",
+            "merge"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants open on pull-request/nighttrace/pkg-eslint-plugin-promise"
+        ],
+        "metadata": {
+          "job": "pkg-eslint-plugin-promise"
+        },
+        "authorizationId": "operation-authorization-50efae39a7b6dd5f",
+        "fingerprint": "50efae39a7b6dd5fa0475c55fbb2931a4546df4526ca1f73120f1de5355b452d",
+        "at": "2026-12-22T16:57:54.302Z"
+      },
+      "previousHash": "fad51a1fd16291eb17492554676f274505a053d5dde931f9554a7c36681632c5",
+      "alg": "sha256",
+      "hash": "c03feeea2707207824fe7e39ee196e238213d2a13a934895ce320a2815b8bff5"
+    },
+    {
+      "entryId": "audit-000000000053-f34403b5f870",
+      "recordedAt": "2026-12-22T16:59:05.206Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-2d6lLNtZW8rvJZ",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/sonar-AaKYT-2d6lLNtZW8rvJZ"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-2d6lLNtZW8rvJZ"
+        },
+        "authorizationId": "operation-authorization-f34403b5f8707485",
+        "fingerprint": "f34403b5f870748539e1cd7d8568e7b86138179c6f78d718f6543652e0535f16",
+        "at": "2026-12-22T16:59:05.205Z"
+      },
+      "previousHash": "c03feeea2707207824fe7e39ee196e238213d2a13a934895ce320a2815b8bff5",
+      "alg": "sha256",
+      "hash": "bf20a70d283e60ea0850560e3abd7f12b3933a99dcf46ddd065b45805e8921b3"
+    },
+    {
+      "entryId": "audit-000000000054-a296796b8f00",
+      "recordedAt": "2026-12-22T17:00:21.612Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-2d6lLNtZW8rvJZ",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants push on branch/nighttrace/sonar-AaKYT-2d6lLNtZW8rvJZ"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-2d6lLNtZW8rvJZ"
+        },
+        "authorizationId": "operation-authorization-a296796b8f00a445",
+        "fingerprint": "a296796b8f00a44564ddd29a990d20b1ce747616cff3225e54c96b8122522292",
+        "at": "2026-12-22T17:00:21.611Z"
+      },
+      "previousHash": "bf20a70d283e60ea0850560e3abd7f12b3933a99dcf46ddd065b45805e8921b3",
+      "alg": "sha256",
+      "hash": "15cdaf27cce8ede137ceeeaf69f590beb45a81950cbaddcaed6ed9b8c0907f9b"
+    },
+    {
+      "entryId": "audit-000000000055-a9ca3451e52b",
+      "recordedAt": "2026-12-22T17:00:24.647Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "open",
+        "resource": "pull-request",
+        "resourceId": "nighttrace/sonar-AaKYT-2d6lLNtZW8rvJZ",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "pull-request",
+          "actions": [
+            "open",
+            "merge"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants open on pull-request/nighttrace/sonar-AaKYT-2d6lLNtZW8rvJZ"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-2d6lLNtZW8rvJZ"
+        },
+        "authorizationId": "operation-authorization-a9ca3451e52bef04",
+        "fingerprint": "a9ca3451e52bef04b73c0ac411d44477c5da08cca98d6276156603134211617d",
+        "at": "2026-12-22T17:00:24.646Z"
+      },
+      "previousHash": "15cdaf27cce8ede137ceeeaf69f590beb45a81950cbaddcaed6ed9b8c0907f9b",
+      "alg": "sha256",
+      "hash": "23d2952d2283760c5e41787a5b82151372ca6e22975584cbe0121d7243abd189"
+    },
+    {
+      "entryId": "audit-000000000056-8e258ecc53fb",
+      "recordedAt": "2026-12-22T17:01:34.952Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-216lLNtZW8rvJq",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/sonar-AaKYT-216lLNtZW8rvJq"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-216lLNtZW8rvJq"
+        },
+        "authorizationId": "operation-authorization-8e258ecc53fbe203",
+        "fingerprint": "8e258ecc53fbe203650979af5d6f01a2b41d7ce574df4700b16effa23090e98d",
+        "at": "2026-12-22T17:01:34.952Z"
+      },
+      "previousHash": "23d2952d2283760c5e41787a5b82151372ca6e22975584cbe0121d7243abd189",
+      "alg": "sha256",
+      "hash": "3fa107a6345cd36938b527f76f7d33ec44bb490421033e429741f49d03d9d6f2"
+    },
+    {
+      "entryId": "audit-000000000057-3e869bc586ea",
+      "recordedAt": "2026-12-22T17:03:10.223Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-pr6lLNtZW8rvBl",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/sonar-AaKYT-pr6lLNtZW8rvBl"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-pr6lLNtZW8rvBl"
+        },
+        "authorizationId": "operation-authorization-3e869bc586ea561c",
+        "fingerprint": "3e869bc586ea561ca02e41ec260fcb375a5ef5f9b4d06965da3552855531b155",
+        "at": "2026-12-22T17:03:10.223Z"
+      },
+      "previousHash": "3fa107a6345cd36938b527f76f7d33ec44bb490421033e429741f49d03d9d6f2",
+      "alg": "sha256",
+      "hash": "0b3736f848ebfe0b0875e74dfdd2410bc0c787dd266168ecf9aa35746b6b9ffe"
+    },
+    {
+      "entryId": "audit-000000000058-03ada81f94da",
+      "recordedAt": "2026-12-22T17:05:22.886Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-pr6lLNtZW8rvBl",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants push on branch/nighttrace/sonar-AaKYT-pr6lLNtZW8rvBl"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-pr6lLNtZW8rvBl"
+        },
+        "authorizationId": "operation-authorization-03ada81f94da14f9",
+        "fingerprint": "03ada81f94da14f96edef8db5cf83b27e33dd9ece73487012ab65a5d1696b9d9",
+        "at": "2026-12-22T17:05:22.885Z"
+      },
+      "previousHash": "0b3736f848ebfe0b0875e74dfdd2410bc0c787dd266168ecf9aa35746b6b9ffe",
+      "alg": "sha256",
+      "hash": "89d733b2f9082b4bd077b57d0f4699195475225bcb58418b4187a81081217f16"
+    },
+    {
+      "entryId": "audit-000000000059-083eb2d9dc17",
+      "recordedAt": "2026-12-22T17:05:25.685Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "open",
+        "resource": "pull-request",
+        "resourceId": "nighttrace/sonar-AaKYT-pr6lLNtZW8rvBl",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "pull-request",
+          "actions": [
+            "open",
+            "merge"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants open on pull-request/nighttrace/sonar-AaKYT-pr6lLNtZW8rvBl"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-pr6lLNtZW8rvBl"
+        },
+        "authorizationId": "operation-authorization-083eb2d9dc1746d1",
+        "fingerprint": "083eb2d9dc1746d163912e0374b53ef516ea3d10940137b77e0ceffcbe54a053",
+        "at": "2026-12-22T17:05:25.684Z"
+      },
+      "previousHash": "89d733b2f9082b4bd077b57d0f4699195475225bcb58418b4187a81081217f16",
+      "alg": "sha256",
+      "hash": "014285f3153fc2ec23622a61b60758e8d88e36959ce6e3e50123a105f9fe4d51"
+    },
+    {
+      "entryId": "audit-000000000060-8db43b6d4d97",
+      "recordedAt": "2026-12-22T17:06:34.548Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-oU6lLNtZW8rvBW",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/sonar-AaKYT-oU6lLNtZW8rvBW"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-oU6lLNtZW8rvBW"
+        },
+        "authorizationId": "operation-authorization-8db43b6d4d97db6c",
+        "fingerprint": "8db43b6d4d97db6c126e82c4bafb9d717d1111b1565bf90e720c0acc99c48a85",
+        "at": "2026-12-22T17:06:34.547Z"
+      },
+      "previousHash": "014285f3153fc2ec23622a61b60758e8d88e36959ce6e3e50123a105f9fe4d51",
+      "alg": "sha256",
+      "hash": "93021fd8f343140d887352f0fd1bd65742a57f1dd1712e1e832db4757ba85b15"
+    },
+    {
+      "entryId": "audit-000000000061-32d68df8e8f8",
+      "recordedAt": "2026-12-22T17:08:31.416Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-os6lLNtZW8rvBZ",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/sonar-AaKYT-os6lLNtZW8rvBZ"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-os6lLNtZW8rvBZ"
+        },
+        "authorizationId": "operation-authorization-32d68df8e8f80b07",
+        "fingerprint": "32d68df8e8f80b07580daf190e32f2b9c174d03d03f270b2d88affd03d5b4068",
+        "at": "2026-12-22T17:08:31.414Z"
+      },
+      "previousHash": "93021fd8f343140d887352f0fd1bd65742a57f1dd1712e1e832db4757ba85b15",
+      "alg": "sha256",
+      "hash": "beb59521a854f9bcc427d02f36cc347b343b95ddaf3d5d5fa25e6759022ef439"
+    },
+    {
+      "entryId": "audit-000000000062-9357ff8ecadf",
+      "recordedAt": "2026-12-22T17:09:42.643Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-os6lLNtZW8rvBZ",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants push on branch/nighttrace/sonar-AaKYT-os6lLNtZW8rvBZ"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-os6lLNtZW8rvBZ"
+        },
+        "authorizationId": "operation-authorization-9357ff8ecadf9cea",
+        "fingerprint": "9357ff8ecadf9cead8b9a772c095824348c006cb2ee825e609b2404635ea06a2",
+        "at": "2026-12-22T17:09:42.642Z"
+      },
+      "previousHash": "beb59521a854f9bcc427d02f36cc347b343b95ddaf3d5d5fa25e6759022ef439",
+      "alg": "sha256",
+      "hash": "b312893cd9532edf8843d2f27dc8f9ee6f9c8d4c9c2a32ee758a6ba457997c63"
+    },
+    {
+      "entryId": "audit-000000000063-c1e372083a6a",
+      "recordedAt": "2026-12-22T17:09:46.473Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "open",
+        "resource": "pull-request",
+        "resourceId": "nighttrace/sonar-AaKYT-os6lLNtZW8rvBZ",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "pull-request",
+          "actions": [
+            "open",
+            "merge"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants open on pull-request/nighttrace/sonar-AaKYT-os6lLNtZW8rvBZ"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-os6lLNtZW8rvBZ"
+        },
+        "authorizationId": "operation-authorization-c1e372083a6afc3b",
+        "fingerprint": "c1e372083a6afc3bcc572f51d0eaf3e6d8432b29ecbaf067680495a459a219e7",
+        "at": "2026-12-22T17:09:46.472Z"
+      },
+      "previousHash": "b312893cd9532edf8843d2f27dc8f9ee6f9c8d4c9c2a32ee758a6ba457997c63",
+      "alg": "sha256",
+      "hash": "fafad74de64e5612d7d7e00e9b9595902ef3b58b9aa9dd8db1cc554eab6f2990"
+    },
+    {
+      "entryId": "audit-000000000064-98744e46fe19",
+      "recordedAt": "2026-12-22T17:13:36.776Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/pkg--babel-runtime",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/pkg--babel-runtime"
+        ],
+        "metadata": {
+          "job": "pkg--babel-runtime"
+        },
+        "authorizationId": "operation-authorization-98744e46fe199a01",
+        "fingerprint": "98744e46fe199a01ab2b643d9172c6decd4574b491d785865ca6d14800e8fdf3",
+        "at": "2026-12-22T17:13:36.776Z"
+      },
+      "previousHash": "fafad74de64e5612d7d7e00e9b9595902ef3b58b9aa9dd8db1cc554eab6f2990",
+      "alg": "sha256",
+      "hash": "8f5e8b0ce4f808e8fc102b921440873ab26db23273a96368babcede2088eac29"
+    },
+    {
+      "entryId": "audit-000000000065-022655a585ee",
+      "recordedAt": "2026-12-22T17:14:29.261Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "nighttrace/pkg--babel-runtime",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants push on branch/nighttrace/pkg--babel-runtime"
+        ],
+        "metadata": {
+          "job": "pkg--babel-runtime"
+        },
+        "authorizationId": "operation-authorization-022655a585ee306a",
+        "fingerprint": "022655a585ee306a9831d948457aa1636792d0a4f543433817c7f01eaa0b3043",
+        "at": "2026-12-22T17:14:29.260Z"
+      },
+      "previousHash": "8f5e8b0ce4f808e8fc102b921440873ab26db23273a96368babcede2088eac29",
+      "alg": "sha256",
+      "hash": "890dccc1efdb228a1d018f2e858dfa46d3bfe4934ba2b38e0bc2dcb9893a9741"
+    },
+    {
+      "entryId": "audit-000000000066-df6ee38e3181",
+      "recordedAt": "2026-12-22T17:14:31.913Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "open",
+        "resource": "pull-request",
+        "resourceId": "nighttrace/pkg--babel-runtime",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "pull-request",
+          "actions": [
+            "open",
+            "merge"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants open on pull-request/nighttrace/pkg--babel-runtime"
+        ],
+        "metadata": {
+          "job": "pkg--babel-runtime"
+        },
+        "authorizationId": "operation-authorization-df6ee38e31815f49",
+        "fingerprint": "df6ee38e31815f499e0f399c88852586e1d3ad0786c9792cac061e9de0c5ff7f",
+        "at": "2026-12-22T17:14:31.912Z"
+      },
+      "previousHash": "890dccc1efdb228a1d018f2e858dfa46d3bfe4934ba2b38e0bc2dcb9893a9741",
+      "alg": "sha256",
+      "hash": "cc509b2b7a0989bb061988321e39c241b132f53ca7f1258321df086771aa6bf8"
+    },
+    {
+      "entryId": "audit-000000000067-0631e9cc6199",
+      "recordedAt": "2026-12-22T17:15:41.291Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-0P6lLNtZW8rvIp",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/sonar-AaKYT-0P6lLNtZW8rvIp"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-0P6lLNtZW8rvIp"
+        },
+        "authorizationId": "operation-authorization-0631e9cc6199db49",
+        "fingerprint": "0631e9cc6199db49be39d992806c04b2afd5700197819a31d11149f2d78256bb",
+        "at": "2026-12-22T17:15:41.290Z"
+      },
+      "previousHash": "cc509b2b7a0989bb061988321e39c241b132f53ca7f1258321df086771aa6bf8",
+      "alg": "sha256",
+      "hash": "9b0adcbdc49f9b2884e1967f88e2e66774940fd141815f8c775e43da1c22dfd5"
+    },
+    {
+      "entryId": "audit-000000000068-0631e9cc6199",
+      "recordedAt": "2026-12-22T17:16:47.091Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-0P6lLNtZW8rvIp",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/sonar-AaKYT-0P6lLNtZW8rvIp"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-0P6lLNtZW8rvIp"
+        },
+        "authorizationId": "operation-authorization-0631e9cc6199db49",
+        "fingerprint": "0631e9cc6199db49be39d992806c04b2afd5700197819a31d11149f2d78256bb",
+        "at": "2026-12-22T17:16:47.090Z"
+      },
+      "previousHash": "9b0adcbdc49f9b2884e1967f88e2e66774940fd141815f8c775e43da1c22dfd5",
+      "alg": "sha256",
+      "hash": "a556c88b6c2feb5a169e5a76d5f6a42701dbbc713312ac1818393919bd387255"
+    },
+    {
+      "entryId": "audit-000000000069-059e2bf63a38",
+      "recordedAt": "2026-12-22T17:17:40.205Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-sd6lLNtZW8rvCU",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/sonar-AaKYT-sd6lLNtZW8rvCU"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-sd6lLNtZW8rvCU"
+        },
+        "authorizationId": "operation-authorization-059e2bf63a381660",
+        "fingerprint": "059e2bf63a381660b3596b408adc773665313f49666263efc7ac0d902116aa33",
+        "at": "2026-12-22T17:17:40.204Z"
+      },
+      "previousHash": "a556c88b6c2feb5a169e5a76d5f6a42701dbbc713312ac1818393919bd387255",
+      "alg": "sha256",
+      "hash": "015859ae67406d918cb564ec9f1dd9eacc65c9ba0e777338dabca5091f32b5ba"
+    },
+    {
+      "entryId": "audit-000000000070-83b88d46c911",
+      "recordedAt": "2026-12-22T17:18:32.688Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-sd6lLNtZW8rvCU",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants push on branch/nighttrace/sonar-AaKYT-sd6lLNtZW8rvCU"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-sd6lLNtZW8rvCU"
+        },
+        "authorizationId": "operation-authorization-83b88d46c91111e2",
+        "fingerprint": "83b88d46c91111e2eb3d325caeb804991adba4339b4178ccc7bf477acebc8cab",
+        "at": "2026-12-22T17:18:32.687Z"
+      },
+      "previousHash": "015859ae67406d918cb564ec9f1dd9eacc65c9ba0e777338dabca5091f32b5ba",
+      "alg": "sha256",
+      "hash": "1cd78938fd840e6b814df97a57f025edfe54ffc11626e49424f7e071db615c45"
+    },
+    {
+      "entryId": "audit-000000000071-0abdcb10ea68",
+      "recordedAt": "2026-12-22T17:18:35.495Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "open",
+        "resource": "pull-request",
+        "resourceId": "nighttrace/sonar-AaKYT-sd6lLNtZW8rvCU",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "pull-request",
+          "actions": [
+            "open",
+            "merge"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants open on pull-request/nighttrace/sonar-AaKYT-sd6lLNtZW8rvCU"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-sd6lLNtZW8rvCU"
+        },
+        "authorizationId": "operation-authorization-0abdcb10ea681b14",
+        "fingerprint": "0abdcb10ea681b143e5b5859eb88761151b803b064b169952c6bc1f97cad26d6",
+        "at": "2026-12-22T17:18:35.495Z"
+      },
+      "previousHash": "1cd78938fd840e6b814df97a57f025edfe54ffc11626e49424f7e071db615c45",
+      "alg": "sha256",
+      "hash": "2b69d3552feee4387b91e91022c757e177fa1e4e933560206a2ebf2050083a26"
+    },
+    {
+      "entryId": "audit-000000000072-9fa3ef7a9113",
+      "recordedAt": "2026-12-22T17:19:45.184Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-2x6lLNtZW8rvJm",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/sonar-AaKYT-2x6lLNtZW8rvJm"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-2x6lLNtZW8rvJm"
+        },
+        "authorizationId": "operation-authorization-9fa3ef7a91136b83",
+        "fingerprint": "9fa3ef7a91136b83b706d745a38bfdf5440bcd2a47c90ac634d0310a6a44c806",
+        "at": "2026-12-22T17:19:45.184Z"
+      },
+      "previousHash": "2b69d3552feee4387b91e91022c757e177fa1e4e933560206a2ebf2050083a26",
+      "alg": "sha256",
+      "hash": "001b37d00e9c066ea1f5ccfd2a0b298090a17070115cc273342195243e0f514f"
+    },
+    {
+      "entryId": "audit-000000000073-92a345c397d8",
+      "recordedAt": "2026-12-22T17:20:41.873Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-2x6lLNtZW8rvJm",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants push on branch/nighttrace/sonar-AaKYT-2x6lLNtZW8rvJm"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-2x6lLNtZW8rvJm"
+        },
+        "authorizationId": "operation-authorization-92a345c397d8a11c",
+        "fingerprint": "92a345c397d8a11c81d165a8a59a4284bf5351f3efdf8292a1bcf5dafa68bfbe",
+        "at": "2026-12-22T17:20:41.872Z"
+      },
+      "previousHash": "001b37d00e9c066ea1f5ccfd2a0b298090a17070115cc273342195243e0f514f",
+      "alg": "sha256",
+      "hash": "d39c6d727428e496bb2f549771844b68f36462c027cb1d3a5ecebb18e12d0a9d"
+    },
+    {
+      "entryId": "audit-000000000074-479a85ffbc85",
+      "recordedAt": "2026-12-22T17:20:44.501Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "open",
+        "resource": "pull-request",
+        "resourceId": "nighttrace/sonar-AaKYT-2x6lLNtZW8rvJm",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "pull-request",
+          "actions": [
+            "open",
+            "merge"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants open on pull-request/nighttrace/sonar-AaKYT-2x6lLNtZW8rvJm"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-2x6lLNtZW8rvJm"
+        },
+        "authorizationId": "operation-authorization-479a85ffbc853638",
+        "fingerprint": "479a85ffbc853638fe46b3c50d3f7eeb025733e9fe486512d0f185e393d70de0",
+        "at": "2026-12-22T17:20:44.500Z"
+      },
+      "previousHash": "d39c6d727428e496bb2f549771844b68f36462c027cb1d3a5ecebb18e12d0a9d",
+      "alg": "sha256",
+      "hash": "3f6cd2497818cf3605f2fcde8f1488b5e34c6d6f78b6d910b7c7e3be3ab7d547"
+    },
+    {
+      "entryId": "audit-000000000075-3dfb8c6a082c",
+      "recordedAt": "2026-12-22T17:21:54.560Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-zh6lLNtZW8rvIY",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/sonar-AaKYT-zh6lLNtZW8rvIY"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-zh6lLNtZW8rvIY"
+        },
+        "authorizationId": "operation-authorization-3dfb8c6a082c0055",
+        "fingerprint": "3dfb8c6a082c0055983e953fb20a1cf280636d2f4fac58070d1c9043c859f00c",
+        "at": "2026-12-22T17:21:54.559Z"
+      },
+      "previousHash": "3f6cd2497818cf3605f2fcde8f1488b5e34c6d6f78b6d910b7c7e3be3ab7d547",
+      "alg": "sha256",
+      "hash": "ccb7333279660ab91386c6d621f860793a39c5e098030799cf036c6f82f671c6"
+    },
+    {
+      "entryId": "audit-000000000076-4e0d7672a058",
+      "recordedAt": "2026-12-22T17:23:04.550Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-zh6lLNtZW8rvIY",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants push on branch/nighttrace/sonar-AaKYT-zh6lLNtZW8rvIY"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-zh6lLNtZW8rvIY"
+        },
+        "authorizationId": "operation-authorization-4e0d7672a058234f",
+        "fingerprint": "4e0d7672a058234f7e87f4ed6f8d6fe8f2710b4fa4f1197a3269d83ff1b32d98",
+        "at": "2026-12-22T17:23:04.549Z"
+      },
+      "previousHash": "ccb7333279660ab91386c6d621f860793a39c5e098030799cf036c6f82f671c6",
+      "alg": "sha256",
+      "hash": "2fdf5d9433f2f3866dbbab68466becea82b699e703f9b0d60b90864c4d329e56"
+    },
+    {
+      "entryId": "audit-000000000077-d7e918cc01ab",
+      "recordedAt": "2026-12-22T17:23:07.327Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "open",
+        "resource": "pull-request",
+        "resourceId": "nighttrace/sonar-AaKYT-zh6lLNtZW8rvIY",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "pull-request",
+          "actions": [
+            "open",
+            "merge"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants open on pull-request/nighttrace/sonar-AaKYT-zh6lLNtZW8rvIY"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-zh6lLNtZW8rvIY"
+        },
+        "authorizationId": "operation-authorization-d7e918cc01ab2cf6",
+        "fingerprint": "d7e918cc01ab2cf6d1d83e2c3486a2b08b64b865cd15064a7d8dd16899cb95bd",
+        "at": "2026-12-22T17:23:07.326Z"
+      },
+      "previousHash": "2fdf5d9433f2f3866dbbab68466becea82b699e703f9b0d60b90864c4d329e56",
+      "alg": "sha256",
+      "hash": "3449ffb48c8a3fecf6545b0b8641380cbdd1c7d274b7205f541162f6534d7488"
+    },
+    {
+      "entryId": "audit-000000000078-90abde06eac8",
+      "recordedAt": "2026-12-22T17:25:37.693Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Fixer",
+        "action": "change",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-0V6lLNtZW8rvIz",
+        "decision": "allow",
+        "matchedRole": "fixer",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "change"
+          ]
+        },
+        "reasons": [
+          "role \"fixer\" grants change on branch/nighttrace/sonar-AaKYT-0V6lLNtZW8rvIz"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-0V6lLNtZW8rvIz"
+        },
+        "authorizationId": "operation-authorization-90abde06eac8d73a",
+        "fingerprint": "90abde06eac8d73a5f5ed9eaa17b1f5e9290cf08572fb9da8d9471643adab715",
+        "at": "2026-12-22T17:25:37.692Z"
+      },
+      "previousHash": "3449ffb48c8a3fecf6545b0b8641380cbdd1c7d274b7205f541162f6534d7488",
+      "alg": "sha256",
+      "hash": "95a2332a6f61ee20929e45b10d5b1ef0e99c2cfa7ffcabf4b59171b705370f6d"
+    },
+    {
+      "entryId": "audit-000000000079-4e3cd98f1d3e",
+      "recordedAt": "2026-12-22T17:26:40.940Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "push",
+        "resource": "branch",
+        "resourceId": "nighttrace/sonar-AaKYT-0V6lLNtZW8rvIz",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "branch",
+          "actions": [
+            "push"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants push on branch/nighttrace/sonar-AaKYT-0V6lLNtZW8rvIz"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-0V6lLNtZW8rvIz"
+        },
+        "authorizationId": "operation-authorization-4e3cd98f1d3ef772",
+        "fingerprint": "4e3cd98f1d3ef772c4e115f344842cd9997d157494d6fd31e3031051347fc699",
+        "at": "2026-12-22T17:26:40.940Z"
+      },
+      "previousHash": "95a2332a6f61ee20929e45b10d5b1ef0e99c2cfa7ffcabf4b59171b705370f6d",
+      "alg": "sha256",
+      "hash": "e46649833b2215723b2af09a0f6a62c11a4afb444a31bfec32bd3e5a1d719d4d"
+    },
+    {
+      "entryId": "audit-000000000080-9f2da56f7c4e",
+      "recordedAt": "2026-12-22T17:26:43.971Z",
+      "authorization": {
+        "protocol": "omega-operation-authorization/v0",
+        "principalId": "Checker",
+        "action": "open",
+        "resource": "pull-request",
+        "resourceId": "nighttrace/sonar-AaKYT-0V6lLNtZW8rvIz",
+        "decision": "allow",
+        "matchedRole": "checker",
+        "matchedGrant": {
+          "resource": "pull-request",
+          "actions": [
+            "open",
+            "merge"
+          ]
+        },
+        "reasons": [
+          "role \"checker\" grants open on pull-request/nighttrace/sonar-AaKYT-0V6lLNtZW8rvIz"
+        ],
+        "metadata": {
+          "job": "sonar-AaKYT-0V6lLNtZW8rvIz"
+        },
+        "authorizationId": "operation-authorization-9f2da56f7c4ee5d1",
+        "fingerprint": "9f2da56f7c4ee5d152b8f151ee83f2300d1c2df586ddf3f57259c334f8dad527",
+        "at": "2026-12-22T17:26:43.971Z"
+      },
+      "previousHash": "e46649833b2215723b2af09a0f6a62c11a4afb444a31bfec32bd3e5a1d719d4d",
+      "alg": "sha256",
+      "hash": "851fe5285c6394cbe352035c404c12831c02e08d9b6a29143e534ef75be2151a"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+## NightTrace Job: pkg-eslint-plugin-n
+
+**Title:** Update eslint-plugin-n from 16.6.2 to 17.24.0
+**Kind:** package-update
+**Risk Score:** 50
+
+### What was picked
+NightTrace has already installed eslint-plugin-n@17.24.0. Fix the code and tests that break because of the new version. Do not run npm install.
+
+### Changes
+```
+package-lock.json | 156 +++++++++++++++++++++++-------------------------------
+ package.json      |   2 +-
+ 2 files changed, 68 insertions(+), 90 deletions(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+Based on my investigation, I can confirm that the eslint-plugin-n has been successfully updated from 16.6.2 to 17.24.0 and all tests are passing. The update didn't introduce any breaking changes or conflicts in this codebase.
+
+The key findings:
+1. The package.json already listed eslint-plugin-n as version 17.24.0 in devDependencies
+2. All tests pass (6744 total, 6723 passed, 0 failed)
+3. The linting process completes without errors
+4. The debug output shows eslint-plugin-n@17.24.0 is properly loaded
+
+Since all requirements have been met and there are no issues to fix, the job is complete.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

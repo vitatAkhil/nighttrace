@@ -1,0 +1,16 @@
+{
+  "id": "sonar-AaKYT-sg6lLNtZW8rvCW",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+  "files": [
+    "src/utils/optimizeCallback.js"
+  ],
+  "done": "SonarQube issue AaKYT-sg6lLNtZW8rvCW is resolved",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "instructions": "Fix the SonarQube CODE_SMELL issue \"Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.\" in src/utils/optimizeCallback.js. Make the minimal change needed. Run all tests to ensure no regressions.",
+  "riskScore": 35,
+  "reason": "SonarQube issue AaKYT-sg6lLNtZW8rvCW"
+}

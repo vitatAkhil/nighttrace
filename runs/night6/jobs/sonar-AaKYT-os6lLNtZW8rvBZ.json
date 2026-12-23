@@ -1,0 +1,16 @@
+{
+  "id": "sonar-AaKYT-os6lLNtZW8rvBZ",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube BUG (CRITICAL): This function expects 1 argument, but 2 were provided.",
+  "files": [
+    "src/function/matrix/fft.js"
+  ],
+  "done": "SonarQube issue AaKYT-os6lLNtZW8rvBZ is resolved",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "instructions": "Fix the SonarQube BUG issue \"This function expects 1 argument, but 2 were provided.\" in src/function/matrix/fft.js. Make the minimal change needed. Run all tests to ensure no regressions.",
+  "riskScore": 50,
+  "reason": "SonarQube issue AaKYT-os6lLNtZW8rvBZ"
+}
