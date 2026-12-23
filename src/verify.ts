@@ -27,6 +27,7 @@ import { EFFECTS_FILE } from "./effects.js";
 import { checkAudit } from "./verify-audit.js";
 import { AUDIT_FILE } from "./access.js";
 import { checkDrillEval, DRILL_EVAL_FILE } from "./drill-eval.js";
+import { verifiedByEvidence, type JobEvidence } from "./evidence.js";
 import { checkSpend, SPEND_FILE } from "./spend.js";
 import { checkSessions, SESSIONS_FILE } from "./fix-sessions.js";
 import { checkDoctor, hasDoctor } from "./tirion-doctor.js";
@@ -180,6 +181,7 @@ interface JobCard {
 	steps?: string[];
 	prNumber?: number;
 	commitHash?: string;
+	evidence?: JobEvidence;
 	guardDetails?: string;
 	testResults?: { passed?: boolean }[];
 }
@@ -209,12 +211,17 @@ export function checkNoRepeats(night: string, nightDir: string): Check {
 	return { night, name, result: ok ? "PASS" : "FAIL", detail };
 }
 
+/** The commit a merged job stands for: the one its fix step saved, or, when a restart cut that step, the one in the Checker's full evidence. */
+function mergedCommit(card: JobCard): string {
+	return card.commitHash || (verifiedByEvidence(card.evidence) ? card.evidence?.sha : "") || "";
+}
+
 function hasEvidence(card: JobCard): boolean {
 	const runs = card.testResults ?? [];
 	return runs.length >= 3 && runs.every((r) => r.passed === true)
 		&& (card.steps ?? []).includes("gate")
 		&& card.guardDetails === "all checks passed"
-		&& (card.commitHash ?? "").length === 40;
+		&& mergedCommit(card).length === 40;
 }
 
 export function checkMerges(night: string, nightDir: string): Check {

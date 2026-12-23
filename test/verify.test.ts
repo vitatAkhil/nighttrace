@@ -108,12 +108,18 @@ test("merge evidence: a merged job needs 3 passing test runs, the guard, a commi
 	withNight([goodMerge], (_runsDir, nightDir) => {
 		assert.equal(checkMerges("n", nightDir).result, "PASS");
 	});
+	// Night 7: a restart cut the fix step before it saved the commit; the Checker's evidence names it
+	const evidence = { sha: "a".repeat(40), tests: { runs: 3, passed: 3 }, guard: "PASS", sonar: "PASS", checkedAt: "2026-12-22T19:57:56Z" };
+	withNight([{ ...goodMerge, commitHash: undefined, evidence }], (_runsDir, nightDir) => {
+		assert.equal(checkMerges("n", nightDir).result, "PASS");
+	});
 	const broken = [
 		{ ...goodMerge, testResults: [{ passed: true }, { passed: true }] },
 		{ ...goodMerge, testResults: [{ passed: true }, { passed: false }, { passed: true }] },
 		{ ...goodMerge, steps: ["branch", "fix", "test", "guard", "push"] },
 		{ ...goodMerge, guardDetails: "a test was weakened" },
 		{ ...goodMerge, commitHash: "" },
+		{ ...goodMerge, commitHash: undefined, evidence: { ...evidence, sonar: "FAIL" } },
 	];
 	for (const card of broken) {
 		withNight([card], (_runsDir, nightDir) => {
