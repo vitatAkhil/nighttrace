@@ -31,6 +31,7 @@ import { recordEffect } from "../effects.js";
 import { allowed } from "../access.js";
 import { autoMergeMode } from "../auto-merge.js";
 import { mainGateHold } from "../main-gate.js";
+import { keptPolicyHold } from "../policy-opinion.js";
 
 interface OpenPr {
     number: number;
@@ -323,6 +324,9 @@ export async function reviewOpenPrs(nightDir: string, target: string): Promise<{
             // Tirion reviews only a commit the Checker verified; the Checker's record goes into the prompt as fixed facts
             const record = decision ? undefined : checkerRecord(nightDir, pr.headRefName, pr.headRefOid ?? "");
             if (record?.problem) decision = { action: "keep", reason: record.problem };
+            // A hold from Tirion's own permission policy is a person's to lift: the Reviewer does not merge over it
+            const policy = decision ? undefined : keptPolicyHold(nightDir, pr.headRefName.slice("nighttrace/".length));
+            if (policy) decision = { action: "keep", reason: policy };
             if (!decision) {
                 const review = await askTirion(nightDir, target, pr, diff, record?.text ?? "");
                 decision = { action: review.merge ? "merge" : "keep", reason: review.reason };
