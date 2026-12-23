@@ -46,7 +46,8 @@ export interface Brief {
 	issuesEnd?: number;
 	gaveUp: number;
 	needsPerson: number;
-	waiting: { pr: number; risk: number; title: string }[];
+	/** The open pull requests: a person must review it, or SonarQube's gate has not passed yet. */
+	waiting: { pr: number; risk: number; title: string; reason: "person" | "gate" }[];
 	/** The time of the brief, ISO with the night's time zone (the banner shows its day). */
 	morning: string;
 	mergedPackages: number;
@@ -153,9 +154,9 @@ export function buildBrief(nightDir: string, logLines: string[], reviewerMerged:
 	const isMerged = (j: BriefJob) => j.status === "merged" || (j.prNumber !== undefined && reviewerMerged.includes(j.prNumber));
 	const runs = jobs.flatMap((j) => j.testResultsData ?? j.testResults ?? []);
 	const waiting = jobs
-		.filter((j) => j.status === "ready-for-review" && !isMerged(j) && j.prNumber !== undefined)
-		.map((j) => ({ pr: j.prNumber ?? 0, risk: j.riskScore ?? 0, title: shortTitle(j.title) }))
-		.sort((a, b) => a.pr - b.pr);
+		.filter((j) => (j.status === "ready-for-review" || j.status === "waits-for-gate") && !isMerged(j) && j.prNumber !== undefined)
+		.map((j): Brief["waiting"][number] => ({ pr: j.prNumber ?? 0, risk: j.riskScore ?? 0, title: shortTitle(j.title), reason: j.status === "waits-for-gate" ? "gate" : "person" }))
+		.sort((a, b) => b.reason.localeCompare(a.reason) || a.pr - b.pr);
 	const sonarKey = process.env.SONAR_PROJECT_KEY;
 	const stops = restarts(nightDir, starts, nightLines);
 	return {
@@ -217,8 +218,10 @@ export function actions(b: Brief): { main: string; detail: string; more: string;
 	if (b.needsPerson > 0) others.push(`${b.needsPerson} SonarQube issue(s) need a person`);
 	const more = others.join(" · ");
 	if (!first) return { main: others.length > 0 ? "No PR waits for your review." : "Nothing needs you this morning.", detail: "", more };
+	const prUrl = `https://github.com/${b.repo}/pull/${first.pr}`;
+	if (first.reason === "gate") return { main: `PR #${first.pr} waits for SonarQube's quality gate: it has not passed yet.`, detail: first.title, more, prUrl };
 	const why = first.risk > 40 ? `risk ${first.risk} is over the auto-merge limit of 40` : "it needs a person's review";
-	return { main: `PR #${first.pr} waits for your review: ${why}.`, detail: first.title, more, prUrl: `https://github.com/${b.repo}/pull/${first.pr}` };
+	return { main: `PR #${first.pr} waits for your review: ${why}.`, detail: first.title, more, prUrl };
 }
 
 /** The links of the footer, in order. */

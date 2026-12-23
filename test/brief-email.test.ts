@@ -111,7 +111,7 @@ test("lines: the same short lines for the email, the text part and Slack", () =>
 test("email: banner, greeting, lines and buttons; Slack: the same lines", () => {
 	const b = { ...buildBrief(seedNight("night5"), LOG, [2], "https://github.com/owner/repo/issues/9", MORNING), name: "Akhil" };
 	const html = briefEmailHtml(b);
-	for (const part of ["MORNING</span>", "FIXES MERGED", "Sonar 140 → 133", "Tests 9/10", "NIGHT 05", "DEC 21", "8H 00M", "Hi Akhil, Good Morning",
+	for (const part of ["MORNING</span>", "FIXES MERGED", ">2 fixes merged</div>", ">1 pull request waits. 4 jobs were given up.</div>", "Sonar 140 → 133", "Tests 9/10", "NIGHT 05", "DEC 21", "8H 00M", "Hi Akhil, Good Morning",
 		"<b style=\"color:#f2f2f4;\">step 2 of 6 (fix)</b>", "Passed on all 3 PRs", 'href="https://github.com/owner/repo/pull/3"', 'href="https://github.com/owner/repo/issues/9"',
 		"https://raw.githubusercontent.com/vitatAkhil/nighttrace/main/docs/email/cal.png", "2 merged · Sonar 140 → 133"]) {
 		assert.ok(html.includes(part), `html has: ${part}`);
@@ -124,7 +124,7 @@ test("email: banner, greeting, lines and buttons; Slack: the same lines", () => 
 	assert.ok(all.includes("• SonarQube issues: *140 → 133*"));
 	assert.ok(all.includes(":large_orange_square: Needs you: 1 pull request to approve · <https://github.com/owner/repo/pull/3|PR #3>"));
 	const plain = { ...b, name: "", merged: 0, mergedPackages: 0, mergedSonar: 0 };
-	assert.ok(briefEmailHtml(plain).includes(">Good Morning<") && briefEmailHtml(plain).includes("Your repo was checked while you slept."));
+	assert.ok(briefEmailHtml(plain).includes(">Good Morning<") && briefEmailHtml(plain).includes(">No fix was merged</div>"));
 });
 
 test("email: the lines are numbered 01, 02, ... with a small pill and a dotted line under each", () => {

@@ -6,6 +6,7 @@
 import { nightLabel, shortDay } from "./brief-facts.js";
 import { briefLines, emailLinks, greeting, preheader, sonarArrow, type BriefLine } from "./brief-lines.js";
 import type { Brief } from "./brief.js";
+import { headline, resultSentence } from "./headline.js";
 
 const FONT = "font-family:'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;";
 const ICONS = "https://raw.githubusercontent.com/vitatAkhil/nighttrace/main/docs/email";
@@ -31,13 +32,13 @@ function pill(text: string, bg: string, border: string): string {
 	return `<span style="display:inline-block;font-size:12.5px;font-weight:600;color:#ffffff;background:${bg};border:1px solid ${border};border-radius:14px;padding:3px 10px;margin:0 2px;">${esc(text)}</span>`;
 }
 
-/** The banner: logo, MORNING BRIEF, the meta row, and the merged count with the Sonar and Tests pills. */
+/** The banner: logo, MORNING BRIEF, how the night went (green only when a fix was merged), the meta row, and the merged count with the Sonar and Tests pills. */
 function banner(b: Brief): string {
 	const meta = `${metaItem("cal", shortDay(b.morning))}&nbsp;&nbsp;&nbsp;\n${metaItem("night", nightLabel(b.night))}&nbsp;&nbsp;&nbsp;\n${metaItem("repo", b.repo)}<br>\n${metaItem("clock", b.duration.toUpperCase())}`;
 	const sonar = sonarArrow(b);
 	const pills = (sonar ? pill(`Sonar ${sonar}`, "#2b2163", "#7c6cf0") : "") + (b.testsRun > 0 ? pill(`Tests ${b.testsPassed}/${b.testsRun}`, "#173a43", "#4fb3bf") : "");
-	const tagline = b.merged > 0 ? "Your repo got fixed while you slept." : "Your repo was checked while you slept.";
-	return `<table ${TABLE} width="100%"><tr><td style="background-color:#1c1836;background-image:radial-gradient(ellipse 60% 90% at 95% 70%,rgba(126,34,206,0.55),rgba(126,34,206,0) 70%),linear-gradient(100deg,#16142e 0%,#1d1838 45%,#3b1a5e 100%);border-radius:12px;padding:20px 22px;">
+	const tone = b.merged > 0 ? "#3fd07a" : "#b8b8b8";
+	return `<table ${TABLE} width="100%"><tr><td style="background-color:#1c1836;background-image:radial-gradient(ellipse 60% 90% at 95% 70%,rgba(126,34,206,0.55),rgba(126,34,206,0) 70%),linear-gradient(100deg,#16142e 0%,#1d1838 45%,#3b1a5e 100%);border-left:6px solid ${tone};border-radius:12px;padding:20px 22px;">
 <table ${TABLE} width="100%"><tr>
 <td class="nt-col" valign="middle" style="width:62%;">
 <table ${TABLE}><tr>
@@ -47,12 +48,13 @@ function banner(b: Brief): string {
 <td valign="middle" style="font-size:13px;color:#c9c6dc;white-space:nowrap;">Autonomous Engineering</td>
 </tr></table>
 <div style="font-size:26px;line-height:1.15;font-weight:600;letter-spacing:1.5px;padding-top:12px;white-space:nowrap;"><span style="color:#ff6fa3;text-shadow:0 0 10px rgba(255,92,150,0.45);">MORNING</span> <span style="color:#6ee7f5;text-shadow:0 0 10px rgba(56,214,240,0.45);">BRIEF</span></div>
-<div style="font-size:13px;line-height:1.4;color:#f1f0f7;padding-top:6px;">${tagline}</div>
+<div style="font-size:20px;line-height:1.25;font-weight:700;color:${tone};padding-top:8px;">${headline(b.merged)}</div>
+<div style="font-size:13px;line-height:1.4;color:#f1f0f7;padding-top:4px;">${resultSentence(b.waiting.length, b.gaveUp)}</div>
 <div style="font-size:12px;line-height:20px;color:#d9d7e8;padding-top:10px;">${meta}</div>
 </td>
 <td class="nt-div" valign="middle" style="width:1px;"><div style="width:1px;height:104px;background:rgba(255,255,255,0.22);"></div></td>
 <td class="nt-col nt-right" valign="middle" align="center" style="padding-left:14px;">
-<div style="font-size:24px;line-height:1;font-weight:600;color:#fbbf24;">${b.merged}</div>
+<div style="font-size:24px;line-height:1;font-weight:600;color:${tone};">${b.merged}</div>
 <div style="font-size:11px;font-weight:600;letter-spacing:1px;color:#ffffff;padding-top:10px;">FIXES MERGED</div>
 <div style="padding-top:10px;white-space:nowrap;">${pills}</div>
 </td>
