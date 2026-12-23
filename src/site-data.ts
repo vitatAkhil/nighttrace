@@ -318,11 +318,11 @@ export function peopleOf(list: unknown): Card[] {
 	});
 }
 
-/** The time the night's Omega trace covers, with a minute on each side. */
+/** The time the night's Omega trace covers: two minutes earlier, for the checks before the first workflow, and a minute later. */
 function windowOf(nightDir: string): [number, number] | undefined {
 	const trace = readJson(join(nightDir, "trace.json"));
 	const times = (Array.isArray(trace) ? (trace as { timestamp?: string }[]) : []).map((event) => Date.parse(event?.timestamp ?? "")).filter((t) => !Number.isNaN(t));
-	return times.length === 0 ? undefined : [Math.min(...times) - MINUTE, Math.max(...times) + MINUTE];
+	return times.length === 0 ? undefined : [Math.min(...times) - 2 * MINUTE, Math.max(...times) + MINUTE];
 }
 
 /** The columns of the timeline: hours for a long night, minutes for a short one. */
@@ -415,7 +415,7 @@ function killsOf(runsDir: string, night: string): { kills: number[]; waits: numb
 export async function readNight(runsDir: string, night: string, log: Line[]): Promise<NightData> {
 	const nightDir = join(runsDir, night);
 	const span = windowOf(nightDir);
-	const lines = span ? log.filter((line) => line.ms >= span[0] && line.ms <= span[1]) : [];
+	const lines = span ? log.filter((line) => line.ms >= span[0] && line.ms <= span[1]).sort((a, b) => a.ms - b.ms) : [];
 	const byJob = groupByJob(lines);
 	const reviews = (readJson(join(nightDir, "reviews.json")) ?? {}) as Record<string, string>;
 	const jobs = readCards(nightDir);

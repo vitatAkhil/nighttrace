@@ -163,6 +163,10 @@ test("site data: a merge a person marked says so, and a night with no trace give
 	const empty = await readNight(runs, "plain", parseLog(LOG));
 	assert.deepEqual([empty.label, empty.repo, empty.day, empty.span, empty.cards.length, empty.people.length, empty.hours.length, empty.map.length], ["plain", "", "", "", 0, 0, 0, 0]);
 	assert.deepEqual([empty.totals.runTime, empty.totals.recovery, empty.totals.kills], ["-", "-", 0]);
+	// Two nights that ran at the same time: a later line of the other night comes first in the file, and the start stays right
+	const mixed = parseLog(["2026-12-20T23:16:00+05:30, NightTrace, a line of the other night", LOG].join(NL));
+	night("night8");
+	assert.equal((await readNight(runs, "night8", mixed)).span, (await readNight(runs, "night8", parseLog(LOG))).span);
 	assert.deepEqual(readCards(join(root, "no-such-night")), []);
 	rmSync(root, { recursive: true, force: true });
 });
