@@ -1,0 +1,16 @@
+{
+  "id": "sonar-AaKfK1ERnc3eHZ52ZCUg",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+  "files": [
+    "src/core/operations/A1Z26CipherDecode.mjs"
+  ],
+  "done": "SonarQube issue AaKfK1ERnc3eHZ52ZCUg is resolved",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "instructions": "Fix the SonarQube CODE_SMELL issue \"Prefer `Number.parseInt` over `parseInt`.\" in src/core/operations/A1Z26CipherDecode.mjs. Make the minimal change needed. Run all tests to ensure no regressions.",
+  "riskScore": 25,
+  "reason": "SonarQube issue AaKfK1ERnc3eHZ52ZCUg"
+}

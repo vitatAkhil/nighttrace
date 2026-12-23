@@ -1,0 +1,19 @@
+{
+  "id": "pkg-bson",
+  "kind": "package-update",
+  "title": "Update bson from 7.3.4 to 7.4.0",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "bson is updated to 7.4.0 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "bson",
+  "version": "7.4.0",
+  "instructions": "NightTrace has already installed bson@7.4.0. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 20,
+  "reason": "outdated package bson"
+}

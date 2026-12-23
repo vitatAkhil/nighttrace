@@ -1,0 +1,19 @@
+{
+  "id": "pkg-grunt-eslint",
+  "kind": "package-update",
+  "title": "Update grunt-eslint from 26.0.0 to 27.0.0",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "grunt-eslint is updated to 27.0.0 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "grunt-eslint",
+  "version": "27.0.0",
+  "instructions": "NightTrace has already installed grunt-eslint@27.0.0. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 50,
+  "reason": "outdated package grunt-eslint"
+}

@@ -1,0 +1,1 @@
+{"verdict":"BLOCKED","reason":"SonarQube's quality gate has no conditions for analysis f3581c2e-c3b8-48ae-8d68-c73c76da92fc, so nothing is verified","mainSha":"f35acd51000e21f23c1381c4063173f241045a01","analysisId":"","newCode":"UNKNOWN","overall":"UNKNOWN","at":"2026-12-22T19:52:18.209Z"}

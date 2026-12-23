@@ -1,0 +1,16 @@
+{
+  "id": "sonar-AaKfK1GGnc3eHZ52ZCU8",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+  "files": [
+    "src/core/lib/FileSignatures.mjs"
+  ],
+  "done": "SonarQube issue AaKfK1GGnc3eHZ52ZCU8 is resolved",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "instructions": "Fix the SonarQube CODE_SMELL issue \"Prefer `Number.parseInt` over `parseInt`.\" in src/core/lib/FileSignatures.mjs. Make the minimal change needed. Run all tests to ensure no regressions.",
+  "riskScore": 35,
+  "reason": "SonarQube issue AaKfK1GGnc3eHZ52ZCU8"
+}

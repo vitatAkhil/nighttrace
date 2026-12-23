@@ -1,0 +1,63 @@
+{
+  "id": "pkg--alexaltea-capstone-js",
+  "kind": "package-update",
+  "title": "Update @alexaltea/capstone-js from 3.0.5 to 5.0.9",
+  "riskScore": 80,
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "status": "gave-up",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "exitCode": 1
+    },
+    {
+      "round": 2,
+      "exitCode": 0,
+      "sessionId": "sess_c321d05293b72525"
+    },
+    {
+      "round": 3,
+      "exitCode": 0,
+      "sessionId": "sess_c321d05293b72525"
+    },
+    {
+      "round": 4,
+      "exitCode": 0,
+      "sessionId": "sess_c321d05293b72525"
+    }
+  ],
+  "testResults": [],
+  "omegaResults": [
+    {
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 32719,
+      "summary": "{\"schema_version\":1,\"session_id\":\"sess_c321d05293b72525\",\"outcome\":{\"status\":\"incomplete\",\"reason\":\"recovery_exhausted\"},\"exit_code\":1,\"exit_classification\":\"incomplete\",\"turn_ids\":[\"turn-1\"],\"final_t"
+    },
+    {
+      "status": "succeeded",
+      "exitCode": 0,
+      "durationMs": 2496,
+      "summary": "{\"schema_version\":1,\"session_id\":\"sess_c321d05293b72525\",\"outcome\":{\"status\":\"completed\"},\"exit_code\":0,\"exit_classification\":\"success\",\"turn_ids\":[\"turn-2\"],\"final_text\":\"Let me inspect what's actual"
+    },
+    {
+      "status": "succeeded",
+      "exitCode": 0,
+      "durationMs": 4230,
+      "summary": "{\"schema_version\":1,\"session_id\":\"sess_c321d05293b72525\",\"outcome\":{\"status\":\"completed\"},\"exit_code\":0,\"exit_classification\":\"success\",\"turn_ids\":[\"turn-3\"],\"final_text\":\"Let me try to check if there"
+    },
+    {
+      "status": "succeeded",
+      "exitCode": 0,
+      "durationMs": 3809,
+      "summary": "{\"schema_version\":1,\"session_id\":\"sess_c321d05293b72525\",\"outcome\":{\"status\":\"completed\"},\"exit_code\":0,\"exit_classification\":\"success\",\"turn_ids\":[\"turn-4\"],\"final_text\":\"Let me try to run a quick No"
+    }
+  ],
+  "gaveUpReason": "max rounds reached"
+}

@@ -1,0 +1,43 @@
+## NightTrace Job: pkg-jsonata
+
+**Title:** Update jsonata from 2.3.2 to 2.3.3
+**Kind:** package-update
+**Risk Score:** 20
+
+### What was picked
+NightTrace has already installed jsonata@2.3.3. Fix the code and tests that break because of the new version. Do not run npm install.
+
+### Changes
+```
+package-lock.json | 8 ++++----
+ package.json      | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+...tation. Since the instruction says NightTrace has already installed jsonata@2.3.3, let's just make sure everything works correctly.
+
+Let's check if there are any specific tests for Jsonata operation that we should run:
+
+Based on my analysis, I've examined the codebase and found that:
+
+1. The package.json file already has `"jsonata": "^2.3.3"` 
+2. There is a Jsonata operation in `src/core/operations/Jsonata.mjs` that imports and uses jsonata
+3. All tests are passing when running `npm test`
+
+Since NightTrace has already installed jsonata@2.3.3 and all tests pass, there doesn't appear to be any code or test changes needed for this update. The jsonata library is already at version 2.3.3 in the package.json file, and no breaking changes were introduced that require code modifications.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

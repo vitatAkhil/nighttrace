@@ -1,0 +1,21 @@
+{
+  "id": "sonar-AaKfK06Snc3eHZ52ZCSc",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+  "riskScore": 35,
+  "files": [
+    "src/core/operations/ParseIPRange.mjs"
+  ],
+  "status": "gave-up",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "exitCode": 0
+    }
+  ],
+  "testResults": [],
+  "gaveUpReason": "over the job's token budget: 1127023 of 1000000 tokens (Omega spend budget)"
+}

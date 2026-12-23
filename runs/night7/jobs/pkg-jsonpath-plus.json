@@ -1,0 +1,19 @@
+{
+  "id": "pkg-jsonpath-plus",
+  "kind": "package-update",
+  "title": "Update jsonpath-plus from 10.4.0 to 11.3.0",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "jsonpath-plus is updated to 11.3.0 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "jsonpath-plus",
+  "version": "11.3.0",
+  "instructions": "NightTrace has already installed jsonpath-plus@11.3.0. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 80,
+  "reason": "outdated package jsonpath-plus"
+}

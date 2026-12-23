@@ -1,0 +1,19 @@
+{
+  "id": "pkg--alexaltea-capstone-js",
+  "kind": "package-update",
+  "title": "Update @alexaltea/capstone-js from 3.0.5 to 5.0.9",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "@alexaltea/capstone-js is updated to 5.0.9 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "@alexaltea/capstone-js",
+  "version": "5.0.9",
+  "instructions": "NightTrace has already installed @alexaltea/capstone-js@5.0.9. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 80,
+  "reason": "outdated package @alexaltea/capstone-js"
+}

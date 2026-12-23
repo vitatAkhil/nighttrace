@@ -1,0 +1,1045 @@
+{
+  "limit": 1000000,
+  "jobs": {
+    "pkg--babel-eslint-parser": {
+      "inputTokens": 181944,
+      "outputTokens": 771,
+      "totalTokens": 182715,
+      "rounds": 1,
+      "requests": 12,
+      "stopped": false
+    },
+    "sonar-AaKfK1N_nc3eHZ52ZCYE": {
+      "inputTokens": 49712,
+      "outputTokens": 274,
+      "totalTokens": 49986,
+      "rounds": 1,
+      "requests": 5,
+      "stopped": false
+    },
+    "pkg--babel-runtime": {
+      "inputTokens": 426981,
+      "outputTokens": 1545,
+      "totalTokens": 428526,
+      "rounds": 1,
+      "requests": 19,
+      "stopped": false
+    },
+    "pkg--codemirror-view": {
+      "inputTokens": 378173,
+      "outputTokens": 1861,
+      "totalTokens": 380034,
+      "rounds": 2,
+      "requests": 22,
+      "stopped": false
+    },
+    "pkg--noble-hashes": {
+      "inputTokens": 404613,
+      "outputTokens": 1180,
+      "totalTokens": 405793,
+      "rounds": 1,
+      "requests": 21,
+      "stopped": false
+    },
+    "pkg--puppeteer-browsers": {
+      "inputTokens": 290621,
+      "outputTokens": 1113,
+      "totalTokens": 291734,
+      "rounds": 1,
+      "requests": 17,
+      "stopped": false
+    },
+    "pkg--xmldom-xmldom": {
+      "inputTokens": 1238611,
+      "outputTokens": 3558,
+      "totalTokens": 1242169,
+      "rounds": 3,
+      "requests": 58,
+      "stopped": true
+    },
+    "sonar-AaKfK1Ctnc3eHZ52ZCT9": {
+      "inputTokens": 109810,
+      "outputTokens": 604,
+      "totalTokens": 110414,
+      "rounds": 1,
+      "requests": 9,
+      "stopped": false
+    },
+    "pkg-bson": {
+      "inputTokens": 234659,
+      "outputTokens": 947,
+      "totalTokens": 235606,
+      "rounds": 1,
+      "requests": 15,
+      "stopped": false
+    },
+    "pkg-core-js": {
+      "inputTokens": 194578,
+      "outputTokens": 853,
+      "totalTokens": 195431,
+      "rounds": 2,
+      "requests": 14,
+      "stopped": false
+    },
+    "pkg-dompurify": {
+      "inputTokens": 286393,
+      "outputTokens": 1119,
+      "totalTokens": 287512,
+      "rounds": 2,
+      "requests": 17,
+      "stopped": false
+    },
+    "pkg-eslint": {
+      "inputTokens": 109161,
+      "outputTokens": 586,
+      "totalTokens": 109747,
+      "rounds": 1,
+      "requests": 8,
+      "stopped": false
+    },
+    "pkg-highlight-js": {
+      "inputTokens": 463944,
+      "outputTokens": 2336,
+      "totalTokens": 466280,
+      "rounds": 4,
+      "requests": 29,
+      "stopped": false
+    },
+    "sonar-AaKfK1ASnc3eHZ52ZCTn": {
+      "inputTokens": 81971,
+      "outputTokens": 475,
+      "totalTokens": 82446,
+      "rounds": 1,
+      "requests": 7,
+      "stopped": false
+    },
+    "pkg-jq-web": {
+      "inputTokens": 631973,
+      "outputTokens": 4353,
+      "totalTokens": 636326,
+      "rounds": 1,
+      "requests": 30,
+      "stopped": false
+    },
+    "pkg-js-yaml": {
+      "inputTokens": 309172,
+      "outputTokens": 924,
+      "totalTokens": 310096,
+      "rounds": 1,
+      "requests": 20,
+      "stopped": false
+    },
+    "pkg-jsonata": {
+      "inputTokens": 157503,
+      "outputTokens": 641,
+      "totalTokens": 158144,
+      "rounds": 1,
+      "requests": 11,
+      "stopped": false
+    },
+    "pkg-node-forge": {
+      "inputTokens": 1068070,
+      "outputTokens": 5910,
+      "totalTokens": 1073980,
+      "rounds": 4,
+      "requests": 46,
+      "stopped": true
+    },
+    "pkg-postcss": {
+      "inputTokens": 216905,
+      "outputTokens": 905,
+      "totalTokens": 217810,
+      "rounds": 1,
+      "requests": 14,
+      "stopped": false
+    },
+    "sonar-AaKfK05-nc3eHZ52ZCSb": {
+      "inputTokens": 128815,
+      "outputTokens": 625,
+      "totalTokens": 129440,
+      "rounds": 1,
+      "requests": 10,
+      "stopped": false
+    },
+    "pkg-sql-formatter": {
+      "inputTokens": 214993,
+      "outputTokens": 785,
+      "totalTokens": 215778,
+      "rounds": 1,
+      "requests": 14,
+      "stopped": false
+    },
+    "pkg-webpack": {
+      "inputTokens": 235983,
+      "outputTokens": 860,
+      "totalTokens": 236843,
+      "rounds": 2,
+      "requests": 14,
+      "stopped": false
+    },
+    "pkg-webpack-dev-server": {
+      "inputTokens": 197535,
+      "outputTokens": 1050,
+      "totalTokens": 198585,
+      "rounds": 2,
+      "requests": 14,
+      "stopped": false
+    },
+    "sonar-AaKfK07Mnc3eHZ52ZCSr": {
+      "inputTokens": 145845,
+      "outputTokens": 645,
+      "totalTokens": 146490,
+      "rounds": 2,
+      "requests": 11,
+      "stopped": false
+    },
+    "pkg-chromedriver": {
+      "inputTokens": 185418,
+      "outputTokens": 769,
+      "totalTokens": 186187,
+      "rounds": 1,
+      "requests": 12,
+      "stopped": false
+    },
+    "sonar-AaKfK0-2nc3eHZ52ZCTL": {
+      "inputTokens": 95741,
+      "outputTokens": 802,
+      "totalTokens": 96543,
+      "rounds": 1,
+      "requests": 7,
+      "stopped": false
+    },
+    "sonar-AaKfK06wnc3eHZ52ZCSk": {
+      "inputTokens": 89797,
+      "outputTokens": 568,
+      "totalTokens": 90365,
+      "rounds": 1,
+      "requests": 7,
+      "stopped": false
+    },
+    "sonar-AaKfK09znc3eHZ52ZCS9": {
+      "inputTokens": 93414,
+      "outputTokens": 510,
+      "totalTokens": 93924,
+      "rounds": 1,
+      "requests": 8,
+      "stopped": false
+    },
+    "sonar-AaKfK0-nnc3eHZ52ZCTE": {
+      "inputTokens": 109079,
+      "outputTokens": 571,
+      "totalTokens": 109650,
+      "rounds": 2,
+      "requests": 10,
+      "stopped": false
+    },
+    "sonar-AaKfK1Canc3eHZ52ZCT8": {
+      "inputTokens": 79063,
+      "outputTokens": 520,
+      "totalTokens": 79583,
+      "rounds": 1,
+      "requests": 7,
+      "stopped": false
+    },
+    "pkg-eslint-plugin-jsdoc": {
+      "inputTokens": 125029,
+      "outputTokens": 658,
+      "totalTokens": 125687,
+      "rounds": 1,
+      "requests": 9,
+      "stopped": false
+    },
+    "sonar-AaKfK1Dgnc3eHZ52ZCUQ": {
+      "inputTokens": 290345,
+      "outputTokens": 1617,
+      "totalTokens": 291962,
+      "rounds": 2,
+      "requests": 20,
+      "stopped": false
+    },
+    "sonar-AaKfK1Blnc3eHZ52ZCTy": {
+      "inputTokens": 66893,
+      "outputTokens": 390,
+      "totalTokens": 67283,
+      "rounds": 1,
+      "requests": 6,
+      "stopped": false
+    },
+    "sonar-AaKfK1Iknc3eHZ52ZCWC": {
+      "inputTokens": 145951,
+      "outputTokens": 702,
+      "totalTokens": 146653,
+      "rounds": 1,
+      "requests": 12,
+      "stopped": false
+    },
+    "sonar-AaKfK1Honc3eHZ52ZCVX": {
+      "inputTokens": 92914,
+      "outputTokens": 375,
+      "totalTokens": 93289,
+      "rounds": 1,
+      "requests": 8,
+      "stopped": false
+    },
+    "sonar-AaKfK05Nnc3eHZ52ZCSD": {
+      "inputTokens": 92534,
+      "outputTokens": 444,
+      "totalTokens": 92978,
+      "rounds": 1,
+      "requests": 7,
+      "stopped": false
+    },
+    "pkg-glob": {
+      "inputTokens": 188451,
+      "outputTokens": 1044,
+      "totalTokens": 189495,
+      "rounds": 1,
+      "requests": 12,
+      "stopped": false
+    },
+    "sonar-AaKfK0-ync3eHZ52ZCTK": {
+      "inputTokens": 77230,
+      "outputTokens": 476,
+      "totalTokens": 77706,
+      "rounds": 1,
+      "requests": 7,
+      "stopped": false
+    },
+    "sonar-AaKfK093nc3eHZ52ZCS-": {
+      "inputTokens": 162046,
+      "outputTokens": 1246,
+      "totalTokens": 163292,
+      "rounds": 2,
+      "requests": 13,
+      "stopped": false
+    },
+    "sonar-AaKfK1Fwnc3eHZ52ZCU1": {
+      "inputTokens": 459498,
+      "outputTokens": 2005,
+      "totalTokens": 461503,
+      "rounds": 4,
+      "requests": 32,
+      "stopped": false
+    },
+    "sonar-AaKfK0-unc3eHZ52ZCTG": {
+      "inputTokens": 66419,
+      "outputTokens": 579,
+      "totalTokens": 66998,
+      "rounds": 1,
+      "requests": 6,
+      "stopped": false
+    },
+    "sonar-AaKfK09Pnc3eHZ52ZCS6": {
+      "inputTokens": 51097,
+      "outputTokens": 353,
+      "totalTokens": 51450,
+      "rounds": 1,
+      "requests": 5,
+      "stopped": false
+    },
+    "pkg-grunt-eslint": {
+      "inputTokens": 1209529,
+      "outputTokens": 9202,
+      "totalTokens": 1218731,
+      "rounds": 1,
+      "requests": 46,
+      "stopped": true
+    },
+    "sonar-AaKfK0-inc3eHZ52ZCTB": {
+      "inputTokens": 65676,
+      "outputTokens": 586,
+      "totalTokens": 66262,
+      "rounds": 1,
+      "requests": 6,
+      "stopped": false
+    },
+    "sonar-AaKfK0_2nc3eHZ52ZCTa": {
+      "inputTokens": 50767,
+      "outputTokens": 268,
+      "totalTokens": 51035,
+      "rounds": 1,
+      "requests": 5,
+      "stopped": false
+    },
+    "sonar-AaKfK1D2nc3eHZ52ZCUV": {
+      "inputTokens": 112085,
+      "outputTokens": 634,
+      "totalTokens": 112719,
+      "rounds": 1,
+      "requests": 9,
+      "stopped": false
+    },
+    "sonar-AaKfK1Atnc3eHZ52ZCTp": {
+      "inputTokens": 79682,
+      "outputTokens": 546,
+      "totalTokens": 80228,
+      "rounds": 1,
+      "requests": 7,
+      "stopped": false
+    },
+    "sonar-AaKfK0-4nc3eHZ52ZCTN": {
+      "inputTokens": 145111,
+      "outputTokens": 839,
+      "totalTokens": 145950,
+      "rounds": 1,
+      "requests": 11,
+      "stopped": false
+    },
+    "pkg-postcss-import": {
+      "inputTokens": 103641,
+      "outputTokens": 516,
+      "totalTokens": 104157,
+      "rounds": 1,
+      "requests": 8,
+      "stopped": false
+    },
+    "sonar-AaKfK1Ewnc3eHZ52ZCUk": {
+      "inputTokens": 179452,
+      "outputTokens": 775,
+      "totalTokens": 180227,
+      "rounds": 2,
+      "requests": 15,
+      "stopped": false
+    },
+    "sonar-AaKfK1FInc3eHZ52ZCUl": {
+      "inputTokens": 129866,
+      "outputTokens": 650,
+      "totalTokens": 130516,
+      "rounds": 1,
+      "requests": 10,
+      "stopped": false
+    },
+    "sonar-AaKfK0_Snc3eHZ52ZCTY": {
+      "inputTokens": 52797,
+      "outputTokens": 400,
+      "totalTokens": 53197,
+      "rounds": 1,
+      "requests": 5,
+      "stopped": false
+    },
+    "sonar-AaKfK0-Jnc3eHZ52ZCTA": {
+      "inputTokens": 52928,
+      "outputTokens": 274,
+      "totalTokens": 53202,
+      "rounds": 1,
+      "requests": 5,
+      "stopped": false
+    },
+    "sonar-AaKfK1Ijnc3eHZ52ZCWB": {
+      "inputTokens": 119039,
+      "outputTokens": 659,
+      "totalTokens": 119698,
+      "rounds": 1,
+      "requests": 10,
+      "stopped": false
+    },
+    "pkg-sitemap": {
+      "inputTokens": 316218,
+      "outputTokens": 1465,
+      "totalTokens": 317683,
+      "rounds": 2,
+      "requests": 20,
+      "stopped": false
+    },
+    "sonar-AaKfK1Ddnc3eHZ52ZCUM": {
+      "inputTokens": 121366,
+      "outputTokens": 686,
+      "totalTokens": 122052,
+      "rounds": 1,
+      "requests": 10,
+      "stopped": false
+    },
+    "sonar-AaKfK0-xnc3eHZ52ZCTJ": {
+      "inputTokens": 271634,
+      "outputTokens": 902,
+      "totalTokens": 272536,
+      "rounds": 1,
+      "requests": 19,
+      "stopped": false
+    },
+    "sonar-AaKfK1BOnc3eHZ52ZCTt": {
+      "inputTokens": 91938,
+      "outputTokens": 479,
+      "totalTokens": 92417,
+      "rounds": 1,
+      "requests": 8,
+      "stopped": false
+    },
+    "sonar-AaKfK0-knc3eHZ52ZCTD": {
+      "inputTokens": 112613,
+      "outputTokens": 567,
+      "totalTokens": 113180,
+      "rounds": 1,
+      "requests": 9,
+      "stopped": false
+    },
+    "sonar-AaKfK059nc3eHZ52ZCSa": {
+      "inputTokens": 190518,
+      "outputTokens": 943,
+      "totalTokens": 191461,
+      "rounds": 1,
+      "requests": 14,
+      "stopped": false
+    },
+    "pkg--alexaltea-capstone-js": {
+      "inputTokens": 493705,
+      "outputTokens": 1592,
+      "totalTokens": 495297,
+      "rounds": 4,
+      "requests": 29,
+      "stopped": false
+    },
+    "sonar-AaKfK1Arnc3eHZ52ZCTo": {
+      "inputTokens": 119802,
+      "outputTokens": 664,
+      "totalTokens": 120466,
+      "rounds": 1,
+      "requests": 10,
+      "stopped": false
+    },
+    "sonar-AaKfK1BQnc3eHZ52ZCTu": {
+      "inputTokens": 171652,
+      "outputTokens": 681,
+      "totalTokens": 172333,
+      "rounds": 1,
+      "requests": 13,
+      "stopped": false
+    },
+    "sonar-AaKfK1C8nc3eHZ52ZCT_": {
+      "inputTokens": 51934,
+      "outputTokens": 445,
+      "totalTokens": 52379,
+      "rounds": 1,
+      "requests": 5,
+      "stopped": false
+    },
+    "sonar-AaKfK1ERnc3eHZ52ZCUg": {
+      "inputTokens": 66121,
+      "outputTokens": 423,
+      "totalTokens": 66544,
+      "rounds": 1,
+      "requests": 6,
+      "stopped": false
+    },
+    "sonar-AaKfK1Hmnc3eHZ52ZCVW": {
+      "inputTokens": 188997,
+      "outputTokens": 826,
+      "totalTokens": 189823,
+      "rounds": 2,
+      "requests": 14,
+      "stopped": false
+    },
+    "pkg-bootstrap": {
+      "inputTokens": 266306,
+      "outputTokens": 1105,
+      "totalTokens": 267411,
+      "rounds": 1,
+      "requests": 16,
+      "stopped": false
+    },
+    "sonar-AaKfK1GInc3eHZ52ZCU9": {
+      "inputTokens": 163257,
+      "outputTokens": 566,
+      "totalTokens": 163823,
+      "rounds": 1,
+      "requests": 12,
+      "stopped": false
+    },
+    "sonar-AaKfK0_Onc3eHZ52ZCTW": {
+      "inputTokens": 177880,
+      "outputTokens": 766,
+      "totalTokens": 178646,
+      "rounds": 2,
+      "requests": 14,
+      "stopped": false
+    },
+    "sonar-AaKfK1BRnc3eHZ52ZCTv": {
+      "inputTokens": 93377,
+      "outputTokens": 650,
+      "totalTokens": 94027,
+      "rounds": 1,
+      "requests": 8,
+      "stopped": false
+    },
+    "sonar-AaKfK1Dfnc3eHZ52ZCUO": {
+      "inputTokens": 66856,
+      "outputTokens": 459,
+      "totalTokens": 67315,
+      "rounds": 1,
+      "requests": 6,
+      "stopped": false
+    },
+    "sonar-AaKfK030nc3eHZ52ZCSC": {
+      "inputTokens": 75350,
+      "outputTokens": 468,
+      "totalTokens": 75818,
+      "rounds": 1,
+      "requests": 6,
+      "stopped": false
+    },
+    "pkg-geodesy": {
+      "inputTokens": 2547588,
+      "outputTokens": 12471,
+      "totalTokens": 2560059,
+      "rounds": 2,
+      "requests": 71,
+      "stopped": true
+    },
+    "sonar-AaKfK058nc3eHZ52ZCSZ": {
+      "inputTokens": 204191,
+      "outputTokens": 784,
+      "totalTokens": 204975,
+      "rounds": 2,
+      "requests": 16,
+      "stopped": false
+    },
+    "sonar-AaKfK0-qnc3eHZ52ZCTF": {
+      "inputTokens": 101153,
+      "outputTokens": 503,
+      "totalTokens": 101656,
+      "rounds": 1,
+      "requests": 8,
+      "stopped": false
+    },
+    "sonar-AaKfK1Epnc3eHZ52ZCUh": {
+      "inputTokens": 167276,
+      "outputTokens": 786,
+      "totalTokens": 168062,
+      "rounds": 1,
+      "requests": 13,
+      "stopped": false
+    },
+    "sonar-AaKfK1DXnc3eHZ52ZCUJ": {
+      "inputTokens": 91916,
+      "outputTokens": 584,
+      "totalTokens": 92500,
+      "rounds": 1,
+      "requests": 8,
+      "stopped": false
+    },
+    "sonar-AaKfK0-jnc3eHZ52ZCTC": {
+      "inputTokens": 146706,
+      "outputTokens": 929,
+      "totalTokens": 147635,
+      "rounds": 1,
+      "requests": 11,
+      "stopped": false
+    },
+    "pkg-jimp": {
+      "inputTokens": 1659178,
+      "outputTokens": 9022,
+      "totalTokens": 1668200,
+      "rounds": 3,
+      "requests": 48,
+      "stopped": true
+    },
+    "sonar-AaKfK05knc3eHZ52ZCSE": {
+      "inputTokens": 72084,
+      "outputTokens": 436,
+      "totalTokens": 72520,
+      "rounds": 1,
+      "requests": 6,
+      "stopped": false
+    },
+    "sonar-AaKfK1AQnc3eHZ52ZCTm": {
+      "inputTokens": 65923,
+      "outputTokens": 390,
+      "totalTokens": 66313,
+      "rounds": 1,
+      "requests": 6,
+      "stopped": false
+    },
+    "sonar-AaKfK1CWnc3eHZ52ZCT3": {
+      "inputTokens": 182540,
+      "outputTokens": 758,
+      "totalTokens": 183298,
+      "rounds": 1,
+      "requests": 12,
+      "stopped": false
+    },
+    "sonar-AaKfK055nc3eHZ52ZCSX": {
+      "inputTokens": 172789,
+      "outputTokens": 931,
+      "totalTokens": 173720,
+      "rounds": 1,
+      "requests": 13,
+      "stopped": false
+    },
+    "sonar-AaKfK07Inc3eHZ52ZCSq": {
+      "inputTokens": 143786,
+      "outputTokens": 711,
+      "totalTokens": 144497,
+      "rounds": 1,
+      "requests": 11,
+      "stopped": false
+    },
+    "sonar-AaKfK05knc3eHZ52ZCSH": {
+      "inputTokens": 57554,
+      "outputTokens": 703,
+      "totalTokens": 58257,
+      "rounds": 1,
+      "requests": 5,
+      "stopped": false
+    },
+    "sonar-AaKfK1BJnc3eHZ52ZCTs": {
+      "inputTokens": 110861,
+      "outputTokens": 576,
+      "totalTokens": 111437,
+      "rounds": 1,
+      "requests": 9,
+      "stopped": false
+    },
+    "sonar-AaKfK1C-nc3eHZ52ZCUA": {
+      "inputTokens": 200014,
+      "outputTokens": 788,
+      "totalTokens": 200802,
+      "rounds": 2,
+      "requests": 14,
+      "stopped": false
+    },
+    "sonar-AaKfK09xnc3eHZ52ZCS8": {
+      "inputTokens": 146061,
+      "outputTokens": 666,
+      "totalTokens": 146727,
+      "rounds": 1,
+      "requests": 11,
+      "stopped": false
+    },
+    "sonar-AaKfK1D4nc3eHZ52ZCUW": {
+      "inputTokens": 147709,
+      "outputTokens": 801,
+      "totalTokens": 148510,
+      "rounds": 1,
+      "requests": 11,
+      "stopped": false
+    },
+    "pkg-jsonpath-plus": {
+      "inputTokens": 272488,
+      "outputTokens": 1457,
+      "totalTokens": 273945,
+      "rounds": 1,
+      "requests": 18,
+      "stopped": false
+    },
+    "sonar-AaKfK05knc3eHZ52ZCSO": {
+      "inputTokens": 182135,
+      "outputTokens": 920,
+      "totalTokens": 183055,
+      "rounds": 1,
+      "requests": 13,
+      "stopped": false
+    },
+    "sonar-AaKfK1CSnc3eHZ52ZCT1": {
+      "inputTokens": 78649,
+      "outputTokens": 482,
+      "totalTokens": 79131,
+      "rounds": 1,
+      "requests": 7,
+      "stopped": false
+    },
+    "sonar-AaKfK072nc3eHZ52ZCSy": {
+      "inputTokens": 124237,
+      "outputTokens": 597,
+      "totalTokens": 124834,
+      "rounds": 1,
+      "requests": 9,
+      "stopped": false
+    },
+    "sonar-AaKfK083nc3eHZ52ZCS0": {
+      "inputTokens": 173465,
+      "outputTokens": 891,
+      "totalTokens": 174356,
+      "rounds": 2,
+      "requests": 13,
+      "stopped": false
+    },
+    "sonar-AaKfK1Esnc3eHZ52ZCUj": {
+      "inputTokens": 147766,
+      "outputTokens": 810,
+      "totalTokens": 148576,
+      "rounds": 1,
+      "requests": 10,
+      "stopped": false
+    },
+    "pkg-markdown-it": {
+      "inputTokens": 509716,
+      "outputTokens": 2388,
+      "totalTokens": 512104,
+      "rounds": 1,
+      "requests": 27,
+      "stopped": false
+    },
+    "sonar-AaKfK1I6nc3eHZ52ZCWE": {
+      "inputTokens": 82039,
+      "outputTokens": 532,
+      "totalTokens": 82571,
+      "rounds": 1,
+      "requests": 7,
+      "stopped": false
+    },
+    "sonar-AaKfK1Fsnc3eHZ52ZCUz": {
+      "inputTokens": 133817,
+      "outputTokens": 637,
+      "totalTokens": 134454,
+      "rounds": 1,
+      "requests": 9,
+      "stopped": false
+    },
+    "sonar-AaKfK1KZnc3eHZ52ZCW-": {
+      "inputTokens": 137421,
+      "outputTokens": 1271,
+      "totalTokens": 138692,
+      "rounds": 1,
+      "requests": 10,
+      "stopped": false
+    },
+    "sonar-AaKfK1IBnc3eHZ52ZCVb": {
+      "inputTokens": 139089,
+      "outputTokens": 757,
+      "totalTokens": 139846,
+      "rounds": 1,
+      "requests": 10,
+      "stopped": false
+    },
+    "sonar-AaKfK1DAnc3eHZ52ZCUC": {
+      "inputTokens": 213951,
+      "outputTokens": 1137,
+      "totalTokens": 215088,
+      "rounds": 2,
+      "requests": 16,
+      "stopped": false
+    },
+    "sonar-AaKfK1AOnc3eHZ52ZCTd": {
+      "inputTokens": 260900,
+      "outputTokens": 2350,
+      "totalTokens": 263250,
+      "rounds": 2,
+      "requests": 17,
+      "stopped": false
+    },
+    "sonar-AaKfK1Kbnc3eHZ52ZCXD": {
+      "inputTokens": 80949,
+      "outputTokens": 557,
+      "totalTokens": 81506,
+      "rounds": 1,
+      "requests": 7,
+      "stopped": false
+    },
+    "sonar-gate-dup-src-core-operations-DropNthBytes-mjs": {
+      "inputTokens": 536495,
+      "outputTokens": 4085,
+      "totalTokens": 540580,
+      "rounds": 3,
+      "requests": 34,
+      "stopped": false
+    },
+    "sonar-gate-dup-src-core-operations-TakeNthBytes-mjs": {
+      "inputTokens": 491351,
+      "outputTokens": 4170,
+      "totalTokens": 495521,
+      "rounds": 4,
+      "requests": 33,
+      "stopped": false
+    },
+    "sonar-AaKfK1G3nc3eHZ52ZCVJ": {
+      "inputTokens": 694175,
+      "outputTokens": 8516,
+      "totalTokens": 702691,
+      "rounds": 1,
+      "requests": 29,
+      "stopped": false
+    },
+    "sonar-AaKfK1Hknc3eHZ52ZCVS": {
+      "inputTokens": 112826,
+      "outputTokens": 755,
+      "totalTokens": 113581,
+      "rounds": 1,
+      "requests": 9,
+      "stopped": false
+    },
+    "sonar-AaKfK1Dknc3eHZ52ZCUU": {
+      "inputTokens": 878557,
+      "outputTokens": 5931,
+      "totalTokens": 884488,
+      "rounds": 3,
+      "requests": 38,
+      "stopped": false
+    },
+    "sonar-AaKfK1IHnc3eHZ52ZCVf": {
+      "inputTokens": 98068,
+      "outputTokens": 564,
+      "totalTokens": 98632,
+      "rounds": 1,
+      "requests": 8,
+      "stopped": false
+    },
+    "sonar-AaKfK1LXnc3eHZ52ZCXj": {
+      "inputTokens": 127041,
+      "outputTokens": 682,
+      "totalTokens": 127723,
+      "rounds": 1,
+      "requests": 10,
+      "stopped": false
+    },
+    "sonar-AaKfK1Junc3eHZ52ZCWg": {
+      "inputTokens": 113677,
+      "outputTokens": 1092,
+      "totalTokens": 114769,
+      "rounds": 1,
+      "requests": 9,
+      "stopped": false
+    },
+    "sonar-AaKfK1J1nc3eHZ52ZCWs": {
+      "inputTokens": 112776,
+      "outputTokens": 650,
+      "totalTokens": 113426,
+      "rounds": 1,
+      "requests": 8,
+      "stopped": false
+    },
+    "sonar-AaKfK1Kknc3eHZ52ZCXL": {
+      "inputTokens": 238834,
+      "outputTokens": 1491,
+      "totalTokens": 240325,
+      "rounds": 1,
+      "requests": 16,
+      "stopped": false
+    },
+    "sonar-AaKfK05lnc3eHZ52ZCSW": {
+      "inputTokens": 387290,
+      "outputTokens": 3043,
+      "totalTokens": 390333,
+      "rounds": 1,
+      "requests": 23,
+      "stopped": false
+    },
+    "sonar-AaKfK1KHnc3eHZ52ZCWz": {
+      "inputTokens": 112110,
+      "outputTokens": 507,
+      "totalTokens": 112617,
+      "rounds": 1,
+      "requests": 8,
+      "stopped": false
+    },
+    "sonar-AaKfK1GGnc3eHZ52ZCU8": {
+      "inputTokens": 99441,
+      "outputTokens": 576,
+      "totalTokens": 100017,
+      "rounds": 1,
+      "requests": 8,
+      "stopped": false
+    },
+    "sonar-AaKfK1B7nc3eHZ52ZCT0": {
+      "inputTokens": 242754,
+      "outputTokens": 1232,
+      "totalTokens": 243986,
+      "rounds": 1,
+      "requests": 16,
+      "stopped": false
+    },
+    "sonar-AaKfK08Snc3eHZ52ZCSz": {
+      "inputTokens": 136789,
+      "outputTokens": 592,
+      "totalTokens": 137381,
+      "rounds": 1,
+      "requests": 9,
+      "stopped": false
+    },
+    "sonar-AaKfK1EQnc3eHZ52ZCUb": {
+      "inputTokens": 184769,
+      "outputTokens": 1390,
+      "totalTokens": 186159,
+      "rounds": 1,
+      "requests": 13,
+      "stopped": false
+    },
+    "sonar-AaKfK1JJnc3eHZ52ZCWM": {
+      "inputTokens": 97523,
+      "outputTokens": 709,
+      "totalTokens": 98232,
+      "rounds": 1,
+      "requests": 8,
+      "stopped": false
+    },
+    "sonar-AaKfK1Junc3eHZ52ZCWm": {
+      "inputTokens": 275431,
+      "outputTokens": 1697,
+      "totalTokens": 277128,
+      "rounds": 4,
+      "requests": 21,
+      "stopped": false
+    },
+    "sonar-AaKfK1KXnc3eHZ52ZCW7": {
+      "inputTokens": 147940,
+      "outputTokens": 1061,
+      "totalTokens": 149001,
+      "rounds": 1,
+      "requests": 11,
+      "stopped": false
+    },
+    "sonar-AaKfK1DBnc3eHZ52ZCUD": {
+      "inputTokens": 794523,
+      "outputTokens": 3580,
+      "totalTokens": 798103,
+      "rounds": 1,
+      "requests": 32,
+      "stopped": false
+    },
+    "sonar-AaKfK1KOnc3eHZ52ZCW2": {
+      "inputTokens": 80286,
+      "outputTokens": 431,
+      "totalTokens": 80717,
+      "rounds": 1,
+      "requests": 7,
+      "stopped": false
+    },
+    "sonar-AaKfK1IOnc3eHZ52ZCV6": {
+      "inputTokens": 428606,
+      "outputTokens": 1317,
+      "totalTokens": 429923,
+      "rounds": 4,
+      "requests": 25,
+      "stopped": false
+    },
+    "sonar-AaKfK1Fonc3eHZ52ZCUr": {
+      "inputTokens": 277073,
+      "outputTokens": 1667,
+      "totalTokens": 278740,
+      "rounds": 1,
+      "requests": 13,
+      "stopped": false
+    },
+    "sonar-AaKfK06Snc3eHZ52ZCSc": {
+      "inputTokens": 1106077,
+      "outputTokens": 20946,
+      "totalTokens": 1127023,
+      "rounds": 1,
+      "requests": 30,
+      "stopped": true
+    },
+    "sonar-AaKfK0_Onc3eHZ52ZCTP": {
+      "inputTokens": 188850,
+      "outputTokens": 1084,
+      "totalTokens": 189934,
+      "rounds": 1,
+      "requests": 13,
+      "stopped": false
+    },
+    "sonar-AaKfK030nc3eHZ52ZCSB": {
+      "inputTokens": 620309,
+      "outputTokens": 4780,
+      "totalTokens": 625089,
+      "rounds": 4,
+      "requests": 37,
+      "stopped": false
+    },
+    "sonar-AaKfK07bnc3eHZ52ZCSt": {
+      "inputTokens": 172579,
+      "outputTokens": 1263,
+      "totalTokens": 173842,
+      "rounds": 2,
+      "requests": 14,
+      "stopped": false
+    }
+  }
+}

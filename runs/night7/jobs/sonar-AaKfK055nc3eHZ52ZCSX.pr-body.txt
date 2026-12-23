@@ -1,0 +1,34 @@
+## NightTrace Job: sonar-AaKfK055nc3eHZ52ZCSX
+
+**Title:** Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.
+**Kind:** issue-fix
+**Risk Score:** 25
+
+### What was picked
+Fix the SonarQube CODE_SMELL issue "Prefer `Number.parseInt` over `parseInt`." in src/core/operations/ToBCD.mjs. Make the minimal change needed. Run all tests to ensure no regressions.
+
+### Changes
+```
+src/core/operations/ToBCD.mjs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+I've successfully fixed the SonarQube CODE_SMELL issue by replacing `parseInt` with `Number.parseInt` in the ToBCD.mjs file. The change was made on line 80 where `const n = parseInt(d, 10);` was changed to `const n = Number.parseInt(d, 10);`.
+
+This is a minimal change that addresses exactly what SonarQube requested - using the more explicit `Number.parseInt` instead of the global `parseInt` function. All tests are passing, confirming that the functionality remains intact and no regressions were introduced.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

@@ -1,0 +1,16 @@
+{
+  "id": "sonar-AaKfK1Dknc3eHZ52ZCUU",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube CODE_SMELL (MAJOR): Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+  "files": [
+    "src/core/operations/FromHexdump.mjs"
+  ],
+  "done": "SonarQube issue AaKfK1Dknc3eHZ52ZCUU is resolved",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "instructions": "Fix the SonarQube CODE_SMELL issue \"Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.\" in src/core/operations/FromHexdump.mjs. Make the minimal change needed. Run all tests to ensure no regressions.",
+  "riskScore": 35,
+  "reason": "SonarQube issue AaKfK1Dknc3eHZ52ZCUU"
+}

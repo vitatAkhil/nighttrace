@@ -1,0 +1,16 @@
+{
+  "id": "sonar-AaKfK1Ijnc3eHZ52ZCWB",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.NaN` over `NaN`.",
+  "files": [
+    "src/core/dishTypes/DishBigNumber.mjs"
+  ],
+  "done": "SonarQube issue AaKfK1Ijnc3eHZ52ZCWB is resolved",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "instructions": "Fix the SonarQube CODE_SMELL issue \"Prefer `Number.NaN` over `NaN`.\" in src/core/dishTypes/DishBigNumber.mjs. Make the minimal change needed. Run all tests to ensure no regressions.",
+  "riskScore": 25,
+  "reason": "SonarQube issue AaKfK1Ijnc3eHZ52ZCWB"
+}

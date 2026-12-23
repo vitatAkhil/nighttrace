@@ -1,0 +1,43 @@
+## NightTrace Job: sonar-AaKfK1Junc3eHZ52ZCWm
+
+**Title:** Fix SonarQube CODE_SMELL (MINOR): Do not use an object literal as default for parameter `fileData`.
+**Kind:** issue-fix
+**Risk Score:** 35
+
+### What was picked
+Fix the SonarQube CODE_SMELL issue "Do not use an object literal as default for parameter `fileData`." in src/web/workers/InputWorker.mjs. Make the minimal change needed. Run all tests to ensure no regressions.
+
+### Changes
+```
+src/web/workers/InputWorker.mjs | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+... due to shared references.
+
+2. **Made the Minimal Fix**:
+   - Changed the default value from `{ name: "unknown", size: 0, type: "unknown" }` to just `fileData` (no default)
+   - Added logic inside the function to handle when `fileData` is undefined by setting it to the default object
+
+3. **Verified the Fix**:
+   - All existing tests continue to pass (290 Node API tests + 2329 operation tests)
+   - The change maintains all existing functionality
+   - The fix follows JavaScript best practices by avoiding mutable default parameters
+
+The solution is minimal and targeted - it only changes what's necessary to resolve the SonarQube issue without affecting any other behavior. The code now properly handles the case where `fileData` is not provided while maintaining backward compatibility.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

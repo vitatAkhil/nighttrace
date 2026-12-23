@@ -1,0 +1,45 @@
+## NightTrace Job: pkg-jq-web
+
+**Title:** Update jq-web from 0.5.1 to 0.6.2
+**Kind:** package-update
+**Risk Score:** 20
+
+### What was picked
+NightTrace has already installed jq-web@0.6.2. Fix the code and tests that break because of the new version. Do not run npm install.
+
+### Changes
+```
+package-lock.json          | 8 ++++----
+ package.json               | 2 +-
+ src/core/operations/Jq.mjs | 7 ++++---
+ 3 files changed, 9 insertions(+), 8 deletions(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+Perfect! The tests are now passing completely. Let me verify what we've done:
+
+1. We identified that jq-web version 0.6.2 changed its API from synchronous to promise-based
+2. We updated the Jq operation in `src/core/operations/Jq.mjs` to properly handle the async nature of the new jq-web API
+3. We made sure to await both the initialization of jq-web and the execution of the json function
+4. All tests now pass
+
+The changes we made:
+- Changed the import from `import jq from "jq-web";` to `import jqInit from "jq-web";`
+- Made the run method async 
+- Properly awaited both the jq-web initialization (`const jq = await jqInit`) and the json execution (`result = await jq.json(input, query)`)
+- Updated the operation to work with the new promise-based API
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

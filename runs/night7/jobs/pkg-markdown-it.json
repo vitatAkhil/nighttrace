@@ -1,0 +1,19 @@
+{
+  "id": "pkg-markdown-it",
+  "kind": "package-update",
+  "title": "Update markdown-it from 14.3.3 to 15.2.0",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "markdown-it is updated to 15.2.0 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "markdown-it",
+  "version": "15.2.0",
+  "instructions": "NightTrace has already installed markdown-it@15.2.0. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 80,
+  "reason": "outdated package markdown-it"
+}

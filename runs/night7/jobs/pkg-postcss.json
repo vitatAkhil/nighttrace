@@ -1,0 +1,19 @@
+{
+  "id": "pkg-postcss",
+  "kind": "package-update",
+  "title": "Update postcss from 8.5.34 to 8.5.35",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "postcss is updated to 8.5.35 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "postcss",
+  "version": "8.5.35",
+  "instructions": "NightTrace has already installed postcss@8.5.35. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 20,
+  "reason": "outdated package postcss"
+}

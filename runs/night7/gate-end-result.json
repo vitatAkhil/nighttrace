@@ -1,0 +1,1 @@
+{"verdict":"BLOCKED","reason":"failed: new duplicated lines % is 6 (limit 3); overall reliability rating is E (limit A); overall security rating is E (limit A); overall duplicated lines % is 20.3 (limit 3)","mainSha":"54c42754c30846deb173224b0582fbd480c74051","analysisId":"035988eb-0e82-4b58-9f5c-783cd74e4e37","newCode":"ERROR","overall":"ERROR","at":"2026-12-23T02:30:01.988Z"}

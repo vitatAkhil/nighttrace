@@ -1,0 +1,19 @@
+{
+  "id": "pkg--puppeteer-browsers",
+  "kind": "package-update",
+  "title": "Update @puppeteer/browsers from 3.3.2 to 3.3.3",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "@puppeteer/browsers is updated to 3.3.3 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "@puppeteer/browsers",
+  "version": "3.3.3",
+  "instructions": "NightTrace has already installed @puppeteer/browsers@3.3.3. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 20,
+  "reason": "outdated package @puppeteer/browsers"
+}

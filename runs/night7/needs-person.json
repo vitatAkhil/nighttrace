@@ -1,0 +1,192 @@
+[
+  {
+    "key": "AaKfK1P-nc3eHZ52ZCZN",
+    "file": "Dockerfile",
+    "message": "This image might run with \"root\" as the default user. Make sure it is safe here."
+  },
+  {
+    "key": "AaKfK1Plnc3eHZ52ZCZI",
+    "file": ".github/workflows/minor_version_update.yml",
+    "message": "Move this write permission from workflow level to job level."
+  },
+  {
+    "key": "AaKfK1L1nc3eHZ52ZCXq",
+    "file": "tests/operations/tests/ParseIPRange.mjs",
+    "message": "Make sure using a hardcoded IP address 10.0.0.1/30 is safe here. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKfK1JRnc3eHZ52ZCWa",
+    "file": "src/core/Ingredient.mjs",
+    "message": "Prefer `Number.isNaN` over `isNaN`. (a person must check it: unlike isNaN and isFinite, Number.isNaN and Number.isFinite do not turn the value into a number first)"
+  },
+  {
+    "key": "AaKfK0_hnc3eHZ52ZCTZ",
+    "file": "src/core/operations/ShowOnMap.mjs",
+    "message": "Prefer `Number.isNaN` over `isNaN`. (a person must check it: unlike isNaN and isFinite, Number.isNaN and Number.isFinite do not turn the value into a number first)"
+  },
+  {
+    "key": "AaKfK1P-nc3eHZ52ZCZM",
+    "file": "Gruntfile.js",
+    "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking."
+  },
+  {
+    "key": "AaKfK1Krnc3eHZ52ZCXc",
+    "file": "src/web/html/index.html",
+    "message": "Associate a valid label to this input field."
+  },
+  {
+    "key": "AaKfK1P4nc3eHZ52ZCZK",
+    "file": ".github/workflows/master.yml",
+    "message": "Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation."
+  },
+  {
+    "key": "AaKfK1P5nc3eHZ52ZCZL",
+    "file": ".github/workflows/pull_requests.yml",
+    "message": "Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation."
+  },
+  {
+    "key": "AaKfK1Krnc3eHZ52ZCXZ",
+    "file": "src/web/html/index.html",
+    "message": "\"tabindex\" should only be declared on interactive elements."
+  },
+  {
+    "key": "AaKfK1Oonc3eHZ52ZCYI",
+    "file": "tests/browser/02_ops.js",
+    "message": "Make sure using a hardcoded IP address 192.168.12.2 is safe here. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKfK1POnc3eHZ52ZCZH",
+    "file": ".github/workflows/releases.yml",
+    "message": "Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation."
+  },
+  {
+    "key": "AaKfK1Mync3eHZ52ZCX1",
+    "file": "tests/operations/tests/ExtractIPAddresses.mjs",
+    "message": "Make sure using a hardcoded IP address 10.10.10.10 is safe here. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKfK07Mnc3eHZ52ZCSs",
+    "file": "src/core/operations/LuhnChecksum.mjs",
+    "message": "Prefer `Number.isNaN` over `isNaN`. (a person must check it: unlike isNaN and isFinite, Number.isNaN and Number.isFinite do not turn the value into a number first)"
+  },
+  {
+    "key": "AaKfK083nc3eHZ52ZCS1",
+    "file": "src/core/operations/IPv6TransitionAddresses.mjs",
+    "message": "Make sure using a hardcoded IP address 64:ff9b:: is safe here. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKfK1Nenc3eHZ52ZCX-",
+    "file": "tests/operations/tests/IPv6Transition.mjs",
+    "message": "Make sure using a hardcoded IP address 64:ff9b::c633:6407 is safe here. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKfK1NYnc3eHZ52ZCX8",
+    "file": "tests/operations/tests/Salsa20.mjs",
+    "message": "Make sure using a hardcoded IP address 00:00:00:00:00:00:00:00 is safe here. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKfK1J1nc3eHZ52ZCWt",
+    "file": "src/web/utils/statusBar.mjs",
+    "message": "Prefer `Number.isNaN` over `isNaN`. (a person must check it: unlike isNaN and isFinite, Number.isNaN and Number.isFinite do not turn the value into a number first)"
+  },
+  {
+    "key": "AaKfK1IInc3eHZ52ZCVg",
+    "file": "src/core/lib/Sort.mjs",
+    "message": "Prefer `Number.isNaN` over `isNaN`. (a person must check it: unlike isNaN and isFinite, Number.isNaN and Number.isFinite do not turn the value into a number first)"
+  },
+  {
+    "key": "AaKfK1IFnc3eHZ52ZCVd",
+    "file": "src/core/lib/Protobuf.mjs",
+    "message": "Prefer `Number.isNaN` over `isNaN`. (a person must check it: unlike isNaN and isFinite, Number.isNaN and Number.isFinite do not turn the value into a number first)"
+  },
+  {
+    "key": "AaKfK1NSnc3eHZ52ZCX7",
+    "file": "tests/operations/tests/Magic.mjs",
+    "message": "Make sure using a hardcoded IP address 192.168.0.1 is safe here. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKfK1Nnnc3eHZ52ZCYB",
+    "file": "tests/operations/tests/ChangeIPFormat.mjs",
+    "message": "Make sure using a hardcoded IP address 192.168.1.1 is safe here. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKfK1Mknc3eHZ52ZCXy",
+    "file": "tests/operations/tests/DefangIP.mjs",
+    "message": "Make sure using a hardcoded IP address 192.168.1.1 is safe here. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKfK1Njnc3eHZ52ZCX_",
+    "file": "tests/operations/tests/ParseQRCode.mjs",
+    "message": "Using http protocol is insecure. Use https instead. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKfK1Fgnc3eHZ52ZCUm",
+    "file": "src/core/operations/FromHexContent.mjs",
+    "message": "Using http protocol is insecure. Use https instead. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKfK09Lnc3eHZ52ZCS3",
+    "file": "src/core/operations/JPathExpression.mjs",
+    "message": "Using http protocol is insecure. Use https instead. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKfK1Dfnc3eHZ52ZCUN",
+    "file": "src/core/operations/PHPDeserialize.mjs",
+    "message": "Using http protocol is insecure. Use https instead. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKfK1Dinc3eHZ52ZCUT",
+    "file": "src/core/operations/ToHexContent.mjs",
+    "message": "Using http protocol is insecure. Use https instead. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKfK1Ognc3eHZ52ZCYG",
+    "file": "tests/node/tests/operations.mjs",
+    "message": "Make sure using a hardcoded IP address 2001:0db8:85a3:0000:0000:8a2e:0370:7334 is safe here. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKfK1Krnc3eHZ52ZCXb",
+    "file": "src/web/html/index.html",
+    "message": "Headings must have content and the content must be accessible by a screen reader."
+  },
+  {
+    "key": "AaKfK1J4nc3eHZ52ZCWu",
+    "file": "src/web/stylesheets/utils/_overrides.css",
+    "message": "Missing generic font family"
+  },
+  {
+    "key": "AaKfK1BRnc3eHZ52ZCTw",
+    "file": "src/core/operations/DechunkHTTPResponse.mjs",
+    "message": "Prefer `Number.isNaN` over `isNaN`. (a person must check it: unlike isNaN and isFinite, Number.isNaN and Number.isFinite do not turn the value into a number first)"
+  },
+  {
+    "key": "AaKfK1Mpnc3eHZ52ZCX0",
+    "file": "tests/operations/tests/Register.mjs",
+    "message": "Using http protocol is insecure. Use https instead. (review it in SonarQube)"
+  },
+  {
+    "key": "AaKfK05knc3eHZ52ZCST",
+    "file": "src/core/operations/ParseColourCode.mjs",
+    "message": "Prefer `Number.isNaN` over `isNaN`. (a person must check it: unlike isNaN and isFinite, Number.isNaN and Number.isFinite do not turn the value into a number first)"
+  },
+  {
+    "key": "AaKfK1CWnc3eHZ52ZCT4",
+    "file": "src/core/operations/FromBCD.mjs",
+    "message": "Prefer `Number.isNaN` over `isNaN`. (a person must check it: unlike isNaN and isFinite, Number.isNaN and Number.isFinite do not turn the value into a number first)"
+  },
+  {
+    "key": "AaKfK1H-nc3eHZ52ZCVY",
+    "file": "src/core/lib/Base64.mjs",
+    "message": "Prefer `Number.isNaN` over `isNaN`. (a person must check it: unlike isNaN and isFinite, Number.isNaN and Number.isFinite do not turn the value into a number first)"
+  },
+  {
+    "key": "AaKfK07Enc3eHZ52ZCSm",
+    "file": "src/core/operations/ToBase32.mjs",
+    "message": "Prefer `Number.isNaN` over `isNaN`. (a person must check it: unlike isNaN and isFinite, Number.isNaN and Number.isFinite do not turn the value into a number first)"
+  },
+  {
+    "key": "AaKfK1Krnc3eHZ52ZCXa",
+    "file": "src/web/html/index.html",
+    "message": "Add \"<th>\" headers to this \"<table>\"."
+  }
+]

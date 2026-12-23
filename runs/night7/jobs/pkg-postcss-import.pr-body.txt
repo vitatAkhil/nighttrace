@@ -1,0 +1,39 @@
+## NightTrace Job: pkg-postcss-import
+
+**Title:** Update postcss-import from 16.2.0 to 17.0.1
+**Kind:** package-update
+**Risk Score:** 50
+
+### What was picked
+NightTrace has already installed postcss-import@17.0.1. Fix the code and tests that break because of the new version. Do not run npm install.
+
+### Changes
+```
+package-lock.json | 10 +++++-----
+ package.json      |  2 +-
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+The tests are passing, which means the update to postcss-import 17.0.1 didn't break anything in the CyberChef codebase. Since I've verified that:
+
+1. The package.json already shows postcss-import at version 17.0.1 in devDependencies
+2. The postcss.config.js file properly uses postcss-import 
+3. All tests are passing
+
+The job is already done. The NightTrace environment has already installed postcss-import@17.0.1, and there are no breaking changes to fix.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

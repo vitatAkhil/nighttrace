@@ -1,0 +1,19 @@
+{
+  "id": "pkg-node-forge",
+  "kind": "package-update",
+  "title": "Update node-forge from 1.4.4 to 1.4.5",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "node-forge is updated to 1.4.5 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "node-forge",
+  "version": "1.4.5",
+  "instructions": "NightTrace has already installed node-forge@1.4.5. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 20,
+  "reason": "outdated package node-forge"
+}

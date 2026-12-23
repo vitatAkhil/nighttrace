@@ -1,0 +1,31 @@
+{
+  "id": "sonar-gate-dup-src-core-operations-DropNthBytes-mjs",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube CODE_SMELL (MAJOR): Main's quality gate fails: new duplicated lines are 8.5% (limit 3%). Remove the 2 duplicated new line(s) in this file by reusing the code that is already there",
+  "riskScore": 35,
+  "files": [
+    "src/core/operations/DropNthBytes.mjs"
+  ],
+  "status": "already-fixed",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "exitCode": 0
+    },
+    {
+      "round": 2,
+      "exitCode": 0,
+      "sessionId": "sess_eafc930fe326d5df"
+    },
+    {
+      "round": 3,
+      "exitCode": 0,
+      "sessionId": "sess_eafc930fe326d5df"
+    }
+  ],
+  "testResults": [],
+  "gaveUpReason": "Tirion made no change"
+}

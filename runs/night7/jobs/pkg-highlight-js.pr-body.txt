@@ -1,0 +1,31 @@
+## NightTrace Job: pkg-highlight-js
+
+**Title:** Update highlight.js from 11.12.0 to 11.13.0
+**Kind:** package-update
+**Risk Score:** 20
+
+### What was picked
+NightTrace has already installed highlight.js@11.13.0. Fix the code and tests that break because of the new version. Do not run npm install.
+
+### Changes
+```
+package-lock.json | 10 +++++-----
+ package.json      |  2 +-
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

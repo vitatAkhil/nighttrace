@@ -1,0 +1,17 @@
+{
+  "id": "pkg-jquery",
+  "kind": "package-update",
+  "title": "Update jquery from 3.8.0 to 4.1.0",
+  "riskScore": 80,
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "status": "gave-up",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [],
+  "testResults": [],
+  "gaveUpReason": "gave-up: npm install failed: jquery@4.1.0 needs jquery@1.9.1 - 3, but the project has jquery@4.1.0"
+}

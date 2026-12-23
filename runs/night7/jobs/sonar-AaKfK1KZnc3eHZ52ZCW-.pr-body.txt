@@ -1,0 +1,41 @@
+## NightTrace Job: sonar-AaKfK1KZnc3eHZ52ZCW-
+
+**Title:** Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.
+**Kind:** issue-fix
+**Risk Score:** 30
+
+### What was picked
+Fix the SonarQube CODE_SMELL issue "Prefer `Number.parseInt` over `parseInt`." in src/web/waiters/TabWaiter.mjs. Make the minimal change needed. Run all tests to ensure no regressions.
+
+### Changes
+```
+src/web/waiters/TabWaiter.mjs | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+...eInt(tabNum, 10);`
+   - Line 65: `if (parseInt(tabs.item(i).getAttribute("inputNum"), 10) === inputNum)`
+   - Line 78: `nums.push(parseInt(tabs.item(i).getAttribute("inputNum"), 10));`
+   - Line 196: `const tabNum = parseInt(tabsList.children.item(i).getAttribute("inputNum"), 10);`
+
+2. I replaced each occurrence with the corresponding `Number.parseInt` call to address the SonarQube CODE_SMELL issue.
+
+3. I ran the full test suite (`npm test`) to ensure no regressions were introduced, and all tests (290 Node API tests and 2329 operation tests) passed successfully.
+
+The changes are minimal and focused only on addressing the specific SonarQube issue without altering any functionality. The code now complies with the SonarQube recommendation to prefer `Number.parseInt` over `parseInt`.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

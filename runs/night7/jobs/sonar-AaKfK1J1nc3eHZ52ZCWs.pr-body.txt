@@ -1,0 +1,40 @@
+## NightTrace Job: sonar-AaKfK1J1nc3eHZ52ZCWs
+
+**Title:** Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.
+**Kind:** issue-fix
+**Risk Score:** 35
+
+### What was picked
+Fix the SonarQube CODE_SMELL issue "Prefer `Number.parseInt` over `parseInt`." in src/web/utils/statusBar.mjs. Make the minimal change needed. Run all tests to ensure no regressions.
+
+### Changes
+```
+src/web/utils/statusBar.mjs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+Perfect! I can confirm that the change has been applied correctly. The only instance of `parseInt` in the file has been replaced with `Number.parseInt`, which resolves the SonarQube CODE_SMELL issue.
+
+Let me summarize what was done:
+
+1. Found the single instance of `parseInt` in the `chrEncSelectClick` method at line 116
+2. Changed it from `parseInt(e.target.getAttribute("data-val"), 10)` to `Number.parseInt(e.target.getAttribute("data-val"), 10)`
+3. Verified that all tests still pass
+
+This is a minimal, targeted change that addresses exactly what the SonarQube issue requested without affecting any other functionality.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

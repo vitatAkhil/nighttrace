@@ -1,0 +1,2857 @@
+{
+  "flakyTests": [],
+  "outdatedPackages": [
+    {
+      "name": "@alexaltea/capstone-js",
+      "current": "3.0.5",
+      "wanted": "3.0.5",
+      "latest": "5.0.9",
+      "location": "/home/viratakhil/CyberChef/node_modules/@alexaltea/capstone-js",
+      "risk": "high"
+    },
+    {
+      "name": "@xmldom/xmldom",
+      "current": "0.8.15",
+      "wanted": "0.8.15",
+      "latest": "0.9.12",
+      "location": "/home/viratakhil/CyberChef/node_modules/@xmldom/xmldom",
+      "risk": "low"
+    },
+    {
+      "name": "bootstrap",
+      "current": "4.6.2",
+      "wanted": "4.6.2",
+      "latest": "5.3.9",
+      "location": "/home/viratakhil/CyberChef/node_modules/bootstrap",
+      "risk": "high"
+    },
+    {
+      "name": "geodesy",
+      "current": "1.1.3",
+      "wanted": "1.1.3",
+      "latest": "2.4.0",
+      "location": "/home/viratakhil/CyberChef/node_modules/geodesy",
+      "risk": "high"
+    },
+    {
+      "name": "grunt-eslint",
+      "current": "26.0.0",
+      "wanted": "26.0.0",
+      "latest": "27.0.0",
+      "location": "/home/viratakhil/CyberChef/node_modules/grunt-eslint",
+      "risk": "medium"
+    },
+    {
+      "name": "jimp",
+      "current": "1.7.0",
+      "wanted": "1.7.0",
+      "latest": "2.3.1",
+      "location": "/home/viratakhil/CyberChef/node_modules/jimp",
+      "risk": "high"
+    },
+    {
+      "name": "jquery",
+      "current": "3.8.0",
+      "wanted": "3.8.0",
+      "latest": "4.1.0",
+      "location": "/home/viratakhil/CyberChef/node_modules/jquery",
+      "risk": "high"
+    },
+    {
+      "name": "markdown-it",
+      "current": "14.3.3",
+      "wanted": "14.3.4",
+      "latest": "15.2.0",
+      "location": "/home/viratakhil/CyberChef/node_modules/markdown-it",
+      "risk": "high"
+    },
+    {
+      "name": "node-forge",
+      "current": "1.4.4",
+      "wanted": "1.4.5",
+      "latest": "1.4.5",
+      "location": "/home/viratakhil/CyberChef/node_modules/node-forge",
+      "risk": "low"
+    }
+  ],
+  "sonarQubeIssues": [
+    {
+      "key": "gate-dup-src-core-operations-DropNthBytes-mjs",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "file": "src/core/operations/DropNthBytes.mjs",
+      "rule": "nighttrace:main-gate",
+      "message": "Main's quality gate fails: new duplicated lines are 6.4% (limit 3%). Remove the 2 duplicated new line(s) in this file by reusing the code that is already there"
+    },
+    {
+      "key": "gate-dup-src-core-operations-TakeNthBytes-mjs",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "file": "src/core/operations/TakeNthBytes.mjs",
+      "rule": "nighttrace:main-gate",
+      "message": "Main's quality gate fails: new duplicated lines are 6.4% (limit 3%). Remove the 2 duplicated new line(s) in this file by reusing the code that is already there"
+    },
+    {
+      "key": "gate-dup-src-core-operations-ChaCha-mjs",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "file": "src/core/operations/ChaCha.mjs",
+      "rule": "nighttrace:main-gate",
+      "message": "Main's quality gate fails: new duplicated lines are 6.4% (limit 3%). Remove the 1 duplicated new line(s) in this file by reusing the code that is already there"
+    },
+    {
+      "key": "AaKfK1P-nc3eHZ52ZCZN",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "This image might run with \"root\" as the default user. Make sure it is safe here.",
+      "file": "Dockerfile",
+      "rule": "docker:S6471",
+      "line": 30
+    },
+    {
+      "key": "AaKfK1Plnc3eHZ52ZCZI",
+      "type": "VULNERABILITY",
+      "severity": "MAJOR",
+      "message": "Move this write permission from workflow level to job level.",
+      "file": ".github/workflows/minor_version_update.yml",
+      "rule": "githubactions:S8233",
+      "line": 10
+    },
+    {
+      "key": "AaKfK1Plnc3eHZ52ZCZJ",
+      "type": "VULNERABILITY",
+      "severity": "MAJOR",
+      "message": "Move this write permission from workflow level to job level.",
+      "file": ".github/workflows/minor_version_update.yml",
+      "rule": "githubactions:S8233",
+      "line": 11
+    },
+    {
+      "key": "AaKfK1PMnc3eHZ52ZCZE",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/04_dragdrop.js",
+      "rule": "javascript:S905",
+      "line": 108
+    },
+    {
+      "key": "AaKfK1PMnc3eHZ52ZCZF",
+      "type": "BUG",
+      "severity": "CRITICAL",
+      "message": "Provide a compare function to avoid sorting elements alphabetically.",
+      "file": "tests/browser/04_dragdrop.js",
+      "rule": "javascript:S2871",
+      "line": 575
+    },
+    {
+      "key": "AaKfK1L1nc3eHZ52ZCXq",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Make sure using a hardcoded IP address 10.0.0.1/30 is safe here.",
+      "file": "tests/operations/tests/ParseIPRange.mjs",
+      "rule": "javascript:S1313",
+      "line": 24
+    },
+    {
+      "key": "AaKfK1L1nc3eHZ52ZCXr",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Make sure using a hardcoded IP address 2404:6800:4001:0001:0000:0000:0000:0000/48 is safe here.",
+      "file": "tests/operations/tests/ParseIPRange.mjs",
+      "rule": "javascript:S1313",
+      "line": 35
+    },
+    {
+      "key": "AaKfK1GLnc3eHZ52ZCVC",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Add an initial value to this \"reduce()\" call.",
+      "file": "src/core/lib/Arithmetic.mjs",
+      "rule": "javascript:S6959",
+      "line": 135
+    },
+    {
+      "key": "AaKfK1Ionc3eHZ52ZCWD",
+      "type": "BUG",
+      "severity": "CRITICAL",
+      "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+      "file": "src/core/config/scripts/generateHTMLEntities.mjs",
+      "rule": "javascript:S2871",
+      "line": 93
+    },
+    {
+      "key": "AaKfK1JRnc3eHZ52ZCWa",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/Ingredient.mjs",
+      "rule": "javascript:S7773",
+      "line": 129
+    },
+    {
+      "key": "AaKfK0_hnc3eHZ52ZCTZ",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/operations/ShowOnMap.mjs",
+      "rule": "javascript:S7773",
+      "line": 82
+    },
+    {
+      "key": "AaKfK1D6nc3eHZ52ZCUX",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this \"!==\" check; it will always be true. Did you mean to use \"!=\"?",
+      "file": "src/core/operations/RenderPDF.mjs",
+      "rule": "javascript:S3403",
+      "line": 72
+    },
+    {
+      "key": "AaKfK1D6nc3eHZ52ZCUY",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this \"!==\" check; it will always be true. Did you mean to use \"!=\"?",
+      "file": "src/core/operations/RenderPDF.mjs",
+      "rule": "javascript:S3403",
+      "line": 73
+    },
+    {
+      "key": "AaKfK1D6nc3eHZ52ZCUZ",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this \"!==\" check; it will always be true. Did you mean to use \"!=\"?",
+      "file": "src/core/operations/RenderPDF.mjs",
+      "rule": "javascript:S3403",
+      "line": 74
+    },
+    {
+      "key": "AaKfK1D6nc3eHZ52ZCUa",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this \"!==\" check; it will always be true. Did you mean to use \"!=\"?",
+      "file": "src/core/operations/RenderPDF.mjs",
+      "rule": "javascript:S3403",
+      "line": 75
+    },
+    {
+      "key": "AaKfK1PCnc3eHZ52ZCYq",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/00_nightwatch.js",
+      "rule": "javascript:S905",
+      "line": 59
+    },
+    {
+      "key": "AaKfK1P-nc3eHZ52ZCZM",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "Gruntfile.js",
+      "rule": "javascript:S8786",
+      "line": 171
+    },
+    {
+      "key": "AaKfK1Nrnc3eHZ52ZCYD",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "file": "tests/node/consumers/cjs-consumer.js",
+      "rule": "javascript:S9383",
+      "line": 11
+    },
+    {
+      "key": "AaKfK1Krnc3eHZ52ZCXc",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Associate a valid label to this input field.",
+      "file": "src/web/html/index.html",
+      "rule": "Web:InputWithoutLabelCheck",
+      "line": 176
+    },
+    {
+      "key": "AaKfK1P4nc3eHZ52ZCZK",
+      "type": "VULNERABILITY",
+      "severity": "MAJOR",
+      "message": "Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation.",
+      "file": ".github/workflows/master.yml",
+      "rule": "githubactions:S6505",
+      "line": 35
+    },
+    {
+      "key": "AaKfK1P5nc3eHZ52ZCZL",
+      "type": "VULNERABILITY",
+      "severity": "MAJOR",
+      "message": "Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation.",
+      "file": ".github/workflows/pull_requests.yml",
+      "rule": "githubactions:S6505",
+      "line": 31
+    },
+    {
+      "key": "AaKfK1G3nc3eHZ52ZCVJ",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "src/core/lib/Extract.mjs",
+      "rule": "javascript:S8786",
+      "line": 51
+    },
+    {
+      "key": "AaKfK1Krnc3eHZ52ZCXZ",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "\"tabindex\" should only be declared on interactive elements.",
+      "file": "src/web/html/index.html",
+      "rule": "Web:S6845",
+      "line": 148
+    },
+    {
+      "key": "AaKfK1Oonc3eHZ52ZCYI",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Make sure using a hardcoded IP address 192.168.12.2 is safe here.",
+      "file": "tests/browser/02_ops.js",
+      "rule": "javascript:S1313",
+      "line": 272
+    },
+    {
+      "key": "AaKfK1HOnc3eHZ52ZCVL",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this control character.",
+      "file": "src/core/lib/AudioBytes.mjs",
+      "rule": "javascript:S6324",
+      "line": 60
+    },
+    {
+      "key": "AaKfK1HOnc3eHZ52ZCVM",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this control character.",
+      "file": "src/core/lib/AudioBytes.mjs",
+      "rule": "javascript:S6324",
+      "line": 102
+    },
+    {
+      "key": "AaKfK1Hknc3eHZ52ZCVN",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this control character.",
+      "file": "src/core/lib/AudioParsers.mjs",
+      "rule": "javascript:S6324",
+      "line": 43
+    },
+    {
+      "key": "AaKfK1Hknc3eHZ52ZCVO",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this control character.",
+      "file": "src/core/lib/AudioParsers.mjs",
+      "rule": "javascript:S6324",
+      "line": 79
+    },
+    {
+      "key": "AaKfK1Hknc3eHZ52ZCVP",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this control character.",
+      "file": "src/core/lib/AudioParsers.mjs",
+      "rule": "javascript:S6324",
+      "line": 82
+    },
+    {
+      "key": "AaKfK1Hknc3eHZ52ZCVQ",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this control character.",
+      "file": "src/core/lib/AudioParsers.mjs",
+      "rule": "javascript:S6324",
+      "line": 409
+    },
+    {
+      "key": "AaKfK1Hknc3eHZ52ZCVR",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this control character.",
+      "file": "src/core/lib/AudioParsers.mjs",
+      "rule": "javascript:S6324",
+      "line": 410
+    },
+    {
+      "key": "AaKfK1Hknc3eHZ52ZCVT",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this control character.",
+      "file": "src/core/lib/AudioParsers.mjs",
+      "rule": "javascript:S6324",
+      "line": 472
+    },
+    {
+      "key": "AaKfK1Hknc3eHZ52ZCVU",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this control character.",
+      "file": "src/core/lib/AudioParsers.mjs",
+      "rule": "javascript:S6324",
+      "line": 473
+    },
+    {
+      "key": "AaKfK1Hknc3eHZ52ZCVV",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this control character.",
+      "file": "src/core/lib/AudioParsers.mjs",
+      "rule": "javascript:S6324",
+      "line": 502
+    },
+    {
+      "key": "AaKfK1NOnc3eHZ52ZCX5",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "tests/operations/tests/DisassembleARM.mjs",
+      "rule": "javascript:S8786",
+      "line": 308
+    },
+    {
+      "key": "AaKfK1NOnc3eHZ52ZCX6",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "tests/operations/tests/DisassembleARM.mjs",
+      "rule": "javascript:S8786",
+      "line": 319
+    },
+    {
+      "key": "AaKfK1MNnc3eHZ52ZCXw",
+      "type": "VULNERABILITY",
+      "severity": "BLOCKER",
+      "message": "\"validTokenSha1\" detected here, make sure this is not a hard-coded secret.",
+      "file": "tests/operations/tests/FlaskSession.mjs",
+      "rule": "javascript:S6418",
+      "line": 11
+    },
+    {
+      "key": "AaKfK1MNnc3eHZ52ZCXx",
+      "type": "VULNERABILITY",
+      "severity": "BLOCKER",
+      "message": "\"validTokenSha256\" detected here, make sure this is not a hard-coded secret.",
+      "file": "tests/operations/tests/FlaskSession.mjs",
+      "rule": "javascript:S6418",
+      "line": 12
+    },
+    {
+      "key": "AaKfK1POnc3eHZ52ZCZH",
+      "type": "VULNERABILITY",
+      "severity": "MAJOR",
+      "message": "Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation.",
+      "file": ".github/workflows/releases.yml",
+      "rule": "githubactions:S6505",
+      "line": 119
+    },
+    {
+      "key": "AaKfK1Dknc3eHZ52ZCUU",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "src/core/operations/FromHexdump.mjs",
+      "rule": "javascript:S8786",
+      "line": 47
+    },
+    {
+      "key": "AaKfK1Mync3eHZ52ZCX1",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Make sure using a hardcoded IP address 10.10.10.10 is safe here.",
+      "file": "tests/operations/tests/ExtractIPAddresses.mjs",
+      "rule": "javascript:S1313",
+      "line": 24
+    },
+    {
+      "key": "AaKfK1Mync3eHZ52ZCX2",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Make sure using a hardcoded IP address 10.10.10.10 is safe here.",
+      "file": "tests/operations/tests/ExtractIPAddresses.mjs",
+      "rule": "javascript:S1313",
+      "line": 25
+    },
+    {
+      "key": "AaKfK1Mync3eHZ52ZCX3",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Make sure using a hardcoded IP address 100.100.100.100 is safe here.",
+      "file": "tests/operations/tests/ExtractIPAddresses.mjs",
+      "rule": "javascript:S1313",
+      "line": 35
+    },
+    {
+      "key": "AaKfK1Mync3eHZ52ZCX4",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Make sure using a hardcoded IP address 100.100.100.100 is safe here.",
+      "file": "tests/operations/tests/ExtractIPAddresses.mjs",
+      "rule": "javascript:S1313",
+      "line": 36
+    },
+    {
+      "key": "AaKfK07Mnc3eHZ52ZCSs",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/operations/LuhnChecksum.mjs",
+      "rule": "javascript:S7773",
+      "line": 50
+    },
+    {
+      "key": "AaKfK083nc3eHZ52ZCS1",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Make sure using a hardcoded IP address 64:ff9b:: is safe here.",
+      "file": "src/core/operations/IPv6TransitionAddresses.mjs",
+      "rule": "javascript:S1313",
+      "line": 114
+    },
+    {
+      "key": "AaKfK1PHnc3eHZ52ZCYu",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/01_io.js",
+      "rule": "javascript:S905",
+      "line": 177
+    },
+    {
+      "key": "AaKfK083nc3eHZ52ZCS2",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Make sure using a hardcoded IP address 64:ff9b:: is safe here.",
+      "file": "src/core/operations/IPv6TransitionAddresses.mjs",
+      "rule": "javascript:S1313",
+      "line": 155
+    },
+    {
+      "key": "AaKfK1Nenc3eHZ52ZCX-",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Make sure using a hardcoded IP address 64:ff9b::c633:6407 is safe here.",
+      "file": "tests/operations/tests/IPv6Transition.mjs",
+      "rule": "javascript:S1313",
+      "line": 44
+    },
+    {
+      "key": "AaKfK1G0nc3eHZ52ZCVH",
+      "type": "BUG",
+      "severity": "CRITICAL",
+      "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+      "file": "src/core/lib/JA4.mjs",
+      "rule": "javascript:S2871",
+      "line": 109
+    },
+    {
+      "key": "AaKfK1G0nc3eHZ52ZCVI",
+      "type": "BUG",
+      "severity": "CRITICAL",
+      "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+      "file": "src/core/lib/JA4.mjs",
+      "rule": "javascript:S2871",
+      "line": 141
+    },
+    {
+      "key": "AaKfK1PCnc3eHZ52ZCYt",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/00_nightwatch.js",
+      "rule": "javascript:S905",
+      "line": 327
+    },
+    {
+      "key": "AaKfK1LXnc3eHZ52ZCXk",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "file": "src/web/App.mjs",
+      "rule": "javascript:S9383",
+      "line": 526
+    },
+    {
+      "key": "AaKfK1LXnc3eHZ52ZCXm",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "file": "src/web/App.mjs",
+      "rule": "javascript:S9383",
+      "line": 536
+    },
+    {
+      "key": "AaKfK1Kknc3eHZ52ZCXF",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "file": "src/web/waiters/OutputWaiter.mjs",
+      "rule": "javascript:S9383",
+      "line": 440
+    },
+    {
+      "key": "AaKfK1NYnc3eHZ52ZCX8",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Make sure using a hardcoded IP address 00:00:00:00:00:00:00:00 is safe here.",
+      "file": "tests/operations/tests/Salsa20.mjs",
+      "rule": "javascript:S1313",
+      "line": 55
+    },
+    {
+      "key": "AaKfK1NYnc3eHZ52ZCX9",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Make sure using a hardcoded IP address 28:8F:F6:5D:C4:2B:92:F9 is safe here.",
+      "file": "tests/operations/tests/Salsa20.mjs",
+      "rule": "javascript:S1313",
+      "line": 70
+    },
+    {
+      "key": "AaKfK1POnc3eHZ52ZCZG",
+      "type": "VULNERABILITY",
+      "severity": "MAJOR",
+      "message": "Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation.",
+      "file": ".github/workflows/releases.yml",
+      "rule": "githubactions:S6505",
+      "line": 35
+    },
+    {
+      "key": "AaKfK1JJnc3eHZ52ZCWQ",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "src/core/Utils.mjs",
+      "rule": "javascript:S8786",
+      "line": 830
+    },
+    {
+      "key": "AaKfK1Oonc3eHZ52ZCYK",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this empty alternative.",
+      "file": "tests/browser/02_ops.js",
+      "rule": "javascript:S6323",
+      "line": 394
+    },
+    {
+      "key": "AaKfK1Oonc3eHZ52ZCYL",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this empty alternative.",
+      "file": "tests/browser/02_ops.js",
+      "rule": "javascript:S6323",
+      "line": 394
+    },
+    {
+      "key": "AaKfK1Oonc3eHZ52ZCYJ",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this control character.",
+      "file": "tests/browser/02_ops.js",
+      "rule": "javascript:S6324",
+      "line": 366
+    },
+    {
+      "key": "AaKfK1Oonc3eHZ52ZCYM",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this control character.",
+      "file": "tests/browser/02_ops.js",
+      "rule": "javascript:S6324",
+      "line": 423
+    },
+    {
+      "key": "AaKfK1Oonc3eHZ52ZCYN",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this control character.",
+      "file": "tests/browser/02_ops.js",
+      "rule": "javascript:S6324",
+      "line": 423
+    },
+    {
+      "key": "AaKfK1Oonc3eHZ52ZCYO",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this control character.",
+      "file": "tests/browser/02_ops.js",
+      "rule": "javascript:S6324",
+      "line": 423
+    },
+    {
+      "key": "AaKfK1Oonc3eHZ52ZCYP",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this control character.",
+      "file": "tests/browser/02_ops.js",
+      "rule": "javascript:S6324",
+      "line": 423
+    },
+    {
+      "key": "AaKfK1JJnc3eHZ52ZCWR",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this control character.",
+      "file": "src/core/Utils.mjs",
+      "rule": "javascript:S6324",
+      "line": 861
+    },
+    {
+      "key": "AaKfK1PHnc3eHZ52ZCYv",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this control character.",
+      "file": "tests/browser/01_io.js",
+      "rule": "javascript:S6324",
+      "line": 234
+    },
+    {
+      "key": "AaKfK1PHnc3eHZ52ZCYw",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this control character.",
+      "file": "tests/browser/01_io.js",
+      "rule": "javascript:S6324",
+      "line": 265
+    },
+    {
+      "key": "AaKfK1PHnc3eHZ52ZCY0",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this control character.",
+      "file": "tests/browser/01_io.js",
+      "rule": "javascript:S6324",
+      "line": 330
+    },
+    {
+      "key": "AaKfK1PHnc3eHZ52ZCY1",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this control character.",
+      "file": "tests/browser/01_io.js",
+      "rule": "javascript:S6324",
+      "line": 330
+    },
+    {
+      "key": "AaKfK1PHnc3eHZ52ZCY2",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this control character.",
+      "file": "tests/browser/01_io.js",
+      "rule": "javascript:S6324",
+      "line": 330
+    },
+    {
+      "key": "AaKfK1PHnc3eHZ52ZCY3",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this control character.",
+      "file": "tests/browser/01_io.js",
+      "rule": "javascript:S6324",
+      "line": 330
+    },
+    {
+      "key": "AaKfK1PHnc3eHZ52ZCY4",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this control character.",
+      "file": "tests/browser/01_io.js",
+      "rule": "javascript:S6324",
+      "line": 330
+    },
+    {
+      "key": "AaKfK1PHnc3eHZ52ZCY5",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this control character.",
+      "file": "tests/browser/01_io.js",
+      "rule": "javascript:S6324",
+      "line": 330
+    },
+    {
+      "key": "AaKfK1PHnc3eHZ52ZCY6",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this control character.",
+      "file": "tests/browser/01_io.js",
+      "rule": "javascript:S6324",
+      "line": 330
+    },
+    {
+      "key": "AaKfK1PHnc3eHZ52ZCYx",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this control character.",
+      "file": "tests/browser/01_io.js",
+      "rule": "javascript:S6324",
+      "line": 330
+    },
+    {
+      "key": "AaKfK1PHnc3eHZ52ZCYy",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this control character.",
+      "file": "tests/browser/01_io.js",
+      "rule": "javascript:S6324",
+      "line": 330
+    },
+    {
+      "key": "AaKfK1PHnc3eHZ52ZCYz",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this control character.",
+      "file": "tests/browser/01_io.js",
+      "rule": "javascript:S6324",
+      "line": 330
+    },
+    {
+      "key": "AaKfK1PHnc3eHZ52ZCY7",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/01_io.js",
+      "rule": "javascript:S905",
+      "line": 344
+    },
+    {
+      "key": "AaKfK1PHnc3eHZ52ZCY8",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/01_io.js",
+      "rule": "javascript:S905",
+      "line": 345
+    },
+    {
+      "key": "AaKfK1PHnc3eHZ52ZCY9",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/01_io.js",
+      "rule": "javascript:S905",
+      "line": 346
+    },
+    {
+      "key": "AaKfK1PHnc3eHZ52ZCY-",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/01_io.js",
+      "rule": "javascript:S905",
+      "line": 347
+    },
+    {
+      "key": "AaKfK1PHnc3eHZ52ZCY_",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this control character.",
+      "file": "tests/browser/01_io.js",
+      "rule": "javascript:S6324",
+      "line": 368
+    },
+    {
+      "key": "AaKfK1PHnc3eHZ52ZCZA",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this control character.",
+      "file": "tests/browser/01_io.js",
+      "rule": "javascript:S6324",
+      "line": 368
+    },
+    {
+      "key": "AaKfK1PHnc3eHZ52ZCZB",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this control character.",
+      "file": "tests/browser/01_io.js",
+      "rule": "javascript:S6324",
+      "line": 368
+    },
+    {
+      "key": "AaKfK1PHnc3eHZ52ZCZC",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this control character.",
+      "file": "tests/browser/01_io.js",
+      "rule": "javascript:S6324",
+      "line": 368
+    },
+    {
+      "key": "AaKfK1PHnc3eHZ52ZCZD",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this control character.",
+      "file": "tests/browser/01_io.js",
+      "rule": "javascript:S6324",
+      "line": 368
+    },
+    {
+      "key": "AaKfK1KXnc3eHZ52ZCW4",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Consider using 'await' for the promise inside this 'try' or replace it with 'Promise.prototype.catch(...)' usage.",
+      "file": "src/web/waiters/InputWaiter.mjs",
+      "rule": "javascript:S4822",
+      "line": 1122
+    },
+    {
+      "key": "AaKfK1LXnc3eHZ52ZCXi",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "file": "src/web/App.mjs",
+      "rule": "javascript:S9383",
+      "line": 179
+    },
+    {
+      "key": "AaKfK1Jxnc3eHZ52ZCWr",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "file": "src/web/workers/DishWorker.mjs",
+      "rule": "javascript:S9383",
+      "line": 34
+    },
+    {
+      "key": "AaKfK1JPnc3eHZ52ZCWX",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "file": "src/core/Dish.mjs",
+      "rule": "javascript:S9383",
+      "line": 144
+    },
+    {
+      "key": "AaKfK1J1nc3eHZ52ZCWt",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/web/utils/statusBar.mjs",
+      "rule": "javascript:S7773",
+      "line": 118
+    },
+    {
+      "key": "AaKfK1KXnc3eHZ52ZCW3",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "file": "src/web/waiters/InputWaiter.mjs",
+      "rule": "javascript:S9383",
+      "line": 553
+    },
+    {
+      "key": "AaKfK1Kknc3eHZ52ZCXQ",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "file": "src/web/waiters/OutputWaiter.mjs",
+      "rule": "javascript:S9383",
+      "line": 1101
+    },
+    {
+      "key": "AaKfK1KInc3eHZ52ZCW0",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "file": "src/web/waiters/HighlighterWaiter.mjs",
+      "rule": "javascript:S9383",
+      "line": 88
+    },
+    {
+      "key": "AaKfK1CXnc3eHZ52ZCT5",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Consider using \"forEach\" instead of \"map\" as its return value is not being used here.",
+      "file": "src/core/operations/CetaceanCipherEncode.mjs",
+      "rule": "javascript:S2201",
+      "line": 38
+    },
+    {
+      "key": "AaKfK1CXnc3eHZ52ZCT6",
+      "type": "BUG",
+      "severity": "BLOCKER",
+      "message": "Add a \"return\" statement to this callback.",
+      "file": "src/core/operations/CetaceanCipherEncode.mjs",
+      "rule": "javascript:S3796",
+      "line": 38
+    },
+    {
+      "key": "AaKfK1Kknc3eHZ52ZCXE",
+      "type": "VULNERABILITY",
+      "severity": "CRITICAL",
+      "message": "Make sure that this dynamic injection or execution of code is safe.",
+      "file": "src/web/waiters/OutputWaiter.mjs",
+      "rule": "javascript:S1523",
+      "line": 373
+    },
+    {
+      "key": "AaKfK1IInc3eHZ52ZCVg",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/lib/Sort.mjs",
+      "rule": "javascript:S7773",
+      "line": 36
+    },
+    {
+      "key": "AaKfK1IInc3eHZ52ZCVh",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/lib/Sort.mjs",
+      "rule": "javascript:S7773",
+      "line": 36
+    },
+    {
+      "key": "AaKfK1IInc3eHZ52ZCVi",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/lib/Sort.mjs",
+      "rule": "javascript:S7773",
+      "line": 37
+    },
+    {
+      "key": "AaKfK1IInc3eHZ52ZCVj",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/lib/Sort.mjs",
+      "rule": "javascript:S7773",
+      "line": 37
+    },
+    {
+      "key": "AaKfK1IInc3eHZ52ZCVk",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/lib/Sort.mjs",
+      "rule": "javascript:S7773",
+      "line": 38
+    },
+    {
+      "key": "AaKfK1IInc3eHZ52ZCVl",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/lib/Sort.mjs",
+      "rule": "javascript:S7773",
+      "line": 38
+    },
+    {
+      "key": "AaKfK1IInc3eHZ52ZCVm",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/lib/Sort.mjs",
+      "rule": "javascript:S7773",
+      "line": 56
+    },
+    {
+      "key": "AaKfK1IInc3eHZ52ZCVn",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/lib/Sort.mjs",
+      "rule": "javascript:S7773",
+      "line": 56
+    },
+    {
+      "key": "AaKfK1IInc3eHZ52ZCVo",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/lib/Sort.mjs",
+      "rule": "javascript:S7773",
+      "line": 57
+    },
+    {
+      "key": "AaKfK1IInc3eHZ52ZCVp",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/lib/Sort.mjs",
+      "rule": "javascript:S7773",
+      "line": 57
+    },
+    {
+      "key": "AaKfK1IInc3eHZ52ZCVq",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/lib/Sort.mjs",
+      "rule": "javascript:S7773",
+      "line": 58
+    },
+    {
+      "key": "AaKfK1IInc3eHZ52ZCVr",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/lib/Sort.mjs",
+      "rule": "javascript:S7773",
+      "line": 58
+    },
+    {
+      "key": "AaKfK1IInc3eHZ52ZCVs",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/lib/Sort.mjs",
+      "rule": "javascript:S7773",
+      "line": 62
+    },
+    {
+      "key": "AaKfK1IInc3eHZ52ZCVt",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/lib/Sort.mjs",
+      "rule": "javascript:S7773",
+      "line": 62
+    },
+    {
+      "key": "AaKfK1IInc3eHZ52ZCVu",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.parseInt` over `parseInt`.",
+      "file": "src/core/lib/Sort.mjs",
+      "rule": "javascript:S7773",
+      "line": 83
+    },
+    {
+      "key": "AaKfK1IInc3eHZ52ZCVv",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/lib/Sort.mjs",
+      "rule": "javascript:S7773",
+      "line": 84
+    },
+    {
+      "key": "AaKfK1IInc3eHZ52ZCVw",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.parseInt` over `parseInt`.",
+      "file": "src/core/lib/Sort.mjs",
+      "rule": "javascript:S7773",
+      "line": 88
+    },
+    {
+      "key": "AaKfK1IInc3eHZ52ZCVx",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/lib/Sort.mjs",
+      "rule": "javascript:S7773",
+      "line": 89
+    },
+    {
+      "key": "AaKfK1IInc3eHZ52ZCVy",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/lib/Sort.mjs",
+      "rule": "javascript:S7773",
+      "line": 93
+    },
+    {
+      "key": "AaKfK1IInc3eHZ52ZCVz",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/lib/Sort.mjs",
+      "rule": "javascript:S7773",
+      "line": 93
+    },
+    {
+      "key": "AaKfK1IInc3eHZ52ZCV0",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/lib/Sort.mjs",
+      "rule": "javascript:S7773",
+      "line": 94
+    },
+    {
+      "key": "AaKfK1IInc3eHZ52ZCV1",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/lib/Sort.mjs",
+      "rule": "javascript:S7773",
+      "line": 94
+    },
+    {
+      "key": "AaKfK1IInc3eHZ52ZCV2",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/lib/Sort.mjs",
+      "rule": "javascript:S7773",
+      "line": 95
+    },
+    {
+      "key": "AaKfK1IInc3eHZ52ZCV3",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/lib/Sort.mjs",
+      "rule": "javascript:S7773",
+      "line": 95
+    },
+    {
+      "key": "AaKfK1IInc3eHZ52ZCV4",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/lib/Sort.mjs",
+      "rule": "javascript:S7773",
+      "line": 99
+    },
+    {
+      "key": "AaKfK1IInc3eHZ52ZCV5",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/lib/Sort.mjs",
+      "rule": "javascript:S7773",
+      "line": 99
+    },
+    {
+      "key": "AaKfK05lnc3eHZ52ZCSW",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "src/core/operations/ToUpperCase.mjs",
+      "rule": "javascript:S8786",
+      "line": 54
+    },
+    {
+      "key": "AaKfK1IFnc3eHZ52ZCVd",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/lib/Protobuf.mjs",
+      "rule": "javascript:S7773",
+      "line": 254
+    },
+    {
+      "key": "AaKfK1IFnc3eHZ52ZCVe",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/lib/Protobuf.mjs",
+      "rule": "javascript:S7773",
+      "line": 303
+    },
+    {
+      "key": "AaKfK1Fwnc3eHZ52ZCU1",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.parseFloat` over `parseFloat`.",
+      "file": "src/core/lib/Charts.mjs",
+      "rule": "javascript:S7773",
+      "line": 90
+    },
+    {
+      "key": "AaKfK1Fwnc3eHZ52ZCU2",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.parseFloat` over `parseFloat`.",
+      "file": "src/core/lib/Charts.mjs",
+      "rule": "javascript:S7773",
+      "line": 91
+    },
+    {
+      "key": "AaKfK1Fwnc3eHZ52ZCU3",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.parseFloat` over `parseFloat`.",
+      "file": "src/core/lib/Charts.mjs",
+      "rule": "javascript:S7773",
+      "line": 125
+    },
+    {
+      "key": "AaKfK1Fwnc3eHZ52ZCU4",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.parseFloat` over `parseFloat`.",
+      "file": "src/core/lib/Charts.mjs",
+      "rule": "javascript:S7773",
+      "line": 126
+    },
+    {
+      "key": "AaKfK1Fwnc3eHZ52ZCU5",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.parseFloat` over `parseFloat`.",
+      "file": "src/core/lib/Charts.mjs",
+      "rule": "javascript:S7773",
+      "line": 161
+    },
+    {
+      "key": "AaKfK1NSnc3eHZ52ZCX7",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Make sure using a hardcoded IP address 192.168.0.1 is safe here.",
+      "file": "tests/operations/tests/Magic.mjs",
+      "rule": "javascript:S1313",
+      "line": 136
+    },
+    {
+      "key": "AaKfK1GGnc3eHZ52ZCU7",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+      "file": "src/core/lib/FileSignatures.mjs",
+      "rule": "javascript:S3403",
+      "line": 3261
+    },
+    {
+      "key": "AaKfK1Oinc3eHZ52ZCYH",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "file": "tests/node/index.mjs",
+      "rule": "javascript:S9383",
+      "line": 44
+    },
+    {
+      "key": "AaKfK1Func3eHZ52ZCU0",
+      "type": "VULNERABILITY",
+      "severity": "MAJOR",
+      "message": "Make sure that using this pseudorandom number generator is safe here.",
+      "file": "src/core/lib/LS47.mjs",
+      "rule": "javascript:S2245",
+      "line": 227
+    },
+    {
+      "key": "AaKfK1PCnc3eHZ52ZCYs",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/00_nightwatch.js",
+      "rule": "javascript:S905",
+      "line": 322
+    },
+    {
+      "key": "AaKfK1Nnnc3eHZ52ZCYB",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Make sure using a hardcoded IP address 192.168.1.1 is safe here.",
+      "file": "tests/operations/tests/ChangeIPFormat.mjs",
+      "rule": "javascript:S1313",
+      "line": 13
+    },
+    {
+      "key": "AaKfK1Nnnc3eHZ52ZCYC",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Make sure using a hardcoded IP address 192.168.1.1 is safe here.",
+      "file": "tests/operations/tests/ChangeIPFormat.mjs",
+      "rule": "javascript:S1313",
+      "line": 24
+    },
+    {
+      "key": "AaKfK1JPnc3eHZ52ZCWY",
+      "type": "BUG",
+      "severity": "CRITICAL",
+      "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+      "file": "src/core/Dish.mjs",
+      "rule": "javascript:S2871",
+      "line": 296
+    },
+    {
+      "key": "AaKfK1Kknc3eHZ52ZCXK",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this \"!==\" check; it will always be true. Did you mean to use \"!=\"?",
+      "file": "src/web/waiters/OutputWaiter.mjs",
+      "rule": "javascript:S3403",
+      "line": 640
+    },
+    {
+      "key": "AaKfK1Jxnc3eHZ52ZCWo",
+      "type": "VULNERABILITY",
+      "severity": "CRITICAL",
+      "message": "Verify the origin of the received message.",
+      "file": "src/web/workers/DishWorker.mjs",
+      "rule": "javascript:S2819",
+      "line": 21
+    },
+    {
+      "key": "AaKfK1Jxnc3eHZ52ZCWp",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "file": "src/web/workers/DishWorker.mjs",
+      "rule": "javascript:S9383",
+      "line": 28
+    },
+    {
+      "key": "AaKfK1Jxnc3eHZ52ZCWq",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "file": "src/web/workers/DishWorker.mjs",
+      "rule": "javascript:S9383",
+      "line": 31
+    },
+    {
+      "key": "AaKfK1I-nc3eHZ52ZCWJ",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "file": "src/core/ChefWorker.js",
+      "rule": "javascript:S9383",
+      "line": 64
+    },
+    {
+      "key": "AaKfK1KZnc3eHZ52ZCXC",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+      "file": "src/web/waiters/TabWaiter.mjs",
+      "rule": "javascript:S3403",
+      "line": 241
+    },
+    {
+      "key": "AaKfK1KOnc3eHZ52ZCW1",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this \"!==\" check; it will always be true. Did you mean to use \"!=\"?",
+      "file": "src/web/waiters/WorkerWaiter.mjs",
+      "rule": "javascript:S3403",
+      "line": 277
+    },
+    {
+      "key": "AaKfK1Kknc3eHZ52ZCXI",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "file": "src/web/waiters/OutputWaiter.mjs",
+      "rule": "javascript:S9383",
+      "line": 614
+    },
+    {
+      "key": "AaKfK1Kknc3eHZ52ZCXO",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "file": "src/web/waiters/OutputWaiter.mjs",
+      "rule": "javascript:S9383",
+      "line": 1065
+    },
+    {
+      "key": "AaKfK1Kknc3eHZ52ZCXP",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "file": "src/web/waiters/OutputWaiter.mjs",
+      "rule": "javascript:S9383",
+      "line": 1097
+    },
+    {
+      "key": "AaKfK1Kknc3eHZ52ZCXV",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "file": "src/web/waiters/OutputWaiter.mjs",
+      "rule": "javascript:S9383",
+      "line": 1344
+    },
+    {
+      "key": "AaKfK1Kknc3eHZ52ZCXW",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "file": "src/web/waiters/OutputWaiter.mjs",
+      "rule": "javascript:S9383",
+      "line": 1560
+    },
+    {
+      "key": "AaKfK1DBnc3eHZ52ZCUD",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "src/core/operations/DefangIPAddresses.mjs",
+      "rule": "javascript:S8786",
+      "line": 71
+    },
+    {
+      "key": "AaKfK1DBnc3eHZ52ZCUE",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this empty alternative.",
+      "file": "src/core/operations/DefangIPAddresses.mjs",
+      "rule": "javascript:S6323",
+      "line": 71
+    },
+    {
+      "key": "AaKfK1Mknc3eHZ52ZCXy",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Make sure using a hardcoded IP address 192.168.1.1 is safe here.",
+      "file": "tests/operations/tests/DefangIP.mjs",
+      "rule": "javascript:S1313",
+      "line": 14
+    },
+    {
+      "key": "AaKfK1Mknc3eHZ52ZCXz",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Make sure using a hardcoded IP address 2001:0db8:85a3:0000:0000:8a2e:0370:7343 is safe here.",
+      "file": "tests/operations/tests/DefangIP.mjs",
+      "rule": "javascript:S1313",
+      "line": 24
+    },
+    {
+      "key": "AaKfK1Kknc3eHZ52ZCXG",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "file": "src/web/waiters/OutputWaiter.mjs",
+      "rule": "javascript:S9383",
+      "line": 564
+    },
+    {
+      "key": "AaKfK1Kknc3eHZ52ZCXH",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "file": "src/web/waiters/OutputWaiter.mjs",
+      "rule": "javascript:S9383",
+      "line": 578
+    },
+    {
+      "key": "AaKfK1JJnc3eHZ52ZCWT",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "src/core/Utils.mjs",
+      "rule": "javascript:S8786",
+      "line": 1028
+    },
+    {
+      "key": "AaKfK1Jvnc3eHZ52ZCWn",
+      "type": "VULNERABILITY",
+      "severity": "CRITICAL",
+      "message": "Verify the origin of the received message.",
+      "file": "src/web/workers/ZipWorker.mjs",
+      "rule": "javascript:S2819",
+      "line": 26
+    },
+    {
+      "key": "AaKfK1Kknc3eHZ52ZCXM",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "file": "src/web/waiters/OutputWaiter.mjs",
+      "rule": "javascript:S9383",
+      "line": 883
+    },
+    {
+      "key": "AaKfK1Junc3eHZ52ZCWe",
+      "type": "VULNERABILITY",
+      "severity": "CRITICAL",
+      "message": "Verify the origin of the received message.",
+      "file": "src/web/workers/InputWorker.mjs",
+      "rule": "javascript:S2819",
+      "line": 55
+    },
+    {
+      "key": "AaKfK1Krnc3eHZ52ZCXd",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Associate a valid label to this input field.",
+      "file": "src/web/html/index.html",
+      "rule": "Web:InputWithoutLabelCheck",
+      "line": 235
+    },
+    {
+      "key": "AaKfK1JPnc3eHZ52ZCWZ",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "file": "src/core/Dish.mjs",
+      "rule": "javascript:S9383",
+      "line": 420
+    },
+    {
+      "key": "AaKfK1Kknc3eHZ52ZCXN",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "file": "src/web/waiters/OutputWaiter.mjs",
+      "rule": "javascript:S9383",
+      "line": 921
+    },
+    {
+      "key": "AaKfK1IFnc3eHZ52ZCVc",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Use `Math.trunc` instead of `| 0`.",
+      "file": "src/core/lib/Protobuf.mjs",
+      "rule": "javascript:S7767",
+      "line": 66
+    },
+    {
+      "key": "AaKfK1Kknc3eHZ52ZCXJ",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "file": "src/web/waiters/OutputWaiter.mjs",
+      "rule": "javascript:S9383",
+      "line": 615
+    },
+    {
+      "key": "AaKfK1Krnc3eHZ52ZCXe",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Associate a valid label to this input field.",
+      "file": "src/web/html/index.html",
+      "rule": "Web:InputWithoutLabelCheck",
+      "line": 239
+    },
+    {
+      "key": "AaKfK1IOnc3eHZ52ZCV-",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "src/core/lib/ConvertCoordinates.mjs",
+      "rule": "javascript:S8786",
+      "line": 538
+    },
+    {
+      "key": "AaKfK1IOnc3eHZ52ZCV9",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "src/core/lib/ConvertCoordinates.mjs",
+      "rule": "javascript:S8786",
+      "line": 538
+    },
+    {
+      "key": "AaKfK1IOnc3eHZ52ZCV_",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "src/core/lib/ConvertCoordinates.mjs",
+      "rule": "javascript:S8786",
+      "line": 540
+    },
+    {
+      "key": "AaKfK1IOnc3eHZ52ZCWA",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "src/core/lib/ConvertCoordinates.mjs",
+      "rule": "javascript:S8786",
+      "line": 540
+    },
+    {
+      "key": "AaKfK1Genc3eHZ52ZCVF",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Invalid loop. Its body allows only one iteration.",
+      "file": "src/core/lib/Bombe.mjs",
+      "rule": "javascript:S1751",
+      "line": 361
+    },
+    {
+      "key": "AaKfK1Genc3eHZ52ZCVG",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Either remove this useless object instantiation of \"Edge\" or use it.",
+      "file": "src/core/lib/Bombe.mjs",
+      "rule": "javascript:S1848",
+      "line": 471
+    },
+    {
+      "key": "AaKfK1PCnc3eHZ52ZCYQ",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/00_nightwatch.js",
+      "rule": "javascript:S905",
+      "line": 28
+    },
+    {
+      "key": "AaKfK1PCnc3eHZ52ZCYR",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/00_nightwatch.js",
+      "rule": "javascript:S905",
+      "line": 29
+    },
+    {
+      "key": "AaKfK1PCnc3eHZ52ZCYS",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/00_nightwatch.js",
+      "rule": "javascript:S905",
+      "line": 30
+    },
+    {
+      "key": "AaKfK1PCnc3eHZ52ZCYT",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/00_nightwatch.js",
+      "rule": "javascript:S905",
+      "line": 31
+    },
+    {
+      "key": "AaKfK1PCnc3eHZ52ZCYU",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/00_nightwatch.js",
+      "rule": "javascript:S905",
+      "line": 32
+    },
+    {
+      "key": "AaKfK1PCnc3eHZ52ZCYV",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/00_nightwatch.js",
+      "rule": "javascript:S905",
+      "line": 33
+    },
+    {
+      "key": "AaKfK1PCnc3eHZ52ZCYW",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/00_nightwatch.js",
+      "rule": "javascript:S905",
+      "line": 34
+    },
+    {
+      "key": "AaKfK1PCnc3eHZ52ZCYX",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/00_nightwatch.js",
+      "rule": "javascript:S905",
+      "line": 35
+    },
+    {
+      "key": "AaKfK1PCnc3eHZ52ZCYY",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/00_nightwatch.js",
+      "rule": "javascript:S905",
+      "line": 36
+    },
+    {
+      "key": "AaKfK1PCnc3eHZ52ZCYZ",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/00_nightwatch.js",
+      "rule": "javascript:S905",
+      "line": 42
+    },
+    {
+      "key": "AaKfK1PCnc3eHZ52ZCYa",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/00_nightwatch.js",
+      "rule": "javascript:S905",
+      "line": 43
+    },
+    {
+      "key": "AaKfK1PCnc3eHZ52ZCYb",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/00_nightwatch.js",
+      "rule": "javascript:S905",
+      "line": 44
+    },
+    {
+      "key": "AaKfK1PCnc3eHZ52ZCYc",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/00_nightwatch.js",
+      "rule": "javascript:S905",
+      "line": 45
+    },
+    {
+      "key": "AaKfK1PCnc3eHZ52ZCYd",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/00_nightwatch.js",
+      "rule": "javascript:S905",
+      "line": 46
+    },
+    {
+      "key": "AaKfK1PCnc3eHZ52ZCYe",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/00_nightwatch.js",
+      "rule": "javascript:S905",
+      "line": 47
+    },
+    {
+      "key": "AaKfK1PCnc3eHZ52ZCYf",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/00_nightwatch.js",
+      "rule": "javascript:S905",
+      "line": 48
+    },
+    {
+      "key": "AaKfK1PCnc3eHZ52ZCYg",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/00_nightwatch.js",
+      "rule": "javascript:S905",
+      "line": 49
+    },
+    {
+      "key": "AaKfK1PCnc3eHZ52ZCYh",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/00_nightwatch.js",
+      "rule": "javascript:S905",
+      "line": 50
+    },
+    {
+      "key": "AaKfK1PCnc3eHZ52ZCYi",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/00_nightwatch.js",
+      "rule": "javascript:S905",
+      "line": 51
+    },
+    {
+      "key": "AaKfK1PCnc3eHZ52ZCYj",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/00_nightwatch.js",
+      "rule": "javascript:S905",
+      "line": 52
+    },
+    {
+      "key": "AaKfK1PCnc3eHZ52ZCYk",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/00_nightwatch.js",
+      "rule": "javascript:S905",
+      "line": 53
+    },
+    {
+      "key": "AaKfK1PCnc3eHZ52ZCYl",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/00_nightwatch.js",
+      "rule": "javascript:S905",
+      "line": 54
+    },
+    {
+      "key": "AaKfK1PCnc3eHZ52ZCYm",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/00_nightwatch.js",
+      "rule": "javascript:S905",
+      "line": 55
+    },
+    {
+      "key": "AaKfK1PCnc3eHZ52ZCYn",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/00_nightwatch.js",
+      "rule": "javascript:S905",
+      "line": 56
+    },
+    {
+      "key": "AaKfK1PCnc3eHZ52ZCYo",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/00_nightwatch.js",
+      "rule": "javascript:S905",
+      "line": 57
+    },
+    {
+      "key": "AaKfK1PCnc3eHZ52ZCYp",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/00_nightwatch.js",
+      "rule": "javascript:S905",
+      "line": 58
+    },
+    {
+      "key": "AaKfK1PCnc3eHZ52ZCYr",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Expected an assignment or function call and instead saw an expression.",
+      "file": "tests/browser/00_nightwatch.js",
+      "rule": "javascript:S905",
+      "line": 92
+    },
+    {
+      "key": "AaKfK07dnc3eHZ52ZCSv",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Promise executor functions should not be async.",
+      "file": "src/core/operations/SplitColourChannels.mjs",
+      "rule": "javascript:S6544",
+      "line": 46
+    },
+    {
+      "key": "AaKfK07dnc3eHZ52ZCSw",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Promise executor functions should not be async.",
+      "file": "src/core/operations/SplitColourChannels.mjs",
+      "rule": "javascript:S6544",
+      "line": 69
+    },
+    {
+      "key": "AaKfK07dnc3eHZ52ZCSx",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Promise executor functions should not be async.",
+      "file": "src/core/operations/SplitColourChannels.mjs",
+      "rule": "javascript:S6544",
+      "line": 92
+    },
+    {
+      "key": "AaKfK1Danc3eHZ52ZCUL",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Group parts of the regex together to make the intended operator precedence explicit.",
+      "file": "src/core/operations/PlayMedia.mjs",
+      "rule": "javascript:S5850",
+      "line": 87
+    },
+    {
+      "key": "AaKfK1Njnc3eHZ52ZCX_",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "tests/operations/tests/ParseQRCode.mjs",
+      "rule": "javascript:S5332",
+      "line": 14
+    },
+    {
+      "key": "AaKfK1Njnc3eHZ52ZCYA",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "tests/operations/tests/ParseQRCode.mjs",
+      "rule": "javascript:S5332",
+      "line": 44
+    },
+    {
+      "key": "AaKfK1Aync3eHZ52ZCTr",
+      "type": "BUG",
+      "severity": "CRITICAL",
+      "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+      "file": "src/core/operations/JSONBeautify.mjs",
+      "rule": "javascript:S2871",
+      "line": 115
+    },
+    {
+      "key": "AaKfK1G3nc3eHZ52ZCVK",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "src/core/lib/Extract.mjs",
+      "rule": "javascript:S8786",
+      "line": 63
+    },
+    {
+      "key": "AaKfK1Fonc3eHZ52ZCUr",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.parseInt` over `parseInt`.",
+      "file": "src/core/lib/IP.mjs",
+      "rule": "javascript:S7773",
+      "line": 212
+    },
+    {
+      "key": "AaKfK1Fonc3eHZ52ZCUs",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.parseInt` over `parseInt`.",
+      "file": "src/core/lib/IP.mjs",
+      "rule": "javascript:S7773",
+      "line": 254
+    },
+    {
+      "key": "AaKfK06Snc3eHZ52ZCSc",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "src/core/operations/ParseIPRange.mjs",
+      "rule": "javascript:S8786",
+      "line": 63
+    },
+    {
+      "key": "AaKfK06Snc3eHZ52ZCSi",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "src/core/operations/ParseIPRange.mjs",
+      "rule": "javascript:S8786",
+      "line": 66
+    },
+    {
+      "key": "AaKfK06Snc3eHZ52ZCSj",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this empty alternative.",
+      "file": "src/core/operations/ParseIPRange.mjs",
+      "rule": "javascript:S6323",
+      "line": 66
+    },
+    {
+      "key": "AaKfK1L1nc3eHZ52ZCXp",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Make sure using a hardcoded IP address 10.0.0.0/30 is safe here.",
+      "file": "tests/operations/tests/ParseIPRange.mjs",
+      "rule": "javascript:S1313",
+      "line": 13
+    },
+    {
+      "key": "AaKfK1L1nc3eHZ52ZCXs",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Make sure using a hardcoded IP address 2404:6800:4001:0000:0000:0000:0000:0000/48 is safe here.",
+      "file": "tests/operations/tests/ParseIPRange.mjs",
+      "rule": "javascript:S1313",
+      "line": 68
+    },
+    {
+      "key": "AaKfK1L1nc3eHZ52ZCXt",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Make sure using a hardcoded IP address 2404:6800:4001::/48 is safe here.",
+      "file": "tests/operations/tests/ParseIPRange.mjs",
+      "rule": "javascript:S1313",
+      "line": 79
+    },
+    {
+      "key": "AaKfK1L1nc3eHZ52ZCXu",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Make sure using a hardcoded IP address 10.1.1.1/34 is safe here.",
+      "file": "tests/operations/tests/ParseIPRange.mjs",
+      "rule": "javascript:S1313",
+      "line": 112
+    },
+    {
+      "key": "AaKfK1L1nc3eHZ52ZCXv",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Make sure using a hardcoded IP address 2404:6800:4001::/129 is safe here.",
+      "file": "tests/operations/tests/ParseIPRange.mjs",
+      "rule": "javascript:S1313",
+      "line": 134
+    },
+    {
+      "key": "AaKfK06Snc3eHZ52ZCSf",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "src/core/operations/ParseIPRange.mjs",
+      "rule": "javascript:S8786",
+      "line": 65
+    },
+    {
+      "key": "AaKfK06Snc3eHZ52ZCSg",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this empty alternative.",
+      "file": "src/core/operations/ParseIPRange.mjs",
+      "rule": "javascript:S6323",
+      "line": 65
+    },
+    {
+      "key": "AaKfK06Snc3eHZ52ZCSh",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this empty alternative.",
+      "file": "src/core/operations/ParseIPRange.mjs",
+      "rule": "javascript:S6323",
+      "line": 65
+    },
+    {
+      "key": "AaKfK1Fgnc3eHZ52ZCUm",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "src/core/operations/FromHexContent.mjs",
+      "rule": "javascript:S5332",
+      "line": 25
+    },
+    {
+      "key": "AaKfK09Lnc3eHZ52ZCS3",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "src/core/operations/JPathExpression.mjs",
+      "rule": "javascript:S5332",
+      "line": 25
+    },
+    {
+      "key": "AaKfK1Dfnc3eHZ52ZCUN",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "src/core/operations/PHPDeserialize.mjs",
+      "rule": "javascript:S5332",
+      "line": 24
+    },
+    {
+      "key": "AaKfK1Dinc3eHZ52ZCUT",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "src/core/operations/ToHexContent.mjs",
+      "rule": "javascript:S5332",
+      "line": 25
+    },
+    {
+      "key": "AaKfK1Ognc3eHZ52ZCYG",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Make sure using a hardcoded IP address 2001:0db8:85a3:0000:0000:8a2e:0370:7334 is safe here.",
+      "file": "tests/node/tests/operations.mjs",
+      "rule": "javascript:S1313",
+      "line": 727
+    },
+    {
+      "key": "AaKfK1Ognc3eHZ52ZCYF",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Make sure using a hardcoded IP address 172.20.23.54 is safe here.",
+      "file": "tests/node/tests/operations.mjs",
+      "rule": "javascript:S1313",
+      "line": 290
+    },
+    {
+      "key": "AaKfK1Krnc3eHZ52ZCXb",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Headings must have content and the content must be accessible by a screen reader.",
+      "file": "src/web/html/index.html",
+      "rule": "Web:S6850",
+      "line": 715
+    },
+    {
+      "key": "AaKfK1J4nc3eHZ52ZCWu",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Missing generic font family",
+      "file": "src/web/stylesheets/utils/_overrides.css",
+      "rule": "css:S4649",
+      "line": 21
+    },
+    {
+      "key": "AaKfK0_Onc3eHZ52ZCTP",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "src/core/operations/GenericCodeBeautify.mjs",
+      "rule": "javascript:S8786",
+      "line": 90
+    },
+    {
+      "key": "AaKfK0_Onc3eHZ52ZCTQ",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "src/core/operations/GenericCodeBeautify.mjs",
+      "rule": "javascript:S8786",
+      "line": 117
+    },
+    {
+      "key": "AaKfK0_Onc3eHZ52ZCTR",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "src/core/operations/GenericCodeBeautify.mjs",
+      "rule": "javascript:S8786",
+      "line": 118
+    },
+    {
+      "key": "AaKfK0_Onc3eHZ52ZCTS",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "src/core/operations/GenericCodeBeautify.mjs",
+      "rule": "javascript:S8786",
+      "line": 119
+    },
+    {
+      "key": "AaKfK0_Onc3eHZ52ZCTT",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "src/core/operations/GenericCodeBeautify.mjs",
+      "rule": "javascript:S8786",
+      "line": 124
+    },
+    {
+      "key": "AaKfK0_Onc3eHZ52ZCTU",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "src/core/operations/GenericCodeBeautify.mjs",
+      "rule": "javascript:S8786",
+      "line": 125
+    },
+    {
+      "key": "AaKfK0_Onc3eHZ52ZCTV",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "src/core/operations/GenericCodeBeautify.mjs",
+      "rule": "javascript:S8786",
+      "line": 133
+    },
+    {
+      "key": "AaKfK1BRnc3eHZ52ZCTw",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/operations/DechunkHTTPResponse.mjs",
+      "rule": "javascript:S7773",
+      "line": 47
+    },
+    {
+      "key": "AaKfK1Mpnc3eHZ52ZCX0",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "file": "tests/operations/tests/Register.mjs",
+      "rule": "javascript:S5332",
+      "line": 14
+    },
+    {
+      "key": "AaKfK030nc3eHZ52ZCSB",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "src/core/operations/Register.mjs",
+      "rule": "javascript:S8786",
+      "line": 88
+    },
+    {
+      "key": "AaKfK05knc3eHZ52ZCST",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/operations/ParseColourCode.mjs",
+      "rule": "javascript:S7773",
+      "line": 83
+    },
+    {
+      "key": "AaKfK05knc3eHZ52ZCSU",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/operations/ParseColourCode.mjs",
+      "rule": "javascript:S7773",
+      "line": 84
+    },
+    {
+      "key": "AaKfK05knc3eHZ52ZCSV",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/operations/ParseColourCode.mjs",
+      "rule": "javascript:S7773",
+      "line": 85
+    },
+    {
+      "key": "AaKfK1DAnc3eHZ52ZCUB",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "src/core/operations/ToQuotedPrintable.mjs",
+      "rule": "javascript:S8786",
+      "line": 45
+    },
+    {
+      "key": "AaKfK1CWnc3eHZ52ZCT4",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/operations/FromBCD.mjs",
+      "rule": "javascript:S7773",
+      "line": 112
+    },
+    {
+      "key": "AaKfK055nc3eHZ52ZCSY",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Add an initial value to this \"reduce()\" call.",
+      "file": "src/core/operations/ToBCD.mjs",
+      "rule": "javascript:S6959",
+      "line": 119
+    },
+    {
+      "key": "AaKfK07bnc3eHZ52ZCSt",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Use `Math.trunc` instead of `| 0`.",
+      "file": "src/core/operations/ToBase58.mjs",
+      "rule": "javascript:S7767",
+      "line": 68
+    },
+    {
+      "key": "AaKfK07bnc3eHZ52ZCSu",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Use `Math.trunc` instead of `| 0`.",
+      "file": "src/core/operations/ToBase58.mjs",
+      "rule": "javascript:S7767",
+      "line": 73
+    },
+    {
+      "key": "AaKfK1Fonc3eHZ52ZCUx",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "src/core/lib/IP.mjs",
+      "rule": "javascript:S8786",
+      "line": 523
+    },
+    {
+      "key": "AaKfK1Fonc3eHZ52ZCUy",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this empty alternative.",
+      "file": "src/core/lib/IP.mjs",
+      "rule": "javascript:S6323",
+      "line": 523
+    },
+    {
+      "key": "AaKfK06Snc3eHZ52ZCSd",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "src/core/operations/ParseIPRange.mjs",
+      "rule": "javascript:S8786",
+      "line": 64
+    },
+    {
+      "key": "AaKfK06Snc3eHZ52ZCSe",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Remove this empty alternative.",
+      "file": "src/core/operations/ParseIPRange.mjs",
+      "rule": "javascript:S6323",
+      "line": 64
+    },
+    {
+      "key": "AaKfK1Fonc3eHZ52ZCUn",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.parseInt` over `parseInt`.",
+      "file": "src/core/lib/IP.mjs",
+      "rule": "javascript:S7773",
+      "line": 25
+    },
+    {
+      "key": "AaKfK1Fonc3eHZ52ZCUo",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.parseInt` over `parseInt`.",
+      "file": "src/core/lib/IP.mjs",
+      "rule": "javascript:S7773",
+      "line": 64
+    },
+    {
+      "key": "AaKfK1Fonc3eHZ52ZCUp",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.parseInt` over `parseInt`.",
+      "file": "src/core/lib/IP.mjs",
+      "rule": "javascript:S7773",
+      "line": 96
+    },
+    {
+      "key": "AaKfK1Fonc3eHZ52ZCUq",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.parseInt` over `parseInt`.",
+      "file": "src/core/lib/IP.mjs",
+      "rule": "javascript:S7773",
+      "line": 186
+    },
+    {
+      "key": "AaKfK1Fonc3eHZ52ZCUt",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.parseInt` over `parseInt`.",
+      "file": "src/core/lib/IP.mjs",
+      "rule": "javascript:S7773",
+      "line": 310
+    },
+    {
+      "key": "AaKfK1Fonc3eHZ52ZCUu",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/lib/IP.mjs",
+      "rule": "javascript:S7773",
+      "line": 355
+    },
+    {
+      "key": "AaKfK1Fonc3eHZ52ZCUv",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.parseInt` over `parseInt`.",
+      "file": "src/core/lib/IP.mjs",
+      "rule": "javascript:S7773",
+      "line": 373
+    },
+    {
+      "key": "AaKfK1Fonc3eHZ52ZCUw",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Remove this assignment of \"i\".",
+      "file": "src/core/lib/IP.mjs",
+      "rule": "javascript:S2310",
+      "line": 422
+    },
+    {
+      "key": "AaKfK1Lsnc3eHZ52ZCXo",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "src/web/HTMLOperation.mjs",
+      "rule": "javascript:S8786",
+      "line": 127
+    },
+    {
+      "key": "AaKfK1KDnc3eHZ52ZCWv",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "src/web/waiters/ControlsWaiter.mjs",
+      "rule": "javascript:S8786",
+      "line": 208
+    },
+    {
+      "key": "AaKfK1KDnc3eHZ52ZCWw",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "src/web/waiters/ControlsWaiter.mjs",
+      "rule": "javascript:S8786",
+      "line": 209
+    },
+    {
+      "key": "AaKfK1KDnc3eHZ52ZCWx",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.parseInt` over `parseInt`.",
+      "file": "src/web/waiters/ControlsWaiter.mjs",
+      "rule": "javascript:S7773",
+      "line": 321
+    },
+    {
+      "key": "AaKfK1KDnc3eHZ52ZCWy",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.parseInt` over `parseInt`.",
+      "file": "src/web/waiters/ControlsWaiter.mjs",
+      "rule": "javascript:S7773",
+      "line": 341
+    },
+    {
+      "key": "AaKfK0-unc3eHZ52ZCTH",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Promise executor functions should not be async.",
+      "file": "src/core/operations/GeneratePGPKeyPair.mjs",
+      "rule": "javascript:S6544",
+      "line": 103
+    },
+    {
+      "key": "AaKfK0-unc3eHZ52ZCTI",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Expected the Promise rejection reason to be an Error.",
+      "file": "src/core/operations/GeneratePGPKeyPair.mjs",
+      "rule": "javascript:S6671",
+      "line": 116
+    },
+    {
+      "key": "AaKfK1GKnc3eHZ52ZCU-",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Add an initial value to this \"reduce()\" call.",
+      "file": "src/core/lib/Arithmetic.mjs",
+      "rule": "javascript:S6959",
+      "line": 47
+    },
+    {
+      "key": "AaKfK1GKnc3eHZ52ZCU_",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Add an initial value to this \"reduce()\" call.",
+      "file": "src/core/lib/Arithmetic.mjs",
+      "rule": "javascript:S6959",
+      "line": 60
+    },
+    {
+      "key": "AaKfK1GLnc3eHZ52ZCVA",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Add an initial value to this \"reduce()\" call.",
+      "file": "src/core/lib/Arithmetic.mjs",
+      "rule": "javascript:S6959",
+      "line": 73
+    },
+    {
+      "key": "AaKfK1GLnc3eHZ52ZCVB",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Add an initial value to this \"reduce()\" call.",
+      "file": "src/core/lib/Arithmetic.mjs",
+      "rule": "javascript:S6959",
+      "line": 86
+    },
+    {
+      "key": "AaKfK1GLnc3eHZ52ZCVD",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Consider using \"forEach\" instead of \"map\" as its return value is not being used here.",
+      "file": "src/core/lib/Arithmetic.mjs",
+      "rule": "javascript:S2201",
+      "line": 150
+    },
+    {
+      "key": "AaKfK1GLnc3eHZ52ZCVE",
+      "type": "BUG",
+      "severity": "BLOCKER",
+      "message": "Add a \"return\" statement to this callback.",
+      "file": "src/core/lib/Arithmetic.mjs",
+      "rule": "javascript:S3796",
+      "line": 150
+    },
+    {
+      "key": "AaKfK1AOnc3eHZ52ZCTb",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "src/core/operations/ParseUNIXFilePermissions.mjs",
+      "rule": "javascript:S8786",
+      "line": 72
+    },
+    {
+      "key": "AaKfK1AOnc3eHZ52ZCTc",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "src/core/operations/ParseUNIXFilePermissions.mjs",
+      "rule": "javascript:S8786",
+      "line": 74
+    },
+    {
+      "key": "AaKfK1AOnc3eHZ52ZCTk",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "src/core/operations/ParseUNIXFilePermissions.mjs",
+      "rule": "javascript:S8786",
+      "line": 102
+    },
+    {
+      "key": "AaKfK1AOnc3eHZ52ZCTl",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "src/core/operations/ParseUNIXFilePermissions.mjs",
+      "rule": "javascript:S8786",
+      "line": 104
+    },
+    {
+      "key": "AaKfK1CZnc3eHZ52ZCT7",
+      "type": "BUG",
+      "severity": "CRITICAL",
+      "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+      "file": "src/core/operations/Sort.mjs",
+      "rule": "javascript:S2871",
+      "line": 59
+    },
+    {
+      "key": "AaKfK1I-nc3eHZ52ZCWI",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "file": "src/core/ChefWorker.js",
+      "rule": "javascript:S9383",
+      "line": 61
+    },
+    {
+      "key": "AaKfK1CSnc3eHZ52ZCT2",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Add an initial value to this \"reduce()\" call.",
+      "file": "src/core/operations/PowerSet.mjs",
+      "rule": "javascript:S6959",
+      "line": 74
+    },
+    {
+      "key": "AaKfK1JJnc3eHZ52ZCWU",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Expected the Promise rejection reason to be an Error.",
+      "file": "src/core/Utils.mjs",
+      "rule": "javascript:S6671",
+      "line": 1259
+    },
+    {
+      "key": "AaKfK1DWnc3eHZ52ZCUF",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Consider using \"forEach\" instead of \"map\" as its return value is not being used here.",
+      "file": "src/core/operations/SetUnion.mjs",
+      "rule": "javascript:S2201",
+      "line": 90
+    },
+    {
+      "key": "AaKfK1DWnc3eHZ52ZCUG",
+      "type": "BUG",
+      "severity": "BLOCKER",
+      "message": "Add a \"return\" statement to this callback.",
+      "file": "src/core/operations/SetUnion.mjs",
+      "rule": "javascript:S3796",
+      "line": 90
+    },
+    {
+      "key": "AaKfK1DWnc3eHZ52ZCUH",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Consider using \"forEach\" instead of \"map\" as its return value is not being used here.",
+      "file": "src/core/operations/SetUnion.mjs",
+      "rule": "javascript:S2201",
+      "line": 91
+    },
+    {
+      "key": "AaKfK1DWnc3eHZ52ZCUI",
+      "type": "BUG",
+      "severity": "BLOCKER",
+      "message": "Add a \"return\" statement to this callback.",
+      "file": "src/core/operations/SetUnion.mjs",
+      "rule": "javascript:S3796",
+      "line": 91
+    },
+    {
+      "key": "AaKfK1JJnc3eHZ52ZCWS",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "file": "src/core/Utils.mjs",
+      "rule": "javascript:S8786",
+      "line": 1020
+    },
+    {
+      "key": "AaKfK1H-nc3eHZ52ZCVY",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/lib/Base64.mjs",
+      "rule": "javascript:S7773",
+      "line": 55
+    },
+    {
+      "key": "AaKfK1H-nc3eHZ52ZCVZ",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/lib/Base64.mjs",
+      "rule": "javascript:S7773",
+      "line": 57
+    },
+    {
+      "key": "AaKfK07Enc3eHZ52ZCSm",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/operations/ToBase32.mjs",
+      "rule": "javascript:S7773",
+      "line": 74
+    },
+    {
+      "key": "AaKfK07Enc3eHZ52ZCSn",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/operations/ToBase32.mjs",
+      "rule": "javascript:S7773",
+      "line": 76
+    },
+    {
+      "key": "AaKfK07Enc3eHZ52ZCSo",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/operations/ToBase32.mjs",
+      "rule": "javascript:S7773",
+      "line": 78
+    },
+    {
+      "key": "AaKfK07Enc3eHZ52ZCSp",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/operations/ToBase32.mjs",
+      "rule": "javascript:S7773",
+      "line": 80
+    },
+    {
+      "key": "AaKfK1JRnc3eHZ52ZCWb",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.parseFloat` over `parseFloat`.",
+      "file": "src/core/Ingredient.mjs",
+      "rule": "javascript:S7773",
+      "line": 234
+    },
+    {
+      "key": "AaKfK1JRnc3eHZ52ZCWc",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Prefer `Number.isNaN` over `isNaN`.",
+      "file": "src/core/Ingredient.mjs",
+      "rule": "javascript:S7773",
+      "line": 235
+    },
+    {
+      "key": "AaKfK1JAnc3eHZ52ZCWL",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Remove this assignment of \"i\".",
+      "file": "src/core/Recipe.mjs",
+      "rule": "javascript:S2310",
+      "line": 229
+    },
+    {
+      "key": "AaKfK1JJnc3eHZ52ZCWV",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Use `Math.trunc` instead of `>> 0`.",
+      "file": "src/core/Utils.mjs",
+      "rule": "javascript:S7767",
+      "line": 1592
+    },
+    {
+      "key": "AaKfK1JJnc3eHZ52ZCWW",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Use `Math.trunc` instead of `>> 0`.",
+      "file": "src/core/Utils.mjs",
+      "rule": "javascript:S7767",
+      "line": 1611
+    },
+    {
+      "key": "AaKfK1Jonc3eHZ52ZCWd",
+      "type": "VULNERABILITY",
+      "severity": "CRITICAL",
+      "message": "Verify the origin of the received message.",
+      "file": "src/web/workers/LoaderWorker.js",
+      "rule": "javascript:S2819",
+      "line": 22
+    },
+    {
+      "key": "AaKfK1Krnc3eHZ52ZCXa",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Add \"<th>\" headers to this \"<table>\".",
+      "file": "src/web/html/index.html",
+      "rule": "Web:S5256",
+      "line": 697
+    },
+    {
+      "key": "AaKfK1I-nc3eHZ52ZCWH",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "file": "src/core/ChefWorker.js",
+      "rule": "javascript:S9383",
+      "line": 55
+    },
+    {
+      "key": "AaKfK1I-nc3eHZ52ZCWK",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "file": "src/core/ChefWorker.js",
+      "rule": "javascript:S9383",
+      "line": 72
+    },
+    {
+      "key": "AaKfK1Krnc3eHZ52ZCXf",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Associate a valid label to this input field.",
+      "file": "src/web/html/index.html",
+      "rule": "Web:InputWithoutLabelCheck",
+      "line": 367
+    },
+    {
+      "key": "AaKfK1Krnc3eHZ52ZCXg",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Associate a valid label to this input field.",
+      "file": "src/web/html/index.html",
+      "rule": "Web:InputWithoutLabelCheck",
+      "line": 370
+    },
+    {
+      "key": "AaKfK1Krnc3eHZ52ZCXh",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "message": "Associate a valid label to this input field.",
+      "file": "src/web/html/index.html",
+      "rule": "Web:InputWithoutLabelCheck",
+      "line": 373
+    },
+    {
+      "key": "AaKfK1I-nc3eHZ52ZCWG",
+      "type": "VULNERABILITY",
+      "severity": "CRITICAL",
+      "message": "Verify the origin of the received message.",
+      "file": "src/core/ChefWorker.js",
+      "rule": "javascript:S2819",
+      "line": 48
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+## NightTrace Job: sonar-AaKfK1Hknc3eHZ52ZCVS
+
+**Title:** Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.
+**Kind:** issue-fix
+**Risk Score:** 35
+
+### What was picked
+Fix the SonarQube CODE_SMELL issue "Prefer `Number.parseInt` over `parseInt`." in src/core/lib/AudioParsers.mjs. Make the minimal change needed. Run all tests to ensure no regressions.
+
+### Changes
+```
+src/core/lib/AudioParsers.mjs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+I've successfully fixed the SonarQube CODE_SMELL issue by replacing `parseInt` with `Number.parseInt` in the AudioParsers.mjs file. 
+
+The change was made in line 417 of the `normalizeTlen` function where `parseInt(s.trim(), 10)` was replaced with `Number.parseInt(s.trim(), 10)`. This is a minimal change that addresses exactly what SonarQube requested.
+
+I've verified that:
+1. The change resolves the specific SonarQube issue
+2. All existing tests still pass (290 Node API tests and 2329 operation tests)
+3. There are no other instances of `parseInt` in this file that need to be changed
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

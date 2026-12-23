@@ -1,0 +1,43 @@
+## NightTrace Job: pkg--puppeteer-browsers
+
+**Title:** Update @puppeteer/browsers from 3.3.2 to 3.3.3
+**Kind:** package-update
+**Risk Score:** 20
+
+### What was picked
+NightTrace has already installed @puppeteer/browsers@3.3.3. Fix the code and tests that break because of the new version. Do not run npm install.
+
+### Changes
+```
+package-lock.json | 8 ++++----
+ package.json      | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+...d, it appears that the update to @puppeteer/browsers 3.3.3 has already been applied successfully and all tests are passing. 
+
+Let me summarize what I found:
+
+1. The package.json file already lists "@puppeteer/browsers": "^3.3.3" as a devDependency
+2. The package-lock.json shows that @puppeteer/browsers 3.3.3 is installed 
+3. Running `npm test` shows all tests passing (290 Node API tests and 2329 operation tests)
+4. There are no code files in the repository that directly import or use @puppeteer/browsers
+5. The only reference to puppeteer is in the GitHub Actions workflow file (.github/actions/setup-chrome/action.yml) which uses it for installing Chrome
+
+Since all tests pass and there are no breaking changes, no modifications are needed. The update has been successfully completed.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

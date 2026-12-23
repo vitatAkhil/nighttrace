@@ -1,0 +1,39 @@
+## NightTrace Job: sonar-AaKfK0-jnc3eHZ52ZCTC
+
+**Title:** Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.
+**Kind:** issue-fix
+**Risk Score:** 25
+
+### What was picked
+Fix the SonarQube CODE_SMELL issue "Prefer `Number.parseInt` over `parseInt`." in src/core/operations/FromQuotedPrintable.mjs. Make the minimal change needed. Run all tests to ensure no regressions.
+
+### Changes
+```
+src/core/operations/FromQuotedPrintable.mjs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+Perfect! I have successfully fixed the SonarQube CODE_SMELL issue. The change was minimal and targeted:
+
+1. I identified that in `src/core/operations/FromQuotedPrintable.mjs`, line 57 had a call to `parseInt(hex, 16)` 
+2. I changed it to `Number.parseInt(hex, 16)` as requested by the SonarQube issue
+3. I ran all tests (`npm test`) to ensure no regressions were introduced
+4. All 290 Node API tests and 2329 operation tests are passing
+
+The fix follows JavaScript best practices by using the explicit `Number.parseInt` instead of the global `parseInt` function, which is considered better practice for clarity and avoiding potential namespace pollution issues.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

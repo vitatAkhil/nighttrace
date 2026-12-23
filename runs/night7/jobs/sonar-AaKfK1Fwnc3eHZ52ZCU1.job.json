@@ -1,0 +1,62 @@
+{
+  "id": "sonar-AaKfK1Fwnc3eHZ52ZCU1",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseFloat` over `parseFloat`.",
+  "riskScore": 25,
+  "files": [
+    "src/core/lib/Charts.mjs"
+  ],
+  "status": "gave-up",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "exitCode": 0
+    },
+    {
+      "round": 2,
+      "exitCode": 0,
+      "sessionId": "sess_5336849453219743"
+    },
+    {
+      "round": 3,
+      "exitCode": 0,
+      "sessionId": "sess_5336849453219743"
+    },
+    {
+      "round": 4,
+      "exitCode": 0,
+      "sessionId": "sess_5336849453219743"
+    }
+  ],
+  "testResults": [],
+  "omegaResults": [
+    {
+      "status": "succeeded",
+      "exitCode": 0,
+      "durationMs": 19617,
+      "summary": "{\"schema_version\":1,\"session_id\":\"sess_5336849453219743\",\"outcome\":{\"status\":\"completed\"},\"exit_code\":0,\"exit_classification\":\"success\",\"turn_ids\":[\"turn-1\"],\"final_text\":\"I see there are already some"
+    },
+    {
+      "status": "succeeded",
+      "exitCode": 0,
+      "durationMs": 25553,
+      "summary": "{\"schema_version\":1,\"session_id\":\"sess_5336849453219743\",\"outcome\":{\"status\":\"completed\"},\"exit_code\":0,\"exit_classification\":\"success\",\"turn_ids\":[\"turn-2\"],\"final_text\":\"Let me check the test result"
+    },
+    {
+      "status": "succeeded",
+      "exitCode": 0,
+      "durationMs": 2422,
+      "summary": "{\"schema_version\":1,\"session_id\":\"sess_5336849453219743\",\"outcome\":{\"status\":\"completed\"},\"exit_code\":0,\"exit_classification\":\"success\",\"turn_ids\":[\"turn-3\"],\"final_text\":\"Let me check our final chang"
+    },
+    {
+      "status": "succeeded",
+      "exitCode": 0,
+      "durationMs": 2503,
+      "summary": "{\"schema_version\":1,\"session_id\":\"sess_5336849453219743\",\"outcome\":{\"status\":\"completed\"},\"exit_code\":0,\"exit_classification\":\"success\",\"turn_ids\":[\"turn-4\"],\"final_text\":\"Let me check if there are an"
+    }
+  ],
+  "gaveUpReason": "max rounds reached"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "pkg-glob",
+  "kind": "package-update",
+  "title": "Update glob from 14.0.9 to 15.0.9",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "glob is updated to 15.0.9 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "glob",
+  "version": "15.0.9",
+  "instructions": "NightTrace has already installed glob@15.0.9. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 50,
+  "reason": "outdated package glob"
+}

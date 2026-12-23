@@ -1,0 +1,19 @@
+{
+  "id": "pkg-postcss-import",
+  "kind": "package-update",
+  "title": "Update postcss-import from 16.2.0 to 17.0.1",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "postcss-import is updated to 17.0.1 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "postcss-import",
+  "version": "17.0.1",
+  "instructions": "NightTrace has already installed postcss-import@17.0.1. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 50,
+  "reason": "outdated package postcss-import"
+}

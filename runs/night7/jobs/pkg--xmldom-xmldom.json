@@ -1,0 +1,19 @@
+{
+  "id": "pkg--xmldom-xmldom",
+  "kind": "package-update",
+  "title": "Update @xmldom/xmldom from 0.8.15 to 0.9.12",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "@xmldom/xmldom is updated to 0.9.12 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "@xmldom/xmldom",
+  "version": "0.9.12",
+  "instructions": "NightTrace has already installed @xmldom/xmldom@0.9.12. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 20,
+  "reason": "outdated package @xmldom/xmldom"
+}

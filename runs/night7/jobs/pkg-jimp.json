@@ -1,0 +1,19 @@
+{
+  "id": "pkg-jimp",
+  "kind": "package-update",
+  "title": "Update jimp from 1.7.0 to 2.3.1",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "jimp is updated to 2.3.1 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "jimp",
+  "version": "2.3.1",
+  "instructions": "NightTrace has already installed jimp@2.3.1. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 80,
+  "reason": "outdated package jimp"
+}

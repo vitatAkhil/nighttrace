@@ -1,0 +1,19 @@
+{
+  "id": "pkg--noble-hashes",
+  "kind": "package-update",
+  "title": "Update @noble/hashes from 2.5.0 to 2.5.1",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "@noble/hashes is updated to 2.5.1 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "@noble/hashes",
+  "version": "2.5.1",
+  "instructions": "NightTrace has already installed @noble/hashes@2.5.1. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 20,
+  "reason": "outdated package @noble/hashes"
+}

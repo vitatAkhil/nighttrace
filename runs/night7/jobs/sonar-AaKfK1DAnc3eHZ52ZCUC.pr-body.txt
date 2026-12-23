@@ -1,0 +1,38 @@
+## NightTrace Job: sonar-AaKfK1DAnc3eHZ52ZCUC
+
+**Title:** Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.
+**Kind:** issue-fix
+**Risk Score:** 30
+
+### What was picked
+Fix the SonarQube CODE_SMELL issue "Prefer `Number.parseInt` over `parseInt`." in src/core/operations/ToQuotedPrintable.mjs. Make the minimal change needed. Run all tests to ensure no regressions.
+
+### Changes
+```
+src/core/operations/ToQuotedPrintable.mjs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+Perfect! I have successfully resolved the SonarQube CODE_SMELL issue. Here's what I did:
+
+1. Identified the usage of `parseInt` in `src/core/operations/ToQuotedPrintable.mjs` at line 212 in the `_addQPSoftLinebreaks` method
+2. Replaced `parseInt` with `Number.parseInt` as requested by the SonarQube issue
+3. Ran all tests (`npm test`) to ensure no regressions - all 290 Node API tests and 2329 operation tests are passing
+
+The change is minimal and focused, addressing exactly what was requested in the SonarQube issue while maintaining all existing functionality.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

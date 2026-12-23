@@ -1,0 +1,41 @@
+## NightTrace Job: sonar-AaKfK0-inc3eHZ52ZCTB
+
+**Title:** Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseFloat` over `parseFloat`.
+**Kind:** issue-fix
+**Risk Score:** 25
+
+### What was picked
+Fix the SonarQube CODE_SMELL issue "Prefer `Number.parseFloat` over `parseFloat`." in src/core/operations/OpticalCharacterRecognition.mjs. Make the minimal change needed. Run all tests to ensure no regressions.
+
+### Changes
+```
+src/core/operations/OpticalCharacterRecognition.mjs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+I can see that we've successfully replaced the `parseFloat` with `Number.parseFloat` in the OpticalCharacterRecognition.mjs file, and all tests are passing. The change was minimal and targeted, addressing exactly what SonarQube requested.
+
+Let me summarize what was done:
+
+1. Identified the single instance of `parseFloat` in the OpticalCharacterRecognition.mjs file on line 78
+2. Changed it to `Number.parseFloat` as requested by the SonarQube CODE_SMELL issue
+3. Ran all tests to ensure no regressions were introduced
+4. Confirmed that all 290 Node API tests and 2329 operation tests are passing
+
+The fix is complete and addresses the exact issue described in the SonarQube report.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

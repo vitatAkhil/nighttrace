@@ -1,0 +1,37 @@
+{
+  "id": "pkg-node-forge",
+  "kind": "package-update",
+  "title": "Update node-forge from 1.4.4 to 1.4.5",
+  "riskScore": 20,
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "status": "gave-up",
+  "steps": [
+    "branch"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "exitCode": 1
+    },
+    {
+      "round": 2,
+      "exitCode": 0,
+      "sessionId": "sess_ddc9dc2d7bd60474"
+    },
+    {
+      "round": 3,
+      "exitCode": 0,
+      "sessionId": "sess_ddc9dc2d7bd60474"
+    },
+    {
+      "round": 4,
+      "exitCode": 0,
+      "sessionId": "sess_ddc9dc2d7bd60474"
+    }
+  ],
+  "testResults": [],
+  "gaveUpReason": "over the job's token budget: 1073980 of 1000000 tokens (Omega spend budget)"
+}

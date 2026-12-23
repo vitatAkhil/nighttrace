@@ -1,0 +1,13 @@
+{
+  "files": 3,
+  "allowed": 2,
+  "notAnswered": 0,
+  "asks": [
+    {
+      "path": "package.json",
+      "decision": "Ask",
+      "reason": "writes a file that runs code later or grants permissions",
+      "expected": true
+    }
+  ]
+}

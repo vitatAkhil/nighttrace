@@ -1,0 +1,78 @@
+{
+  "id": "sonar-AaKfK1Ewnc3eHZ52ZCUk",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseFloat` over `parseFloat`.",
+  "riskScore": 25,
+  "files": [
+    "src/core/operations/FromFloat.mjs"
+  ],
+  "status": "merged",
+  "steps": [
+    "branch",
+    "fix",
+    "test",
+    "guard",
+    "push",
+    "gate"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "exitCode": 0
+    },
+    {
+      "round": 2,
+      "exitCode": 0,
+      "sessionId": "sess_1a162f81ef1b5782"
+    }
+  ],
+  "testResults": [
+    {
+      "run": 1,
+      "passed": true,
+      "output": "\n> cyberchef@11.7.0 test\n> npx grunt configTests && node --no-warnings --no-deprecation --openssl-legacy-provider tests/node/index.mjs && node --no-warnings --no-deprecation --openssl-legacy-provider --trace-uncaught tests/operations/index.mjs\n\nRunning \"clean:config\" (clean) task\n>> 26 paths cleaned.\n\nRunning \"clean:nodeConfig\" (clean) task\n>> 1 path cleaned.\n\nRunning \"exec:generateConfig\" (exec) task\n\n--- Regenerating config files. ---\ngenerateHTMLEntities: 1446 encode names, 2032 decode names, 586 aliases, 59 overrides applied.\nWritten operation index.\nWritten operation tests index.\nWritten OperationConfig.json\nWritten Ciphers module\nWritten Default module\nWritten Encodings module\nWritten Image module\nWritten Crypto module\nWritten Serialise module\nWritten Hashing module\nWritten Bletchley module\nWritten Compression module\nWritten Code module\nWritten Diff module\nWritten Shellcode module\nWritten Charts module\nWritten Regex module\nWritten PGP module\nWritten PublicKey module\nWritten Jq module\nWritten OCR module\nWritten URL module\nWritten UserAgent module\nWritten Protobuf module\nWritten File module\nWritten Handlebars module\nWritten Yara module\nWritten OpModules.mjs\n--- Config scripts finished. ---\n\n\nRunning \"exec:generateNodeIndex\" (exec) task\n\n--- Regenerating node index ---\n--- Node index generated. ---\n\n\nDone.\nRunning Node API tests...\n\nTOTAL\t290\nPASSING\t290\n\n\nRunning operation tests...\n\nTOTAL\t2329\nPASSING\t2329\n\n\n\n"
+    },
+    {
+      "run": 2,
+      "passed": true,
+      "output": "\n> cyberchef@11.7.0 test\n> npx grunt configTests && node --no-warnings --no-deprecation --openssl-legacy-provider tests/node/index.mjs && node --no-warnings --no-deprecation --openssl-legacy-provider --trace-uncaught tests/operations/index.mjs\n\nRunning \"clean:config\" (clean) task\n>> 26 paths cleaned.\n\nRunning \"clean:nodeConfig\" (clean) task\n>> 1 path cleaned.\n\nRunning \"exec:generateConfig\" (exec) task\n\n--- Regenerating config files. ---\ngenerateHTMLEntities: 1446 encode names, 2032 decode names, 586 aliases, 59 overrides applied.\nWritten operation index.\nWritten operation tests index.\nWritten OperationConfig.json\nWritten Ciphers module\nWritten Default module\nWritten Encodings module\nWritten Image module\nWritten Crypto module\nWritten Serialise module\nWritten Hashing module\nWritten Bletchley module\nWritten Compression module\nWritten Code module\nWritten Diff module\nWritten Shellcode module\nWritten Charts module\nWritten Regex module\nWritten PGP module\nWritten PublicKey module\nWritten Jq module\nWritten OCR module\nWritten URL module\nWritten UserAgent module\nWritten Protobuf module\nWritten File module\nWritten Handlebars module\nWritten Yara module\nWritten OpModules.mjs\n--- Config scripts finished. ---\n\n\nRunning \"exec:generateNodeIndex\" (exec) task\n\n--- Regenerating node index ---\n--- Node index generated. ---\n\n\nDone.\nRunning Node API tests...\n\nTOTAL\t290\nPASSING\t290\n\n\nRunning operation tests...\n\nTOTAL\t2329\nPASSING\t2329\n\n\n\n"
+    },
+    {
+      "run": 3,
+      "passed": true,
+      "output": "\n> cyberchef@11.7.0 test\n> npx grunt configTests && node --no-warnings --no-deprecation --openssl-legacy-provider tests/node/index.mjs && node --no-warnings --no-deprecation --openssl-legacy-provider --trace-uncaught tests/operations/index.mjs\n\nRunning \"clean:config\" (clean) task\n>> 26 paths cleaned.\n\nRunning \"clean:nodeConfig\" (clean) task\n>> 1 path cleaned.\n\nRunning \"exec:generateConfig\" (exec) task\n\n--- Regenerating config files. ---\ngenerateHTMLEntities: 1446 encode names, 2032 decode names, 586 aliases, 59 overrides applied.\nWritten operation index.\nWritten operation tests index.\nWritten OperationConfig.json\nWritten Ciphers module\nWritten Default module\nWritten Encodings module\nWritten Image module\nWritten Crypto module\nWritten Serialise module\nWritten Hashing module\nWritten Bletchley module\nWritten Compression module\nWritten Code module\nWritten Diff module\nWritten Shellcode module\nWritten Charts module\nWritten Regex module\nWritten PGP module\nWritten PublicKey module\nWritten Jq module\nWritten OCR module\nWritten URL module\nWritten UserAgent module\nWritten Protobuf module\nWritten File module\nWritten Handlebars module\nWritten Yara module\nWritten OpModules.mjs\n--- Config scripts finished. ---\n\n\nRunning \"exec:generateNodeIndex\" (exec) task\n\n--- Regenerating node index ---\n--- Node index generated. ---\n\n\nDone.\nRunning Node API tests...\n\nTOTAL\t290\nPASSING\t290\n\n\nRunning operation tests...\n\nTOTAL\t2329\nPASSING\t2329\n\n\n\n"
+    }
+  ],
+  "commitHash": "60033e176dbe8f699e5467c9e2ed8375c88cb816",
+  "guardDetails": "all checks passed",
+  "prNumber": 46,
+  "prUrl": "https://github.com/vitatAkhil/CyberChef/pull/46",
+  "evidence": {
+    "sha": "60033e176dbe8f699e5467c9e2ed8375c88cb816",
+    "tests": {
+      "runs": 3,
+      "passed": 3
+    },
+    "guard": "PASS",
+    "sonar": "PASS",
+    "checkedAt": "2026-12-22T21:56:39.773Z"
+  },
+  "testedSha": "60033e176dbe8f699e5467c9e2ed8375c88cb816",
+  "testResultsData": [
+    {
+      "run": 1,
+      "passed": true,
+      "output": "\n> cyberchef@11.7.0 test\n> npx grunt configTests && node --no-warnings --no-deprecation --openssl-legacy-provider tests/node/index.mjs && node --no-warnings --no-deprecation --openssl-legacy-provider --trace-uncaught tests/operations/index.mjs\n\nRunning \"clean:config\" (clean) task\n>> 26 paths cleaned.\n\nRunning \"clean:nodeConfig\" (clean) task\n>> 1 path cleaned.\n\nRunning \"exec:generateConfig\" (exec) task\n\n--- Regenerating config files. ---\ngenerateHTMLEntities: 1446 encode names, 2032 decode names, 586 aliases, 59 overrides applied.\nWritten operation index.\nWritten operation tests index.\nWritten OperationConfig.json\nWritten Ciphers module\nWritten Default module\nWritten Encodings module\nWritten Image module\nWritten Crypto module\nWritten Serialise module\nWritten Hashing module\nWritten Bletchley module\nWritten Compression module\nWritten Code module\nWritten Diff module\nWritten Shellcode module\nWritten Charts module\nWritten Regex module\nWritten PGP module\nWritten PublicKey module\nWritten Jq module\nWritten OCR module\nWritten URL module\nWritten UserAgent module\nWritten Protobuf module\nWritten File module\nWritten Handlebars module\nWritten Yara module\nWritten OpModules.mjs\n--- Config scripts finished. ---\n\n\nRunning \"exec:generateNodeIndex\" (exec) task\n\n--- Regenerating node index ---\n--- Node index generated. ---\n\n\nDone.\nRunning Node API tests...\n\nTOTAL\t290\nPASSING\t290\n\n\nRunning operation tests...\n\nTOTAL\t2329\nPASSING\t2329\n\n\n\n"
+    },
+    {
+      "run": 2,
+      "passed": true,
+      "output": "\n> cyberchef@11.7.0 test\n> npx grunt configTests && node --no-warnings --no-deprecation --openssl-legacy-provider tests/node/index.mjs && node --no-warnings --no-deprecation --openssl-legacy-provider --trace-uncaught tests/operations/index.mjs\n\nRunning \"clean:config\" (clean) task\n>> 26 paths cleaned.\n\nRunning \"clean:nodeConfig\" (clean) task\n>> 1 path cleaned.\n\nRunning \"exec:generateConfig\" (exec) task\n\n--- Regenerating config files. ---\ngenerateHTMLEntities: 1446 encode names, 2032 decode names, 586 aliases, 59 overrides applied.\nWritten operation index.\nWritten operation tests index.\nWritten OperationConfig.json\nWritten Ciphers module\nWritten Default module\nWritten Encodings module\nWritten Image module\nWritten Crypto module\nWritten Serialise module\nWritten Hashing module\nWritten Bletchley module\nWritten Compression module\nWritten Code module\nWritten Diff module\nWritten Shellcode module\nWritten Charts module\nWritten Regex module\nWritten PGP module\nWritten PublicKey module\nWritten Jq module\nWritten OCR module\nWritten URL module\nWritten UserAgent module\nWritten Protobuf module\nWritten File module\nWritten Handlebars module\nWritten Yara module\nWritten OpModules.mjs\n--- Config scripts finished. ---\n\n\nRunning \"exec:generateNodeIndex\" (exec) task\n\n--- Regenerating node index ---\n--- Node index generated. ---\n\n\nDone.\nRunning Node API tests...\n\nTOTAL\t290\nPASSING\t290\n\n\nRunning operation tests...\n\nTOTAL\t2329\nPASSING\t2329\n\n\n\n"
+    },
+    {
+      "run": 3,
+      "passed": true,
+      "output": "\n> cyberchef@11.7.0 test\n> npx grunt configTests && node --no-warnings --no-deprecation --openssl-legacy-provider tests/node/index.mjs && node --no-warnings --no-deprecation --openssl-legacy-provider --trace-uncaught tests/operations/index.mjs\n\nRunning \"clean:config\" (clean) task\n>> 26 paths cleaned.\n\nRunning \"clean:nodeConfig\" (clean) task\n>> 1 path cleaned.\n\nRunning \"exec:generateConfig\" (exec) task\n\n--- Regenerating config files. ---\ngenerateHTMLEntities: 1446 encode names, 2032 decode names, 586 aliases, 59 overrides applied.\nWritten operation index.\nWritten operation tests index.\nWritten OperationConfig.json\nWritten Ciphers module\nWritten Default module\nWritten Encodings module\nWritten Image module\nWritten Crypto module\nWritten Serialise module\nWritten Hashing module\nWritten Bletchley module\nWritten Compression module\nWritten Code module\nWritten Diff module\nWritten Shellcode module\nWritten Charts module\nWritten Regex module\nWritten PGP module\nWritten PublicKey module\nWritten Jq module\nWritten OCR module\nWritten URL module\nWritten UserAgent module\nWritten Protobuf module\nWritten File module\nWritten Handlebars module\nWritten Yara module\nWritten OpModules.mjs\n--- Config scripts finished. ---\n\n\nRunning \"exec:generateNodeIndex\" (exec) task\n\n--- Regenerating node index ---\n--- Node index generated. ---\n\n\nDone.\nRunning Node API tests...\n\nTOTAL\t290\nPASSING\t290\n\n\nRunning operation tests...\n\nTOTAL\t2329\nPASSING\t2329\n\n\n\n"
+    }
+  ]
+}

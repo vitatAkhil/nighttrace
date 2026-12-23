@@ -1,0 +1,39 @@
+## NightTrace Job: pkg-eslint
+
+**Title:** Update eslint from 10.16.0 to 10.17.0
+**Kind:** package-update
+**Risk Score:** 20
+
+### What was picked
+NightTrace has already installed eslint@10.17.0. Fix the code and tests that break because of the new version. Do not run npm install.
+
+### Changes
+```
+package-lock.json | 72 +++++++++++++++++--------------------------------------
+ package.json      |  2 +-
+ 2 files changed, 23 insertions(+), 51 deletions(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+Based on my analysis, I can see that:
+
+1. The eslint version in package.json is already set to "^10.17.0" 
+2. All tests pass (npm test)
+3. All linting passes (npm run lint)
+
+The job is complete. No changes were needed because the eslint update to 10.17.0 was already applied and working correctly in this repository.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

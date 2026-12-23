@@ -1,0 +1,19 @@
+{
+  "id": "pkg-jq-web",
+  "kind": "package-update",
+  "title": "Update jq-web from 0.5.1 to 0.6.2",
+  "files": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "done": "jq-web is updated to 0.6.2 and all tests pass",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "package": "jq-web",
+  "version": "0.6.2",
+  "instructions": "NightTrace has already installed jq-web@0.6.2. Fix the code and tests that break because of the new version. Do not run npm install.",
+  "riskScore": 20,
+  "reason": "outdated package jq-web"
+}

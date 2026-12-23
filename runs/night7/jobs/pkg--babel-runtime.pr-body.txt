@@ -1,0 +1,39 @@
+## NightTrace Job: pkg--babel-runtime
+
+**Title:** Update @babel/runtime from 8.1.5 to 8.1.8
+**Kind:** package-update
+**Risk Score:** 20
+
+### What was picked
+NightTrace has already installed @babel/runtime@8.1.8. Fix the code and tests that break because of the new version. Do not run npm install.
+
+### Changes
+```
+package-lock.json | 8 ++++----
+ package.json      | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+```
+
+### Guard result
+all checks passed
+
+### Test results
+Run 1: passed
+Run 2: passed
+Run 3: passed
+
+### Tirion final message
+```
+The tests are passing with the updated @babel/runtime version. Since the task says NightTrace has already installed @babel/runtime@8.1.8 and I just need to fix any code/tests that break, and since all tests are passing, there appears to be no breaking changes required for this update.
+
+Looking at the package.json, we can see:
+- "@babel/runtime": "^8.1.8" is already set
+- "@babel/plugin-transform-runtime": "^8.1.6" is also configured
+
+The update from 8.1.5 to 8.1.8 is a minor version bump that should not introduce breaking changes, and all tests pass with the current configuration.
+
+JOB DONE
+```
+
+---
+*Created by NightTrace automation*

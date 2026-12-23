@@ -1,0 +1,16 @@
+{
+  "id": "sonar-AaKfK083nc3eHZ52ZCS0",
+  "kind": "issue-fix",
+  "title": "Fix SonarQube CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`.",
+  "files": [
+    "src/core/operations/IPv6TransitionAddresses.mjs"
+  ],
+  "done": "SonarQube issue AaKfK083nc3eHZ52ZCS0 is resolved",
+  "checks": [
+    "npm test",
+    "npm run build"
+  ],
+  "instructions": "Fix the SonarQube CODE_SMELL issue \"Prefer `Number.parseInt` over `parseInt`.\" in src/core/operations/IPv6TransitionAddresses.mjs. Make the minimal change needed. Run all tests to ensure no regressions.",
+  "riskScore": 30,
+  "reason": "SonarQube issue AaKfK083nc3eHZ52ZCS0"
+}
