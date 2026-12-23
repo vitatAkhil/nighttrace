@@ -80,11 +80,21 @@ interface JobRecord {
 	testResultsData?: TestResultItem[];
 	testResults?: TestResultItem[];
 	gateResult?: string;
+	evidence?: { sha?: string; sonar?: string };
 	tirionRounds?: number;
 	tirionTime?: number;
 	lastTirionMessage?: string;
 	omegaResults?: { durationMs?: number }[];
 	omegaTirionResults?: { durationMs?: number }[];
+}
+
+/** The gate words for a merged job: from what the Checker saved for the job, never a default. */
+export function gateWords(job: { gateResult?: string; evidence?: { sha?: string; sonar?: string } }): string {
+	if (job.gateResult) return job.gateResult;
+	const sha = (job.evidence?.sha ?? "").slice(0, 7);
+	if (job.evidence?.sonar === "PASS") return sha === "" ? "passed" : `passed on commit ${sha}`;
+	if (job.evidence?.sonar === "FAIL") return "failed";
+	return "not recorded";
 }
 
 interface TestResultItem {
@@ -313,7 +323,7 @@ function buildMarkdown(
 			const testSummary = Array.isArray(testResults) && testResults.length > 0
 				? `${testResults.filter(t => t.passed).length}/${testResults.length} passed`
 				: "not run";
-			lines.push(`- [PR #${j.prNumber}](${link}): ${j.title ?? j.id} — tests: ${testSummary}, gate: ${j.gateResult ?? "ok"}`);
+			lines.push(`- [PR #${j.prNumber}](${link}): ${j.title ?? j.id} — tests: ${testSummary}, gate: ${gateWords(j)}`);
 		}
 		lines.push(``);
 	}
