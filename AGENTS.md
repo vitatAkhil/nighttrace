@@ -4,12 +4,15 @@ This document outlines the hard rules and guidelines for the NightTrace agents t
 
 ## Agent Team Composition
 
-The NightTrace consists of 5 Omega agents working in sequence:
+NightTrace is six agents that work in sequence, and an Auditor:
 1. Scout - Runs tests and identifies issues
 2. Lead - Prioritizes and selects jobs
-3. Fixer - Implements fixes
-4. Checker - Verifies fixes
-5. Reporter - Creates reports and pull requests
+3. Fixer - Implements fixes with Tirion
+4. Checker - Verifies fixes and opens the pull request
+5. Reviewer - Looks at every open pull request again: merges, closes or leaves it for a person
+6. Reporter - Writes the morning report and the Morning Brief
+
+The Auditor checks merges again after the fact. It never merges.
 
 ## Hard Rules and Guidelines
 
@@ -55,19 +58,21 @@ The NightTrace consists of 5 Omega agents working in sequence:
 - The provider and model name come from `.env`
 - No secrets in the repo
 - Every setting is in `.env` and listed in `.env.example`
-- SONAR_PROJECT_KEY=vitatAkhil_node-schedule
+- SONAR_PROJECT_KEY names the fork's SonarQube project, for example vitatAkhil_mathjs
 
 ### Pull requests only on my fork
-- Every `gh` command passes `--repo vitatAkhil/node-schedule` (from TARGET_REPO)
-- Never open a pull request, issue or comment on the original project `node-schedule/node-schedule`
+- Every `gh` command passes `--repo` with the fork in TARGET_REPO, for example `vitatAkhil/mathjs`
+- Never open a pull request, issue or comment on the original project the fork was made from
 
 ### Package updates
 - One package per job
 - A patch or minor update is low risk
 - A major update of a devDependency (a test or lint tool) is medium risk
 - A major update of a package in "dependencies" is high risk and comes last
-- Every change still ends as a pull request that waits for my approval
-- Nothing is ever merged
+- Every change ends as a pull request
+- Merging is off unless AUTO_MERGE=low-risk is set
+- With it, a pull request is merged only when its risk score is 40 or less, nothing holds it for a person, and SonarQube's gate passed on its exact commit while main's gate is green
+- Everything else waits for a person
 
 ### Tirion exit code 75
 - Exit code 75 from Tirion means provider connection lost - safe to retry
@@ -103,7 +108,7 @@ The NightTrace consists of 5 Omega agents working in sequence:
 1. Run tests 3 times on the fix branch
 2. Pushes the branch and opens a DRAFT pull request into master on my fork
 3. Waits up to 15 minutes for that pull request's quality gate (read from SonarQube Cloud Web API)
-4. If the quality gate passes, the Reporter marks the pull request ready with `gh pr ready`
+4. If the quality gate passes, the pull request is marked ready with `gh pr ready`
 5. If the quality gate fails, the job goes back to the Fixer once
 6. A second failure means "gave up": the pull request stays a draft, with a comment that says why
 7. Only a gate that is not ready after 15 minutes goes under "waits for you"
@@ -113,8 +118,7 @@ The NightTrace consists of 5 Omega agents working in sequence:
 
 ### Reporter Responsibilities
 1. Never opens pull requests (the Checker already opened the draft)
-2. Marks passed ones ready with `gh pr ready`
-3. Writes Morning Report to `runs/<night>/morning-report.md` and `.html`:
+2. Writes Morning Report to `runs/<night>/morning-report.md` and `.html`:
    - What was fixed
    - What waits for approval
    - What failed and why
@@ -140,23 +144,7 @@ The NightTrace consists of 5 Omega agents working in sequence:
 
 ## Omega parts
 
-### Scout
-- Not read
-
-### Lead  
-- Not read
-
-### Fixer
-- Not read
-
-### Checker
-- Not read
-
-### Reporter
-- Not read
-
-### Saved Progress
-- Not read
+The agents run as Omega tools in one workflow per round. See `src/night.ts` and the Omega section of the README.
 
 ## Verification Discipline
 - Never claim something is done unless you ran the command yourself and saw its output
