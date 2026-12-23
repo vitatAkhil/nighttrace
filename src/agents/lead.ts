@@ -131,7 +131,7 @@ function scorePackage(candidate: ScoutData["outdatedPackages"][0], targetDir: st
 /**
  * Score a SonarQube issue candidate.
  */
-function scoreSonarIssue(candidate: ScoutData["sonarQubeIssues"][0], targetDir: string): number {
+export function scoreSonarIssue(candidate: ScoutData["sonarQubeIssues"][0], targetDir: string): number {
 	let score = 0;
 
 	// Severity-based scoring
@@ -165,6 +165,14 @@ function scoreSonarIssue(candidate: ScoutData["sonarQubeIssues"][0], targetDir: 
 
 	return Math.max(0, Math.min(score, 100));
 }
+
+/** The folder the risk scores read: the night's target repository. Only without one, the current folder. */
+export function riskDir(target: string | undefined): string {
+	return target !== undefined && target.trim() !== "" ? target : ".";
+}
+
+/** Set by the Lead at the start of each run, from the target in state.json. */
+let scoreDir = ".";
 
 /**
  * Score a flaky test candidate.
@@ -282,7 +290,7 @@ function buildPackageCard(candidate: ScoutData["outdatedPackages"][0], reason: s
 		package: candidate.name,
 		version: candidate.latest,
 		instructions: `NightTrace has already installed ${candidate.name}@${candidate.latest}. Fix the code and tests that break because of the new version. Do not run npm install.`,
-		riskScore: scorePackage(candidate, "."),
+		riskScore: scorePackage(candidate, scoreDir),
 		reason,
 	};
 }
@@ -296,7 +304,7 @@ function buildSonarCard(candidate: ScoutData["sonarQubeIssues"][0], reason: stri
 		done: `SonarQube issue ${candidate.key} is resolved`,
 		checks: ["npm test", "npm run build"],
 		instructions: `Fix the SonarQube ${candidate.type} issue "${candidate.message}"${candidate.file ? ` in ${candidate.file}` : ""}. Make the minimal change needed. Run all tests to ensure no regressions.`,
-		riskScore: scoreSonarIssue(candidate, "."),
+		riskScore: scoreSonarIssue(candidate, scoreDir),
 		reason,
 	};
 }
@@ -310,7 +318,7 @@ function buildFlakyCard(candidate: ScoutData["flakyTests"][0], reason: string): 
 		done: `Test ${candidate.name} passes consistently across 3 runs`,
 		checks: ["npm test"],
 		instructions: `Investigate and fix the flaky test "${candidate.name}" which had mixed results: [${candidate.runResults.join(",")}]. Run the test suite 3 times to confirm the fix.`,
-		riskScore: scoreFlakyTest(candidate, "."),
+		riskScore: scoreFlakyTest(candidate, scoreDir),
 		reason,
 	};
 }
@@ -330,6 +338,7 @@ export function createLeadTool(nightDir: string) {
 
 			// Load existing state to preserve on save
 			const existingState: any = readState(`${nightDir}/state.json`) || {};
+			scoreDir = riskDir(existingState.target);
 
 			// Read scout.json
 			let scoutData: ScoutData;
@@ -382,7 +391,7 @@ export function createLeadTool(nightDir: string) {
 					id,
 					kind: "flaky-test",
 					title: `Fix flaky test: ${ft.name}`,
-					riskScore: scoreFlakyTest(ft, "."),
+					riskScore: scoreFlakyTest(ft, scoreDir),
 					reason: "flaky test detected by scout",
 				});
 			}
@@ -400,7 +409,7 @@ export function createLeadTool(nightDir: string) {
 					id,
 					kind: "package-update",
 					title: packageTitle(pkg),
-					riskScore: scorePackage(pkg, "."),
+					riskScore: scorePackage(pkg, scoreDir),
 					reason: `outdated package ${pkg.name}`,
 				});
 			}
@@ -438,7 +447,7 @@ export function createLeadTool(nightDir: string) {
 					id,
 					kind: "issue-fix",
 					title: `Fix ${issue.type} (${issue.severity}): ${issue.message}`,
-					riskScore: scoreSonarIssue(issue, "."),
+					riskScore: scoreSonarIssue(issue, scoreDir),
 					reason: `SonarQube issue ${issue.key}`,
 				});
 			}
