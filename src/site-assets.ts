@@ -6,15 +6,17 @@
  * picks. The script only reads; it asks no server for anything. It puts every text on the page as text, never as
  * HTML, so a message from SonarQube or a test name cannot become markup.
  */
+import { COLORS, HERO_STYLE } from "./hero.js";
+
 const STYLE_A: string[] = [
-	":root{color-scheme:dark;--bg:#131313;--panel:#262626;--head:#2e2e2e;--deep:#1a1a1a;--line:#404040;--ink:#f2f2f2;--soft:#b0b0b0;--teal:#00a897;--acc:#15cbc0;--merged:#3fd07a;--wait:#ff8e00;--quit:#ff5c5c;--none:#b0b0b0}",
+	COLORS,
 	"*{box-sizing:border-box;min-width:0}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 'Open Sans','Segoe UI',Roboto,Helvetica,Arial,sans-serif}",
 	"button,select{font:inherit;color:inherit}a{color:var(--acc)}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}h1,h2,h3,p{margin:0}",
 	"body>header{display:flex;align-items:center;gap:10px 18px;min-height:58px;padding:8px 18px;background:var(--deep);border-bottom:1px solid var(--line)}",
 	".brand i{font-style:normal;color:var(--acc)}.brand{font:700 22px Archivo,'Open Sans','Segoe UI',sans-serif;color:#fff;text-decoration:none;margin-right:auto}",
 	"select{height:40px;padding:0 10px;background:var(--panel);border:1px solid var(--line)}",
-	"main{display:grid;gap:10px;padding:10px;grid-template-columns:350px minmax(0,1fr) minmax(0,1fr);grid-template-areas:'kpi kpi kpi' 'band band band' 'list info shift' 'list info log'}",
-	".panel{background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column}",
+	"main{display:grid;gap:10px;padding:10px;grid-template-columns:350px minmax(0,1fr) minmax(0,1fr);grid-template-areas:'hero hero hero' 'kpi kpi kpi' 'band band band' 'list info shift' 'list info log'}",
+	".hero{grid-area:hero}.panel{background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column}",
 	".panel>.top{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--head)}",
 	".top::before{content:'';flex:none;width:10px;height:10px;background:var(--teal)}.top h2{font-size:16px;font-weight:700;color:#fff}",
 	".top>span{margin-left:auto;color:var(--soft);font-size:14px;text-align:right}.scroll{overflow:auto;flex:1;scrollbar-width:thin;scrollbar-color:#5a5a5a transparent}",
@@ -76,15 +78,15 @@ const STYLE_B: string[] = [
 
 const STYLE_C: string[] = [
 	"th:first-child,td:first-child{text-align:left;font-size:15px}tr.now td{background:var(--head)}footer{padding:4px 18px 14px;color:var(--soft);font-size:13.5px}",
-	"@media(min-width:1060px) and (min-height:680px){",
-	"body{height:100vh;display:flex;flex-direction:column}main{flex:1;min-height:0;grid-template-rows:auto auto auto minmax(0,1fr)}.panel{min-height:0}",
+	"@media(min-width:1060px) and (max-height:999px){#list .scroll{max-height:640px}#info .scroll,#log .scroll{max-height:480px}} @media(min-width:1060px) and (min-height:1000px){",
+	"body{height:100vh;display:flex;flex-direction:column}main{flex:1;min-height:0;grid-template-rows:auto auto auto auto minmax(0,1fr)}.panel{min-height:0}",
 	"footer{padding-block:0 8px}",
 	"}",
 	"@media(max-width:1059px){",
-	"main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'kpi kpi' 'band band' 'list info' 'shift shift' 'log log'}#list .scroll{max-height:640px}",
+	"main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'hero hero' 'kpi kpi' 'band band' 'list info' 'shift shift' 'log log'}#list .scroll{max-height:640px}",
 	"}",
 	"@media(max-width:720px){",
-	"main{grid-template-columns:minmax(0,1fr);grid-template-areas:'kpi' 'list' 'band' 'info' 'shift' 'log'}#kpi{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}",
+	"main{grid-template-columns:minmax(0,1fr);grid-template-areas:'hero' 'kpi' 'list' 'band' 'info' 'shift' 'log'}#kpi{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}",
 	"#kpi div{padding:9px 8px;font-size:12.5px}#kpi b{font-size:23px}.tiles b{font-size:25px}.tiles b.word{font-size:16px}#list .scroll{max-height:330px}",
 	"#band li{font-size:12px}#band li small{font-size:12px}#band .long{display:none}#band .short{display:inline}#band ol{align-items:start}",
 	".plot{grid-template-columns:60px repeat(var(--n),minmax(0,1fr));gap:3px;padding:12px 8px}.plot b{font-size:13px}.hour{font-size:10px}header .gh{display:none}",
@@ -95,7 +97,7 @@ const STYLE_C: string[] = [
 	"}",
 ];
 
-export const STYLE: string[] = [...STYLE_A, ...STYLE_B, ...STYLE_C];
+export const STYLE: string[] = [...STYLE_A, ...STYLE_B, ...STYLE_C, ...HERO_STYLE];
 
 const CLIENT_A: string[] = [
 	"(function () {",

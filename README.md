@@ -33,7 +33,7 @@ npm install && npm run build && npm run verify
 | Both together | No merge until SonarQube's gate passes on the exact commit that was pushed ([`src/exact-sha.ts`](src/exact-sha.ts)). A failed gate goes back to Tirion once, with the SonarQube issues. A pull request the Checker does not merge itself goes to a second Tirion, which reviews it with the Checker's evidence as fixed facts and must answer in JSON ([`src/review-answer.ts`](src/review-answer.ts)). |
 | Would a team leave it running? | [Safety](#safety-why-we-let-it-merge): only forks, only code and tests (never settings, CI files or build output), merging is opt-in, tests pass 3 times, no fix may weaken a test, a pull request merges only on its own green gate (and with `NIGHT_MAIN_GATE=hold`, only while `main`'s gate is green too), the target's code and Tirion run with the logins hidden, and the Reviewer only reads. [What the nights taught us](#what-the-nights-taught-us): each mistake became a check. [Honest limits](#honest-limits). |
 | Morning report | [The Morning Brief](#the-morning-brief) by email, Slack and Discord, and the full report as an issue ([night 2](https://github.com/vitatAkhil/ws/issues/8)). Every number comes from saved state, not from a model. |
-| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 528 tests, 93.11% of lines covered ([Tests and coverage](#tests-and-coverage)). |
+| NightTrace's own code | [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=vitatAkhil_nightcrew): gate passed, 0 open issues and 0 security hotspots on `main`. 531 tests, 93.15% of lines covered ([Tests and coverage](#tests-and-coverage)). |
 | Check it yourself | `npm run verify` reads the published nights again with no keys: Omega's journal through Omega's own store, the 6-hour stretch, every kill and restart, and the evidence for every merge. `npm run plug-demo` kills a real night process in the middle of a fix and starts it again ([Check it yourself](#check-it-yourself)). |
 
 ## Results
@@ -316,9 +316,9 @@ With `NIGHT_AUDIT_REVERTS=on` the Auditor may open a pull request that undoes a 
 
 `npm run site` writes one static page per published night into `docs/`, and `index.html` is the newest night ([`src/site.ts`](src/site.ts)). There is no server and nothing live: a page is a picture of what the run files say.
 
-A page shows the night's totals, every job with the path it took through the crew (picked, fix, tests, guard, pull request, SonarQube, merged) and the time of each step, the job's numbers, its own lines from the night log, a timeline by hour, the checks of `npm run verify` with their detail, the repo map, and the table of all nights. When the Auditor or a person found that a merge should be undone, the job says so.
+A page starts with one big number (how many fixes were merged), one sentence, and a bar that shows how the jobs ended; a night without a merge is grey and says "No fix was merged" ([`src/hero.ts`](src/hero.ts)). Below it are the night's totals, every job with the path it took through the crew (picked, fix, tests, guard, pull request, SonarQube, merged) and the time of each step, the job's numbers, its own lines from the night log, a timeline by hour, the checks of `npm run verify` with their detail, the repo map, and the table of all nights. When the Auditor or a person found that a merge should be undone, the job says so.
 
-Every number and every line is read from the saved run files by code ([`src/site-data.ts`](src/site-data.ts)); no model writes a word of it. Text from outside (a SonarQube message, a package name, a log line) is put on the page as text, never as markup. Job titles are short: a package shows its versions, a SonarQube job its kind and file.
+Every number and every line is read from the saved run files by code ([`src/site-data.ts`](src/site-data.ts)); no model writes a word of it. The one exception is an honest note under the headline, which a person writes in [`docs/site-notes.json`](docs/site-notes.json): night 3 has one, because three of its merges were wrong. Text from outside (a SonarQube message, a package name, a log line) is put on the page as text, never as markup. Job titles are short: a package shows its versions, a SonarQube job its kind and file.
 
 ## Crash recovery and the pull-the-plug test
 
@@ -483,7 +483,7 @@ Tirion fixed NightTrace before night 2 ([PR #15](https://github.com/vitatAkhil/n
 
 ## Tests and coverage
 
-NightTrace has 528 tests in 104 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **93.11% of lines, 90.11% of branches and 95.94% of functions** of the built code. To measure it yourself:
+NightTrace has 531 tests in 105 files in [`test/`](test), run with Node's built-in test runner. On `main` all of them pass, and they cover **93.15% of lines, 90.20% of branches and 95.97% of functions** of the built code. To measure it yourself:
 
 ```bash
 npm run build
@@ -575,6 +575,7 @@ nighttrace/
 │   ├── site-data.ts        The facts of a night for its page: jobs, their path and log lines, people's issues, timeline, totals
 │   ├── site-page.ts        The page of a night: totals, jobs, timeline, proof checks and the table of all nights
 │   ├── site-assets.ts      The style sheet and the small script of the page, as text
+│   ├── hero.ts             The top of a night's page: the big number, the sentence and the result bar
 │   ├── lessons.ts          Lessons: rules learned from bad merges, as data; they can only block, and a person accepts each one
 │   ├── lesson-proposal.ts  From a bad merge to a proposed lesson: Tirion proposes the patterns, code proves them in a second process
 │   ├── lesson-cli.ts       npm run lessons: a person marks a merge as wrong, and accepts or leaves a proposed lesson
@@ -592,7 +593,7 @@ nighttrace/
 ├── scripts/
 │   ├── run-night.sh        the runner our nights use
 │   └── pull-the-plug.sh    kills a running night and every program under it with SIGKILL
-├── docs/                   the Morning Brief picture and its email icons
+├── docs/                   the Morning Brief picture and its email icons, and the site's honest notes
 ├── test/                   node:test tests
 └── runs/                   logs and saved state of every night
 ```

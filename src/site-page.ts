@@ -6,6 +6,7 @@
  * JSON block, and a small script (src/site-assets.ts) shows them. Every text that came from a run file is escaped
  * here or is set as text by the script, so nothing from outside can become markup.
  */
+import { esc, hero } from "./hero.js";
 import { CLIENT, STYLE } from "./site-assets.js";
 import { STAGES, type NightData } from "./site-data.js";
 
@@ -13,11 +14,6 @@ const NL = String.fromCharCode(10);
 const PROJECT = "https://github.com/vitatAkhil/nighttrace";
 const FONTS = "https://fonts.googleapis.com/css2?family=Archivo:wght@700&family=Open+Sans:wght@400;600;700&display=swap";
 const ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23131313'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%2300a897'/%3E%3C/svg%3E";
-
-/** Text made safe for a page. */
-export function esc(text: unknown): string {
-	return String(text ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
-}
 
 /** The night's facts as a JSON block that a page can hold: no "<" is left in it, so it cannot end the block or start a tag. */
 export function dataBlock(data: NightData): string {
@@ -62,10 +58,12 @@ export function page(data: NightData, nights: NightData[] = [data]): string {
 	const options = newestFirst(nights).map((night) => `<option value="${esc(night.id)}"${night.id === data.id ? " selected" : ""}>${esc([night.label, [night.project, night.day].filter((word) => word !== "").join(", ")].filter((word) => word !== "").join(": "))}</option>`);
 	const tabs = [["shifts", "Shifts"], ["proof", "Proof"], ["log", "Log"], ...(data.map.length > 0 ? [["map", "Repo map"]] : [])];
 	const failed = t.checked - t.passed;
+	const ended = (kind: string) => data.cards.filter((card) => card.kind === kind).length;
 	return [
 		head(`NightTrace, ${data.label}`, about),
 		`<header><a class="brand" href="index.html">Night<i>Trace</i></a><select id="night" aria-label="Choose a shift" autocomplete="off">${options.join("")}</select><a class="gh" href="${PROJECT}">GitHub</a></header>`,
 		`<main>`,
+		hero({ merged: t.merged, waiting: ended("wait"), gaveUp: t.quit, noChange: ended("none") }, data.project, data.span === "" ? "" : `${data.span}.`, data.note),
 		`<section id="kpi" aria-label="Shift totals">${[
 			kpi(t.jobs, t.jobs === 1 ? "job" : "jobs"), kpi(t.merged, "merged", "merged"), kpi(t.person, t.person === 1 ? "needs a person" : "need a person", "wait"), kpi(t.quit, "given up", "quit"),
 			kpi(t.runTime, "run time"), kpi(t.kills, t.kills === 1 ? "crash test" : "crash tests"), kpi(t.recovery, "back after a crash"), kpi(`${t.passed}/${t.checked}`, "proof checks", failed > 0 ? "quit" : "merged"),
