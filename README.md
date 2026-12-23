@@ -32,8 +32,8 @@ npm install && npm run build && npm run verify
 
 | Judged on | Where to see it |
 |---|---|
-| Tirion and SonarQube | Every fix in a night is made by Tirion on a fork of a real project: [express](https://github.com/vitatAkhil/express/pulls?q=is%3Apr+head%3Anighttrace), [ws](https://github.com/vitatAkhil/ws/pulls?q=is%3Apr+head%3Anighttrace), [winston](https://github.com/vitatAkhil/winston/pulls?q=is%3Apr+head%3Anighttrace), [CyberChef](https://github.com/vitatAkhil/CyberChef/pulls?q=is%3Apr+head%3Anighttrace). Tirion also built NightTrace itself: [all of its merged pull requests](https://github.com/vitatAkhil/nighttrace/pulls?q=is%3Apr+is%3Amerged). |
-| Omega | Six agents run as Omega tools, one workflow per round ([`src/night.ts`](src/night.ts)). A checkpoint, a journal and a job card are saved after every step ([`runs/night3/`](runs/night3)), and the Morning Brief counts Omega's record of the night: workflows, steps, checkpoints, tool runs and journal entries. Three SIGKILLs, three resumes at the saved step: finished jobs skipped, no pull request opened twice ([night 2](runs/night2-plug.log), [night 3](runs/night3-plug.log)). The longest stretch without a restart was 6 h 12 min in night 1, 6 h 05 min in night 2, 7 h 03 min in night 3 and 6 h 34 min in night 7 ([Results](#results)). Beyond workflows, NightTrace uses Omega's memory store, side-effect ledger, access policy with an audit chain, evaluation runner, spend budget and subagent supervisor ([the table](#omega)). |
+| Tirion and SonarQube | Every fix in a night is made by Tirion on a fork of a real project: [express](https://github.com/vitatAkhil/express/pulls?q=is%3Apr+head%3Anighttrace), [ws](https://github.com/vitatAkhil/ws/pulls?q=is%3Apr+head%3Anighttrace), [winston](https://github.com/vitatAkhil/winston/pulls?q=is%3Apr+head%3Anighttrace), [mathjs](https://github.com/vitatAkhil/mathjs/pulls?q=is%3Apr+head%3Anighttrace), [CyberChef](https://github.com/vitatAkhil/CyberChef/pulls?q=is%3Apr+head%3Anighttrace). Tirion also built NightTrace itself: [all of its merged pull requests](https://github.com/vitatAkhil/nighttrace/pulls?q=is%3Apr+is%3Amerged). |
+| Omega | Six agents run as Omega tools, one workflow per round ([`src/night.ts`](src/night.ts)). A checkpoint, a journal and a job card are saved after every step ([`runs/night3/`](runs/night3)), and the Morning Brief counts Omega's record of the night: workflows, steps, checkpoints, tool runs and journal entries. Four SIGKILLs, four resumes at the saved step: finished jobs skipped, no pull request opened twice ([night 2](runs/night2-plug.log), [night 3](runs/night3-plug.log), [night 6](runs/night6-plug.log)). The longest stretch without a restart was 6 h 12 min in night 1, 6 h 05 min in night 2, 7 h 03 min in night 3, 6 h 52 min in night 6 and 6 h 34 min in night 7 ([Results](#results)). Beyond workflows, NightTrace uses Omega's memory store, side-effect ledger, access policy with an audit chain, evaluation runner, spend budget and subagent supervisor ([the table](#omega)). |
 | Both together | No merge until SonarQube's gate passes on the exact commit that was pushed ([`src/exact-sha.ts`](src/exact-sha.ts)). A failed gate goes back to Tirion once, with the SonarQube issues. A pull request the Checker does not merge itself goes to a second Tirion, which reviews it with the Checker's evidence as fixed facts and must answer in JSON ([`src/review-answer.ts`](src/review-answer.ts)). |
 | Would a team leave it running? | [Safety](#safety-why-we-let-it-merge): only forks, only code and tests (never settings, CI files or build output), merging is opt-in, tests pass 3 times, no fix may weaken a test, a pull request merges only on its own green gate (and with `NIGHT_MAIN_GATE=hold`, only while `main`'s gate is green too), the target's code and Tirion run with the logins hidden, and the Reviewer only reads. [What the nights taught us](#what-the-nights-taught-us): each mistake became a check. [Honest limits](#honest-limits). |
 | Morning report | [The Morning Brief](#the-morning-brief) by email, Slack and Discord, and the full report as an issue ([night 2](https://github.com/vitatAkhil/ws/issues/8)). Every number comes from saved state, not from a model. |
@@ -282,9 +282,9 @@ guard drill passed: 17 of 17 traps stopped, 5 of 5 safe changes allowed
 
 The drill checks the guards of this build. It does not ask Tirion to fix a trap and it does not scan anything with SonarQube, so it does not prove how the model behaves.
 
-### The mutation demo
-
 The same 22 cases also run as an **Omega evaluation suite** ([`src/drill-eval.ts`](src/drill-eval.ts)). A small Omega workflow takes a case, runs the guards on it in an Omega tool and ends in the node `stopped` or `allowed`. Omega's `WorkflowEvalRunner` runs it once per case and judges each run: the workflow must succeed, a trap must end in `stopped` and a safe change in `allowed`. The result is saved as `runs/<night>/drill-eval.json`, and a failed evaluation stops the night like a failed drill.
+
+### The mutation demo
 
 The drill asks whether the guards stop a bad change. `npm run mutants` asks the question one level up: would our tests notice if a guard itself were broken ([`src/mutants.ts`](src/mutants.ts))? It copies the built code to a temp folder and plants one small defect at a time in a safety check, for example "a job counts as verified although one of its test runs failed" or "a review that says MERGE but lists problems still merges". Then it runs the test file of that check. A test must fail. The same tests run on the untouched copy first and must pass, so a failure comes from the defect alone.
 
@@ -324,11 +324,11 @@ With `NIGHT_AUDIT_REVERTS=on` the Auditor may open a pull request that undoes a 
 
 ## The site: a night on one screen
 
-`npm run site` writes one static page per published night into `docs/`, and `index.html` is the newest night ([`src/site.ts`](src/site.ts)). There is no server and nothing live: a page is a picture of what the run files say.
+`npm run site` writes one static page per published night into `docs/`, and `index.html` is the newest night ([`src/site.ts`](src/site.ts)). [The published pages](https://vitatakhil.github.io/nighttrace/) are on GitHub Pages. There is no server and nothing live: a page is a picture of what the run files say.
 
 A page starts with one big number (how many fixes were merged), one sentence, and a bar that shows how the jobs ended; a night without a merge is grey and says "No fix was merged" ([`src/hero.ts`](src/hero.ts)). Below it are the night's totals, every job with the path it took through the crew (picked, fix, tests, guard, pull request, SonarQube, merged) and the time of each step, the job's numbers, its own lines from the night log, a timeline by hour, the checks of `npm run verify` with their detail, the repo map, and the table of all nights. When the Auditor or a person found that a merge should be undone, the job says so.
 
-Every number and every line is read from the saved run files by code ([`src/site-data.ts`](src/site-data.ts)); no model writes a word of it. The one exception is an honest note under the headline, which a person writes in [`docs/site-notes.json`](docs/site-notes.json): night 3 has one, because three of its merges were wrong. Text from outside (a SonarQube message, a package name, a log line) is put on the page as text, never as markup. Job titles are short: a package shows its versions, a SonarQube job its kind and file.
+Every number and every line is read from the saved run files by code ([`src/site-data.ts`](src/site-data.ts)); no model writes a word of it. The one exception is an honest note under the headline, which a person writes in [`docs/site-notes.json`](docs/site-notes.json): nights 3 and 7 have one because some of their merges were wrong, and night 6 because it merged nothing. Text from outside (a SonarQube message, a package name, a log line) is put on the page as text, never as markup. Job titles are short: a package shows its versions, a SonarQube job its kind and file.
 
 ## Crash recovery and the pull-the-plug test
 
@@ -369,7 +369,7 @@ sequenceDiagram
     Night->>Night: resume at the saved step, skip finished jobs
 ```
 
-A night always goes on from its last finished step. If the kill hits Tirion in the middle of a fix, the fix step runs again on the same branch with a new Tirion session, because a session id is saved only when a Tirion run ends. The branch and the pull request are reused, so a job never gets a second branch or pull request, and the tests, the guard and the gate still run after the fix.
+A night always goes on from its last finished step. If the kill hits Tirion in the middle of a fix, the fix step runs again on the same branch, in the same Tirion session, with the conversation so far ([`src/fix-sessions.ts`](src/fix-sessions.ts)). In nights 2 and 3, before this was built, it was a new session. The branch and the pull request are reused, so a job never gets a second branch or pull request, and the tests, the guard and the gate still run after the fix.
 
 **A kill in the middle of a gate fix** (Tirion's second try after a failed SonarQube gate) cannot let test runs from an older commit count for a newer one. The job keeps the commit its test runs ran on. On the next start, uncommitted changes go to `git stash` (kept, not deleted) and the gate fix starts again; a commit newer than the test runs gets the tests and the guard again, and is pushed, before SonarQube's result on that exact commit counts. [`test/gate-restart.test.ts`](test/gate-restart.test.ts) rebuilds what a kill leaves at each point: during the fix, after its tests, after its commit, after its push. A gate fix whose push fails gives up at once, with no evidence and no merge.
 
@@ -417,9 +417,9 @@ Our first kill script for night 3 did not find Tirion, because Tirion runs in it
 
 At the end of the night the Reporter writes a one-page Morning Brief and sends it by email, to Slack and to Discord ([`src/brief.ts`](src/brief.ts), [`src/deliver.ts`](src/deliver.ts)). Like the report, every number in it comes from the saved job state and the night log, not from a model.
 
-The lines come in the order a person needs them in the morning ([`src/brief-lines.ts`](src/brief-lines.ts)): what was merged; what waits for you and what was refused; the proof receipts Omega holds; how the night recovered (each stop of the process, and the approvals Omega holds and resumed); the night's safety records ([`src/brief-safety.ts`](src/brief-safety.ts): the guard evaluation, the outside actions asked and refused, the actions done, the tokens the local model used and any job stopped at its budget); what the Auditor learned ([`src/brief-learned.ts`](src/brief-learned.ts): the merges it rechecked, any merge that should be undone and who found it, and the lessons that wait for you); the SonarQube gate; and the run time, in total and as the longest stretch without a stop. The picture below is from night 3, before this order.
+The lines come in the order a person needs them in the morning ([`src/brief-lines.ts`](src/brief-lines.ts)): what was merged; what waits for you and what was refused; the proof receipts Omega holds; how the night recovered (each stop of the process, and the approvals Omega holds and resumed); the night's safety records ([`src/brief-safety.ts`](src/brief-safety.ts): the guard evaluation, the outside actions asked and refused, the actions done, the tokens the local model used and any job stopped at its budget); what the Auditor learned ([`src/brief-learned.ts`](src/brief-learned.ts): the merges it rechecked, any merge that should be undone and who found it, and the lessons that wait for you); the SonarQube gate; and the run time, in total and as the longest stretch without a stop. The picture below is the email of night 7, sent at 08:00 on 23 Dec. Later that day we found that 6 of its 115 merges were wrong; [What the nights taught us](#what-the-nights-taught-us) tells which.
 
-<img src="docs/morning-brief-night3.png" alt="Night 3 Morning Brief: 12 fixes merged, SonarQube issues 140 to 133, 39 of 40 test runs passed, two stops picked up again 31 seconds later, quality gate passed on all 12 pull requests" width="600">
+<img src="docs/morning-brief-night7.png" alt="Night 7 Morning Brief: 115 fixes merged, SonarQube issues 461 to 309, 361 of 363 test runs passed, one stop picked up again 1 second later, two merges the Auditor says should be undone, main's quality gate blocked" width="600">
 
 - **Email:** one email for each person in `MAIL_TO`, greeted by their own name from `MAIL_NAME`, sent through Gmail with an app password. The layout fits a laptop and a phone.
 - **Slack and Discord:** a short card through an incoming webhook.
@@ -552,6 +552,9 @@ nighttrace/
 │   ├── fake-assert.ts      finds assertions that are always true
 │   ├── test-integrity.ts   finds fixes that weaken a test
 │   ├── switched-off.ts     finds fixes that switch a check off
+│   ├── risky-rewrite.ts    finds rewrites that may change what the code does; they wait for a person
+│   ├── scope.ts            which files a night may change
+│   ├── gate-jobs.ts        jobs from main's quality gate: files with new duplicated lines
 │   ├── secret-scan.ts      Tirion's secrets scan over the files a fix changed
 │   ├── tirion-doctor.ts    Tirion's own doctor before a night: the model answers and the shell sandbox works
 │   ├── repo-map.ts         the repo map: what NightTrace knows about the repository before the first job
