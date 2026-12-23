@@ -45,6 +45,24 @@ export function countWorkJobs(jobs: Record<string, any>, jobIds: string[]): numb
   }).length;
 }
 
+/** A test file by its path: under test/, tests/ or __tests__/ at any depth, or a name like a.test.ts or a.spec.js. */
+export function isTestPath(path: string): boolean {
+    const parts = path.split("/");
+    const inTestFolder = parts.slice(0, -1).some((part) => part === "test" || part === "tests" || part === "__tests__");
+    return inTestFolder || /[.](test|spec)[.][cm]?[jt]sx?$/.test(parts[parts.length - 1]);
+}
+
+/** Why SonarQube's gate failed: the conditions of api/qualitygates/project_status that are in ERROR. */
+export function failedGateText(projectStatus: { conditions?: { status?: string; metricKey?: string; actualValue?: string; errorThreshold?: string }[] } | undefined): string {
+    const failed = (projectStatus?.conditions ?? []).filter((c) => c.status === "ERROR");
+    return failed.map((c) => `${c.metricKey} is ${c.actualValue} (limit ${c.errorThreshold})`).join("; ");
+}
+
+/** True when "git stash" put something aside. When it saved nothing, a "git stash pop" would bring back an older stash. */
+export function madeStash(stdout: string): boolean {
+    return !stdout.includes("No local changes to save");
+}
+
 /**
  * Determine if a fix should be held before merging based on changes made.
  * @param numstat - Output of `git diff master...HEAD --numstat` (lines "added<TAB>deleted<TAB>path")
@@ -55,6 +73,11 @@ export function mergeHoldReason(numstat: string, packageJsonDiff: string): strin
   // Rule 1: if any path starts with "test/", return "the fix also changes tests"
   const lines = numstat.trim().split("\n").filter(Boolean);
   if (lines.some(line => line.split("\t")[2]?.startsWith("test/"))) {
+    return "the fix also changes tests";
+  }
+
+  // Rule 1b: a test file anywhere else (tests/, __tests__/, a.test.ts) is a test too
+  if (lines.some(line => isTestPath(line.split(String.fromCharCode(9))[2] ?? ""))) {
     return "the fix also changes tests";
   }
 
@@ -393,10 +416,7 @@ export async function pollSonarGate(
             if (gateStatus === "OK") {
                 return { status: "OK" };
             } else if (gateStatus === "ERROR") {
-                const conditions = body.projectStatus?.failedCriteria?.map(
-                    (c: any) => `${c.parameter} is ${c.op} ${c.threshold}`
-                ) || [];
-                return { status: "ERROR", details: conditions.join("; ") };
+                return { status: "ERROR", details: failedGateText(body.projectStatus) };
             }
             // If no projectStatus at all, PR may not be analysed
             if (!body.projectStatus) {
@@ -821,7 +841,7 @@ async function stepGuard(
     const reasons: string[] = [];
 
     // a. Check for deleted test files
-    const deletedTests = entries.filter(e => e.status === "D" && e.path.startsWith("test/"));
+    const deletedTests = entries.filter(e => e.status === "D" && isTestPath(e.path));
     if (deletedTests.length > 0) {
         reasons.push(`test file deleted: ${deletedTests.map(e => e.path).join(", ")}`);
     }
@@ -834,7 +854,7 @@ async function stepGuard(
         );
         const jobCount = Number.parseInt(jobCountResult.stdout.trim(), 10) || 0;
 
-        await runCommand(gitPath, ["stash", "--include-untracked"], { cwd: target, timeout: TIMEOUT_GIT });
+        const stashed = await runCommand(gitPath, ["stash", "--include-untracked"], { cwd: target, timeout: TIMEOUT_GIT });
         await runCommand(gitPath, ["checkout", "master"], { cwd: target, timeout: TIMEOUT_GIT });
         const masterCountResult = await runCommand(
             "sh", ["-c", "grep -r -c 'test(\\|t\\.test(' test/ 2>/dev/null | awk -F: '{s+=$NF} END {print s+0}'"],
@@ -842,7 +862,7 @@ async function stepGuard(
         );
         const masterCount = Number.parseInt(masterCountResult.stdout.trim(), 10) || 0;
         await runCommand(gitPath, ["checkout", "-"], { cwd: target, timeout: TIMEOUT_GIT });
-        await runCommand(gitPath, ["stash", "pop"], { cwd: target, timeout: TIMEOUT_GIT });
+        if (madeStash(stashed.stdout)) await runCommand(gitPath, ["stash", "pop"], { cwd: target, timeout: TIMEOUT_GIT });
 
         if (jobCount < masterCount) {
             reasons.push(`fewer test cases: ${jobCount} vs ${masterCount} on master`);
