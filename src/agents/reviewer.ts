@@ -23,6 +23,7 @@ import { compareVersions } from "../version.js";
 import { fakeFixReason } from "../fake-assert.js";
 import { weakenedTestReason } from "../test-integrity.js";
 import { switchedOffReason } from "../switched-off.js";
+import { riskyRewriteReason } from "../risky-rewrite.js";
 import { learnedReason } from "../lesson-guard.js";
 import { untrusted, UNTRUSTED_RULE } from "../untrusted.js";
 import { checkerRecord, findAnswer, readReview, REVIEW_JSON_FORMAT, REVIEW_JSON_RULE } from "../review-answer.js";
@@ -140,6 +141,8 @@ export function ruleDecision(pr: { headRefName: string }, gate: string, diff: st
     if (weakened) return { action: "keep", reason: weakened };
     const switchedOff = switchedOffReason(diff) ?? learnedReason(diff);
     if (switchedOff) return { action: "keep", reason: switchedOff };
+    const risky = riskyRewriteReason(diff);
+    if (risky) return { action: "keep", reason: risky };
     const downgrade = packageDowngrade(diff);
     if (downgrade) return { action: "close", reason: downgrade };
     if (gate !== "SUCCESS") return { action: "wait", reason: "the SonarQube quality gate has not passed yet" };
