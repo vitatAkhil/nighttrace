@@ -8,6 +8,7 @@
 | Night | Project | ✓ Merged | ! Waits | ✕ Given up | Longest run without a restart | Proof |
 |:--|:--|--:|--:|--:|--:|:--|
 | Night 7 | CyberChef | **115** ³ | 1 | 12 | 6 h 34 min | [run files](runs/night7) |
+| Night 6 | mathjs | 0 ⁴ | 22 | 13 | 6 h 52 min ⁴ | [run files](runs/night6) |
 | Night 3 | winston | **12** | 0 | 11 | 7 h 03 min | [run files](runs/night3) |
 | Night 2 | ws | **6** | 1 | 3 | 6 h 05 min | [run files](runs/night2) |
 | Night 1 | express | **13** ² | 3 | 13 | 6 h 12 min ¹ | [run files](runs/night1d) |
@@ -21,7 +22,7 @@ Check it yourself. You need no keys and no model:
 npm install && npm run build && npm run verify
 ```
 
-<sub>¹ Night 1 has no watch log, so `verify` skips this check and does not call it passed. ² 8 of these 13 were opened by earlier runs on the same project. ³ 85 of these 115 are small renames of one kind, such as `parseInt` to `Number.parseInt`; 23 are package updates.</sub>
+<sub>¹ Night 1 has no watch log, so `verify` skips this check and does not call it passed. ² 8 of these 13 were opened by earlier runs on the same project. ³ 85 of these 115 are small renames of one kind, such as `parseInt` to `Number.parseInt`; 23 are package updates. ⁴ Merged nothing, because the gate on `main` was red. It found work until 23:00; after that it only looked for new jobs.</sub>
 
 [Tour for judges](#a-2-minute-tour-for-judges) · [How it works](#how-it-works) · [Safety](#safety-why-we-let-it-merge) · [Honest limits](#honest-limits) · [Run it yourself](#run-it-yourself)
 
@@ -46,13 +47,16 @@ Every time below comes from [`runs/night-shift.log`](runs/night-shift.log). The 
 | Night 1 | [expressjs/express](https://github.com/vitatAkhil/express/pulls?q=is%3Apr+head%3Anighttrace) | 19 Dec 23:00 to 20 Dec 07:00 (last start 00:47) | 6 h 12 min | The Reviewer merged 13; we checked every one in the morning | [`runs/night1d/`](runs/night1d), [what it taught us](#what-the-nights-taught-us) |
 | Night 2 | [websockets/ws](https://github.com/vitatAkhil/ws/pulls?q=is%3Apr+head%3Anighttrace) | 20 Dec 11:33 to 20:05 (last start 14:04) | 6 h 05 min | 6 merged, 1 left for a person, 3 gave up | [`runs/night2/`](runs/night2), [pull-the-plug log](runs/night2-plug.log), [morning report](https://github.com/vitatAkhil/ws/issues/8) |
 | Night 3 | [winstonjs/winston](https://github.com/vitatAkhil/winston/pulls?q=is%3Apr+head%3Anighttrace) | 20 Dec 23:00 to 21 Dec 07:00 (last start 23:56) | 7 h 03 min | 12 merged, 0 left for a person, 11 gave up | [`runs/night3/`](runs/night3), [pull-the-plug log](runs/night3-plug.log), [Morning Brief](#the-morning-brief) |
+| Night 6 | [josdejong/mathjs](https://github.com/vitatAkhil/mathjs/pulls?q=is%3Apr+head%3Anighttrace) | 22 Dec 21:34 to 23 Dec 05:00 (last start 22:08) | 6 h 52 min | 0 merged, 22 left for a person, 13 gave up | [`runs/night6/`](runs/night6), [pull-the-plug log](runs/night6-plug.log) |
 | Night 7 | [gchq/CyberChef](https://github.com/vitatAkhil/CyberChef/pulls?q=is%3Apr+head%3Anighttrace) | 23 Dec 01:21 to 08:00 (last start 01:26) | 6 h 34 min | 115 merged, 1 left for a person, 12 gave up; 6 of the 115 were wrong | [`runs/night7/`](runs/night7), [what it taught us](#what-the-nights-taught-us) |
 
 - **Night 2's pull-the-plug test.** At 14:03:29 a script sent SIGKILL to the night's whole process group, like a power cut. The runner started the night again at 14:04:01. It went on from its saved state, skipped the jobs it had already finished, and opened no pull request twice. See [Crash recovery](#crash-recovery-and-the-pull-the-plug-test).
 - **Night 3's pull-the-plug tests hit Tirion in the middle of a fix.** At 23:38:23 and at 23:56:17 we sent SIGKILL to the night process and every program under it, Tirion included. Both times the runner started the night again 31 seconds later. It skipped the finished jobs, went on at the `fix` step of the killed job on the same branch, and opened no pull request twice.
 - **No person touched a night after its last start.** Night 2 was stopped by its owner at 20:05, after 8.5 hours, so the night 3 changes could be added. Night 3's two kills were tests we ran by hand; after its last start at 23:56 it ran untouched until 07:00.
+- **Night 6's pull-the-plug test ran by script.** At 22:08:18 `scripts/pull-the-plug.sh` sent SIGKILL to the night process and the 8 programs under it, while Tirion was fixing a job. The runner started the night again at 22:08:49. The job went on at its `fix` step, in the same Tirion session, and no pull request was opened twice.
 - **Night 7 had no pull-the-plug test, and we restarted it once by hand.** A first try before 01:21 had a wrong setup and made no change on the fork; its lines are still in [`runs/night-shift.log`](runs/night-shift.log). At 01:26 we stopped the night to repair the setup, because Tirion's audit of its fix sessions could not run. It went on at the saved step, and nobody touched it until 08:00. It worked until 07:02. NightTrace starts no new job in the last hour, so it then waited 57 minutes for the report; the 6 h 34 min include that wait.
-- **Nights 4 to 6 ran on our mathjs fork, and their run files are not published.** Night 6 opened 22 pull requests and merged none, because NightTrace then merged nothing while `main`'s gate was red. That rule is now a setting (`NIGHT_MAIN_GATE`), off by default.
+- **Night 6 merged nothing, and most of it was waiting.** It opened 22 pull requests and left them all for a person, because NightTrace then merged nothing while `main`'s gate was red. That rule is now a setting (`NIGHT_MAIN_GATE`), off by default. After 23:00 it found no new job, so it looked again every 30 minutes until 05:00.
+- **Nights 4 and 5 also ran on our mathjs fork, and their run files are not published.** Neither ran 6 hours without a restart.
 - **Before night 1** we tried NightTrace on [node-schedule](https://github.com/vitatAkhil/node-schedule/pulls?q=is%3Apr): 5 merged, 2 closed.
 
 ## Check it yourself
@@ -511,7 +515,7 @@ SonarQube Cloud shows the coverage too. A GitHub workflow ([`.github/workflows/s
 - NightTrace runs the project's tests, not its production build or its browser tests. In night 7 two package updates passed everything and broke tools in the built web app.
 - Mature projects have few issues that a bot should fix. Most open issues in them need a person: `http` URLs in tests, hard-coded IP addresses, or assertions that SonarQube cannot see (131 of winston's 140 issues). NightTrace lists them instead of faking fixes, so a night often runs out of safe work in one or two hours and then re-checks every 30 minutes.
 - NightTrace works on JavaScript and TypeScript repositories with `npm test` and a `master` branch, and only changes code and tests ([`src/scope.ts`](src/scope.ts)).
-- Night 2's pull-the-plug kill hit a waiting night. Night 3's two kills hit Tirion in the middle of a fix, but we ran them by hand, because the old kill script did not find Tirion ([PR #26](https://github.com/vitatAkhil/nighttrace/pull/26) fixed the script).
+- Night 2's pull-the-plug kill hit a waiting night. Night 3's two kills hit Tirion in the middle of a fix, but we ran them by hand, because the old kill script did not find Tirion ([PR #26](https://github.com/vitatAkhil/nighttrace/pull/26) fixed the script). In night 6 the new script did the kill itself, in the middle of a fix.
 - After a `kill -9`, Tirion keeps running until the night starts again and stops it. With `scripts/run-night.sh` that is 30 seconds; without it, until you start the night again.
 - After a kill in the middle of a fix, the job carries on in the same Tirion session ([`src/fix-sessions.ts`](src/fix-sessions.ts)): Tirion reopens it with the conversation so far, the files it had changed are still there, and the prompt tells the model to carry on. Whether the model then repeats a step it had already done is up to the model.
 - Text from the repository goes into Tirion's prompts between `UNTRUSTED` markers, but that alone cannot stop prompt injection: Tirion also reads the repository's files itself. The Reviewer's Tirion only reads, so injected text cannot make it run a command or change a file, but it could still talk it into a wrong `MERGE`; the Fixer's Tirion can be steered too. The code checks (the guard, the tests, the gate on the exact commit and the `main` guard) decide every merge.
