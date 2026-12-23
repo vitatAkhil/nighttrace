@@ -5,7 +5,7 @@
 
 **A crew of agents that fixes a real open-source repository while you sleep, and merges only what passes every check.**
 
-**[Night dashboard](https://vitatakhil.github.io/nighttrace/)** · [SonarQube project](https://sonarcloud.io/project/overview?id=vitatAkhil_nightcrew) · [Run files](runs)
+**[Demo video](https://youtu.be/lhtsiyb8LvE)** · **[Night dashboard](https://vitatakhil.github.io/nighttrace/)** · [SonarQube project](https://sonarcloud.io/project/overview?id=vitatAkhil_nightcrew) · [Run files](runs)
 
 | Night | Project | ✓ Merged | ! Waits | ✕ Given up | Longest run without a restart | Proof |
 |:--|:--|--:|--:|--:|--:|:--|
