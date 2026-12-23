@@ -11,6 +11,7 @@ import { findNpm } from "../tools.js";
 import { appendLog } from "../log.js";
 import { readState, writeState } from "../state.js";
 import { fitVersion } from "../version-fit.js";
+import { readGateIssues } from "../gate-jobs.js";
 
 interface ScoutState {
 	step: string;
@@ -437,6 +438,12 @@ export function createScoutTool(nightDir: string) {
 			if (!scout.sonarDone) {
 				await appendLog("Scout", "Reading SonarQube issues");
 				scout.sonarQubeIssues = await getSonarQubeIssues();
+				// Duplication on main's gate is not in SonarQube's issue list, so it is read on its own (src/gate-jobs.ts)
+				const gateIssues = await readGateIssues(process.env.SONAR_PROJECT_KEY ?? "");
+				if (gateIssues.length > 0) {
+					scout.sonarQubeIssues = [...gateIssues, ...scout.sonarQubeIssues];
+					await appendLog("Scout", `main's quality gate is red on new duplicated lines: added ${gateIssues.length} job(s) to fix it (${gateIssues.map((i) => i.file).join(", ")})`);
+				}
 				scout.sonarDone = true;
 				// Save progress after part 3
 				await writeScoutState();
